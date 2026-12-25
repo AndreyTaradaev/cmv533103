@@ -18,24 +18,32 @@
 > надёжности: места правок атомарности и лида не пересекаются, `flags_clr`
 > в шапке `handle_button_events` сохранены. Подробности —
 > `..\3_лид_01F3\ОТЧЁТ_лид_01F3.md`.
+>
+> **Правка от 25.12.2026 (диспетчер `mode_code`, R `0x20A8…0x21D8`).**
+> Внесён блок действий по коду режима (фильтр 2/4/6/8, предварительный блок по
+> счётчику удержания, `switch` по `mode_code`: коды 0/1/3/5/7/9). RMW по
+> `btn_edge_flags`/`btn_latch_flags` в новом коде — через `flags_set()`/
+> `flags_clr()`. Сборка: 10 914 → **11 334 Б**. Подробности —
+> `ОТЧЁТ_диспетчер_mode_code.md`.
 
 ## Состав
 
 | файл | размер | что это |
 |---|---|---|
-| `main.c` | 100 972 Б | правленый исходник (шапка помечена «ВАРИАНТ В») |
-| `main.elf` | 23 004 Б | ELF сборки |
-| `main.hex` | 30 720 Б | Intel HEX |
-| `main_rebuilt_flash.bin` | 10 914 Б | «прошивка» (+66 Б к варианту 1) |
-| `main_rebuilt_dump.asm` | 426 514 Б | дизасм сборки |
+| `main.c` | 112 284 Б (2589 строк) | правленый исходник (шапка помечена «ВАРИАНТ В») |
+| `main.elf` | 23 488 Б | ELF сборки |
+| `main.hex` | 31 898 Б | Intel HEX |
+| `main_rebuilt_flash.bin` | 11 334 Б | «прошивка» (+52 Б к варианту 1) |
+| `main_rebuilt_dump.asm` | 442 282 Б | дизасм сборки |
+| `ОТЧЁТ_диспетчер_mode_code.md` | — | отчёт по последней правке |
 | `build.ps1` | — | сборка одной командой |
 | полный diff | 14 173 Б | `..\diff_вариант1_вариант2.txt` |
 
 ## Результат сборки
 
 ```
-Program:   10914 bytes (66.6% Full)     было 10190  (+724 Б)
-Data:        238 bytes (23.2% Full)     (.data 16 + .bss 222)
+Program:   11334 bytes (69.2% Full)     было 10914  (+420 Б — диспетчер mode_code)
+Data:        240 bytes (23.4% Full)     (.data 16 + .bss 224)
 
 __vector_4  (TIMER2_OVF)  0x0A64   (0x370 байт — как в варианте 1)
 __vector_11 (USART_RXC)   0x0DD4
@@ -45,7 +53,8 @@ flags_set                 0x0220 (16 Б)
 flags_clr                 0x0230 (18 Б)
 buzzer_beep               0x026A (36 Б)
 button_scan_poll          0x028E (размер 0xC4)
-mode_code / mode_code_prev / mode_toggle_bits  SRAM @0x00A7 / 0x00A6 / 0x00A5
+mode_hold_tick 0x00A6, mode_toggle_bits 0x00A7, mode_code 0x00A9,
+special_mode_setting 0x00A5  (SRAM, по `avr-nm -n`)
 ```
 Предупреждений `-Wall` — нет.
 
