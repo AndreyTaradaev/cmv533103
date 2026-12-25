@@ -1,0 +1,4 @@
+[FUSES]
+LOW=$A3
+HI=$99
+LOCK=$3F

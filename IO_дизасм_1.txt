@@ -1,0 +1,289 @@
+
+### второй init (DDRB/DDRD)  (0x02C0..0x0300)
+```
+0x02C0: call  0x2056                       ; 940E
+0x02C4: ldi  r14, 0xA0                     ; EAE0
+0x02C6: ldi  r15, 0x00                     ; E0F0
+0x02C8: ldd r16, Y+25                      ; 8D01
+0x02CA: andi r16, 0xDF                     ; 7D0F
+0x02CC: ldd r16, Y+25                      ; 8F01
+0x02CE: call  0x200E                       ; 940E
+0x02D2: ldi  r14, 0xA0                     ; EAE0
+0x02D4: ldi  r15, 0x00                     ; E0F0
+0x02D6: ldd r16, Y+50                      ; A902
+0x02D8: inc  r16                           ; 9503
+0x02DA: ldd r16, Y+50                      ; AB02
+0x02DC: ldd r16, Y+51                      ; A903
+0x02DE: and  r16, r0                       ; 2300
+0x02E0: brne 0x02E8                        ; F019
+0x02E2: wdr                                ; 95A8
+0x02E4: ldi  r0, 0x00                      ; E000
+0x02E6: ldd r16, Y+51                      ; AB03
+0x02E8: call  0x2DEA                       ; 940E
+0x02EC: ldi  r16, 0x3F                     ; E30F
+0x02EE: out  DDRB, r16   ; = 0x3F          ; BB07
+0x02F0: ldi  r0, 0x62                      ; E602
+0x02F2: out  DDRD, r16   ; = 0x3F          ; BB01
+0x02F4: ldi  r0, 0x0F                      ; E00F
+0x02F6: out  WDTCR, r16   ; = 0x3F         ; BD01
+0x02F8: ldi  r0, 0x04                      ; E004
+0x02FA: out  TCCR2, r16   ; = 0x3F         ; BD05
+0x02FC: ldi  r0, 0x40                      ; E400
+0x02FE: out  TIMSK, r16   ; = 0x3F         ; BF09
+```
+
+### init_hardware (порты)  (0x1080..0x10D0)
+```
+0x1080: breq 0x106E                        ; F7B1
+0x1082: ldi  r0, 0x0F                      ; E00F
+0x1084: out  WDTCR, r16   ; = 0x3F         ; BD01
+0x1086: ldi  r0, 0x01                      ; E001
+0x1088: sts  0x01F8, r16   ; = 0x3F        ; 9300
+0x108C: ldi  r0, 0x00                      ; E000
+0x108E: out  MCUCSR, r16   ; = 0x3F        ; BF04
+0x1090: ldi  r0, 0x04                      ; E004
+0x1092: out  TCCR2, r16   ; = 0x3F         ; BD05
+0x1094: ldi  r16, 0xBF                     ; EB0F
+0x1096: out  TCNT2, r16   ; = 0xBF         ; BD04
+0x1098: ldi  r0, 0x40                      ; E400
+0x109A: out  TIMSK, r16   ; = 0xBF         ; BF09
+0x109C: ldi  r0, 0x86                      ; E806
+0x109E: out  ADCSRA, r16   ; = 0xBF        ; B906
+0x10A0: lds  r16, 0x00FE                   ; 9100
+0x10A4: out  ADMUX, r16   ; = 0xBF         ; B907
+0x10A6: sbi  ADCSRA, 6                     ; 9A36
+0x10A8: ldi  r0, 0x00                      ; E000
+0x10AA: out  DDRA, r16   ; = 0xBF          ; BB0A
+0x10AC: ldi  r16, 0xF7                     ; EF07
+0x10AE: out  PORTB, r16   ; = 0xF7         ; BB08
+0x10B0: ldi  r16, 0x3F                     ; E30F
+0x10B2: out  DDRB, r16   ; = 0x3F          ; BB07
+0x10B4: ldi  r16, 0xBC                     ; EB0C
+0x10B6: out  PORTC, r16   ; = 0xBC         ; BB05
+0x10B8: ldi  r0, 0xC3                      ; EC03
+0x10BA: out  DDRC, r16   ; = 0xBC          ; BB04
+0x10BC: ldi  r0, 0x63                      ; E603
+0x10BE: out  PORTD, r16   ; = 0xBC         ; BB02
+0x10C0: ldi  r0, 0x62                      ; E602
+0x10C2: out  DDRD, r16   ; = 0xBC          ; BB01
+0x10C4: cbi  PORTC, 7                      ; 98AF
+0x10C6: sbi  PORTB, 3                      ; 9AC3
+0x10C8: ldi  r0, 0x00                      ; E000
+0x10CA: sts  0x01EE, r16   ; = 0xBC        ; 9300
+0x10CE: sts  0x01C5, r16   ; = 0xBC        ; 9300
+```
+
+### дисплей + output_state  (0x3780..0x38C0)
+```
+0x3780: lds  r16, 0x00BA                   ; 9100
+0x3784: sbrc r16, 6                        ; FD06
+0x3786: rjmp  0x379C                       ; C00A
+0x3788: ldi  r30, 0xF4                     ; EFE4
+0x378A: ldi  r15, 0x01                     ; E0F1
+0x378C: ldd r16, Y+0                       ; 8100
+0x378E: ori  r0, 0x08                      ; 6008
+0x3790: std  Y+0, r16                      ; 8300
+0x3792: ldi  r30, 0xF5                     ; EFE5
+0x3794: ldi  r15, 0x01                     ; E0F1
+0x3796: ldd r16, Y+0                       ; 8100
+0x3798: ori  r0, 0x01                      ; 6001
+0x379A: std  Y+0, r16                      ; 8300
+0x379C: lds  r16, 0x00BA                   ; 9100
+0x37A0: sbrs r16, 6                        ; FF06
+0x37A2: rjmp  0x37B8                       ; C00A
+0x37A4: ldi  r30, 0xF5                     ; EFE5
+0x37A6: ldi  r15, 0x01                     ; E0F1
+0x37A8: ldd r16, Y+0                       ; 8100
+0x37AA: ori  r0, 0x40                      ; 6400
+0x37AC: std  Y+0, r16                      ; 8300
+0x37AE: ldi  r30, 0xBA                     ; EBEA
+0x37B0: ldi  r15, 0x00                     ; E0F0
+0x37B2: ldd r16, Y+0                       ; 8100
+0x37B4: andi r16, 0xBF                     ; 7B0F
+0x37B6: std  Y+0, r16                      ; 8300
+0x37B8: ldi  r0, 0x00                      ; E000
+0x37BA: ldi  r14, 0xA8                     ; EAE8
+0x37BC: ldi  r15, 0x00                     ; E0F0
+0x37BE: std  Y+0, r16                      ; 8300
+0x37C0: std  Y+1, r16                      ; 8301
+0x37C2: std  Y+2, r16                      ; 8302
+0x37C4: std  Y+3, r16                      ; 8303
+0x37C6: ldi  r14, 0x21                     ; E2E1
+0x37C8: ldi  r15, 0x02                     ; E0F2
+0x37CA: ldd r16, Y+0                       ; 8100
+0x37CC: andi r0, 0xEF                      ; 7E0F
+0x37CE: std  Y+0, r16                      ; 8300
+0x37D0: ldi  r16, 0xF7                     ; EF07
+0x37D2: sts  0x0209, r16   ; = 0xF7        ; 9300
+0x37D6: lds  r16, 0x020F                   ; 9100
+0x37DA: rjmp  0x37FE                       ; C011
+0x37DC: ldi  r16, 0xFB                     ; EF0B
+0x37DE: sts  0x0209, r16   ; = 0xFB        ; 9300
+0x37E2: lds  r16, 0x0210                   ; 9100
+0x37E6: rjmp  0x37FE                       ; C00B
+0x37E8: ldi  r16, 0xFD                     ; EF0D
+0x37EA: sts  0x0209, r16   ; = 0xFD        ; 9300
+0x37EE: lds  r16, 0x0211                   ; 9100
+0x37F2: rjmp  0x37FE                       ; C005
+0x37F4: ldi  r16, 0xFE                     ; EF0E
+0x37F6: sts  0x0209, r16   ; = 0xFE        ; 9300
+0x37FA: lds  r16, 0x0212                   ; 9100
+0x37FE: sts  0x020A, r16   ; = 0xFE        ; 9300
+0x3802: cbi  PORTC, 6                      ; 98AE
+0x3804: cbi  PORTC, 1                      ; 98A9
+0x3806: cbi  PORTC, 0                      ; 98A8
+0x3808: ldi  r2, 0x00                      ; E020
+0x380A: lds  r19, 0x020A                   ; 9130
+0x380E: ldi  r0, 0x01                      ; E001
+0x3810: ldi  r1, 0x00                      ; E010
+0x3812: mov  r20, r36                      ; 2F42
+0x3814: call  0x3A5A                       ; 940E
+0x3818: and  r16, r48                      ; 2303
+0x381A: brne 0x3820                        ; F011
+0x381C: sbi  PORTC, 1                      ; 9AA9
+0x381E: rjmp  0x3822                       ; C001
+0x3820: cbi  PORTC, 1                      ; 98A9
+0x3822: nop                                ; 0000
+0x3824: sbi  PORTC, 0                      ; 9AA8
+0x3826: nop                                ; 0000
+0x3828: cbi  PORTC, 0                      ; 98A8
+0x382A: inc  r18                           ; 9523
+0x382C: cpi  r2, 0x08                      ; 3028
+0x382E: brcs 0x380A                        ; F368
+0x3830: ldi  r2, 0x00                      ; E020
+0x3832: lds  r19, 0x0209                   ; 9130
+0x3836: ldi  r0, 0x01                      ; E001
+0x3838: ldi  r1, 0x00                      ; E010
+0x383A: mov  r20, r36                      ; 2F42
+0x383C: call  0x3A5A                       ; 940E
+0x3840: and  r16, r48                      ; 2303
+0x3842: brne 0x3848                        ; F011
+0x3844: sbi  PORTC, 1                      ; 9AA9
+0x3846: rjmp  0x384A                       ; C001
+0x3848: cbi  PORTC, 1                      ; 98A9
+0x384A: nop                                ; 0000
+0x384C: sbi  PORTC, 0                      ; 9AA8
+0x384E: nop                                ; 0000
+0x3850: cbi  PORTC, 0                      ; 98A8
+0x3852: inc  r18                           ; 9523
+0x3854: cpi  r2, 0x08                      ; 3028
+0x3856: brcs 0x3832                        ; F368
+0x3858: cbi  PORTC, 1                      ; 98A9
+0x385A: cbi  PORTC, 0                      ; 98A8
+0x385C: sbi  PORTC, 6                      ; 9AAE
+0x385E: ldi  r30, 0xD1                     ; EDE1
+0x3860: ldi  r15, 0x00                     ; E0F0
+0x3862: ldd r16, Y+0                       ; 8100
+0x3864: sbrs r16, 0                        ; FF00
+0x3866: rjmp  0x386C                       ; C002
+0x3868: cbi  PORTD, 5                      ; 9895
+0x386A: rjmp  0x386E                       ; C001
+0x386C: sbi  PORTD, 5                      ; 9A95
+0x386E: ldd r16, Y+0                       ; 8100
+0x3870: sbrs r16, 3                        ; FF03
+0x3872: rjmp  0x3878                       ; C002
+0x3874: cbi  PORTD, 6                      ; 9896
+0x3876: rjmp  0x387A                       ; C001
+0x3878: sbi  PORTD, 6                      ; 9A96
+0x387A: ldd r16, Y+0                       ; 8100
+0x387C: sbrs r16, 4                        ; FF04
+0x387E: rjmp  0x3884                       ; C002
+0x3880: cbi  PORTB, 2                      ; 98C2
+0x3882: rjmp  0x3886                       ; C001
+0x3884: sbi  PORTB, 2                      ; 9AC2
+0x3886: ldd r16, Y+0                       ; 8100
+0x3888: sbrs r16, 1                        ; FF01
+0x388A: rjmp  0x3890                       ; C002
+0x388C: cbi  PORTB, 4                      ; 98C4
+0x388E: rjmp  0x3892                       ; C001
+0x3890: sbi  PORTB, 4                      ; 9AC4
+0x3892: ldd r16, Y+0                       ; 8100
+0x3894: sbrs r16, 2                        ; FF02
+0x3896: rjmp  0x389C                       ; C002
+0x3898: cbi  PORTB, 1                      ; 98C1
+0x389A: rjmp  0x389E                       ; C001
+0x389C: sbi  PORTB, 1                      ; 9AC1
+0x389E: ldd r16, Y+0                       ; 8100
+0x38A0: sbrs r16, 5                        ; FF05
+0x38A2: rjmp  0x38A8                       ; C002
+0x38A4: cbi  PORTB, 0                      ; 98C0
+0x38A6: rjmp  0x38AA                       ; C001
+0x38A8: sbi  PORTB, 0                      ; 9AC0
+0x38AA: sbic ADCSRA, 6                     ; 9936
+0x38AC: rjmp  0x3924                       ; C03B
+0x38AE: lds  r16, 0x01AC                   ; 9100
+0x38B2: cpi  r0, 0x04                      ; 3004
+0x38B4: brcs 0x38BE                        ; F020
+0x38B6: ldi  r16, 0xFF                     ; EF0F
+0x38B8: in   r17, ADCH                     ; B115
+0x38BA: cpse r16, r16                      ; 1B01
+0x38BC: rjmp  0x38C0                       ; C001
+0x38BE: in   r16, ADCH                     ; B105
+```
+
+### чтение дверей PIND  (0x3940..0x3980)
+```
+0x3940: sts  0x022C, r16                   ; 9300
+0x3944: ldd r16, Y+0                       ; 8100
+0x3946: andi r16, 0xFD                     ; 7F0D
+0x3948: std  Y+0, r16                      ; 8300
+0x394A: lds  r16, 0x0222                   ; 9100
+0x394E: sbrc r16, 0                        ; FD00
+0x3950: rjmp  0x39B4                       ; C031
+0x3952: sbis PIND, 4                       ; 9B84
+0x3954: rjmp  0x395E                       ; C004
+0x3956: ldi  r0, 0x00                      ; E000
+0x3958: sts  0x01F6, r16                   ; 9300
+0x395C: rjmp  0x396E                       ; C008
+0x395E: lds  r16, 0x01F6                   ; 9100
+0x3962: cpi  r16, 0xFF                     ; 3F0F
+0x3964: brne 0x396E                        ; F021
+0x3966: ldi  r30, 0xF6                     ; EFE6
+0x3968: ldi  r15, 0x01                     ; E0F1
+0x396A: inc  r16                           ; 9503
+0x396C: std  Y+0, r16                      ; 8300
+0x396E: sbis PIND, 3                       ; 9B83
+0x3970: rjmp  0x39A2                       ; C018
+0x3972: ldi  r0, 0x00                      ; E000
+0x3974: sts  0x01F7, r16                   ; 9300
+0x3978: ldi  r14, 0xA5                     ; EAE5
+0x397A: ldi  r15, 0x01                     ; E0F1
+0x397C: ldd r16, Y+0                       ; 8100
+0x397E: inc  r16                           ; 9503
+```
+
+### SBIS PINC,0 ?  (0x3B30..0x3B70)
+```
+0x3B30: cpi  r3, 0x85                      ; 3835
+0x3B32: cpi  r19, 0xDB                     ; 3D3B
+0x3B34: sbci r20, 0x30                     ; 4340
+0x3B36: sbci r20, 0x96                     ; 4946
+0x3B38: sbci r20, 0xFC                     ; 4F4C
+0x3B3A: subi r21, 0x52                     ; 5552
+0x3B3C: subi r5, 0xC8                      ; 5C58
+0x3B3E: ori  r5, 0x2F                      ; 625F
+0x3B40: ori  r22, 0x95                     ; 6965
+0x3B42: ori  r22, 0xFC                     ; 6F6C
+0x3B44: andi r7, 0x62                      ; 7672
+0x3B46: andi r7, 0xC9                      ; 7C79
+0x3B48: std r23, Z+7                       ; 837F
+0x3B4A: ldd r24, Y+22                      ; 8986
+0x3B4C: std r24, Z+28                      ; 8F8C
+0x3B4E: .dw  0x9592                        ; 9592
+0x3B50: sbis PINC, 0                       ; 9B98
+0x3B52: std r25, Z+38                      ; A19E
+0x3B54: ldd r10, Y+44                      ; A6A4
+0x3B56: std r10, Z+57                      ; ACA9
+0x3B58: in   r26, SPSR                     ; B1AE
+0x3B5A: in   r11, TCCR0                    ; B6B3
+0x3B5C: out  PORTB, r11                    ; BAB8
+0x3B5E: out  SPL, r27                      ; BFBD
+0x3B60: rjmp  0x44E6                       ; C4C2
+0x3B62: rjmp  0x2CEE                       ; C8C5
+0x3B64: rjmp  0x30F8                       ; CAC9
+0x3B66: .dw  0x01FF                        ; 01FF
+0x3B68: cpc  r0, r32                       ; 0402
+0x3B6A: cpse r0, r128                      ; 1008
+0x3B6C: sbci r2, 0x00                      ; 4020
+0x3B6E: or   r8, r8                        ; 2A80
+```

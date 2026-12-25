@@ -1,0 +1,583 @@
+===== R  0x26BE-0x2BB0 =====
+  26BE  lds	r16, 0x00BC
+  26C2  and	r16, r16
+  26C4  ld	r16, Z
+  26C6  breq	.+4
+  26C8  andi	r16, 0xFD
+  26CA  rjmp	.+1140
+  26CC  ori	r16, 0x02
+  26CE  rjmp	.+1136
+  26D0  and	r16, r16
+  26D2  breq	.+2
+  26D4  rjmp	.+1132
+  26D6  rjmp	.+1130
+  26D8  ldi	r16, 0x1F
+  26DA  sts	0x00D7, r16
+  26DE  sts	0x00D8, r16
+  26E2  sts	0x00D9, r16
+  26E6  sts	0x00DA, r16
+  26EA  sts	0x00DB, r16
+  26EE  sts	0x00DC, r16
+  26F2  sts	0x00DD, r16
+  26F6  sts	0x00DE, r16
+  26FA  ldi	r30, 0xD9
+  26FC  ldi	r31, 0x00
+  26FE  ldi	r16, 0x1E
+  2700  st	Z, r16
+  2702  lds	r16, 0x00C2
+  2706  dec	r16
+  2708  breq	.+14
+  270A  dec	r16
+  270C  breq	.+16
+  270E  dec	r16
+  2710  breq	.+18
+  2712  ldi	r30, 0xDE
+  2714  ldi	r31, 0x00
+  2716  rjmp	.+16
+  2718  ldi	r30, 0xDD
+  271A  ldi	r31, 0x00
+  271C  rjmp	.+10
+  271E  ldi	r30, 0xDC
+  2720  ldi	r31, 0x00
+  2722  rjmp	.+4
+  2724  ldi	r30, 0xDB
+  2726  ldi	r31, 0x00
+  2728  ldi	r16, 0x0F
+  272A  st	Z, r16
+  272C  lds	r16, 0x00BD
+  2730  sbrs	r16, 1
+  2732  rjmp	.+8
+  2734  ldi	r30, 0xDA
+  2736  ldi	r31, 0x00
+  2738  ldi	r16, 0x1D
+  273A  st	Z, r16
+  273C  lds	r16, 0x00C0
+  2740  sbrs	r16, 2
+  2742  rjmp	.+8
+  2744  ldi	r30, 0xD7
+  2746  ldi	r31, 0x00
+  2748  ldi	r16, 0x1E
+  274A  st	Z, r16
+  274C  lds	r16, 0x00BD
+  2750  sbrs	r16, 0
+  2752  rjmp	.+8
+  2754  ldi	r30, 0xD9
+  2756  ldi	r31, 0x00
+  2758  ldi	r16, 0x1C
+  275A  st	Z, r16
+  275C  lds	r16, 0x00C3
+  2760  dec	r16
+  2762  breq	.+46
+  2764  dec	r16
+  2766  breq	.+62
+  2768  dec	r16
+  276A  ldi	r30, 0xD7
+  276C  ldi	r31, 0x00
+  276E  ld	r16, Z
+  2770  breq	.+90
+  2772  ori	r16, 0x10
+  2774  st	Z, r16
+  2776  ldi	r30, 0xD9
+  2778  ldi	r31, 0x00
+  277A  ld	r16, Z
+  277C  ori	r16, 0x10
+  277E  st	Z, r16
+  2780  ldi	r30, 0xDA
+  2782  ldi	r31, 0x00
+  2784  ld	r16, Z
+  2786  andi	r16, 0xEF
+  2788  st	Z, r16
+  278A  ldi	r30, 0xD8
+  278C  ldi	r31, 0x00
+  278E  ldi	r16, 0x1D
+  2790  rjmp	.+80
+  2792  ldi	r30, 0xD7
+  2794  ldi	r31, 0x00
+  2796  ld	r16, Z
+  2798  ori	r16, 0x10
+  279A  st	Z, r16
+  279C  ldi	r30, 0xD9
+  279E  ldi	r31, 0x00
+  27A0  ld	r16, Z
+  27A2  andi	r16, 0xEF
+  27A4  rjmp	.+50
+  27A6  ldi	r30, 0xD7
+  27A8  ldi	r31, 0x00
+  27AA  ld	r16, Z
+  27AC  ori	r16, 0x10
+  27AE  st	Z, r16
+  27B0  ldi	r30, 0xD9
+  27B2  ldi	r31, 0x00
+  27B4  ld	r16, Z
+  27B6  ori	r16, 0x10
+  27B8  st	Z, r16
+  27BA  ldi	r30, 0xDA
+  27BC  ldi	r31, 0x00
+  27BE  ld	r16, Z
+  27C0  ori	r16, 0x10
+  27C2  st	Z, r16
+  27C4  ldi	r30, 0xD8
+  27C6  ldi	r31, 0x00
+  27C8  ldi	r16, 0x0F
+  27CA  rjmp	.+22
+  27CC  andi	r16, 0xEF
+  27CE  st	Z, r16
+  27D0  ldi	r30, 0xD9
+  27D2  ldi	r31, 0x00
+  27D4  ld	r16, Z
+  27D6  ori	r16, 0x10
+  27D8  st	Z, r16
+  27DA  ldi	r30, 0xDA
+  27DC  ldi	r31, 0x00
+  27DE  ld	r16, Z
+  27E0  ori	r16, 0x10
+  27E2  st	Z, r16
+  27E4  lds	r16, 0x021F
+  27E8  cpi	r16, 0x01
+  27EA  brne	.+124
+  27EC  lds	r16, 0x00BC
+  27F0  sbrs	r16, 3
+  27F2  rjmp	.+10
+  27F4  ldi	r30, 0xD7
+  27F6  ldi	r31, 0x00
+  27F8  ld	r16, Z
+  27FA  ori	r16, 0xE0
+  27FC  st	Z, r16
+  27FE  lds	r16, 0x00BC
+  2802  sbrs	r16, 2
+  2804  rjmp	.+10
+  2806  ldi	r30, 0xD8
+  2808  ldi	r31, 0x00
+  280A  ld	r16, Z
+  280C  ori	r16, 0xE0
+  280E  st	Z, r16
+  2810  lds	r16, 0x00BC
+  2814  sbrs	r16, 0
+  2816  rjmp	.+10
+  2818  ldi	r30, 0xDE
+  281A  ldi	r31, 0x00
+  281C  ld	r16, Z
+  281E  ori	r16, 0xE0
+  2820  st	Z, r16
+  2822  lds	r16, 0x00BC
+  2826  sbrs	r16, 4
+  2828  rjmp	.+10
+  282A  ldi	r30, 0xDD
+  282C  ldi	r31, 0x00
+  282E  ld	r16, Z
+  2830  ori	r16, 0xE0
+  2832  st	Z, r16
+  2834  lds	r16, 0x00BC
+  2838  sbrs	r16, 7
+  283A  rjmp	.+10
+  283C  ldi	r30, 0xDC
+  283E  ldi	r31, 0x00
+  2840  ld	r16, Z
+  2842  ori	r16, 0xE0
+  2844  st	Z, r16
+  2846  lds	r16, 0x00BC
+  284A  sbrc	r16, 6
+  284C  rjmp	.+8
+  284E  lds	r16, 0x00BD
+  2852  sbrs	r16, 6
+  2854  rjmp	.+10
+  2856  ldi	r30, 0xD7
+  2858  ldi	r31, 0x00
+  285A  ld	r16, Z
+  285C  andi	r16, 0xFD
+  285E  rjmp	.+88
+  2860  ldi	r30, 0xD7
+  2862  ldi	r31, 0x00
+  2864  ld	r16, Z
+  2866  rjmp	.+78
+  2868  and	r16, r16
+  286A  brne	.+78
+  286C  ldi	r30, 0xD7
+  286E  ldi	r31, 0x00
+  2870  ld	r16, Z
+  2872  andi	r16, 0x1F
+  2874  st	Z, r16
+  2876  ldi	r30, 0xD8
+  2878  ldi	r31, 0x00
+  287A  ld	r16, Z
+  287C  andi	r16, 0x1F
+  287E  st	Z, r16
+  2880  ldi	r30, 0xD9
+  2882  ldi	r31, 0x00
+  2884  ld	r16, Z
+  2886  andi	r16, 0x1F
+  2888  st	Z, r16
+  288A  ldi	r30, 0xDD
+  288C  ldi	r31, 0x00
+  288E  ld	r16, Z
+  2890  andi	r16, 0x1F
+  2892  st	Z, r16
+  2894  ldi	r30, 0xDE
+  2896  ldi	r31, 0x00
+  2898  ld	r16, Z
+  289A  andi	r16, 0x1F
+  289C  st	Z, r16
+  289E  ldi	r30, 0xDC
+  28A0  ldi	r31, 0x00
+  28A2  ld	r16, Z
+  28A4  andi	r16, 0x1F
+  28A6  st	Z, r16
+  28A8  lds	r16, 0x00BC
+  28AC  and	r16, r16
+  28AE  ldi	r30, 0xD7
+  28B0  ldi	r31, 0x00
+  28B2  ld	r16, Z
+  28B4  brne	.-90
+  28B6  ori	r16, 0x02
+  28B8  st	Z, r16
+  28BA  lds	r16, 0x00C2
+  28BE  and	r16, r16
+  28C0  breq	.+8
+  28C2  lds	r16, 0x00BD
+  28C6  sbrs	r16, 2
+  28C8  rjmp	.+18
+  28CA  lds	r16, 0x01BC
+  28CE  andi	r16, 0x21
+  28D0  brne	.+10
+  28D2  ldi	r30, 0xD8
+  28D4  ldi	r31, 0x00
+  28D6  ld	r16, Z
+  28D8  andi	r16, 0xFD
+  28DA  rjmp	.+8
+  28DC  ldi	r30, 0xD8
+  28DE  ldi	r31, 0x00
+  28E0  ld	r16, Z
+  28E2  ori	r16, 0x02
+  28E4  st	Z, r16
+  28E6  lds	r16, 0x01BC
+  28EA  ldi	r30, 0xD7
+  28EC  ldi	r31, 0x00
+  28EE  sbrs	r16, 5
+  28F0  rjmp	.+8
+  28F2  ld	r16, Z
+  28F4  andi	r16, 0xFB
+  28F6  ori	r16, 0x08
+  28F8  rjmp	.+4
+  28FA  ld	r16, Z
+  28FC  ori	r16, 0x0C
+  28FE  st	Z, r16
+  2900  ldi	r30, 0xD8
+  2902  ldi	r31, 0x00
+  2904  ld	r16, Z
+  2906  ori	r16, 0x08
+  2908  st	Z, r16
+  290A  ldi	r30, 0xD9
+  290C  ldi	r31, 0x00
+  290E  ld	r16, Z
+  2910  ori	r16, 0x08
+  2912  st	Z, r16
+  2914  ldi	r30, 0xDA
+  2916  ldi	r31, 0x00
+  2918  ld	r16, Z
+  291A  ori	r16, 0x08
+  291C  st	Z, r16
+  291E  lds	r16, 0x01BC
+  2922  ldi	r30, 0xD8
+  2924  ldi	r31, 0x00
+  2926  sbrs	r16, 0
+  2928  rjmp	.+6
+  292A  ld	r16, Z
+  292C  andi	r16, 0xFB
+  292E  rjmp	.+4
+  2930  ld	r16, Z
+  2932  ori	r16, 0x04
+  2934  st	Z, r16
+  2936  ldi	r30, 0xDB
+  2938  ldi	r31, 0x00
+  293A  ld	r16, Z
+  293C  ori	r16, 0x08
+  293E  st	Z, r16
+  2940  ldi	r30, 0xDC
+  2942  ldi	r31, 0x00
+  2944  ld	r16, Z
+  2946  ori	r16, 0x08
+  2948  st	Z, r16
+  294A  ldi	r30, 0xDD
+  294C  ldi	r31, 0x00
+  294E  ld	r16, Z
+  2950  ori	r16, 0x08
+  2952  st	Z, r16
+  2954  ldi	r30, 0xDE
+  2956  ldi	r31, 0x00
+  2958  ld	r16, Z
+  295A  ori	r16, 0x08
+  295C  st	Z, r16
+  295E  ldi	r30, 0xBC
+  2960  ldi	r31, 0x01
+  2962  ld	r16, Z
+  2964  andi	r16, 0x21
+  2966  cpi	r16, 0x21
+  2968  brne	.+48
+  296A  lds	r16, 0x01EB
+  296E  cpi	r16, 0x02
+  2970  brne	.+40
+  2972  ldi	r30, 0xD7
+  2974  ldi	r31, 0x00
+  2976  ld	r16, Z
+  2978  andi	r16, 0xF3
+  297A  st	Z, r16
+  297C  ldi	r30, 0xD9
+  297E  ldi	r31, 0x00
+  2980  ld	r16, Z
+  2982  ori	r16, 0x08
+  2984  st	Z, r16
+  2986  ldi	r30, 0xDA
+  2988  ldi	r31, 0x00
+  298A  ld	r16, Z
+  298C  ori	r16, 0x08
+  298E  st	Z, r16
+  2990  ldi	r30, 0xD8
+  2992  ldi	r31, 0x00
+  2994  ld	r16, Z
+  2996  andi	r16, 0xF3
+  2998  rjmp	.+130
+  299A  ld	r16, Z
+  299C  sbrs	r16, 5
+  299E  rjmp	.+70
+  29A0  lds	r16, 0x01EB
+  29A4  cpi	r16, 0x02
+  29A6  brne	.+62
+  29A8  ldi	r30, 0xD7
+  29AA  ldi	r31, 0x00
+  29AC  ld	r16, Z
+  29AE  andi	r16, 0xF3
+  29B0  st	Z, r16
+  29B2  ldi	r30, 0xD9
+  29B4  ldi	r31, 0x00
+  29B6  ld	r16, Z
+  29B8  ori	r16, 0x08
+  29BA  st	Z, r16
+  29BC  ldi	r30, 0xDA
+  29BE  ldi	r31, 0x00
+  29C0  ld	r16, Z
+  29C2  ori	r16, 0x08
+  29C4  st	Z, r16
+  29C6  ldi	r30, 0xD8
+  29C8  ldi	r31, 0x00
+  29CA  ld	r16, Z
+  29CC  andi	r16, 0xF7
+  29CE  ori	r16, 0x04
+  29D0  st	Z, r16
+  29D2  ldi	r30, 0xDB
+  29D4  ldi	r31, 0x00
+  29D6  ld	r16, Z
+  29D8  ori	r16, 0x08
+  29DA  st	Z, r16
+  29DC  ldi	r30, 0xDC
+  29DE  ldi	r31, 0x00
+  29E0  ld	r16, Z
+  29E2  ori	r16, 0x08
+  29E4  rjmp	.+74
+  29E6  ld	r16, Z
+  29E8  sbrs	r16, 0
+  29EA  rjmp	.+90
+  29EC  lds	r16, 0x01EB
+  29F0  cpi	r16, 0x02
+  29F2  brne	.+82
+  29F4  ldi	r30, 0xD7
+  29F6  ldi	r31, 0x00
+  29F8  ld	r16, Z
+  29FA  ori	r16, 0x0C
+  29FC  st	Z, r16
+  29FE  ldi	r30, 0xD9
+  2A00  ldi	r31, 0x00
+  2A02  ld	r16, Z
+  2A04  ori	r16, 0x08
+  2A06  st	Z, r16
+  2A08  ldi	r30, 0xDA
+  2A0A  ldi	r31, 0x00
+  2A0C  ld	r16, Z
+  2A0E  ori	r16, 0x08
+  2A10  st	Z, r16
+  2A12  ldi	r30, 0xD8
+  2A14  ldi	r31, 0x00
+  2A16  ld	r16, Z
+  2A18  andi	r16, 0xFB
+  2A1A  ori	r16, 0x08
+  2A1C  st	Z, r16
+  2A1E  ldi	r30, 0xDB
+  2A20  ldi	r31, 0x00
+  2A22  ld	r16, Z
+  2A24  andi	r16, 0xF7
+  2A26  st	Z, r16
+  2A28  ldi	r30, 0xDC
+  2A2A  ldi	r31, 0x00
+  2A2C  ld	r16, Z
+  2A2E  andi	r16, 0xF7
+  2A30  st	Z, r16
+  2A32  ldi	r30, 0xDD
+  2A34  ldi	r31, 0x00
+  2A36  ld	r16, Z
+  2A38  ori	r16, 0x08
+  2A3A  st	Z, r16
+  2A3C  ldi	r30, 0xDE
+  2A3E  ldi	r31, 0x00
+  2A40  ld	r16, Z
+  2A42  ori	r16, 0x08
+  2A44  st	Z, r16
+  2A46  ldi	r30, 0xBC
+  2A48  ldi	r31, 0x01
+  2A4A  ld	r16, Z
+  2A4C  andi	r16, 0x21
+  2A4E  cpi	r16, 0x21
+  2A50  brne	.+48
+  2A52  lds	r16, 0x01EB
+  2A56  cpi	r16, 0x01
+  2A58  brne	.+40
+  2A5A  ldi	r30, 0xD7
+  2A5C  ldi	r31, 0x00
+  2A5E  ld	r16, Z
+  2A60  andi	r16, 0xF3
+  2A62  st	Z, r16
+  2A64  ldi	r30, 0xD9
+  2A66  ldi	r31, 0x00
+  2A68  ld	r16, Z
+  2A6A  andi	r16, 0xF7
+  2A6C  st	Z, r16
+  2A6E  ldi	r30, 0xDA
+  2A70  ldi	r31, 0x00
+  2A72  ld	r16, Z
+  2A74  andi	r16, 0xF7
+  2A76  st	Z, r16
+  2A78  ldi	r30, 0xD8
+  2A7A  ldi	r31, 0x00
+  2A7C  ld	r16, Z
+  2A7E  andi	r16, 0xF3
+  2A80  rjmp	.+150
+  2A82  ld	r16, Z
+  2A84  sbrs	r16, 5
+  2A86  rjmp	.+90
+  2A88  lds	r16, 0x01EB
+  2A8C  cpi	r16, 0x01
+  2A8E  brne	.+82
+  2A90  ldi	r30, 0xD7
+  2A92  ldi	r31, 0x00
+  2A94  ld	r16, Z
+  2A96  andi	r16, 0xF3
+  2A98  st	Z, r16
+  2A9A  ldi	r30, 0xD9
+  2A9C  ldi	r31, 0x00
+  2A9E  ld	r16, Z
+  2AA0  andi	r16, 0xF7
+  2AA2  st	Z, r16
+  2AA4  ldi	r30, 0xDA
+  2AA6  ldi	r31, 0x00
+  2AA8  ld	r16, Z
+  2AAA  andi	r16, 0xF7
+  2AAC  st	Z, r16
+  2AAE  ldi	r30, 0xD8
+  2AB0  ldi	r31, 0x00
+  2AB2  ld	r16, Z
+  2AB4  andi	r16, 0xF7
+  2AB6  ori	r16, 0x04
+  2AB8  st	Z, r16
+  2ABA  ldi	r30, 0xDB
+  2ABC  ldi	r31, 0x00
+  2ABE  ld	r16, Z
+  2AC0  ori	r16, 0x08
+  2AC2  st	Z, r16
+  2AC4  ldi	r30, 0xDC
+  2AC6  ldi	r31, 0x00
+  2AC8  ld	r16, Z
+  2ACA  ori	r16, 0x08
+  2ACC  st	Z, r16
+  2ACE  ldi	r30, 0xDD
+  2AD0  ldi	r31, 0x00
+  2AD2  ld	r16, Z
+  2AD4  ori	r16, 0x08
+  2AD6  st	Z, r16
+  2AD8  ldi	r30, 0xDE
+  2ADA  ldi	r31, 0x00
+  2ADC  ld	r16, Z
+  2ADE  ori	r16, 0x08
+  2AE0  rjmp	.+94
+  2AE2  ld	r16, Z
+  2AE4  sbrs	r16, 0
+  2AE6  rjmp	.+90
+  2AE8  lds	r16, 0x01EB
+  2AEC  cpi	r16, 0x01
+  2AEE  brne	.+82
+  2AF0  ldi	r30, 0xD7
+  2AF2  ldi	r31, 0x00
+  2AF4  ld	r16, Z
+  2AF6  ori	r16, 0x0C
+  2AF8  st	Z, r16
+  2AFA  ldi	r30, 0xD9
+  2AFC  ldi	r31, 0x00
+  2AFE  ld	r16, Z
+  2B00  ori	r16, 0x08
+  2B02  st	Z, r16
+  2B04  ldi	r30, 0xDA
+  2B06  ldi	r31, 0x00
+  2B08  ld	r16, Z
+  2B0A  ori	r16, 0x08
+  2B0C  st	Z, r16
+  2B0E  ldi	r30, 0xD8
+  2B10  ldi	r31, 0x00
+  2B12  ld	r16, Z
+  2B14  andi	r16, 0xFB
+  2B16  ori	r16, 0x08
+  2B18  st	Z, r16
+  2B1A  ldi	r30, 0xDB
+  2B1C  ldi	r31, 0x00
+  2B1E  ld	r16, Z
+  2B20  andi	r16, 0xF7
+  2B22  st	Z, r16
+  2B24  ldi	r30, 0xDC
+  2B26  ldi	r31, 0x00
+  2B28  ld	r16, Z
+  2B2A  andi	r16, 0xF7
+  2B2C  st	Z, r16
+  2B2E  ldi	r30, 0xDD
+  2B30  ldi	r31, 0x00
+  2B32  ld	r16, Z
+  2B34  andi	r16, 0xF7
+  2B36  st	Z, r16
+  2B38  ldi	r30, 0xDE
+  2B3A  ldi	r31, 0x00
+  2B3C  ld	r16, Z
+  2B3E  andi	r16, 0xF7
+  2B40  st	Z, r16
+  2B42  lds	r16, 0x00D7
+  2B46  sts	0x020B, r16
+  2B4A  lds	r16, 0x00D8
+  2B4E  sts	0x020C, r16
+  2B52  lds	r16, 0x00D9
+  2B56  sts	0x020D, r16
+  2B5A  lds	r16, 0x00DA
+  2B5E  sts	0x020E, r16
+  2B62  lds	r16, 0x00DB
+  2B66  sts	0x020F, r16
+  2B6A  lds	r16, 0x00DC
+  2B6E  sts	0x0210, r16
+  2B72  lds	r16, 0x00DD
+  2B76  sts	0x0211, r16
+  2B7A  lds	r16, 0x00DE
+  2B7E  sts	0x0212, r16
+  2B82  ldi	r16, 0x08
+  2B84  sts	0x01F3, r16
+  2B88  ldi	r30, 0xA4
+  2B8A  ldi	r31, 0x00
+  2B8C  ld	r16, Z
+  2B8E  ldd	r17, Z+1
+  2B90  ldd	r18, Z+2
+  2B92  ldd	r19, Z+3
+  2B94  or	r16, r17
+  2B96  or	r16, r18
+  2B98  or	r16, r19
+  2B9A  brne	.+42
+  2B9C  ldi	r30, 0xA8
+  2B9E  ldi	r31, 0x00
+  2BA0  ld	r16, Z
+  2BA2  ldd	r17, Z+1
+  2BA4  ldd	r18, Z+2
+  2BA6  ldd	r19, Z+3
+  2BA8  or	r16, r17
+  2BAA  or	r16, r18
+  2BAC  or	r16, r19
+  2BAE  brne	.+22

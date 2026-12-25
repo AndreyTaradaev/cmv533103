@@ -1,0 +1,300 @@
+diff --git "a/D:\\Users\\andrey\\Documents\\Arduino\\avrdudeprog33\\12\\\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\1_\320\272\320\260\320\272_\320\265\321\201\321\202\321\214_\320\270\320\264\320\265\320\275\321\202\320\270\321\207\320\275\320\276_\320\276\321\200\320\270\320\263\320\270\320\275\320\260\320\273\321\203\\main.c" "b/D:\\Users\\andrey\\Documents\\Arduino\\avrdudeprog33\\12\\\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\2_\320\262\320\260\321\200\320\270\320\260\320\275\321\202_\320\222_\320\260\321\202\320\276\320\274\320\260\321\200\320\275\320\276\321\201\321\202\321\214\\main.c"
+index f09db9f..a786c0e 100644
+--- "a/D:\\Users\\andrey\\Documents\\Arduino\\avrdudeprog33\\12\\\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\1_\320\272\320\260\320\272_\320\265\321\201\321\202\321\214_\320\270\320\264\320\265\320\275\321\202\320\270\321\207\320\275\320\276_\320\276\321\200\320\270\320\263\320\270\320\275\320\260\320\273\321\203\\main.c"
++++ "b/D:\\Users\\andrey\\Documents\\Arduino\\avrdudeprog33\\12\\\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\2_\320\262\320\260\321\200\320\270\320\260\320\275\321\202_\320\222_\320\260\321\202\320\276\320\274\320\260\321\200\320\275\320\276\321\201\321\202\321\214\\main.c"
+@@ -20,6 +20,22 @@
+  *  помечены метками NOTE и BLANK.
+  * ==========================================================================*/
+ 
++/* ============================================================================
++ *  ВАРИАНТ В  (правка (б): атомарность обмена ISR <-> main)
++ *
++ *  Отличия от варианта 1 («как есть», идентичного оригиналу):
++ *   1) добавлены flags_set()/flags_clr(): RMW по байтам, в которые пишут
++ *      ОБА контекста (task_flags, event_flags, status_flags_2,
++ *      btn_edge_flags, btn_latch_flags), выполняется под cli()/SREG;
++ *   2) btn_counters_clear(): сброс 32-битных счётчиков кнопок под cli();
++ *   3) buzzer_beep()/buzzer_update_state(): запись счётчиков буззера под cli().
++ *
++ *  ВАЖНО: это ОСОЗНАННОЕ отклонение от оригинала. В R те же неатомарные RMW
++ *  есть (ISR и main пишут в один и тот же байт без cli/sei), поэтому правка
++ *  делает поведение НАДЁЖНЕЕ, но НЕ идентичнее оригиналу. Для сверки с R
++ *  используйте вариант 1.
++ * ==========================================================================*/
++
+ #define F_CPU 4000000UL
+ 
+ #include <avr/io.h>
+@@ -462,6 +478,40 @@ static void watchdog_reset(void)
+     wdt_reset();
+ }
+ 
++/* --- Атомарный доступ к флаговым байтам (вариант В) -----------------------
++ * В оригинале главный цикл и ISR делают read-modify-write одного и того же
++ * байта (0x00B8, 0x01BD, 0x0221 в адресах R), не запрещая прерывания, из-за
++ * чего одна модификация может потеряться. Достаточно защитить ТОЛЬКО ветвь
++ * main: ISR прерыванием main быть не может, а внутри cli()-секции main ISR не
++ * выполнится. SREG восстанавливается, поэтому вложенность безопасна. */
++static void flags_set(volatile uint8_t *reg, uint8_t mask)
++{
++    uint8_t sreg = SREG;
++    cli();
++    *reg |= mask;
++    SREG = sreg;
++}
++
++static void flags_clr(volatile uint8_t *reg, uint8_t mask)
++{
++    uint8_t sreg = SREG;
++    cli();
++    *reg &= (uint8_t)~mask;
++    SREG = sreg;
++}
++
++/* Критическая секция вокруг 32-битных счётчиков кнопок: ISR инкрементирует их
++ * же (LD/ADD/ST по Z), поэтому main не должен ни читать, ни писать их «на ходу». */
++static void btn_counters_clear(void)
++{
++    uint8_t sreg = SREG;
++    cli();
++    for (uint8_t i = 0; i < 6; i++) btn_hold_cnt[i] = 0;
++    btn_aux_cnt  = 0;
++    btn_aux2_cnt = 0;
++    SREG = sreg;
++}
++
+ static void delay_ms(uint16_t ms)
+ {
+     /* В прошивке — пустой цикл (thunk_FUN_code_1832). Точная длительность
+@@ -536,11 +586,15 @@ static void disp_output_16(uint8_t lo, uint8_t hi)
+  * ==========================================================================*/
+ static void buzzer_beep(uint8_t on_10ms, uint8_t off_10ms, uint8_t repeats)
+ {
++    /* Группу счётчиков пишем атомарно: ISR их декрементирует (вариант В). */
++    uint8_t sreg = SREG;
++    cli();
+     beep_on_cnt   = on_10ms;
+     beep_off_cnt  = off_10ms;
+     beep_on_saved = on_10ms;
+     beep_off_saved = off_10ms;
+     beep_repeats  = repeats;
++    SREG = sreg;
+ 
+     TCCR0 = 0x6A;   /* Fast PWM, clk/8, non-inverting  */
+     OCR0  = 0xBF;   /* duty 75%                        */
+@@ -548,6 +602,9 @@ static void buzzer_beep(uint8_t on_10ms, uint8_t off_10ms, uint8_t repeats)
+ 
+ static void buzzer_update_state(void)
+ {
++    uint8_t sreg = SREG;                 /* вариант В: счётчики пишет и ISR */
++    cli();
++
+     if (TCCR0 == 0x6A) {                 /* фаза звука завершена */
+         if (beep_on_cnt == 0) {
+             TCCR0 = 0x68;                /* тишина               */
+@@ -561,6 +618,8 @@ static void buzzer_update_state(void)
+             }
+         }
+     }
++
++    SREG = sreg;
+ }
+ 
+ /* ============================================================================
+@@ -899,9 +958,7 @@ int main(void)
+     while (1) {
+         /* --- Сброс счётчиков кнопок --- */
+         if (reset_state_flag) {
+-            for (uint8_t i = 0; i < 6; i++) btn_hold_cnt[i] = 0;
+-            btn_aux_cnt = 0;
+-            btn_aux2_cnt = 0;
++            btn_counters_clear();        /* вариант В: атомарно (ISR считает их же) */
+             reset_state_flag--;
+         }
+ 
+@@ -985,29 +1042,34 @@ int main(void)
+         /* ------- 1-секундные задачи ------- */
+         if (event_flags & EVENT_1S_TICK) {
+             update_timers_1sec();
+-            event_flags &= ~EVENT_1S_TICK;
++            flags_clr(&event_flags, EVENT_1S_TICK);
+         }
+ 
+         /* ------- ADC-фильтр ------- */
+         if (task_flags & TASK_ADC_READY) {
+             process_adc_filters();
+-            task_flags &= ~TASK_ADC_READY;
++            flags_clr(&task_flags, TASK_ADC_READY);
+         }
+ 
+         /* ------- Кнопки ------- */
+         if (task_flags & TASK_BUTTONS) {
+             handle_button_events();
+-            task_flags &= ~TASK_BUTTONS;
++            flags_clr(&task_flags, TASK_BUTTONS);
+         }
+ 
+         /* ------- Буззер ------- */
+         buzzer_update_state();
+ 
+         /* ------- Watchdog ------- */
+-        wdt_timeout_cnt++;
+-        if (wdt_clear_flag) {
+-            watchdog_reset();
+-            wdt_clear_flag = 0;
++        {
++            uint8_t sreg = SREG;        /* вариант В: ISR читает/ставит их же */
++            cli();
++            wdt_timeout_cnt++;
++            if (wdt_clear_flag) {
++                watchdog_reset();
++                wdt_clear_flag = 0;
++            }
++            SREG = sreg;
+         }
+ 
+         /* ------- UART (диагностический разъём; без тестера — можно игнорировать) ------- */
+@@ -1076,7 +1138,7 @@ static void power_on_startup_sequence(void)
+ 
+         /* После 15 c — переход к обычному циклу */
+         if (sec_cnt >= 15) {
+-            task_flags |= TASK_1S;
++            flags_set(&task_flags, TASK_1S);
+         }
+     } else if (!(defrost_flags & DEFROST_SERVICE)) {
+         /* Есть авария — сразу в сервисный/аварийный режим */
+@@ -1550,7 +1612,7 @@ static void check_door_switches(void)
+         door_open_timer = 0;
+         door_closed_flag = 0;
+         cmd_flags &= ~CMD_DOOR_ALARM;
+-        btn_latch_flags &= ~0x40;
++        flags_clr(&btn_latch_flags, 0x40);   /* вариант В */
+         return;
+     }
+ 
+@@ -1606,11 +1668,11 @@ static void check_sensors_and_errors(void)
+             if (alarm_blink_idx >= 8) alarm_blink_idx = 0;
+ 
+             if (blink_masks[alarm_blink_idx] & alarm_mask_copy) {
+-                status_flags_2 |= 0x04;
++                flags_set(&status_flags_2, 0x04);
+             }
+-            event_flags &= ~EVENT_ALARM_BLINK;
++            flags_clr(&event_flags, EVENT_ALARM_BLINK);
+         } else {
+-            status_flags_2 &= ~0x04;
++            flags_clr(&status_flags_2, 0x04);
+         }
+     }
+ }
+@@ -1710,7 +1772,7 @@ static void update_timers_1sec(void)
+     }
+ 
+     /* --- Периодическое мигание аварии --- */
+-    if (sec_cnt & 1) event_flags |= EVENT_ALARM_BLINK;
++    if (sec_cnt & 1) flags_set(&event_flags, EVENT_ALARM_BLINK);   /* вариант В */
+ 
+     /* --- Таймер test_submode --- */
+     if (test_submode == 0) flags_0202 &= ~0x20;
+@@ -1745,7 +1807,7 @@ static void update_timers_1sec(void)
+             door_close_cnt3--;
+         } else if (!door_close_cnt3 && (defrost_flags & DEFROST_SERVICE)) {
+             defrost_flags &= ~DEFROST_SERVICE;
+-            task_flags |= TASK_1S;      /* -> первый запуск start() */
++            flags_set(&task_flags, TASK_1S);    /* -> первый запуск start() */
+         }
+ 
+         if (door_close_cnt1 && (output_state & OUT_COMPRESSOR)) door_close_cnt1--;
+@@ -1867,7 +1929,7 @@ static void process_adc_filters(void)
+             }
+         }
+ 
+-        task_flags |= TASK_SENSOR_SYNC;
++        flags_set(&task_flags, TASK_SENSOR_SYNC);
+ 
+         /* Применение к 4 датчикам */
+         sensor1_raw = sensor_filtered[0];
+@@ -1876,7 +1938,7 @@ static void process_adc_filters(void)
+         sensor4_raw = sensor_filtered[3];
+     }
+ 
+-    task_flags |= TASK_BUTTONS;
++    flags_set(&task_flags, TASK_BUTTONS);
+ }
+ 
+ /* ============================================================================
+@@ -1894,14 +1956,15 @@ static void handle_button_events(void)
+      * срабатывала по картинке на экране: test_timer сбрасывался (вход в
+      * сервисный тест по test_timer == 0x1E становился практически недостижим),
+      * гасились биты btn_edge_flags/btn_latch_flags, service_flags.0x40 и
+-     * status_flags_2.0x20. Подробности и последствия — ОТЧЁТ_лид_01F3.md. */
++     * status_flags_2.0x20. Подробности и последствия — ОТЧЁТ_лид_01F3.md.
++     * Атомарность (вариант 2): сбросы сделаны через flags_clr по-прежнему. */
+     if (mode_code_prev == mode_code) {
+         if (test_timer != 0xFF) test_timer++;   /* R 0x2090-0x209E */
+     } else {                                    /* R 0x2062-0x208E */
+-        status_flags_2 &= ~0x20;
++        flags_clr(&status_flags_2, 0x20);
+         test_timer = 0;
+-        btn_edge_flags &= 0x1F;
+-        btn_latch_flags &= 0x7C;
++        flags_clr(&btn_edge_flags, 0xE0);     /* было &= 0x1F */
++        flags_clr(&btn_latch_flags, 0x83);    /* было &= 0x7C */
+         service_flags &= ~0x40;
+     }
+ 
+@@ -1911,13 +1974,18 @@ static void handle_button_events(void)
+     if (btn_edge_flags & 0x01) {
+         reset_state_flag = 2;
+         start_delay_15 = 0;
+-        btn_edge_flags &= ~0x01;
+-        status_flags_2 |= 0x04;
++        flags_clr(&btn_edge_flags, 0x01);
++        flags_set(&status_flags_2, 0x04);
+ 
+         if (!(service_flags & 0x01)) {
+             if (!(alarm_flags & ALARM_SENSOR1)) {
+                 state_flags |= 0x02;
+-                btn_hold_cnt[1] = 0;
++                {   /* 32-битный счётчик: ISR инкрементирует его же */
++                    uint8_t sreg = SREG;
++                    cli();
++                    btn_hold_cnt[1] = 0;
++                    SREG = sreg;
++                }
+             } else {
+                 state_flags &= ~0x02;
+             }
+@@ -1928,8 +1996,8 @@ static void handle_button_events(void)
+     /* --- Кнопка 1: уставка FF (в сервисе — шаг теста) --- */
+     if (btn_edge_flags & 0x02) {
+         start_delay_15 = 0;
+-        btn_edge_flags &= ~0x02;
+-        status_flags_2 |= 0x04;
++        flags_clr(&btn_edge_flags, 0x02);
++        flags_set(&status_flags_2, 0x04);
+         buzzer_beep(0x0F, 0, 0);
+ 
+         if (!(service_flags & 0x01)) {
+@@ -1945,8 +2013,8 @@ static void handle_button_events(void)
+     /* --- Кнопка 2: уставка FRZ --- */
+     if (btn_edge_flags & 0x04) {
+         start_delay_15 = 0;
+-        btn_edge_flags &= ~0x04;
+-        status_flags_2 |= 0x04;
++        flags_clr(&btn_edge_flags, 0x04);
++        flags_set(&status_flags_2, 0x04);
+         buzzer_beep(0x0F, 0, 0);
+ 
+         if (!(service_flags & 0x01)) {
+@@ -1964,8 +2032,8 @@ static void handle_button_events(void)
+         start_delay_15 = 0;
+         if (!(service_flags & 0x01)) {
+             eeprom_write(0x37, 0);
+-            btn_edge_flags &= ~0x08;
+-            status_flags_2 |= 0x10;
++            flags_clr(&btn_edge_flags, 0x08);
++            flags_set(&status_flags_2, 0x10);
+             service_flags |= 0x02;
+             if (test_timer == 0x1E) test_step = 1;
+         }

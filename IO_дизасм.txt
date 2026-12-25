@@ -1,0 +1,75 @@
+
+### диапазон 0x38C0..0x3960  (0x38C0..0x3960)
+```
+0x38C0: sts  0x01A4, r16                   ; 9300
+0x38C4: lds  r16, 0x00B9                   ; 9100
+0x38C8: sbrc r16, 6                        ; FD06
+0x38CA: rjmp  0x3924                       ; C02C
+0x38CC: lds  r16, 0x01A4                   ; 9100
+0x38D0: ldi  r1, 0x00                      ; E010
+0x38D2: lds  r18, 0x01AC                   ; 9120
+0x38D6: ldi  r3, 0x02                      ; E032
+0x38D8: .dw  0x9F23                        ; 9F23
+0x38DA: .dw  0x01F0                        ; 01F0
+0x38DC: subi r30, 0x52                     ; 55E2
+0x38DE: sbci r31, 0xFE                     ; 4FFE
+0x38E0: ldd r18, Y+0                       ; 8120
+0x38E2: ldd r19, Y+1                       ; 8131
+0x38E4: add  r18, r2                       ; 0F20
+0x38E6: cpse r19, r19                      ; 1F31
+0x38E8: std  Y+0, r18                      ; 8320
+0x38EA: std  Y+1, r19                      ; 8331
+0x38EC: ldi  r14, 0xAC                     ; EAEC
+0x38EE: ldi  r15, 0x01                     ; E0F1
+0x38F0: ldd r16, Y+0                       ; 8100
+0x38F2: inc  r16                           ; 9503
+0x38F4: std  Y+0, r16                      ; 8300
+0x38F6: cpi  r0, 0x04                      ; 3004
+0x38F8: brcs 0x3910                        ; F058
+0x38FA: std  Y+0, r17                      ; 8310
+0x38FC: ldi  r14, 0xAD                     ; EAED
+0x38FE: ldi  r15, 0x01                     ; E0F1
+0x3900: ldd r16, Y+0                       ; 8100
+0x3902: inc  r16                           ; 9503
+0x3904: std  Y+0, r16                      ; 8300
+0x3906: ldi  r30, 0xB9                     ; EBE9
+0x3908: ldi  r15, 0x00                     ; E0F0
+0x390A: ldd r16, Y+0                       ; 8100
+0x390C: ori  r0, 0x40                      ; 6400
+0x390E: std  Y+0, r16                      ; 8300
+0x3910: lds  r16, 0x01AC                   ; 9100
+0x3914: .dw  0x01F8                        ; 01F8
+0x3916: subi r14, 0x02                     ; 50E2
+0x3918: sbci r31, 0xFF                     ; 4FFF
+0x391A: ldd r16, Y+0                       ; 8100
+0x391C: out  ADMUX, r16                    ; B907
+0x391E: ldi  r0, 0x40                      ; E400
+0x3920: rcall 0x305E                       ; DB9E
+0x3922: sbi  ADCSRA, 6                     ; 9A36
+0x3924: ldi  r14, 0xC1                     ; ECE1
+0x3926: ldi  r15, 0x01                     ; E0F1
+0x3928: ldd r16, Y+0                       ; 8100
+0x392A: sbrs r16, 1                        ; FF01
+0x392C: rjmp  0x394A                       ; C00E
+0x392E: lds  r16, 0x022B                   ; 9100
+0x3932: and  r16, r0                       ; 2300
+0x3934: brne 0x393E                        ; F021
+0x3936: ldi  r14, 0x2B                     ; E2EB
+0x3938: ldi  r15, 0x02                     ; E0F2
+0x393A: dec  r16                           ; 950A
+0x393C: rjmp  0x3948                       ; C005
+0x393E: ldi  r0, 0x00                      ; E000
+0x3940: sts  0x022C, r16                   ; 9300
+0x3944: ldd r16, Y+0                       ; 8100
+0x3946: andi r16, 0xFD                     ; 7F0D
+0x3948: std  Y+0, r16                      ; 8300
+0x394A: lds  r16, 0x0222                   ; 9100
+0x394E: sbrc r16, 0                        ; FD00
+0x3950: rjmp  0x39B4                       ; C031
+0x3952: sbis PIND, 4                       ; 9B84
+0x3954: rjmp  0x395E                       ; C004
+0x3956: ldi  r0, 0x00                      ; E000
+0x3958: sts  0x01F6, r16                   ; 9300
+0x395C: rjmp  0x396E                       ; C008
+0x395E: lds  r16, 0x01F6                   ; 9100
+```

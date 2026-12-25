@@ -1,0 +1,2584 @@
+/* ============================================================================
+ *  main.c — Arcelik ALASKA V0 R6
+ *           (блок управления холодильника Beko CMV533103 / CNX 321100)
+ *
+ *  ПОЛНАЯ читаемая реконструкция прошивки из дампа Flash (16 КБ, ATmega16).
+ *  Восстановлено по дизассемблеру Ghidra (AVR8) с ручной сверкой по дампу.
+ *
+ *  MCU:       ATmega16 / ATmega16L_8AU (TQFP-44)
+ *  Такт:      внутренний RC 4 МГц            (F_CPU = 4 000 000)
+ *  Fuses:     LOW  = 0xA3, HIGH = 0x99
+ *             (RC 4 МГц; BOOT 1024 words; SPIEN; JTAGEN)
+ *  Тик:       TIMER2_OVF ≈ 961 Гц ≈ 1.04 мс  (F_CPU/64/65, TCNT2 += 0xBF)
+ *  Интерфейс: UART 9600 8N1 (PD1/PD0) + 8-разр. дисплей на сдвиговых регистрах
+ *
+ *  Идентификация: 4326992685 V01R4,  1005098R-102,  B-794 BEKO
+ *
+ *  ВНИМАНИЕ. Это РЕКОНСТРУКЦИЯ, а не оригинальный исходник. Карта пинов,
+ *  флаги, дерево вызовов и большинство порогов выверены по дизассемблеру,
+ *  но побайтовое совпадение не гарантируется. Места, где логика спорна,
+ *  помечены метками NOTE и BLANK.
+ * ==========================================================================*/
+
+/* ============================================================================
+ *  ВАРИАНТ В  (правка (б): атомарность обмена ISR <-> main)
+ *
+ *  Отличия от варианта 1 («как есть», идентичного оригиналу):
+ *   1) добавлены flags_set()/flags_clr(): RMW по байтам, в которые пишут
+ *      ОБА контекста (task_flags, event_flags, status_flags_2,
+ *      btn_edge_flags, btn_latch_flags), выполняется под cli()/SREG;
+ *   2) btn_counters_clear(): сброс 32-битных счётчиков кнопок под cli();
+ *   3) buzzer_beep()/buzzer_update_state(): запись счётчиков буззера под cli().
+ *
+ *  ВАЖНО: это ОСОЗНАННОЕ отклонение от оригинала. В R те же неатомарные RMW
+ *  есть (ISR и main пишут в один и тот же байт без cli/sei), поэтому правка
+ *  делает поведение НАДЁЖНЕЕ, но НЕ идентичнее оригиналу. Для сверки с R
+ *  используйте вариант 1.
+ * ==========================================================================*/
+
+#define F_CPU 4000000UL
+
+#include <avr/io.h>
+#include <avr/interrupt.h>
+#include <avr/wdt.h>
+#include <avr/eeprom.h>
+#include <avr/pgmspace.h>
+#include <stdint.h>
+#include <stdbool.h>
+
+/* ============================================================================
+ *  КАРТА ПИНОВ  (сверено по init_hardware и ISR)
+ * ==========================================================================*/
+#define BTN_PORT        PINA
+#define BTN_PIN         4      /* PA4 — вход опроса кнопок (PINA & 0x10)        */
+
+#define DOOR1_PIN       4      /* PD4 — дверь 1 (PIND & 0x10)                    */
+#define DOOR2_PIN       3      /* PD3 — дверь 2 (PIND & 0x08)                    */
+
+#define COMPRESSOR_PIN  5      /* PD5 — компрессор (active LOW)                  */
+#define RELAY_PD6_PIN   6      /* PD6 — реле                                     */
+
+#define DAMPER_PIN      0      /* PB0 — заслонка / 2-я зона (active LOW)         */
+#define RELAY_PB1_PIN   1      /* PB1 — реле                                     */
+#define FAN_EVAP_PIN    2      /* PB2 — вентилятор испарителя (active LOW)       */
+#define BUZZER_PIN      3      /* PB3 — буззер (OC0, Timer0 PWM)                 */
+#define RELAY_PB4_PIN   4      /* PB4 — реле                                     */
+
+#define DISP_CLK_PIN    0      /* PC0 — такт сдвига (16 бит за кадр) ≈ 78 кГц    */
+#define DISP_DAT_PIN    1      /* PC1 — данные внутри тех же тактов              */
+#define DISP_STRB_PIN   6      /* PC6 — строб через ключ T2: 0 на весь сдвиг     */
+                               /*       (светодиоды погашены), 1 после 16-го     */
+                               /*       такта; импульс на КАЖДУЮ фазу (961,5 Гц),*/
+                               /*       низкий ≈200 мкс из 1040 мкс              */
+#define DISP_PWR_PIN    7      /* PC7 — ключ T1: питание панели (активный низкий);*/
+                               /*       пишется ОДИН раз (0x10C4), не бланк      */
+
+/* ============================================================================
+ *  БИТОВЫЕ ФЛАГИ
+ * ==========================================================================*/
+
+/* --- alarm_flags --- */
+#define ALARM_SENSOR1       0x01
+#define ALARM_SENSOR2       0x04
+#define ALARM_SENSOR3       0x08
+#define ALARM_SENSOR4       0x10
+#define ALARM_COMP_OVERHEAT 0x40
+#define ALARM_DEFROST_FAULT 0x80
+
+/* --- defrost_flags --- */
+#define DEFROST_SUPER_COOL  0x01   /* идёт режим Super Cool                  */
+#define DEFROST_FAN_INHIBIT 0x02   /* запрет вентилятора испарителя          */
+#define DEFROST_ACTIVE      0x04   /* мастер-флаг активной оттайки           */
+#define DEFROST_HEATER      0x08   /* включён нагреватель (hot-gas)          */
+#define DEFROST_EXIT_REQ    0x10   /* запрос выхода                          */
+#define DEFROST_ECO         0x20   /* экономичный режим                      */
+#define DEFROST_LOCK        0x40   /* блокировка (антицикл)                  */
+#define DEFROST_SERVICE     0x80   /* сервисный / аварийный режим            */
+
+/* --- cmd_flags --- */
+#define CMD_COMP_INHIBIT    0x01   /* запрет компрессора                     */
+#define CMD_DOOR_ALARM      0x40   /* сигнал открытой двери                  */
+#define CMD_EEPROM_SAVE     0x80   /* запрос сохранения в EEPROM             */
+
+/* --- task_flags --- */
+#define TASK_SENSOR_SYNC    0x08
+#define TASK_1S             0x10
+#define TASK_BUTTONS        0x20
+#define TASK_ADC_READY      0x40
+
+/* --- event_flags --- */
+#define EVENT_1S_TICK       0x01
+#define EVENT_ALARM_BLINK   0x10
+
+/* --- door_flags --- */
+#define DOOR_CLOSED         0x01   /* обе двери закрыты                      */
+#define DOOR_ANY_OPEN       0x02
+#define DOOR_DEFROST_LOCK   0x04
+#define DOOR1_OPEN          0x08
+#define DOOR2_OPEN          0x10
+#define DOOR_COMP_OFF       0x20
+
+/* --- output_state (активный НИЗКИЙ на пинах) --- */
+#define OUT_COMPRESSOR      0x01   /* PD5 */
+#define OUT_RELAY_PB4       0x02   /* PB4 */
+#define OUT_RELAY_PB1       0x04   /* PB1 */
+#define OUT_RELAY_PD6       0x08   /* PD6 */
+#define OUT_FAN_EVAP        0x10   /* PB2 */
+#define OUT_DAMPER          0x20   /* PB0 */
+
+/* --- sensor_status --- */
+#define SENSOR_STATUS_BIT0     0x01
+#define SENSOR_STATUS_ADMUX    0x02
+#define SENSOR_STATUS_FF_READY 0x04
+#define SENSOR_VALID           0x08
+
+/* --- sensor_valid_flags (валидность каналов при оттайке) --- */
+#define SV_CH1  0x01
+#define SV_CH2  0x02
+#define SV_CH3  0x04
+#define SV_CH4  0x08
+
+/* ============================================================================
+ *  ТАБЛИЦЫ ИЗ ПРОШИВКИ (значения взяты из дампа, см. ТАБЛИЦЫ_из_прошивки.md)
+ * ==========================================================================*/
+
+/* Таблица порогов FF (SRAM 0x00E5..0x00E8) */
+static const uint8_t ff_table[4] = { 0x48, 0x41, 0x3D, 0x39 };
+
+/* Маски мигания аварии (SRAM 0x013F..0x0146, one-hot) */
+static const uint8_t blink_masks[8] = {
+    0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80
+};
+
+/* Значения ADMUX для порядка сканирования (SRAM 0x00FE..0x0101, flash 0x3B26).
+   ВНИМАНИЕ: это НЕ 0,1,2,3! В дампе лежит 61 62 63 60, т.е. сканируются каналы
+   ADC1, ADC2, ADC3, ADC0 (байт = 0x60 | REFS=01(AVCC) | ADLAR=1 | номер канала).
+   Следствие: sensor1_raw..sensor4_raw идут В ПОРЯДКЕ ОПРОСА:
+     sensor1_raw -> ADC1 -> PA1 -> вывод 36
+     sensor2_raw -> ADC2 -> PA2 -> вывод 35
+     sensor3_raw -> ADC3 -> PA3 -> вывод 34
+     sensor4_raw -> ADC0 -> PA0 -> вывод 37                                    */
+static const uint8_t adc_channel_table[4] = { 0x61, 0x62, 0x63, 0x60 };
+
+/* ----------------------------------------------------------------------------
+ *  ОБРАЗ ИНИЦИАЛИЗИРОВАННЫХ ДАННЫХ ИЗ ПЗУ (копия ROM оригинала)
+ *
+ *  В оригинале (ALASKA_V0_R6) штатный стартап (__do_copy_data) копирует этот
+ *  блок из ПЗУ в SRAM по двум дескрипторам:
+ *     len=0x101  dst=0x00A0  src=0x3AC8
+ *     len=0x8C   dst=0x01A1  src=0x3BC9
+ *  Т.е. один непрерывный образ ROM 0x3AC8..0x3C54 (397 байт) ->
+ *  SRAM 0x00A0..0x022C, правило: SRAM = 0x00A0 + (ROM - 0x3AC8).
+ *
+ *  Здесь образ хранится во Flash (PROGMEM) и используется функцией
+ *  init_sram_defaults() для установки начальных значений переменных.
+ *  Содержимое побайтово равно дампу R (проверено скриптом).
+ *
+ *  Ключевые смещения от базы 0x00A0:
+ *     +0x24 (36)  = 0x00C4 = 02
+ *     +0x34 (52)  = 0x00D4 = 03, 0x00D5 = 04, 0x00D6 = 02
+ *     +0x37 (55)  = disp_seg[0..7] = 1F 1F 1E 1F 1F 1F 1F 1F
+ *     +0x3F (63)  = alarm_blink_phase = 0x1A
+ *     +0x40 (64)  = лесенка уставок МК №1 (49 42 3E 3A)
+ *     +0x45 (69)  = лесенка МК №2 (48 41 3D 39) = ff_table
+ *     +0x54 (84)  = лесенка уставок ХК №1 (9B 95 90 89)
+ *     +0x59 (89)  = лесенка ХК №2 (99 93 8E 87)
+ *     +0x5E (94)  = таблица каналов АЦП (61 62 63 60)
+ *     +0x62 (98)  = таблица код АЦП <-> температура (60 Б, 0x27..0xCA)
+ *     +0x9F (159) = маски мигания (01 02 04 08 10 20 40 80)
+ *     +0xAD (173) = таблица указателей на переменные SRAM (42 слова)
+ * ------------------------------------------------------------------------- */
+static const uint8_t rom_init_image[397] PROGMEM = {
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  /* 0x00A0 */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  /* 0x00A8 */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  /* 0x00B0 */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  /* 0x00B8 */
+    0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00,  /* 0x00C0 */
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  /* 0x00C8 */
+    0x00, 0x00, 0x00, 0x00, 0x03, 0x04, 0x02, 0x1F,  /* 0x00D0 */
+    0x1F, 0x1E, 0x1F, 0x1F, 0x1F, 0x1F, 0x1F, 0x1A,  /* 0x00D8 */
+    0x49, 0x42, 0x3E, 0x3A, 0x03, 0x48, 0x41, 0x3D,  /* 0x00E0 */
+    0x39, 0x05, 0x86, 0x86, 0x86, 0x86, 0x86, 0x88,  /* 0x00E8 */
+    0x88, 0x88, 0x88, 0x88, 0x9B, 0x95, 0x90, 0x89,  /* 0x00F0 */
+    0x03, 0x99, 0x93, 0x8E, 0x87, 0x05, 0x61, 0x62,  /* 0x00F8 */
+    0x63, 0x60, 0x27, 0x2A, 0x2C, 0x2E, 0x30, 0x33,  /* 0x0100 */
+    0x35, 0x38, 0x3B, 0x3D, 0x40, 0x43, 0x46, 0x49,  /* 0x0108 */
+    0x4C, 0x4F, 0x52, 0x55, 0x58, 0x5C, 0x5F, 0x62,  /* 0x0110 */
+    0x65, 0x69, 0x6C, 0x6F, 0x72, 0x76, 0x79, 0x7C,  /* 0x0118 */
+    0x7F, 0x83, 0x86, 0x89, 0x8C, 0x8F, 0x92, 0x95,  /* 0x0120 */
+    0x98, 0x9B, 0x9E, 0xA1, 0xA4, 0xA6, 0xA9, 0xAC,  /* 0x0128 */
+    0xAE, 0xB1, 0xB3, 0xB6, 0xB8, 0xBA, 0xBD, 0xBF,  /* 0x0130 */
+    0xC2, 0xC4, 0xC5, 0xC8, 0xC9, 0xCA, 0xFF, 0x01,  /* 0x0138 */
+    0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x2A,  /* 0x0140 */
+    0x02, 0x01, 0x0F, 0x00, 0x00, 0xD1, 0x00, 0xC3,  /* 0x0148 */
+    0x00, 0xC7, 0x00, 0xC8, 0x00, 0xC6, 0x00, 0xC5,  /* 0x0150 */
+    0x00, 0xC2, 0x00, 0xD1, 0x01, 0xD2, 0x01, 0xD3,  /* 0x0158 */
+    0x01, 0xD4, 0x01, 0xD5, 0x01, 0xD6, 0x01, 0xBC,  /* 0x0160 */
+    0x00, 0x20, 0x02, 0xDF, 0x00, 0xDB, 0x01, 0xBC,  /* 0x0168 */
+    0x01, 0xE3, 0x01, 0xD6, 0x00, 0xE7, 0x01, 0xCD,  /* 0x0170 */
+    0x00, 0xE4, 0x01, 0xBE, 0x00, 0xF1, 0x01, 0xC6,  /* 0x0178 */
+    0x01, 0xDA, 0x01, 0xDC, 0x01, 0xD9, 0x01, 0xED,  /* 0x0180 */
+    0x01, 0xE8, 0x01, 0xE9, 0x01, 0xEA, 0x01, 0xEC,  /* 0x0188 */
+    0x01, 0xD0, 0x01, 0xD4, 0x00, 0xD5, 0x00, 0xBD,  /* 0x0190 */
+    0x00, 0xDF, 0x01, 0xE1, 0x01, 0xDD, 0x01, 0x29,  /* 0x0198 */
+    0x02, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01A0 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01A8 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01B0 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01B8 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01C0 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01C8 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01D0 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01D8 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01E0 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01E8 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01F0 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01F8 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0200 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0208 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0210 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0218 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0220 */
+    0xFF, 0xFF, 0xFF, 0xFF, 0xFF,                          /* 0x0228 */
+};
+
+/* ============================================================================
+ *  ГЛОБАЛЬНОЕ СОСТОЯНИЕ (SRAM ATmega16)
+ * ==========================================================================*/
+
+/* --- Кнопки --- */
+static volatile uint32_t btn_hold_cnt[6];
+static volatile uint32_t btn_aux_cnt;
+static volatile uint32_t btn_aux2_cnt;
+
+/* --- Главные флаги --- */
+static volatile uint8_t event_flags;
+static volatile uint8_t task_flags;
+static volatile uint8_t cmd_flags;
+static volatile uint8_t mode_flags;
+static volatile uint8_t alarm_flags;
+static volatile uint8_t state_flags;
+static volatile uint8_t defrost_flags;
+static volatile uint8_t service_flags;
+static volatile uint8_t sensor_status;
+
+/* --- Уставки и температуры --- */
+static volatile uint8_t ff_temp_set;
+static volatile uint8_t ff_temp_val;      /* 0..3 */
+static volatile uint8_t frz_temp_set;
+static volatile uint8_t frz_temp_val;
+
+/* --- Сырые значения 4 датчиков (ADC), в порядке опроса (см. adc_channel_table) --- */
+static volatile uint8_t sensor1_raw;
+static volatile uint8_t sensor2_raw;
+static volatile uint8_t sensor3_raw;
+static volatile uint8_t sensor4_raw;
+
+/* --- Счётчики работы --- */
+static volatile uint8_t work_minutes;
+static volatile uint8_t save_cycle_cnt;
+static volatile uint8_t defrost_retry_cnt;   /* число неудачных оттаек      */
+static volatile uint8_t defrost_time_set;
+static volatile uint8_t defrost_counter;     /* счётчик таймера оттайки     */
+static volatile uint8_t reset_state_flag;
+static volatile uint8_t test_timer;
+static volatile uint8_t test_step;
+static volatile uint8_t output_state;
+
+static volatile uint8_t wdt_timeout_cnt;
+static volatile uint8_t wdt_clear_flag;
+static volatile uint8_t timing_param_1;
+static volatile uint8_t timing_param_2;
+static volatile uint8_t defrost_flag_2;
+
+/* --- Буфер дисплея --- */
+static volatile uint8_t disp_seg[8];
+
+/* --- Пороговые переменные оттайки и дисплея --- */
+static volatile uint8_t ff_thr_lo, ff_thr_hi;          /* было disp_temp_lo/hi */
+static volatile uint8_t frz_damper_lo, frz_damper_hi;  /* 0x01D3 / 0x01D4     */
+static volatile uint8_t frz_fan_lo, frz_fan_hi;        /* 0x01D5 / 0x01D6     */
+static volatile uint8_t frz_exit_thr;                  /* 0x01D7              */
+static volatile uint8_t defrost_work_state;            /* 0x01C6              */
+
+/* --- Таймеры мигания аварии (быв. door_toggle/alarm_timer) --- */
+static volatile uint8_t alarm_blink_phase;    /* 0x00DF */
+static volatile uint8_t alarm_blink_toggle;   /* 0x0220 */
+
+/* --- ADC --- */
+static volatile uint8_t adc_ch_idx;
+static volatile uint8_t adc_ch_prev;
+static volatile uint8_t adc_scan_state;
+static volatile uint8_t adc_temp_val;
+static volatile uint8_t alarm_mask_copy;
+static volatile uint16_t adc_acc[4];          /* накопители каналов          */
+static volatile uint8_t sensor_filtered[4];   /* отфильтрованные значения    */
+static volatile uint8_t test_sensor[4];
+
+/* --- Тики и таймеры --- */
+static volatile uint8_t tick_10;
+static volatile uint8_t tick_100;
+static volatile uint8_t sec_cnt;
+static volatile uint8_t min_cnt;
+static volatile uint8_t high_temp_cnt;
+static volatile uint8_t high_temp_mute;
+static volatile uint8_t temp_alarm_delay;
+static volatile uint8_t alarm_blink_idx;
+
+/* --- Датчики / двери --- */
+static volatile uint8_t door1_debounce;
+static volatile uint8_t door2_debounce;
+static volatile uint8_t door_flags;
+static volatile uint8_t status_flags_2;
+static volatile uint8_t door_open_timer;
+static volatile uint8_t door_closed_flag;
+
+/* --- Таймеры дверей / компрессора --- */
+static volatile uint8_t  door_close_cnt1;
+static volatile uint8_t  door_close_cnt2;
+static volatile uint8_t  door_close_cnt3;
+static volatile uint8_t  door_close_cnt4;
+
+/* --- 16-битные таймеры --- */
+static volatile uint16_t delay_cnt16;
+static volatile uint16_t timer_16_a;
+static volatile uint16_t timer_16_b;
+static volatile uint16_t timer_16_c;
+static volatile uint16_t timer_16_d;
+static volatile uint16_t uptime_16;
+static volatile uint16_t comp_timer_16;
+static volatile uint16_t timer_16_comp;
+static volatile uint8_t  uptime_lo;
+static volatile uint8_t  uptime_hi;
+
+/* --- Таймеры стадий оттайки --- */
+static volatile uint8_t defrost_tmr1;
+static volatile uint8_t defrost_tmr2;
+static volatile uint8_t defrost_tmr3;
+static volatile uint8_t defrost_tmr4;
+static volatile uint8_t defrost_tmr5;
+static volatile uint8_t defrost_lock_cnt;
+static volatile uint8_t defrost_delay_cnt;
+static volatile uint8_t precool_time_val;
+static volatile uint8_t stage_timeout_val;
+static volatile uint8_t defrost_accum_min;
+static volatile uint8_t heating_time_cnt;
+static volatile uint8_t comp_run_min;
+static volatile uint8_t comp_off_timer;
+static volatile uint8_t comp_timer_lo;
+
+/* --- Кнопки: антидребезг и состояние --- */
+static volatile uint8_t btn_edge_flags;
+static volatile uint8_t btn_latch_flags;
+static volatile uint8_t btn_sm_state;
+static volatile uint8_t btn_adc_mux;
+static volatile uint8_t btn_scan_lo;
+static volatile uint8_t btn_scan_hi;
+static volatile uint8_t btn_state[6];
+static volatile uint8_t btn1_hold_timer;
+static volatile uint8_t btn2_hold_timer;
+
+/* --- Код режима (R: 0x01F3 / 0x01F2) и байт-переключатель R 0x00C0 ---
+ * ПЕРЕНЕСЕНО 25.12.2026 из варианта 3 (лид 0x01F3): в исходных вариантах 1 и 2
+ * этих переменных не было, а условие входа handle_button_events сравнивало
+ * состояние индикатора вместо кода режима. См. ОТЧЁТ_лид_01F3.md. */
+static volatile uint8_t mode_code;        /* R 0x01F3: 0/1/3/5/8/9               */
+static volatile uint8_t mode_code_prev;   /* R 0x01F2: код на предыдущем вызове  */
+static volatile uint8_t mode_toggle_bits;  /* R 0x00C0: бит0 — «блокировка 9»
+                                              (ставится кодом режима 9),
+                                              бит1 — тоггл кодом режима 9,
+                                              бит2 — копия бит1 (см. ниже)    */
+
+/* --- Переменные диспетчера mode_code (добавлены 25.12.2026) --- */
+static volatile uint8_t mode_hold_tick;        /* R 0x01C2: счётчик удержания
+                                              режима. В R растёт 1 раз/с, пока
+                                              стоит 0x00C0.2 (R 0x7E2-0x7F8),
+                                              насыщаясь на 0x0F; обнуляется
+                                              диспетчером кода режима. Инкремент
+                                              пока НЕ внесён (другая функция).  */
+static volatile uint8_t special_mode_setting;  /* R 0x00CC: настройка из EEPROM
+                                              0x19 (0/1). Инвертируется кодом
+                                              режима 3; в R дублируется в
+                                              0x00BD.0 (не моделируется).      */
+
+/* --- Сервисный режим --- */
+static volatile uint8_t test_submode;
+static volatile uint8_t test_elapsed;
+static volatile uint8_t test_hold_cnt;
+static volatile uint8_t test_init_flags;
+static volatile uint8_t flags_0202;
+
+/* --- Прочее --- */
+static volatile uint8_t comp_flags;
+static volatile uint8_t timer_flags;
+static volatile uint8_t start_delay_15;
+static volatile uint8_t sensor_valid_flags;
+static volatile uint8_t buzzer_timer;
+static volatile uint8_t periodic_flags;
+static volatile uint8_t scan_enable_flag;
+static volatile uint8_t countdown_flag;
+static volatile uint8_t countdown_val;
+
+/* --- Буззер (state machine) --- */
+static volatile uint8_t beep_on_cnt;
+static volatile uint8_t beep_off_cnt;
+static volatile uint8_t beep_on_saved;
+static volatile uint8_t beep_off_saved;
+static volatile uint8_t beep_repeats;
+
+/* --- UART / протокол --- */
+static volatile uint8_t uart_rx_byte;
+static volatile uint8_t proto_rx_byte;
+static volatile uint8_t proto_state;
+static volatile uint8_t proto_cnt_a;
+static volatile uint8_t proto_cnt_b;
+static volatile uint8_t proto_cnt_c;
+static volatile uint8_t proto_cnt_d;
+static volatile uint8_t spi_byte_cnt;
+static volatile uint8_t proto_last_byte;
+static volatile uint8_t proto_tick_snap;
+static volatile uint8_t proto_buf[16];
+static volatile uint8_t proto_tx_buf[8];
+
+/* ============================================================================
+ *  ПРОТОТИПЫ
+ * ==========================================================================*/
+static void     watchdog_reset(void);
+static void     delay_ms(uint16_t ms) __attribute__((unused));
+static uint8_t  eeprom_read(uint8_t addr);
+static void     eeprom_write(uint8_t addr, uint8_t val);
+
+static void     disp_output_16(uint8_t lo, uint8_t hi);
+static void     button_scan_poll(uint8_t idx);
+static void     buzzer_beep(uint8_t on_10ms, uint8_t off_10ms, uint8_t repeats);
+static void     buzzer_update_state(void);
+
+static void     init_hardware(void);
+static void     init_sram_defaults(void);
+
+static void     power_on_startup_sequence(void);
+static void     control_damper_or_second_zone(void);
+static void     control_evaporator_fan(void);
+static void     control_compressor(void);
+static void     emergency_compressor_cycle(void);
+static void     check_super_cool_timer(void);
+static void     check_super_freeze_timer(void);
+static void     check_defrost_start_conditions(void);
+static void     defrost_heating_phase(void);
+static void     defrost_drip_phase(void);
+static void     defrost_exit_to_normal(void);
+static void     update_eco_mode_flag(void);
+static void     update_compressor_delay_flag(void);
+static void     control_condenser_fan_or_valve(void);
+
+static void     check_door_switches(void);
+static void     check_sensors_and_errors(void);
+static void     update_timers_1sec(void);
+static void     process_adc_filters(void);
+static void     handle_button_events(void);
+static void     button_mode_update(void);  /* добавлено 25.12.2026 (лид 0x01F3) */
+static void     update_display_leds(void);
+static void     run_service_test_mode(void);
+static void     display_service_sensor_value(uint8_t v);
+
+static void     uart_service_protocol(void);
+static void     uart_rx_isr(void);
+
+/* ============================================================================
+ *  НИЗКОУРОВНЕВЫЕ ХЕЛПЕРЫ
+ * ==========================================================================*/
+
+static void watchdog_reset(void)
+{
+    wdt_reset();
+}
+
+/* --- Атомарный доступ к флаговым байтам (вариант В) -----------------------
+ * В оригинале главный цикл и ISR делают read-modify-write одного и того же
+ * байта (0x00B8, 0x01BD, 0x0221 в адресах R), не запрещая прерывания, из-за
+ * чего одна модификация может потеряться. Достаточно защитить ТОЛЬКО ветвь
+ * main: ISR прерыванием main быть не может, а внутри cli()-секции main ISR не
+ * выполнится. SREG восстанавливается, поэтому вложенность безопасна. */
+static void flags_set(volatile uint8_t *reg, uint8_t mask)
+{
+    uint8_t sreg = SREG;
+    cli();
+    *reg |= mask;
+    SREG = sreg;
+}
+
+static void flags_clr(volatile uint8_t *reg, uint8_t mask)
+{
+    uint8_t sreg = SREG;
+    cli();
+    *reg &= (uint8_t)~mask;
+    SREG = sreg;
+}
+
+/* Критическая секция вокруг 32-битных счётчиков кнопок: ISR инкрементирует их
+ * же (LD/ADD/ST по Z), поэтому main не должен ни читать, ни писать их «на ходу». */
+static void btn_counters_clear(void)
+{
+    uint8_t sreg = SREG;
+    cli();
+    for (uint8_t i = 0; i < 6; i++) btn_hold_cnt[i] = 0;
+    btn_aux_cnt  = 0;
+    btn_aux2_cnt = 0;
+    SREG = sreg;
+}
+
+static void delay_ms(uint16_t ms)
+{
+    /* В прошивке — пустой цикл (thunk_FUN_code_1832). Точная длительность
+       некритична: используется только как пауза между шагами ADC. */
+    while (ms--) {
+        __asm__ volatile ("nop\n nop\n nop\n nop");
+    }
+}
+
+/* EEPROM: ATmega16, регистры EECR/EEDR/EEAR (чтение EERE, запись EEMWE|EEWE) */
+static uint8_t eeprom_read(uint8_t addr)
+{
+    while (EECR & (1 << EEWE)) { }
+    EEAR = addr;
+    EECR |= (1 << EERE);
+    return EEDR;
+}
+
+static void eeprom_write(uint8_t addr, uint8_t val)
+{
+    uint8_t sreg;
+
+    while (EECR & (1 << EEWE)) { }
+    EEAR = addr;
+    EEDR = val;
+
+    /* По даташиту EEWE нужно выставить в пределах 4 тактов после EEMWE,
+     * иначе флаг гаснет и запись не стартует. Поэтому пару EEMWE/EEWE
+     * выполняем атомарно (как это делает и avr-libc). */
+    sreg = SREG;
+    cli();
+    EECR |= (1 << EEMWE);   /* master write enable */
+    EECR |= (1 << EEWE);    /* start write         */
+    SREG = sreg;
+}
+
+/* ============================================================================
+ *  ДИСПЛЕЙ: вывод 16 бит через PC0(такт)/PC1(данные)/PC6(строб), PC7(питание)
+ *  Порядок — LSB-first: сначала байт столбцов (0x020A), затем байт стробов
+ *  строки (0x0209). PC6 = 0 на всё время сдвига (≈200 мкс), затем 1; строб
+ *  идёт КАЖДУЮ фазу (961,5 Гц), а не «раз за кадр». Защёлка RCK или
+ *  бланкирование — решается схемой панели, см. ПРОТОКОЛ_дисплея_панели.md §5.
+ * ==========================================================================*/
+static void disp_output_16(uint8_t lo, uint8_t hi)
+{
+    PORTC &= ~(1 << DISP_STRB_PIN);
+
+    for (uint8_t i = 0; i < 8; i++) {
+        if (lo & (1 << i)) PORTC |=  (1 << DISP_DAT_PIN);
+        else               PORTC &= ~(1 << DISP_DAT_PIN);
+        PORTC |=  (1 << DISP_CLK_PIN);
+        PORTC &= ~(1 << DISP_CLK_PIN);
+    }
+    for (uint8_t i = 0; i < 8; i++) {
+        if (hi & (1 << i)) PORTC |=  (1 << DISP_DAT_PIN);
+        else               PORTC &= ~(1 << DISP_DAT_PIN);
+        PORTC |=  (1 << DISP_CLK_PIN);
+        PORTC &= ~(1 << DISP_CLK_PIN);
+    }
+
+    PORTC |= (1 << DISP_STRB_PIN);
+}
+
+/* ============================================================================
+ *  БУЗЗЕР  (PB3 = OC0, Timer0 Fast PWM)
+ *   TCCR0 = 0x6A -> PWM ON  (Fast PWM, clk/8, non-inverting)
+ *   OCR0  = 0xBF -> скважность ≈ 75%
+ *   TCCR0 = 0x68 -> Timer0 остановлен (тишина)
+ *   F_CPU=4МГц -> 500 кГц / 256 ≈ 1.95 кГц
+ *  Аргументы: on_10ms / off_10ms — длительности фаз в тиках по 10 мс,
+ *             repeats — число повторов цикла ON+OFF.
+ * ==========================================================================*/
+static void buzzer_beep(uint8_t on_10ms, uint8_t off_10ms, uint8_t repeats)
+{
+    /* Группу счётчиков пишем атомарно: ISR их декрементирует (вариант В). */
+    uint8_t sreg = SREG;
+    cli();
+    beep_on_cnt   = on_10ms;
+    beep_off_cnt  = off_10ms;
+    beep_on_saved = on_10ms;
+    beep_off_saved = off_10ms;
+    beep_repeats  = repeats;
+    SREG = sreg;
+
+    TCCR0 = 0x6A;   /* Fast PWM, clk/8, non-inverting  */
+    OCR0  = 0xBF;   /* duty 75%                        */
+}
+
+static void buzzer_update_state(void)
+{
+    uint8_t sreg = SREG;                 /* вариант В: счётчики пишет и ISR */
+    cli();
+
+    if (TCCR0 == 0x6A) {                 /* фаза звука завершена */
+        if (beep_on_cnt == 0) {
+            TCCR0 = 0x68;                /* тишина               */
+            if (beep_repeats != 0) beep_repeats--;
+        }
+    }
+    if (TCCR0 == 0x68) {                 /* фаза паузы завершена */
+        if (beep_off_cnt == 0) {
+            if (beep_repeats != 0) {
+                buzzer_beep(beep_on_saved, beep_off_saved, beep_repeats);
+            }
+        }
+    }
+
+    SREG = sreg;
+}
+
+/* ============================================================================
+ *  ОПРОС КНОПОК (из ISR). idx: 0..5 — btn_hold_cnt[], 6/7 — aux-счётчики.
+ *  Порог удержания 0x10 (≈16 мс): короткий «пик» + выставление флагов.
+ * ==========================================================================*/
+static void button_scan_poll(uint8_t idx)
+{
+    bool pressed = (BTN_PORT & (1 << BTN_PIN)) != 0;
+
+    volatile uint32_t *cnt;
+    if (idx < 6)      cnt = &btn_hold_cnt[idx];
+    else if (idx == 6) cnt = &btn_aux_cnt;
+    else               cnt = &btn_aux2_cnt;
+
+    if (pressed && ((state_flags & 0x02) || (sensor_status & SENSOR_VALID))) {
+        if (*cnt != 0xFFFFFFFFUL) (*cnt)++;
+    }
+
+    if (*cnt == 0x10) {                  /* порог удержания               */
+        start_delay_15 = 0;
+        buzzer_beep(0x0F, 0x00, 0x00);   /* 150 мс                        */
+        btn_edge_flags  |= (uint8_t)(1u << idx);
+        btn_latch_flags |= (uint8_t)(1u << idx);
+    }
+
+    if (!pressed) {
+        *cnt = 0;
+    }
+}
+
+/* ============================================================================
+ *  ИНИЦИАЛИЗАЦИЯ ПЕРИФЕРИИ  (FUN_code_0831)
+ * ==========================================================================*/
+/* ============================================================================
+ *  Начальные значения переменных SRAM (из образа rom_init_image)
+ *
+ *  Воспроизводит результат штатного копирования ROM 0x3AC8..0x3C54 в SRAM.
+ *  Устанавливаются переменные, для которых известно имя; таблицы (лесенки,
+ *  калибровка АЦП, указатели) в реконструкции хранятся во Flash константами.
+ * ==========================================================================*/
+static void init_sram_defaults(void)
+{
+    /* disp_seg[0..7] <- образ SRAM 0x00D7..0x00DE (1F 1F 1E 1F 1F 1F 1F 1F) */
+    for (uint8_t i = 0; i < 8; i++) {
+        disp_seg[i] = pgm_read_byte(&rom_init_image[0x37 + i]);
+    }
+    /* alarm_blink_phase <- 0x00DF (0x1A) */
+    alarm_blink_phase  = pgm_read_byte(&rom_init_image[0x3F]);
+    /* alarm_blink_toggle <- 0x0220 (0xFF) */
+    alarm_blink_toggle = pgm_read_byte(&rom_init_image[0x180]);
+}
+
+static void init_hardware(void)
+{
+    /* Стартовая задержка с кормлением watchdog'а */
+    uint16_t d = 0xFF4F;
+    while (d--) {
+        watchdog_reset();
+    }
+
+    /* Watchdog: WDE | прескалер 1:128 ≈ 2.1 c @ 4 МГц */
+    WDTCR = 0x0F;
+
+    /* --- Timer2: тик ≈1.04 мс --- */
+    TCCR2 = 0x04;       /* clk/64 -> 62.5 кГц                              */
+    TCNT2 = 0xBF;       /* 256-65=191 -> прерывание каждые 65 тиков        */
+    TIMSK |= (1 << TOIE2);
+
+    /* --- ADC --- */
+    ADMUX  = adc_channel_table[0];  /* 0x61 = ADC1, AVCC, ADLAR=1 (факт. дамп) */
+    ADCSRA = 0x86;      /* ADEN | ADSC | /64                              */
+
+    /* --- Порты --- */
+    DDRA  = 0x00;       /* PA — входы                                     */
+    PORTA = 0x00;
+
+    DDRB  = 0x3F;       /* PB0..PB5 — выходы                              */
+    PORTB = 0xF7;       /* PB3 = 0                                        */
+    PORTB |= (1 << BUZZER_PIN);     /* PB3 = 1 (idle high)                  */
+    PORTB |= (1 << RELAY_PB1_PIN);  /* реле выключено (active low)          */
+
+    DDRC  = 0xC3;       /* PC0,1,6,7 — выходы (дисплей)                   */
+    PORTC = 0xBC;       /* PC7=1, PC6=0, PC0/PC1=0                        */
+    PORTC &= ~(1 << DISP_PWR_PIN);  /* PC7 = 0 -> ключ T1: панель запитана    */
+
+    DDRD  = 0x62;       /* PD1(TX), PD5(компрессор), PD6(реле) — выходы   */
+    PORTD = 0x63;
+
+    /* --- UART: 9600 8N1 @ 4 МГц (U2X=1) --- */
+    UBRRL = 0x33;       /* 51 -> ~9615 бод                                */
+    UCSRA = 0x02;       /* U2X = 1                                        */
+    UCSRB = 0x98;       /* RXCIE | RXEN | TXEN                            */
+    UCSRC = 0x86;       /* URSEL | UCSZ1 | UCSZ0 -> 8 бит                 */
+
+    /* --- Начальное состояние --- */
+    reset_state_flag = 0;
+    alarm_flags      = 0;
+    defrost_flags    = 0;
+
+    /* --- EEPROM: проверка магии и дефолты --- */
+    uint8_t magic = eeprom_read(0xAA);
+    if (magic != 0xAA) {
+        eeprom_write(0x00, 0x02);   /* ff_temp_val       */
+        eeprom_write(0x01, 0x02);   /* frz_temp_set      */
+        eeprom_write(0x02, 0x00);   /* defrost_counter   */
+        eeprom_write(0x03, 0x00);   /* defrost_retry_cnt */
+        eeprom_write(0x04, 0x19);   /* defrost_time_set  */
+        eeprom_write(0x05, 0x00);   /* work_minutes      */
+        eeprom_write(0xAA, 0xAA);
+    }
+
+    ff_temp_val       = eeprom_read(0x00);
+    ff_temp_set       = ff_temp_val;
+    frz_temp_set      = eeprom_read(0x01);
+    frz_temp_val      = frz_temp_set;
+    defrost_counter   = eeprom_read(0x02);
+    defrost_time_set  = eeprom_read(0x04);
+    defrost_retry_cnt = eeprom_read(0x03);
+
+    /* --- Настройки специальных режимов из EEPROM (R 0x1E6-0x22C) ---
+     * РАЗОБРАНО 25.12.2026 (продолжение лида 0x01F3). К байтам флагов режима
+     * применимо то же правило, что и к 0x00CC: они не читаются из EEPROM
+     * целиком, а собираются по отдельным битам:
+     *   mode_toggle_bits (R 0x00C0) — бит1 ← бит0 EEPROM 0x4B, бит2 ← копия
+     *       бит1 (R 0x1E6-0x20E); бит0 при включении всегда 0 (в R — из образа
+     *       SRAM: 0x00C0 = 0x00, бит0 ставится только кодом режима 9);
+     *   special_mode_setting (R 0x00CC) ← EEPROM 0x19; тот же бит дублируется
+     *       в 0x00BD.0 (R 0x210-0x22C) — байт 0x00BD в реконструкции не заведён.
+     * ПОЧЕМУ ЭТО ЗДЕСЬ: в R этот блок идёт сразу за чтением уставок из EEPROM,
+     * и без него отключённый (0x00C0.2 = 0) или «неразблокированный»
+     * (0x00C0.0 = 0) спецрежим выглядит так же, как включённый.
+     * Критическая секция не нужна: в этот момент прерывания ещё запрещены
+     * (sei() в main вызывается после init_sram_defaults()).
+     * Подробности и что осталось вне диспетчера — ОТЧЁТ_диспетчер_mode_code.md */
+    {
+        uint8_t ee4b = eeprom_read(0x4B);
+        mode_toggle_bits = (uint8_t)((mode_toggle_bits & ~0x02) |
+                                     ((ee4b & 0x01) << 1));   /* R 0x1EE-0x200 */
+        if (mode_toggle_bits & 0x02)
+            mode_toggle_bits |= 0x04;                       /* R 0x204-0x208 */
+        else
+            mode_toggle_bits &= ~0x04;                    /* R 0x20C-0x20E */
+    }
+    special_mode_setting = eeprom_read(0x19);               /* R 0x210-0x218 */
+
+    sensor_status |= (SENSOR_STATUS_ADMUX | SENSOR_STATUS_FF_READY);
+
+    work_minutes = 0;
+
+    /* --- Начальные параметры оттайки --- */
+    if ((sensor_valid_flags & SV_CH1) && !(alarm_flags & ALARM_SENSOR2)) {
+        timing_param_1 = 5;
+        timing_param_2 = 5;
+    } else {
+        timing_param_1 = 3;
+        timing_param_2 = 2;
+    }
+    precool_time_val = timing_param_1;
+    comp_run_min     = timing_param_2;
+    state_flags &= ~0x08;
+}
+
+/* ============================================================================
+ *  ISR: TIMER2_OVF — сердце системы (≈961 Гц, ~1.04 мс)
+ *   - машина состояний кнопок (btn_sm_state, one-hot)
+ *   - вывод текущего разряда дисплея (16 бит на сдвиговый регистр)
+ *   - сканирование 4 каналов ADC
+ *   - антидребезг дверей (PD3/PD4)
+ *   - обновление выходов (output_state, active LOW)
+ *   - тики 10 мс / 100 мс / 1 c
+ * ==========================================================================*/
+ISR(TIMER2_OVF_vect)
+{
+    /* 1. Перезапуск таймера: TCNT2 += 0xBF  (≈ 65 тиков до переполнения) */
+    TCNT2 += 0xBF;
+
+    /* 2. Watchdog */
+    wdt_clear_flag++;
+    if (wdt_timeout_cnt) {
+        watchdog_reset();
+        wdt_timeout_cnt = 0;
+    }
+
+    /* 3. Общий 16-битный счётчик задержки */
+    if (delay_cnt16) delay_cnt16--;
+
+    /* 4. Периодический флаг для задач из main */
+    periodic_flags |= 0x01;
+
+    /* 5. Машина состояний кнопок: one-hot 0xBF->0xDF->0xEF->0xF7->
+     *    0xFB->0xFD->0xFE->0x7F->0xBF. На каждом шаге опрашивается
+     *    соответствующая линия и в btn_adc_mux кладётся код сегментов
+     *    текущего разряда (btn_state[]/btn_scan_*, копии disp_seg[]). */
+    switch (btn_sm_state) {
+    case 0xBF:  button_scan_poll(0); btn_adc_mux = btn_state[0]; btn_sm_state = 0xDF; break;
+    case 0xDF:  button_scan_poll(1); btn_adc_mux = btn_state[1]; btn_sm_state = 0xEF; break;
+    case 0xEF:  button_scan_poll(2); btn_adc_mux = btn_state[2]; btn_sm_state = 0xF7; break;
+    case 0xF7:  button_scan_poll(3); btn_adc_mux = btn_state[3]; btn_sm_state = 0xFB; break;
+    case 0xFB:  button_scan_poll(4); btn_adc_mux = btn_state[4]; btn_sm_state = 0xFD; break;
+    case 0xFD:  button_scan_poll(5); btn_adc_mux = btn_state[5]; btn_sm_state = 0xFE; break;
+    case 0xFE:  button_scan_poll(6); btn_adc_mux = btn_scan_lo;  btn_sm_state = 0x7F; break;
+    case 0x7F:  button_scan_poll(7); btn_adc_mux = btn_scan_hi;  btn_sm_state = 0xBF; break;
+    default:    btn_sm_state = 0xBF; btn_adc_mux = btn_state[0]; break;
+    }
+
+    /* 6. Вывод 16 бит на дисплей */
+    disp_output_16(btn_adc_mux, btn_sm_state);
+
+    /* 7. Обновление выходов (active LOW) */
+    if (output_state & OUT_COMPRESSOR) PORTD &= ~(1 << COMPRESSOR_PIN);
+    else                               PORTD |=  (1 << COMPRESSOR_PIN);
+
+    if (output_state & OUT_RELAY_PD6)  PORTD &= ~(1 << RELAY_PD6_PIN);
+    else                               PORTD |=  (1 << RELAY_PD6_PIN);
+
+    if (output_state & OUT_FAN_EVAP)   PORTB &= ~(1 << FAN_EVAP_PIN);
+    else                               PORTB |=  (1 << FAN_EVAP_PIN);
+
+    if (output_state & OUT_RELAY_PB4)  PORTB &= ~(1 << RELAY_PB4_PIN);
+    else                               PORTB |=  (1 << RELAY_PB4_PIN);
+
+    if (output_state & OUT_RELAY_PB1)  PORTB &= ~(1 << RELAY_PB1_PIN);
+    else                               PORTB |=  (1 << RELAY_PB1_PIN);
+
+    if (output_state & OUT_DAMPER)     PORTB &= ~(1 << DAMPER_PIN);
+    else                               PORTB |=  (1 << DAMPER_PIN);
+
+    /* 8. ADC: результат + переключение канала */
+    if (!(ADCSRA & (1 << ADSC))) {
+        adc_ch_prev = (adc_ch_idx < 4) ? ADCH : (uint8_t)(0xFF - ADCH);
+
+        if (!(task_flags & TASK_ADC_READY)) {
+            adc_acc[adc_ch_idx] += adc_ch_prev;
+
+            adc_ch_idx++;
+            if (adc_ch_idx >= 4) {
+                adc_ch_idx = 0;
+                adc_scan_state++;
+                task_flags |= TASK_ADC_READY;
+            }
+
+            ADMUX = adc_channel_table[adc_ch_idx];
+            ADCSRA |= (1 << ADSC);
+        }
+    }
+
+    /* 9. Таймер «обратного отсчёта» протокола */
+    if (timer_flags & 0x02) {
+        if (countdown_flag == 0) {
+            countdown_val = 0;
+            timer_flags &= ~0x02;
+        } else {
+            countdown_flag--;
+        }
+    }
+
+    /* 10. Антидребезг дверей (PD3/PD4) */
+    if (!(scan_enable_flag & 1)) {
+        if (!(PIND & (1 << DOOR1_PIN))) {
+            if (door1_debounce != 0xFF) door1_debounce++;
+        } else {
+            door1_debounce = 0;
+        }
+        if (!(PIND & (1 << DOOR2_PIN))) {
+            if (door2_debounce != 0xFF) door2_debounce++;
+        } else {
+            door2_debounce = 0;
+        }
+    } else {
+        door1_debounce = 0;
+        door2_debounce = 0;
+    }
+
+    /* 11. Тики */
+    if (++tick_10 >= 10) {           /* каждые ~10 мс */
+        tick_10 = 0;
+
+        /* --- буззер: декремент фаз --- */
+        if (beep_on_cnt)  beep_on_cnt--;
+        if (beep_off_cnt) beep_off_cnt--;
+
+        /* --- 100 мс --- */
+        tick_100++;
+        if (tick_100 == 0x32) {
+            status_flags_2 |= 0x02;          /* импульс 50 мс            */
+        } else if (tick_100 >= 100) {
+            tick_100 = 0;
+            event_flags |= EVENT_1S_TICK;    /* 1-секундный тик          */
+            status_flags_2 &= ~0x02;
+        }
+    }
+}
+
+/* ============================================================================
+ *  ISR: USART_RXC — приём байта по UART (9600 8N1)
+ * ==========================================================================*/
+ISR(USART_RXC_vect)
+{
+    uart_rx_isr();
+}
+
+/* ============================================================================
+ *  ISR: USART_UDRE — передатчик UART готов (буфер UDR пуст)
+ *
+ *  Реконструкция оригинала @0x2FD0. Работает по флагам timer_flags (0x01C1):
+ *    бит 0x40 — «заряженный» байт уже лежит в регистре 0x01A1 (proto_rx_byte),
+ *               отдать его в UDR и снять бит;
+ *    бит 0x04 — отдать контрольную сумму 0x0229 (proto_last_byte) и ВЫКЛЮЧИТЬ
+ *               передачу (cbi UCSRB,5), затем снять бит;
+ *    иначе     — поток байт: индекс spi_byte_cnt (0x0228), источник — таблица
+ *               (в оригинале 0x014D, здесь proto_tx_buf), КС 0x0229 -= байт.
+ *  Любое завершение передачи сопровождается cbi UCSRB,5 (снятие UDRIE).
+ * ==========================================================================*/
+ISR(USART_UDRE_vect)
+{
+    if (timer_flags & 0x40) {                 /* бит 6: байт уже подготовлен   */
+        UDR = proto_rx_byte;                  /* 0x01A1 -> UDR                 */
+        timer_flags &= ~0x40;
+        return;
+    }
+
+    if (timer_flags & 0x04) {                 /* бит 2: последним идёт КС       */
+        uint8_t v = proto_last_byte;          /* 0x0229                        */
+        proto_rx_byte = v;                    /* 0x01A1                        */
+        UDR = v;
+        UCSRB &= ~(1 << UDRIE);               /* cbi UCSRB,5 — конец           */
+        timer_flags &= ~0x04;
+        return;
+    }
+
+    if (spi_byte_cnt >= sizeof(proto_tx_buf)) {
+        UCSRB &= ~(1 << UDRIE);               /* cbi UCSRB,5 — поток исчерпан  */
+        return;
+    }
+
+    uint8_t v = proto_tx_buf[spi_byte_cnt];   /* поток: 0x014D + 2*idx         */
+    proto_rx_byte = v;                        /* 0x01A1                        */
+    UDR = v;
+    spi_byte_cnt++;                           /* 0x0228++                      */
+    proto_last_byte -= v;                     /* 0x0229 -= байт                */
+}
+
+/* ============================================================================
+ *  ГЛАВНЫЙ ЦИКЛ (app_init)
+ * ==========================================================================*/
+int main(void)
+{
+    /* 1. Калибровка внутреннего RC из Flash[0x3FF0] */
+    OSCCAL = pgm_read_byte((const uint8_t *)0x3FF0);
+
+    /* 2. Инициализация периферии */
+    init_hardware();
+
+    /* 2b. Начальные значения SRAM (как в оригинале из ROM 0x3AC8) */
+    init_sram_defaults();
+
+    /* 3. Разрешение прерываний */
+    sei();
+
+    /* 4. Планировщик */
+    while (1) {
+        /* --- Сброс счётчиков кнопок --- */
+        if (reset_state_flag) {
+            btn_counters_clear();        /* вариант В: атомарно (ISR считает их же) */
+            reset_state_flag--;
+        }
+
+        if (!(service_flags & 0x01)) {
+
+            if (!(state_flags & 0x40)) {
+                /* ------- Первый запуск (self-test реле) ------- */
+                if (!(task_flags & TASK_1S)) {
+                    power_on_startup_sequence();
+                } else {
+                    /* ------- Обычный цикл ------- */
+                    if (!(defrost_flags & DEFROST_ACTIVE)) {
+                        if (!(alarm_flags & (ALARM_SENSOR1 | ALARM_SENSOR3))) {
+                            control_damper_or_second_zone();
+                            control_evaporator_fan();
+                            control_compressor();
+                        } else {
+                            emergency_compressor_cycle();
+                        }
+                        check_super_cool_timer();
+                        check_super_freeze_timer();
+                        check_defrost_start_conditions();
+                    }
+
+                    /* ------- Стадии оттайки ------- */
+                    if (defrost_flags & DEFROST_ACTIVE) {
+                        defrost_heating_phase();
+                        defrost_drip_phase();
+                        defrost_exit_to_normal();
+                    }
+
+                    update_eco_mode_flag();
+                    update_compressor_delay_flag();
+
+                    if (work_minutes > 7) {
+                        control_condenser_fan_or_valve();
+                    }
+                }
+
+                /* ------- Сохранение в EEPROM ------- */
+                if (cmd_flags & CMD_EEPROM_SAVE) {
+                    cmd_flags &= ~CMD_EEPROM_SAVE;
+                    eeprom_write(0x02, defrost_counter);
+                    eeprom_write(0x03, defrost_retry_cnt);
+                    if (save_cycle_cnt < 0x18) save_cycle_cnt++;
+                }
+            }
+
+            /* ------- Двери и датчики ------- */
+            check_door_switches();
+            check_sensors_and_errors();
+
+            /* ------- Ограничение счётчика неудачных оттаек ------- */
+            if (defrost_retry_cnt < 4) {
+                alarm_flags &= ~ALARM_DEFROST_FAULT;
+            } else {
+                alarm_flags |= ALARM_DEFROST_FAULT;
+                defrost_retry_cnt = 4;
+            }
+
+            /* ------- Чтение параметров из EEPROM (один раз) ------- */
+            if ((task_flags & TASK_SENSOR_SYNC) && !(mode_flags & 0x02)) {
+                mode_flags |= 0x02;
+                if (sensor4_raw > 0x9E) {
+                    for (uint8_t i = 0; i < 6; i++) eeprom_write(i, 0);
+                }
+                defrost_time_set  = eeprom_read(0x04);
+                ff_temp_val       = eeprom_read(0x00);
+                ff_temp_set       = ff_temp_val;
+                frz_temp_set      = eeprom_read(0x01);
+                frz_temp_val      = frz_temp_set;
+                defrost_counter   = eeprom_read(0x02);
+                defrost_retry_cnt = eeprom_read(0x03);
+                state_flags &= ~0x02;
+            }
+        }
+
+        /* ------- Дисплей ------- */
+        update_display_leds();
+
+        /* ------- 1-секундные задачи ------- */
+        if (event_flags & EVENT_1S_TICK) {
+            update_timers_1sec();
+            flags_clr(&event_flags, EVENT_1S_TICK);
+        }
+
+        /* ------- ADC-фильтр ------- */
+        if (task_flags & TASK_ADC_READY) {
+            process_adc_filters();
+            flags_clr(&task_flags, TASK_ADC_READY);
+        }
+
+        /* ------- Кнопки ------- */
+        if (task_flags & TASK_BUTTONS) {
+            handle_button_events();
+            flags_clr(&task_flags, TASK_BUTTONS);
+        }
+
+        /* ------- Буззер ------- */
+        buzzer_update_state();
+
+        /* ------- Watchdog ------- */
+        {
+            uint8_t sreg = SREG;        /* вариант В: ISR читает/ставит их же */
+            cli();
+            wdt_timeout_cnt++;
+            if (wdt_clear_flag) {
+                watchdog_reset();
+                wdt_clear_flag = 0;
+            }
+            SREG = sreg;
+        }
+
+        /* ------- UART (диагностический разъём; без тестера — можно игнорировать) ------- */
+        uart_service_protocol();
+
+        /* ------- Переинициализация критичных регистров ------- */
+        DDRB  = 0x3F;
+        DDRD  = 0x62;
+        WDTCR = 0x0F;
+        TCCR2 = 0x04;
+
+        /* ------- Вход/выход сервисного режима ------- */
+        if (service_flags & 0x08) {
+            service_flags &= ~0x08;
+            if (service_flags & 0x01) {
+                /* выход из теста: ждём перезапуска */
+                while (1) { }
+            } else {
+                service_flags |= 0x01;
+                test_timer    = 0x1E;
+                output_state  = 0;
+                test_step     = 1;
+                eeprom_write(0xAA, 0xAA);
+            }
+        }
+
+        if (service_flags & 0x01) {
+            run_service_test_mode();
+        }
+    }
+    return 0;
+}
+
+/* ============================================================================
+ *  START — самоинициализация выходов (self-test реле)  [быв. FUN_code_0e95]
+ *  Условие: alarm_flags == 0 && !(defrost_flags & DEFROST_SERVICE)
+ *  Проходит по реле ~15 секунд (sec_cnt), затем включает компрессор.
+ * ==========================================================================*/
+static void power_on_startup_sequence(void)
+{
+    if (alarm_flags == 0 && !(defrost_flags & DEFROST_SERVICE)) {
+        switch (sec_cnt) {
+        case 0:  output_state = 0; break;
+        case 2:  output_state |= OUT_DAMPER; break;
+        case 4:  output_state = 0; break;
+        case 5:
+            if (!(door_flags & DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
+            else                            output_state &= ~OUT_FAN_EVAP;
+            output_state |= OUT_RELAY_PB4;
+            break;
+        case 6:  output_state |= OUT_RELAY_PD6;  break;
+        case 7:  output_state = 0; break;
+        case 8:  output_state |= OUT_RELAY_PD6;  break;
+        case 9:  output_state = 0; break;
+        case 10:
+            if (!(door_flags & DOOR2_OPEN)) output_state |=  OUT_RELAY_PB1;
+            else                            output_state &= ~OUT_RELAY_PB1;
+            break;
+        case 11: output_state = 0; break;
+        case 12: output_state |= OUT_RELAY_PB1;  break;
+        case 13: output_state = 0; break;
+        case 14: output_state = 0; break;
+        case 15: output_state |= OUT_COMPRESSOR; break;
+        default: return;
+        }
+
+        /* После 15 c — переход к обычному циклу */
+        if (sec_cnt >= 15) {
+            flags_set(&task_flags, TASK_1S);
+        }
+    } else if (!(defrost_flags & DEFROST_SERVICE)) {
+        /* Есть авария — сразу в сервисный/аварийный режим */
+        output_state &= ~OUT_COMPRESSOR;
+        door_close_cnt3 = 0x0F;
+        door_close_cnt1 = 0xDC;
+        door_close_cnt2 = 0x05;
+        sensor_valid_flags &= ~0x10;
+        defrost_flags |= DEFROST_SERVICE;
+    }
+}
+
+/* ============================================================================
+ *  АВАРИЙНЫЙ ЦИКЛ КОМПРЕССОРА  [быв. FUN_code_0e11 = alarm]
+ *  Работает при отказе датчика 1/3 (alarm_flags & 9). Управление — по
+ *  уставкам (ff_temp_val, frz_temp_set), а не по сырым датчикам.
+ * ==========================================================================*/
+static void emergency_compressor_cycle(void)
+{
+    /* 1. Пороги (как в defrost_heating_phase) */
+    ff_thr_lo     = ff_table[ff_temp_val & 0x03];
+    ff_thr_hi     = ff_table[ff_temp_val & 0x03];
+    frz_fan_lo    = frz_temp_set - 12;
+    frz_fan_hi    = frz_temp_set - 7;
+    frz_damper_lo = frz_temp_set - 22;
+    frz_damper_hi = frz_temp_set - 17;
+
+    /* 2. Таймер переключения — принудительный пуск компрессора */
+    if (alarm_blink_phase != 0 && door_close_cnt3 == 0)
+        output_state = (uint8_t)((output_state & 0xD7) | OUT_COMPRESSOR);
+
+    /* 3. Аварийное отключение по таймеру */
+    if (alarm_blink_toggle != 0 && door_close_cnt1 == 0) {
+        output_state &= 0xEA;              /* сброс COMP, PB1, FAN */
+        door_close_cnt3 = 0x1E0 & 0xFF;    /* 480 -> младший байт  */
+        door_close_cnt1 = 0x3C;            /* 60 c                 */
+    }
+
+    /* 4. Клапан PB1 — связан с компрессором */
+    if (output_state & OUT_COMPRESSOR) {
+        if (!(alarm_blink_toggle != 0 && sensor4_raw > 0x4A))
+            output_state |=  OUT_RELAY_PB1;
+        else
+            output_state &= ~OUT_RELAY_PB1;
+    } else {
+        output_state &= ~OUT_RELAY_PB1;
+    }
+
+    /* 5. Вентилятор — по компрессору и таймеру двери */
+    if (output_state & OUT_COMPRESSOR) {
+        if (door_close_cnt1 == 0) output_state |=  OUT_FAN_EVAP;
+        else                      output_state &= ~OUT_FAN_EVAP;
+    } else {
+        output_state &= ~OUT_FAN_EVAP;
+    }
+}
+
+/* ============================================================================
+ *  SUPER COOL — выход из режима быстрого охлаждения  [быв. FUN_code_0da6]
+ * ==========================================================================*/
+static void check_super_cool_timer(void)
+{
+    if (!(door_flags & DOOR_CLOSED)) return;
+
+    timer_16_a = 0;
+
+    if (defrost_tmr1 != 0) {
+        if (sensor1_raw > 0x2F) return;
+        if (defrost_tmr2 != 0) return;
+        if (alarm_flags & 0x09) return;
+    }
+
+    defrost_flags &= ~DEFROST_SUPER_COOL;
+    ff_temp_set    = ff_temp_val;
+}
+
+/* ============================================================================
+ *  SUPER FREEZE — выход из режима быстрой заморозки [быв. FUN_code_0dc9]
+ *  Симметрично super cool, но для морозильной камеры.
+ * ==========================================================================*/
+static void check_super_freeze_timer(void)
+{
+    if (!(door_flags & DOOR_CLOSED)) return;
+
+    timer_16_b = 0;
+
+    if (defrost_tmr3 != 0) {
+        if (sensor2_raw > 0x2F) return;
+        if (defrost_tmr2 != 0) return;
+        if (alarm_flags & 0x09) return;
+    }
+
+    defrost_flags &= ~0x10;                 /* снять запрос super freeze    */
+    frz_temp_set   = frz_temp_val;
+}
+
+/* ============================================================================
+ *  ТРИГГЕР ОТТАЙКИ  [быв. FUN_code_0d43]
+ *  Условия: defrost_counter >= stage_timeout_val, нет активной оттайки,
+ *           двери закрыты, нет перегрева, не ECO.
+ * ==========================================================================*/
+static void check_defrost_start_conditions(void)
+{
+    if (defrost_flags & (DEFROST_ACTIVE | DEFROST_HEATER)) return;
+    if (defrost_flags & DEFROST_ECO) return;
+
+    if (defrost_counter >= stage_timeout_val &&
+        (sensor_valid_flags & SV_CH1) &&
+        !(door_flags & 0x21) &&
+        !(alarm_flags & ALARM_COMP_OVERHEAT)) {
+
+        defrost_flags |= DEFROST_ACTIVE;
+        sensor_valid_flags = (uint8_t)((sensor_valid_flags & ~0x0C) | SV_CH2);
+
+        if ((door_flags & DOOR_DEFROST_LOCK)) defrost_work_state = 5;
+        else                                  defrost_work_state = 0;
+    }
+}
+
+/* ============================================================================
+ *  ОТТАЙКА, ФАЗА НАГРЕВА (hot-gas)  [быв. FUN_code_0b5e]
+ * ==========================================================================*/
+static void defrost_heating_phase(void)
+{
+    defrost_flags &= ~0x03;                  /* сброс битов 0,1 */
+
+    /* Пороги FF/FRZ (индекс ff_table — 0..3) */
+    ff_thr_lo     = ff_table[ff_temp_val & 0x03];
+    ff_thr_hi     = ff_table[ff_temp_val & 0x03];
+    frz_fan_lo    = frz_temp_set - 12;
+    frz_fan_hi    = frz_temp_set - 7;
+    frz_damper_lo = frz_temp_set - 22;
+    frz_damper_hi = frz_temp_set - 17;
+
+    if (sensor1_raw > ff_thr_lo) {
+        /* "Тепло" — оттайка завершается */
+        defrost_work_state = 0;
+        timer_16_d = 0;
+        sensor_valid_flags = (uint8_t)((sensor_valid_flags & ~0x0C) | SV_CH2);
+    } else {
+        /* "Холодно" — нагрев продолжается */
+        sensor_valid_flags = (uint8_t)((sensor_valid_flags & ~0x0A) | SV_CH3);
+        output_state &= ~(OUT_COMPRESSOR | OUT_RELAY_PB1 | OUT_FAN_EVAP | OUT_DAMPER);
+        timer_16_c = 0x01E0;                 /* 480 */
+        defrost_work_state = 20;
+    }
+
+    /* Компрессор + клапан при фазе нагрева */
+    if ((sensor_valid_flags & 0x06) == 0x02) {
+        if (!(door_flags & DOOR1_OPEN)) {
+            output_state |=  (OUT_COMPRESSOR | OUT_RELAY_PB1);
+            output_state &= ~OUT_FAN_EVAP;
+        } else {
+            output_state |=  OUT_COMPRESSOR;
+            output_state &= ~(OUT_RELAY_PB1 | OUT_FAN_EVAP);
+        }
+
+        /* Заслонка по sensor3 */
+        if (sensor3_raw < frz_damper_lo) output_state |=  OUT_DAMPER;
+        if (sensor3_raw > frz_damper_hi) output_state &= ~OUT_DAMPER;
+    }
+}
+
+/* ============================================================================
+ *  ОТТАЙКА, ФАЗА СЛИВА  [быв. FUN_code_0c40]
+ * ==========================================================================*/
+static void defrost_drip_phase(void)
+{
+    defrost_flags &= ~0x03;
+
+    if (sensor4_raw >= 0x9F && !(alarm_flags & ALARM_SENSOR4)) {
+        /* sensor4 "горячий" без аварии — ничего */
+    } else if (defrost_work_state != 0) {
+        if (sensor_valid_flags & SV_CH3) {
+            sensor_valid_flags = (uint8_t)((sensor_valid_flags & ~0x0A) | SV_CH3);
+            output_state &= ~(OUT_COMPRESSOR | OUT_RELAY_PB1);
+            output_state |=  OUT_RELAY_PD6;
+        }
+    }
+
+    /* Счётчик неудачных оттаек */
+    if ((sensor_valid_flags & SV_CH3) && !(alarm_flags & ALARM_SENSOR4)) {
+        if (!(door_flags & DOOR_DEFROST_LOCK) && (sensor_valid_flags & SV_CH1)) {
+            /* нормальный путь */
+        } else {
+            if (defrost_retry_cnt < 4) {
+                if (sensor4_raw < 0x9F && defrost_work_state == 0)
+                    defrost_retry_cnt++;
+            } else if (sensor4_raw > 0x9E && defrost_work_state != 0) {
+                defrost_retry_cnt = 0;
+            }
+        }
+    }
+
+    /* Переход в состояние "слив завершён" */
+    sensor_valid_flags = (uint8_t)((sensor_valid_flags & ~0x06) | SV_CH4);
+    defrost_work_state = 6;
+
+    output_state &= ~(OUT_COMPRESSOR | OUT_RELAY_PB1 |
+                      OUT_RELAY_PD6 | OUT_FAN_EVAP | OUT_DAMPER);
+
+    if (!(door_flags & DOOR_DEFROST_LOCK)) sensor_valid_flags |=  SV_CH1;
+    else                                   sensor_valid_flags &= ~SV_CH1;
+
+    /* Вентилятор / заслонка по sensor3 */
+    if (sensor3_raw < frz_fan_hi && timer_16_d == 0) {
+        if (sensor_valid_flags & 0x0C) {
+            if (!(door_flags & DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
+            else                            output_state &= ~OUT_FAN_EVAP;
+            output_state |= OUT_DAMPER;
+        }
+    }
+    if (sensor3_raw >= frz_fan_lo) {
+        if (sensor_valid_flags & 0x0C) {
+            output_state &= ~(OUT_FAN_EVAP | OUT_DAMPER);
+            timer_16_d = 0x3C;              /* 60 */
+        }
+    }
+}
+
+/* ============================================================================
+ *  ОТТАЙКА, ФАЗА ВЫХОДА  [быв. FUN_code_0ce6]
+ * ==========================================================================*/
+static void defrost_exit_to_normal(void)
+{
+    defrost_flags &= ~0x03;
+
+    if (defrost_work_state != 0) {
+        if (!(sensor_valid_flags & SV_CH4)) return;
+        sensor_valid_flags = (uint8_t)((sensor_valid_flags & ~0x06) | SV_CH4);
+        output_state &= ~(OUT_COMPRESSOR | OUT_RELAY_PB1 | OUT_RELAY_PD6);
+        return;
+    }
+
+    if (!(sensor_valid_flags & SV_CH4)) return;
+    sensor_valid_flags &= ~SV_CH4;
+
+    defrost_flags &= ~(DEFROST_ACTIVE | DEFROST_HEATER);
+    output_state  &= ~OUT_DAMPER;
+
+    /* Сброс счётчиков оттайки */
+    defrost_counter   = 0;
+    defrost_accum_min = 0;
+    heating_time_cnt  = 0;
+
+    /* Антицикл после оттайки */
+    if (sensor3_raw >= frz_exit_thr) {
+        if (sensor2_raw > 0x89) {
+            precool_time_val = 0;
+            comp_run_min     = 0;
+            goto after;
+        }
+    }
+    comp_run_min     = timing_param_2 - 2;
+    precool_time_val = timing_param_1;
+
+after:
+    output_state &= ~(OUT_FAN_EVAP | OUT_DAMPER);
+
+    if (!(door_flags & DOOR_DEFROST_LOCK)) sensor_valid_flags |=  SV_CH1;
+    else                                   sensor_valid_flags &= ~SV_CH1;
+
+    door_flags &= ~DOOR_DEFROST_LOCK;
+}
+
+/* ============================================================================
+ *  ECO-режим  [быв. FUN_code_0dec]
+ * ==========================================================================*/
+static void update_eco_mode_flag(void)
+{
+    /* ECO включается, если заданы обе уставки на максимум и нет аварий */
+    if (ff_temp_val == 3 && frz_temp_val == 3 && !(alarm_flags & 0x09))
+        defrost_flags |=  DEFROST_ECO;
+    else
+        defrost_flags &= ~DEFROST_ECO;
+}
+
+/* ============================================================================
+ *  Флаг задержки компрессора  [быв. FUN_code_0dfb]
+ * ==========================================================================*/
+static void update_compressor_delay_flag(void)
+{
+    if (door_flags & DOOR_ANY_OPEN)
+        defrost_flags |= DEFROST_LOCK;
+    else
+        defrost_flags &= ~DEFROST_LOCK;
+}
+
+/* ============================================================================
+ *  УПРАВЛЕНИЕ КОМПРЕССОРОМ  [быв. FUN_code_0a08]
+ * ==========================================================================*/
+static void control_compressor(void)
+{
+    if ((cmd_flags & CMD_COMP_INHIBIT) && !(door_flags & DOOR_ANY_OPEN)) {
+
+        if ((output_state & 0x13) == 0x10) {
+            if (!(comp_flags & 0x80)) {
+                comp_flags |= 0x80;
+                output_state |= OUT_RELAY_PB4;
+                comp_timer_lo = 0x0F;
+                comp_timer_16 = 0;
+            } else if (comp_timer_16 < 0x78) {
+                return;                     /* ждём антицикл */
+            }
+        }
+
+        if (!(comp_flags & 0x80)) {
+            if (!(door_flags & DOOR_ANY_OPEN) &&
+                !(cmd_flags & CMD_COMP_INHIBIT) &&
+                !(output_state & OUT_RELAY_PB4)) {
+                comp_timer_16++;
+            }
+        }
+    }
+
+    if (comp_timer_lo) {
+        if ((output_state & 0x12) == 0x10) {
+            if (!(door_flags & DOOR_ANY_OPEN)) {
+                if (!(output_state & OUT_COMPRESSOR)) {
+                    output_state |= OUT_RELAY_PB4;
+                    comp_timer_lo--;
+                }
+            }
+        }
+    }
+
+    if (!(mode_flags & 0x01)) {
+        if (comp_timer_16 >= 0xE0) {
+            if ((output_state & 0x12) == 0x10 &&
+                !(door_flags & DOOR_ANY_OPEN) &&
+                !(output_state & OUT_COMPRESSOR)) {
+                output_state |= OUT_RELAY_PB4;
+                comp_timer_lo = 0x0F;
+                comp_timer_16 = 0;
+            }
+        }
+    } else {
+        if (comp_timer_16 >= 0x78) {
+            if ((output_state & 0x12) == 0x10 &&
+                !(door_flags & DOOR_ANY_OPEN) &&
+                !(output_state & OUT_COMPRESSOR)) {
+                output_state |= OUT_RELAY_PB4;
+                comp_timer_lo = 0x0F;
+                comp_timer_16 = 0;
+                mode_flags &= ~0x01;
+            }
+        }
+    }
+
+    if (output_state & OUT_FAN_EVAP) {
+        if (comp_timer_lo && !(door_flags & DOOR_ANY_OPEN)) {
+            if ((output_state & 0x03) == 0x03) {
+                output_state &= ~OUT_RELAY_PB4;
+            }
+        }
+    }
+
+    if (output_state & OUT_RELAY_PB4) {
+        output_state &= ~OUT_COMPRESSOR;
+    }
+}
+
+/* ============================================================================
+ *  ВЕНТИЛЯТОР ИСПАРИТЕЛЯ  [быв. FUN_code_0978]
+ * ==========================================================================*/
+static void control_evaporator_fan(void)
+{
+    uint8_t thr_lo, thr_hi;
+
+    if (!(door_flags & DOOR_CLOSED)) {
+        thr_lo = (uint8_t)(frz_temp_val - 0x0C);   /* -12 */
+        thr_hi = (uint8_t)(frz_temp_val - 7);      /* -7  */
+    } else {
+        thr_lo = 0xF8;
+        thr_hi = 0xFD;
+    }
+
+    if (!(door_flags & DOOR_DEFROST_LOCK) &&
+        (sensor_valid_flags & SV_CH1) &&
+        !(defrost_flags & DEFROST_ECO) &&
+        (output_state & OUT_COMPRESSOR)) {
+
+        if (sensor3_raw >= thr_lo) {
+            if (alarm_flags == 0) defrost_flags |= DEFROST_FAN_INHIBIT;
+        }
+    }
+
+    if (output_state & OUT_COMPRESSOR) {
+        if (sensor3_raw > thr_hi) {
+            defrost_flags &= ~DEFROST_FAN_INHIBIT;
+            output_state  &= ~OUT_FAN_EVAP;
+            comp_timer_16  = 0x3C;
+            return;
+        }
+    }
+
+    if (!(sensor_valid_flags & 0x10)) {
+        defrost_flags |= DEFROST_FAN_INHIBIT;
+        sensor_valid_flags &= ~0x10;
+    } else {
+        if (comp_timer_16 == 0) {
+            defrost_flags |= DEFROST_FAN_INHIBIT;
+            sensor_valid_flags &= ~0x10;
+        } else {
+            defrost_flags &= ~DEFROST_FAN_INHIBIT;
+        }
+    }
+
+    if (defrost_flags & DEFROST_FAN_INHIBIT) {
+        if (!(door_flags & DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
+        else                            output_state &= ~OUT_FAN_EVAP;
+    }
+}
+
+/* ============================================================================
+ *  ЗАСЛОНКА / ВТОРАЯ ЗОНА  [быв. FUN_code_0917]
+ * ==========================================================================*/
+static void control_damper_or_second_zone(void)
+{
+    uint8_t thr_lo, thr_hi;
+
+    if (!(door_flags & DOOR_CLOSED)) {
+        thr_lo = (uint8_t)(frz_temp_val - 0x16);   /* -22 */
+        thr_hi = (uint8_t)(frz_temp_val - 0x11);   /* -17 */
+    } else {
+        thr_lo = 0xEE;
+        thr_hi = 0xF3;
+    }
+
+    if (sensor3_raw < thr_lo) {
+        state_flags  |= 0x08;
+        output_state |= OUT_DAMPER;
+    }
+    if (sensor3_raw > thr_hi && (state_flags & 0x08)) {
+        state_flags  &= ~0x08;
+        output_state &= ~OUT_DAMPER;
+    }
+}
+
+/* ============================================================================
+ *  ВЕНТИЛЯТОР КОНДЕНСАТОРА / КЛАПАН  [быв. FUN_code_0f34]
+ * ==========================================================================*/
+static void control_condenser_fan_or_valve(void)
+{
+    /* Управление клапаном PB1 по sensor4 (конденсатор) */
+    if ((output_state & OUT_COMPRESSOR) &&
+        !(door_flags & DOOR_ANY_OPEN)) {
+        if (sensor4_raw > 0x4A && !(alarm_flags & ALARM_SENSOR4))
+            output_state |= OUT_RELAY_PB1;
+        else
+            output_state &= ~OUT_RELAY_PB1;
+    } else {
+        output_state &= ~OUT_RELAY_PB1;
+    }
+}
+
+/* ============================================================================
+ *  ДВЕРИ  [быв. FUN_code_062d]
+ * ==========================================================================*/
+static void check_door_switches(void)
+{
+    if (door1_debounce < 0x32) door_flags |=  DOOR1_OPEN;
+    else                       door_flags &= ~DOOR1_OPEN;
+
+    if (door2_debounce < 0x32) door_flags |=  DOOR2_OPEN;
+    else                       door_flags &= ~DOOR2_OPEN;
+
+    if ((door_flags & (DOOR1_OPEN | DOOR2_OPEN)) == 0) {
+        door_flags |= DOOR_CLOSED;
+        door_flags &= ~DOOR_ANY_OPEN;
+        door_open_timer = 0;
+        door_closed_flag = 0;
+        cmd_flags &= ~CMD_DOOR_ALARM;
+        flags_clr(&btn_latch_flags, 0x40);   /* вариант В */
+        return;
+    }
+
+    door_flags &= ~DOOR_CLOSED;
+    door_flags |=  DOOR_ANY_OPEN;
+
+    if (work_minutes > 7) cmd_flags |= CMD_COMP_INHIBIT;
+
+    if (door_open_timer > 0x3B && !(btn_latch_flags & 0x40)) {
+        buzzer_beep(0x32, 0x32, 0x3C);      /* 500 мс ON+OFF × 60 ≈ 60 c */
+        door_open_timer = 0;
+        cmd_flags |= CMD_DOOR_ALARM;
+    }
+}
+
+/* ============================================================================
+ *  ДАТЧИКИ И АВАРИИ  [быв. FUN_code_0214]
+ * ==========================================================================*/
+static void check_sensors_and_errors(void)
+{
+    if (task_flags & TASK_SENSOR_SYNC) {
+        if (sensor1_raw < 0xFB && sensor1_raw > 4) alarm_flags &= ~ALARM_SENSOR1;
+        else                                       alarm_flags |=  ALARM_SENSOR1;
+
+        if (sensor2_raw < 0xFB && sensor2_raw > 4) alarm_flags &= ~ALARM_SENSOR2;
+        else                                       alarm_flags |=  ALARM_SENSOR2;
+
+        if (sensor3_raw < 0xFB && sensor3_raw > 4) alarm_flags &= ~ALARM_SENSOR3;
+        else                                       alarm_flags |=  ALARM_SENSOR3;
+
+        if (sensor4_raw < 0xFB && sensor4_raw > 4) alarm_flags &= ~ALARM_SENSOR4;
+        else                                       alarm_flags |=  ALARM_SENSOR4;
+    }
+
+    /* Перегрев компрессора */
+    if (sensor1_raw >= 0x6F) {
+        if (high_temp_cnt > 0x17 &&
+            high_temp_mute == 0 &&
+            temp_alarm_delay > 0x3B) {
+            alarm_flags |= ALARM_COMP_OVERHEAT;
+        }
+    } else if (sensor1_raw <= 0x62) {
+        alarm_flags &= ~ALARM_COMP_OVERHEAT;
+        high_temp_mute = 0x3C;
+    }
+
+    /* Мигание аварии */
+    alarm_mask_copy = alarm_flags;
+
+    if (alarm_mask_copy && (event_flags & EVENT_ALARM_BLINK)) {
+        if (!(status_flags_2 & 0x04)) {
+            alarm_blink_idx++;
+            if (alarm_blink_idx >= 8) alarm_blink_idx = 0;
+
+            if (blink_masks[alarm_blink_idx] & alarm_mask_copy) {
+                flags_set(&status_flags_2, 0x04);
+            }
+            flags_clr(&event_flags, EVENT_ALARM_BLINK);
+        } else {
+            flags_clr(&status_flags_2, 0x04);
+        }
+    }
+}
+
+/* ============================================================================
+ *  МИНУТНЫЕ / СЕКУНДНЫЕ ТАЙМЕРЫ  [быв. FUN_code_02a1]
+ * ==========================================================================*/
+static void update_timers_1sec(void)
+{
+    sec_cnt++;
+    if (reset_state_flag) reset_state_flag--;
+
+    /* Таймер мигания оттайки (перезапуск каждые 2 c) */
+    if (defrost_tmr4 == 0) {
+        if (door_flags & 0x21) defrost_tmr4 = 2;
+    } else {
+        defrost_tmr4--;
+    }
+
+    /* Таймер буззера */
+    if (buzzer_timer == 0) buzzer_timer = 1;
+    else                   buzzer_timer--;
+
+    if (timer_16_a) timer_16_a--;
+
+    /* Таймеры удержания кнопок */
+    if ((btn_latch_flags & 0x01) && btn1_hold_timer != 0xFF) btn1_hold_timer++;
+    else btn1_hold_timer = 0;
+
+    if ((btn_latch_flags & 0x02) && btn2_hold_timer != 0xFF) btn2_hold_timer++;
+    else btn2_hold_timer = 0;
+
+    if (defrost_lock_cnt) defrost_lock_cnt--;
+    if (test_hold_cnt != 0xFF) test_hold_cnt++;
+    if (service_flags & 0x01) test_elapsed++;
+
+    /* --- Фазовые переходы оттайки --- */
+    if ((door_flags & 0x06) == 0x02) {
+        door_flags |= DOOR_DEFROST_LOCK;
+        heating_time_cnt = 0;
+    }
+
+    if (!(door_flags & DOOR_DEFROST_LOCK) &&
+        (sensor_valid_flags & SV_CH1) &&
+        !(defrost_flags & DEFROST_ACTIVE) &&
+        !(alarm_flags & ALARM_SENSOR2) &&
+        timer_16_d >= 7) {
+        door_flags |= DOOR_DEFROST_LOCK;
+        heating_time_cnt = 0;
+        timer_16_d = 0;
+    }
+
+    /* --- Пороги для оттайки --- */
+    if (!(door_flags & DOOR_DEFROST_LOCK) &&
+        (sensor_valid_flags & SV_CH1) &&
+        !(alarm_flags & ALARM_SENSOR2)) {
+        stage_timeout_val = 0x32;   /* 50 */
+        timing_param_1    = 4;
+        timing_param_2    = 8;
+    } else {
+        stage_timeout_val = 0x19;   /* 25 */
+        timing_param_1    = 3;
+        timing_param_2    = 4;
+    }
+
+    /* --- Запуск нагрева --- */
+    if ((door_flags & DOOR_DEFROST_LOCK) &&
+        (sensor_valid_flags & SV_CH1) &&
+        defrost_counter > 0x18) {
+        defrost_flag_2 = 2;
+        defrost_flags |= DEFROST_HEATER;
+    }
+
+    /* --- Таймеры фаз --- */
+    if (timer_16_c && (output_state & OUT_COMPRESSOR)) timer_16_c--;
+    if (timer_16_d) timer_16_d--;
+
+    /* --- Таймеры дверей / компрессора --- */
+    if (!(output_state & OUT_COMPRESSOR)) door_close_cnt1 = 10;
+    else                                  door_close_cnt3 = 6;
+
+    if (door_close_cnt4 == 0) defrost_flags |=  0x40;
+    else                      defrost_flags &= ~0x40;
+
+    /* --- 16-битный uptime --- */
+    if (!(door_flags & DOOR_ANY_OPEN)) {
+        if ((uptime_hi < 0x54 || (uint8_t)(uptime_hi + 0xAC) < (uptime_lo < 0x60)) &&
+            !(defrost_flags & DEFROST_ACTIVE)) {
+            uptime_lo++;
+            if (uptime_lo == 0) uptime_hi++;
+        }
+    } else {
+        if (door_open_timer < 0x3C) door_open_timer++;
+        uptime_lo = 0;
+        uptime_hi = 0;
+        start_delay_15 = 0;
+    }
+
+    /* --- Периодическое мигание аварии --- */
+    if (sec_cnt & 1) flags_set(&event_flags, EVENT_ALARM_BLINK);   /* вариант В */
+
+    /* --- Таймер test_submode --- */
+    if (test_submode == 0) flags_0202 &= ~0x20;
+    else                   flags_0202--;
+
+    /* --- Переход в "тест готов" --- */
+    if (sec_cnt > 0x1D) {
+        if (!(service_flags & 0x01)) service_flags |= 0x02;
+    }
+
+    /* --- Минутный тик --- */
+    if (sec_cnt >= 0x3C) {
+        sec_cnt = 0;
+        min_cnt++;
+
+        if ((sensor_status & 0x04) && start_delay_15 < 0x0F) start_delay_15++;
+
+        if (!(defrost_flags & DEFROST_HEATER)) heating_time_cnt = 0;
+        else                                    heating_time_cnt++;
+
+        if (defrost_accum_min < 60) {
+            defrost_accum_min++;
+        } else {
+            defrost_accum_min = 0;
+            if (defrost_counter != 0xFF) defrost_counter++;
+            else                         defrost_counter = 0;
+        }
+
+        if (defrost_work_state) defrost_work_state--;
+
+        if (door_close_cnt3 && !(output_state & OUT_COMPRESSOR)) {
+            door_close_cnt3--;
+        } else if (!door_close_cnt3 && (defrost_flags & DEFROST_SERVICE)) {
+            defrost_flags &= ~DEFROST_SERVICE;
+            flags_set(&task_flags, TASK_1S);    /* -> первый запуск start() */
+        }
+
+        if (door_close_cnt1 && (output_state & OUT_COMPRESSOR)) door_close_cnt1--;
+
+        if (!(output_state & OUT_COMPRESSOR)) {
+            if (door_close_cnt4) door_close_cnt4--;
+        } else {
+            if (door_close_cnt2) door_close_cnt2--;
+        }
+
+        if (!(defrost_flags & DEFROST_ACTIVE) && !(alarm_flags & 0x40)) {
+            if (defrost_tmr1) defrost_tmr1--;
+            if (defrost_tmr3) defrost_tmr3--;
+        }
+
+        if ((door_flags & DOOR_CLOSED) && sensor1_raw <= 0x2F &&
+            !(defrost_flags & DEFROST_ACTIVE)) {
+            if (defrost_tmr2) defrost_tmr2--;
+        } else {
+            defrost_tmr2 = 0x3C;
+        }
+
+        if ((door_flags & DOOR_COMP_OFF) && sensor3_raw <= 0x84 &&
+            !(defrost_flags & DEFROST_ACTIVE)) {
+            if (defrost_tmr5) defrost_tmr5--;
+        } else {
+            defrost_tmr5 = 5;
+        }
+
+        if (alarm_blink_toggle && (alarm_flags & 0x09)) alarm_blink_toggle--;
+        if (alarm_blink_phase  && (alarm_flags & 0x09)) alarm_blink_phase--;
+
+        if (alarm_blink_toggle == 1) {
+            alarm_blink_toggle = 0;
+            alarm_blink_phase  = 0x1A;
+            if (defrost_flags & DEFROST_ACTIVE) {
+                alarm_blink_phase  = 0;
+                alarm_blink_toggle = 0x24;
+            }
+        } else if (alarm_blink_phase == 1) {
+            alarm_blink_phase  = 0;
+            alarm_blink_toggle = 0x24;
+        }
+
+        if (work_minutes > 7) {
+            if (!(door_flags & DOOR_ANY_OPEN) &&
+                !(cmd_flags & CMD_COMP_INHIBIT) &&
+                !(output_state & OUT_RELAY_PB4)) {
+                timer_16_b++;
+            } else {
+                timer_16_b = 0;
+            }
+
+            if (comp_timer_lo && (output_state & OUT_RELAY_PB4)) comp_timer_lo--;
+
+            if (comp_flags & 0x80) {
+                if (!(output_state & OUT_RELAY_PB4)) timer_16_comp++;
+                else                                 timer_16_comp = 0;
+            }
+        }
+
+        if (door_flags & DOOR_COMP_OFF) {
+            if (comp_off_timer != 0xFF) comp_off_timer++;
+        }
+        if (defrost_delay_cnt) defrost_delay_cnt--;
+        if (high_temp_mute)    high_temp_mute--;
+
+        if (sensor1_raw < 0x6F) temp_alarm_delay = 0;
+        else if (temp_alarm_delay != 0xFF) temp_alarm_delay++;
+
+        if (service_flags & 0x01) {
+            if (test_timer == 0) service_flags |= 0x08;
+            else                 test_timer--;
+        }
+    }
+
+    /* --- Глобальный минутный счётчик --- */
+    if (min_cnt >= 0x3C) {
+        min_cnt = 0;
+        cmd_flags |= CMD_EEPROM_SAVE;
+
+        if (comp_run_min == 0xFF ||
+            (alarm_flags & ALARM_SENSOR2) ||
+            (door_flags & 0x21)) {
+            if (alarm_flags & ALARM_SENSOR2) {
+                precool_time_val = timing_param_1;
+                comp_run_min     = timing_param_2;
+            }
+        } else {
+            comp_run_min++;
+        }
+
+        if (work_minutes != 0xFF) work_minutes++;
+        if (high_temp_cnt != 0xFF) high_temp_cnt++;
+    }
+}
+
+/* ============================================================================
+ *  ФИЛЬТР ADC  [быв. FUN_code_0594]
+ *  Накопители adc_acc[4] усредняются, из них формируются sensor_filtered[].
+ * ==========================================================================*/
+static void process_adc_filters(void)
+{
+    if (adc_scan_state == 0xFF) {
+        adc_scan_state = 0;
+        alarm_mask_copy = 0;
+
+        for (uint8_t ch = 0; ch < 4; ch++) {
+            adc_temp_val = (uint8_t)(adc_acc[ch] >> 1);
+            adc_acc[ch] = 0;
+
+            if (!(task_flags & TASK_SENSOR_SYNC)) {
+                sensor_filtered[ch] = adc_temp_val;
+            } else {
+                if (adc_temp_val != 0xFF && (uint16_t)(adc_temp_val + 1) < sensor_filtered[ch])
+                    sensor_filtered[ch]--;
+                if (adc_temp_val != 0 && sensor_filtered[ch] < (uint16_t)(adc_temp_val - 1))
+                    sensor_filtered[ch]++;
+            }
+        }
+
+        flags_set(&task_flags, TASK_SENSOR_SYNC);
+
+        /* Применение к 4 датчикам */
+        sensor1_raw = sensor_filtered[0];
+        sensor2_raw = sensor_filtered[1];
+        sensor3_raw = sensor_filtered[2];
+        sensor4_raw = sensor_filtered[3];
+    }
+
+    flags_set(&task_flags, TASK_BUTTONS);
+}
+
+/* ============================================================================
+ *  ОБРАБОТКА КНОПОК  [быв. FUN_code_102b]
+ * ==========================================================================*/
+static void handle_button_events(void)
+{
+    /* --- Условие входа: смена КОДА РЕЖИМА (R 0x01F3) ---
+     * ПЕРЕНЕСЕНО 25.12.2026 из варианта 3 (лид 0x01F3).
+     * ПОЧЕМУ: здесь ошибочно стояло `btn_state[1] == btn_state[2]` (это
+     * disp_seg[3] == disp_seg[4]) — дефект разбора «по смыслу». В дизассемблере
+     * R (0x2056-0x2060) через `cp` сравниваются mode_code_prev (R 0x01F2) и
+     * mode_code (R 0x01F3), т.е. условие входа — СМЕНА КОДА РЕЖИМА, а не
+     * равенство сегментов индикатора. Из-за дефекта ветка «не равны»
+     * срабатывала по картинке на экране: test_timer сбрасывался (вход в
+     * сервисный тест по test_timer == 0x1E становился практически недостижим),
+     * гасились биты btn_edge_flags/btn_latch_flags, service_flags.0x40 и
+     * status_flags_2.0x20. Подробности и последствия — ОТЧЁТ_лид_01F3.md.
+     * Атомарность (вариант 2): сбросы сделаны через flags_clr по-прежнему. */
+    if (mode_code_prev == mode_code) {
+        if (test_timer != 0xFF) test_timer++;   /* R 0x2090-0x209E */
+    } else {                                    /* R 0x2062-0x208E */
+        flags_clr(&status_flags_2, 0x20);
+        test_timer = 0;
+        flags_clr(&btn_edge_flags, 0xE0);     /* было &= 0x1F */
+        flags_clr(&btn_latch_flags, 0x83);    /* было &= 0x7C */
+        service_flags &= ~0x40;
+    }
+
+    mode_code_prev = mode_code;                 /* R 0x20A0-0x20A6 */
+
+    /* ========================================================================
+     *  ДИСПЕТЧЕР ПО КОДУ РЕЖИМА   (R 0x20A8…0x21D8)
+     *
+     *  РАЗОБРАНО И ВНЕСЕНО 25.12.2026 — продолжение лида 0x01F3.
+     *  ПОЧЕМУ: код режима mode_code вычислялся (button_mode_update), но ни на
+     *  что не влиял: весь блок действий, который в R идёт сразу за
+     *  `mode_code_prev = mode_code` (0x20A0-0x20A6), в реконструкции
+     *  отсутствовал. Здесь воспроизведён целиком: rjmp-фильтр кодов 2/4/6/8,
+     *  предварительный блок по test_timer (0x01CF) и switch по mode_code.
+     *  Атомарность (вариант 2): RMW по btn_edge_flags и btn_latch_flags —
+     *  через flags_set/flags_clr, как и в остальных местах этого варианта;
+     *  service_flags/door_flags/periodic_flags записаны напрямую — ровно так,
+     *  как в остальном коде варианта 2 (там они тоже прямой RMW).
+     *
+     *  Фильтр R 0x20A8-0x20BE: коды 2, 4, 6, 8 уходят сразу на общий хвост
+     *  0x21D8 — ни предварительный блок, ни switch для них не выполняются.
+     *  Порядок проверок в R именно такой (cpi+brne+rjmp на каждый код),
+     *  поэтому и здесь — отдельные сравнения, а не case.
+     *
+     *  Предварительный блок R 0x20C0-0x20EC (для остальных кодов):
+     *    если test_timer >= 0x21, то test_timer = 0 и, если btn_latch_flags.7
+     *    ещё не выставлен, выставить его и — при btn_edge_flags.0 == 0 —
+     *    пискнуть (buzzer_beep(0x0F,0,0), R 0x20E6-0x20EC).
+     *
+     *  Ветви mode_code:
+     *    0 (R 0x20F8-0x2106): btn_edge_flags |= 0x84 (если бит7 не стоит);
+     *    1 (R 0x210C-0x213A): mode_hold_tick = 0; при door_flags.6 —
+     *                         btn_latch_flags |= 0x40 и снять door_flags.6;
+     *                         btn_edge_flags |= 0x21 (если бит5 не стоит);
+     *    3 (R 0x217E-0x21A6): mode_hold_tick = 0; инвертировать
+     *                         special_mode_setting (R 0x00CC) и записать его в
+     *                         EEPROM 0x19; periodic_flags |= 0x20;
+     *    5 (R 0x2166-0x2178): mode_hold_tick = 0; service_flags |= 0x60 (если
+     *                         бит6 не стоит);
+     *    7 (R 0x2140-0x2160): mode_hold_tick = 0; если btn_latch_flags.0 == 0,
+     *                         то btn_edge_flags |= 0x08 и btn_latch_flags |= 0x01;
+     *    9 (R 0x21AC-0x21D6): mode_hold_tick = 0; инвертировать бит1
+     *                         mode_toggle_bits, выставить бит0 и записать новое
+     *                         значение бита1 в EEPROM 0x4B;
+     *    прочие (R 0x21A8-0x21D8): ничего.
+     *
+     *  Общий хвост 0x21D8 (обработка btn_edge_flags.3) — это уже «Кнопка 3»,
+     *  он вне диспетчера.
+     *  Осталось вне этого блока (см. ОТЧЁТ_диспетчер_mode_code.md): инкремент
+     *  mode_hold_tick в 1-с блоке (R 0x7E2-0x7F8), бит3 байта 0x00C0
+     *  (R 0x1BD8-0x1BF4), дублирование бита1 в 0x00C0.2 на ходу (R 0x25E2).
+     * ====================================================================== */
+    if (mode_code != 2 && mode_code != 4 && mode_code != 6 && mode_code != 8) {
+        if (test_timer >= 0x21) {                       /* R 0x20C0-0x20C8 */
+            test_timer = 0;                             /* R 0x20CA-0x20CE */
+            if (!(btn_latch_flags & 0x80)) {            /* R 0x20D0-0x20D8 */
+                flags_set(&btn_latch_flags, 0x80);      /* R 0x20DA-0x20DC */
+                if (!(btn_edge_flags & 0x01))           /* R 0x20DE-0x20E4 */
+                    buzzer_beep(0x0F, 0, 0);            /* R 0x20E6-0x20EC */
+            }
+        }
+    }
+
+    switch (mode_code) {
+    case 0:                                             /* R 0x20F0-0x2106 */
+        if (!(btn_edge_flags & 0x80)) flags_set(&btn_edge_flags, 0x84);
+        break;
+
+    case 1:                                             /* R 0x2108-0x213A */
+        mode_hold_tick = 0;                             /* R 0x210C-0x210E */
+        if (door_flags & 0x40) {                        /* R 0x2112-0x2118 */
+            flags_set(&btn_latch_flags, 0x40);          /* R 0x211A-0x2122 */
+            door_flags &= ~0x40;                        /* R 0x2124-0x212C */
+        }
+        if (!(btn_edge_flags & 0x20))                   /* R 0x212E-0x2136 */
+            flags_set(&btn_edge_flags, 0x21);           /* R 0x2138 → 0x2104 */
+        break;
+
+    case 3:                                             /* R 0x217A-0x21A6 */
+        mode_hold_tick = 0;                             /* R 0x217E-0x2180 */
+        special_mode_setting = special_mode_setting ? 0 : 1;  /* R 0x2184-0x2192 */
+        periodic_flags |= 0x20;                         /* R 0x2196-0x219E */
+        eeprom_write(0x19, special_mode_setting);       /* R 0x21A0-0x21A6, 0x21D2 */
+        break;
+
+    case 5:                                             /* R 0x2162-0x2178 */
+        mode_hold_tick = 0;                             /* R 0x2166-0x2168 */
+        if (!(service_flags & 0x40))                    /* R 0x216C-0x2174 */
+            service_flags |= 0x60;                      /* R 0x2176 → 0x2104 */
+        break;
+
+    case 7:                                             /* R 0x213C-0x2160 */
+        mode_hold_tick = 0;                             /* R 0x2140-0x2142 */
+        if (!(btn_latch_flags & 0x01)) {                /* R 0x2146-0x214C */
+            flags_set(&btn_edge_flags, 0x08);           /* R 0x214E-0x2156 */
+            flags_set(&btn_latch_flags, 0x01);          /* R 0x2158 → 0x2104 */
+        }
+        break;
+
+    case 9:                                             /* R 0x21A8-0x21D6 */
+        mode_hold_tick = 0;                             /* R 0x21AC-0x21AE */
+        {
+            /* R 0x21B2-0x21CA: бит1 заменяется на инверсию старого,
+               бит0 выставляется. В R это bst/bld, а не операция над байтом.
+               mode_toggle_bits — байт только главного цикла, cli() не нужен. */
+            uint8_t bit1 = (mode_toggle_bits & 0x02) ? 0 : 1;
+            mode_toggle_bits = (uint8_t)((mode_toggle_bits & ~0x02) |
+                                         (bit1 ? 0x02 : 0x00)) | 0x01;
+            eeprom_write(0x4B, bit1);                   /* R 0x21CC-0x21D4 */
+        }
+        break;
+
+    default:                                            /* коды 2/4/6/8 и прочие */
+        break;                                          /* R 0x20AC/0x20B2/0x20B8/
+                                                           0x20BE/0x21AA → 0x21D8 */
+    }
+
+    /* --- Кнопка 0: питание / сброс режима --- */
+    if (btn_edge_flags & 0x01) {
+        reset_state_flag = 2;
+        start_delay_15 = 0;
+        flags_clr(&btn_edge_flags, 0x01);
+        flags_set(&status_flags_2, 0x04);
+
+        if (!(service_flags & 0x01)) {
+            if (!(alarm_flags & ALARM_SENSOR1)) {
+                state_flags |= 0x02;
+                {   /* 32-битный счётчик: ISR инкрементирует его же */
+                    uint8_t sreg = SREG;
+                    cli();
+                    btn_hold_cnt[1] = 0;
+                    SREG = sreg;
+                }
+            } else {
+                state_flags &= ~0x02;
+            }
+        }
+        eeprom_write(0x37, (state_flags >> 1) & 1);
+    }
+
+    /* --- Кнопка 1: уставка FF (в сервисе — шаг теста) --- */
+    if (btn_edge_flags & 0x02) {
+        start_delay_15 = 0;
+        flags_clr(&btn_edge_flags, 0x02);
+        flags_set(&status_flags_2, 0x04);
+        buzzer_beep(0x0F, 0, 0);
+
+        if (!(service_flags & 0x01)) {
+            if (ff_temp_val < 3) ff_temp_set++;
+            else                 ff_temp_set = 0;
+            ff_temp_val = ff_temp_set;
+            eeprom_write(0x00, ff_temp_val);
+        } else {
+            if (!(service_flags & 0x10) && test_step != 1) test_step++;
+        }
+    }
+
+    /* --- Кнопка 2: уставка FRZ --- */
+    if (btn_edge_flags & 0x04) {
+        start_delay_15 = 0;
+        flags_clr(&btn_edge_flags, 0x04);
+        flags_set(&status_flags_2, 0x04);
+        buzzer_beep(0x0F, 0, 0);
+
+        if (!(service_flags & 0x01)) {
+            if (frz_temp_val < 3) frz_temp_set++;
+            else                  frz_temp_set = 0;
+            frz_temp_val = frz_temp_set;
+            eeprom_write(0x01, frz_temp_val);
+        } else {
+            if (!(service_flags & 0x10) && test_step != 1) test_step++;
+        }
+    }
+
+    /* --- Кнопка 3: вход в сервисный режим --- */
+    if (btn_edge_flags & 0x08) {
+        start_delay_15 = 0;
+        mode_hold_tick = 0;     /* R 0x21E0-0x21E2: ldi r16,0 / sts 0x01C2,r16 */
+        if (!(service_flags & 0x01)) {
+            eeprom_write(0x37, 0);
+            flags_clr(&btn_edge_flags, 0x08);
+            flags_set(&status_flags_2, 0x10);
+            service_flags |= 0x02;
+            if (test_timer == 0x1E) test_step = 1;
+        }
+    }
+
+    /* --- Кнопка 7: переключение --- */
+    if (btn_edge_flags & 0x80) {
+        start_delay_15 = 0;
+        if (!(service_flags & 0x01)) {
+            if (ff_temp_val < 3) ff_temp_set++;
+            else                 ff_temp_set = 0;
+            ff_temp_val = ff_temp_set;
+            eeprom_write(0x00, ff_temp_val);
+        }
+    }
+}
+
+/* ============================================================================
+ *  ВЫБОР КОДА РЕЖИМА   (R 0x2B88…0x2DCA — хвост функции формирования образа)
+ *
+ *  ПЕРЕНЕСЕНО 25.12.2026 из варианта 3 (лид 0x01F3): в исходных вариантах 1 и 2
+ *  этого кода не было, из-за чего mode_code всегда оставался нулевым и условие
+ *  входа handle_button_events не имело смысла даже после исправления сравнения.
+ *  См. ОТЧЁТ_лид_01F3.md.
+ *
+ *  В оригинале этот код идёт сразу за снимком образа индикации
+ *  (0x00D7…0x00DE → 0x020B…0x0212) и присвоением mode_code = 8 (R 0x2B82).
+ *  Затем код режима уточняется по 32-битным счётчикам удержания кнопок:
+ *      btn_hold_cnt[0] = R 0x00A0   btn_hold_cnt[3] = R 0x00AC
+ *      btn_hold_cnt[1] = R 0x00A4   btn_hold_cnt[4] = R 0x00B0
+ *      btn_hold_cnt[2] = R 0x00A8   btn_hold_cnt[5] = R 0x00B4
+ *      btn_aux_cnt = R 0x0213       btn_aux2_cnt = R 0x0217
+ *
+ *  Порог «длинного» удержания — 0xFB (251 такт опроса), для режима 5 —
+ *  0x012D (301 такт). Блоки 9/3/1 НЕ завершают выбор: далее всегда
+ *  проверяются условия 1 (по btn_hold_cnt[4..5]) и 5 (по btn_hold_cnt[0..1]),
+ *  поэтому фактический приоритет: 5 > 1 > 9 > 3 > 1 > 8 (значение по умолчанию).
+ * ==========================================================================*/
+static void button_mode_update(void)
+{
+    mode_code = 8;                                  /* R 0x2B82-0x2B84 */
+
+    if (btn_hold_cnt[1] == 0 && btn_hold_cnt[2] == 0) {   /* R 0x2B88-0x2B9A */
+        if (!(service_flags & 0x01)) {                    /* R 0x2BB0-0x2BB6 */
+            if (periodic_flags & 0x04)                    /* R 0x2BB8-0x2BC4 */
+                periodic_flags &= ~0x04;
+        }
+    }
+
+    /* ---- R 0x2BC6: кандидат 9 (удержана [0], счётчики [1..3] нулевые) ---- */
+    if (btn_hold_cnt[0] < 0xFB) goto l_2c2e;              /* R 0x2BDA */
+    if (btn_hold_cnt[1] || btn_hold_cnt[2] || btn_hold_cnt[3]) goto l_2c2e;
+    if (((mode_toggle_bits & 0x01) | (service_flags & 0x01)) == 0)
+        mode_code = 9;                                    /* R 0x2C2A-0x2C2C */
+    goto l_2cfe;                                          /* R 0x2C28 */
+
+l_2c2e:
+    /* ---- R 0x2C2E: кандидат 3 (удержана [3], счётчики [0..2] нулевые) ---- */
+    if (btn_hold_cnt[3] < 0xFB) goto l_2c94;              /* R 0x2C42 */
+    if (btn_hold_cnt[0] || btn_hold_cnt[1] || btn_hold_cnt[2]) goto l_2c94;
+    if ((periodic_flags & 0x20) || (service_flags & 0x01))
+        goto l_2cfe;                                      /* R 0x2C86 / 0x2C8E */
+    mode_code = 3;                                        /* R 0x2C90-0x2C92 */
+    goto l_2cfe;
+
+l_2c94:
+    /* ---- R 0x2C94: кандидат 1 (удержаны [2] и [3], счётчики [0..1] нулевые) */
+    if (btn_hold_cnt[2] < 0xFB) goto l_2cfe;
+    if (btn_hold_cnt[3] < 0xFB) goto l_2cfe;
+    if (btn_hold_cnt[0] || btn_hold_cnt[1]) goto l_2cfe;
+    if (service_flags & 0x01) goto l_2cfe;
+    if (periodic_flags & 0x04) goto l_2cfe;
+    mode_code = 1;                                        /* R 0x2CF8-0x2CFC */
+
+l_2cfe:
+    /* ---- R 0x2CFE: кандидат 1 по aux-счётчикам (удержаны [4] и [5]) ---- */
+    if (btn_hold_cnt[4] >= 0xFB && btn_hold_cnt[5] >= 0xFB &&
+        btn_aux_cnt == 0 && btn_aux2_cnt == 0 &&
+        !(service_flags & 0x01) && !(periodic_flags & 0x04))
+        mode_code = 1;                                    /* R 0x2D62-0x2D64 */
+
+    /* ---- R 0x2D68: кандидат 5 (удержаны [0] и [1] по 0x012D такта) ---- */
+    if (btn_hold_cnt[0] >= 0x12D && btn_hold_cnt[1] >= 0x12D &&
+        btn_hold_cnt[2] == 0 && btn_hold_cnt[3] == 0 &&
+        !(service_flags & 0x03))
+        mode_code = 5;                                    /* R 0x2DC4-0x2DC6 */
+}
+
+/* ============================================================================
+ *  ОБНОВЛЕНИЕ ДИСПЛЕЯ  [быв. FUN_code_1306]
+ *  Формирует disp_seg[0..7], затем копирует в btn_scan_lo/hi и btn_state[0..5],
+ *  откуда ISR берёт код для текущего разряда (мультиплексирование).
+ * ==========================================================================*/
+static void update_display_leds(void)
+{
+    if (service_flags & 0x01) goto final_copy;
+
+    if (!(sensor_status & SENSOR_VALID)) {
+        for (uint8_t i = 0; i < 8; i++) disp_seg[i] = 0x1F;
+
+        disp_seg[2] = 0x0F;
+
+        switch (ff_temp_val) {
+            case 1:  disp_seg[6] = 0xDD; break;
+            case 2:  disp_seg[5] = 0xDC; break;
+            case 3:  disp_seg[4] = 0xDB; break;
+            default: disp_seg[7] = 0xDE; break;
+        }
+
+        if (state_flags & 0x02)   disp_seg[3] = 0x1D;
+        if (sensor_status & 0x04) disp_seg[0] = 0x1E;
+        if (state_flags & 0x01)   disp_seg[2] = 0x1C;
+
+        /* Уставка FRZ */
+        switch (frz_temp_set) {
+            case 1:
+                disp_seg[0] |= 0x10; disp_seg[2] &= ~0x10;
+                disp_seg[3] |= 0x10; disp_seg[1] = 0x0F; break;
+            case 2:
+                disp_seg[0] |= 0x10; disp_seg[2] |=  0x10;
+                disp_seg[3] |= 0x10; disp_seg[1] = 0x0F; break;
+            case 3:
+                disp_seg[0] |= 0x10; disp_seg[2] |=  0x10;
+                disp_seg[3] |= 0x10; disp_seg[1] = 0x1D; break;
+            default:
+                disp_seg[0] |= 0x10; disp_seg[2] |=  0x10;
+                disp_seg[3] &= ~0x10; disp_seg[1] = 0x1D; break;
+        }
+    } else {
+        /* Обычная работа — отображение аварий */
+        for (uint8_t i = 0; i < 8; i++) disp_seg[i] = 0x1F;
+
+        if (alarm_flags & ALARM_SENSOR3)       disp_seg[0] = 0x1E;
+        if (alarm_flags & ALARM_SENSOR2)       disp_seg[1] = 0x1F;
+        if (alarm_flags & ALARM_SENSOR1)       disp_seg[6] = 0x1F;
+        if (alarm_flags & ALARM_SENSOR4)       disp_seg[5] = 0x1F;
+        if (alarm_flags & ALARM_DEFROST_FAULT) disp_seg[4] = 0x1F;
+
+        if (alarm_flags & ALARM_COMP_OVERHEAT)  disp_seg[0] &= ~0x02;
+        else if (state_flags & 0x40)            disp_seg[0] &= ~0x02;
+        else                                    disp_seg[0] |=  0x02;
+    }
+
+    /* Мигание по фазе буззера */
+    if (buzzer_timer == 1) {
+        if (alarm_flags & ALARM_SENSOR3)       disp_seg[0] |= 0xE0;
+        if (alarm_flags & ALARM_SENSOR2)       disp_seg[1] |= 0xE0;
+        if (alarm_flags & ALARM_SENSOR1)       disp_seg[7] |= 0xE0;
+        if (alarm_flags & ALARM_SENSOR4)       disp_seg[6] |= 0xE0;
+        if (alarm_flags & ALARM_DEFROST_FAULT) disp_seg[5] |= 0xE0;
+    } else if (buzzer_timer == 0) {
+        for (uint8_t i = 0; i < 8; i++) disp_seg[i] &= 0x1F;
+        if (alarm_flags) disp_seg[0] |= 0x02;
+        else             disp_seg[0] &= ~0x02;
+    }
+
+    /* Дверь / режим */
+    if (!ff_temp_val || (state_flags & 0x04) || (door_flags & 0x21))
+        disp_seg[1] |=  0x02;
+    else
+        disp_seg[1] &= ~0x02;
+
+    if (door_flags & DOOR_COMP_OFF) {
+        disp_seg[0] &= ~0x04;
+        disp_seg[0] |=  0x08;
+    } else {
+        disp_seg[0] |= 0x0C;
+    }
+
+    disp_seg[1] |= 0x08;
+    disp_seg[2] |= 0x08;
+    disp_seg[3] |= 0x08;
+
+    if (!(door_flags & DOOR_CLOSED)) disp_seg[1] |=  0x04;
+    else                            disp_seg[1] &= ~0x04;
+
+    disp_seg[4] |= 0x08;
+    disp_seg[5] |= 0x08;
+    disp_seg[6] |= 0x08;
+    disp_seg[7] |= 0x08;
+
+    /* Мигание при оттайке */
+    if ((door_flags & 0x21) == 0x21 && defrost_tmr4 == 2) {
+        disp_seg[0] &= ~0x0C;
+        disp_seg[1] |=  0x08;
+        disp_seg[2] |=  0x08;
+        disp_seg[3] &= ~0x0C;
+        disp_seg[4] &= ~0x08;
+        disp_seg[5] &= ~0x08;
+        disp_seg[6] |=  0x08;
+        disp_seg[7] |=  0x08;
+    } else if ((door_flags & DOOR_COMP_OFF) && defrost_tmr4 == 2) {
+        disp_seg[0] &= ~0x0C;
+        disp_seg[1] &= ~0x0C;
+        disp_seg[2] |=  0x08;
+        disp_seg[3] |=  0x08;
+    }
+
+final_copy:
+    /* Копирование в буфер, который читает ISR */
+    btn_scan_lo = disp_seg[0];
+    btn_scan_hi = disp_seg[1];
+    btn_state[0] = disp_seg[2];
+    btn_state[1] = disp_seg[3];
+    btn_state[2] = disp_seg[4];
+    btn_state[3] = disp_seg[5];
+    btn_state[4] = disp_seg[6];
+    btn_state[5] = disp_seg[7];
+
+    /* R 0x2B42..0x2B84: снимок образа (0x00D7..0x00DE → 0x020B..0x0212)
+     * и mode_code = 8; сразу за ним — выбор кода режима (R 0x2B88…0x2DCA).
+     * ПЕРЕНЕСЕНО 25.12.2026 из варианта 3 (лид 0x01F3). */
+    button_mode_update();
+}
+
+/* ============================================================================
+ *  СЕРВИСНЫЙ / ТЕСТОВЫЙ РЕЖИМ  [быв. FUN_code_0679]
+ * ==========================================================================*/
+static void run_service_test_mode(void)
+{
+    service_flags &= ~0x40;
+
+    switch (test_step) {
+    case 1:
+        for (uint8_t i = 0; i < 8; i++)
+            disp_seg[i] = (status_flags_2 & 0x02) ? 0xFF : 0x00;
+        if (!(test_init_flags & 0x10)) {
+            buzzer_beep(0xFF, 0, 0);        /* 2.55 c */
+            test_init_flags |= 0x10;
+        }
+        break;
+
+    case 2:
+        for (uint8_t i = 0; i < 8; i++) disp_seg[i] = 0xFF;
+        disp_seg[3] = 0xF7;
+        disp_seg[1] = 0xFB;
+        check_door_switches();
+        break;
+
+    case 3:
+        check_door_switches();
+        switch (test_submode) {
+            case 5: adc_temp_val = test_sensor[1]; break;
+            case 3: adc_temp_val = test_sensor[0]; break;
+            case 7: adc_temp_val = test_sensor[3]; break;
+            case 9: adc_temp_val = test_sensor[2]; break;
+        }
+        display_service_sensor_value(adc_temp_val);
+        break;
+
+    case 4:
+        for (uint8_t i = 0; i < 8; i++) disp_seg[i] = 0xFF;
+        check_door_switches();
+        break;
+
+    default:
+        break;
+    }
+}
+
+/* Индикация значения датчика в сервисном режиме (две зоны: <0x1E / >=0x1E) */
+static void display_service_sensor_value(uint8_t v)
+{
+    if (v < 0x1E) {
+        disp_seg[2] |= 0x08;
+        disp_seg[0] |= 0x0C;
+        disp_seg[1] |= 0x08;
+        disp_seg[3] |= 0x08;
+        if (v & 1)    disp_seg[7] |= 0x08; else disp_seg[7] &= ~0x08;
+        if (v & 2)    disp_seg[5] |= 0x08; else disp_seg[5] &= ~0x08;
+        if (v & 4)    disp_seg[1] |= 0x04; else disp_seg[1] &= ~0x04;
+        if (v & 8)    disp_seg[4] |= 0x08; else disp_seg[4] &= ~0x08;
+        if (v & 0x10) disp_seg[6] |= 0x08; else disp_seg[6] &= ~0x08;
+    } else {
+        v -= 0x1E;
+        disp_seg[6] |= 0x08;
+        disp_seg[4] |= 0x08;
+        disp_seg[1] |= 0x04;
+        disp_seg[5] |= 0x08;
+        disp_seg[7] |= 0x08;
+        if (v & 1)    disp_seg[3] &= ~0x08; else disp_seg[3] |= 0x08;
+        if (v & 2)    disp_seg[1] &= ~0x08; else disp_seg[1] |= 0x08;
+        if (v & 4)    disp_seg[0] &= ~0x04; else disp_seg[0] |= 0x04;
+        if (v & 8)    disp_seg[0] &= ~0x08; else disp_seg[0] |= 0x08;
+        if (v & 0x10) disp_seg[2] &= ~0x08; else disp_seg[2] |= 0x08;
+    }
+}
+
+/* ============================================================================
+ *  UART — ТОЛЬКО ДИАГНОСТИЧЕСКИЙ РАЗЪЁМ  [быв. FUN_code_16f5]
+ *
+ *  ВНИМАНИЕ: этот интерфейс — сервисный порт для заводского диагностического
+ *  тестера/программатора (PD0/PD1, 9600 8N1). К рабочему алгоритму холодильника
+ *  отношения не имеет: без подключённого тестера блок работает штатно, а приём
+ *  байт просто игнорируется.
+ *
+ *  Диагностического тестера нет -> разбор протокола НЕ ТРЕБУЕТСЯ.
+ *  Код оставлен как минимальный каркас (чтобы файл оставался цельным и
+ *  компилируемым) и может быть полностью вырезан. При разборе логики
+ *  холодильника эти две функции можно не читать.
+ * ==========================================================================*/
+static void uart_rx_isr(void)
+{
+    uint8_t byte = UDR;
+    uart_rx_byte = byte;
+
+    if (timer_flags & 0x01) return;         /* ждём обработки */
+
+    if (!(timer_flags & 0x02)) {
+        countdown_flag = 0xF0;              /* тайм-аут пакета ≈240 мс */
+        timer_flags |= 0x02;
+    }
+
+    if (countdown_val < 16) proto_buf[countdown_val] = byte;
+    proto_cnt_c++;
+
+    if (proto_cnt_c >= 5) {
+        if (timer_flags & 0x08) timer_flags &= ~0x08;
+        else                    timer_flags |=  0x08;
+    }
+
+    uint8_t sum = (uint8_t)(proto_cnt_a + proto_cnt_b + proto_cnt_c + proto_cnt_d + 1);
+    if (sum == 0) {
+        timer_flags &= 0xCD;
+        timer_flags |= 0x01;                /* пакет готов */
+        if (!(timer_flags & 0x08) && proto_state > 0x7F)
+            timer_flags &= ~0x01;
+    } else {
+        timer_flags &= ~0x01;
+    }
+
+    countdown_val = 0;
+}
+
+static void uart_service_protocol(void)
+{
+    if (!(timer_flags & 0x01)) {
+        timer_flags &= ~0x01;
+        return;
+    }
+
+    switch (proto_state) {
+    case 1:
+        if (proto_cnt_b > 5) { timer_flags &= ~0x01; return; }
+        proto_rx_byte = (countdown_val < 16) ? proto_buf[countdown_val] : 0;
+        timer_flags |= 0x40;
+        break;
+
+    case 2:
+        proto_rx_byte = 0xAA;               /* версия / идентификатор */
+        timer_flags |= 0x40;
+        break;
+
+    case 3:
+        proto_rx_byte  = proto_buf[0];
+        proto_last_byte = (uint8_t)(0xFF - proto_rx_byte);
+        spi_byte_cnt = 1;
+        timer_flags |= 0x50;
+        break;
+
+    case 4:
+        do {
+            proto_tick_snap = (uint8_t)(tick_100 & 0x7F);
+        } while (proto_tick_snap == 0);
+        proto_rx_byte = proto_tick_snap;
+        timer_flags |= 0x40;
+        break;
+
+    case 5:
+        if (proto_cnt_b < 0x2A) {
+            proto_rx_byte = (proto_cnt_b < 8) ? proto_tx_buf[proto_cnt_b] : 0;
+        }
+        break;
+
+    default:
+        timer_flags &= ~0x01;
+        break;
+    }
+
+    if (!(timer_flags & 0x01)) {
+        timer_flags &= 0x8B;
+        return;
+    }
+
+    if (!(timer_flags & 0x30)) {
+        timer_flags |= 0x04;
+        proto_last_byte = (uint8_t)~proto_rx_byte;
+    }
+
+    UCSRB |= (1 << UDRIE);                  /* разрешить прерывание TX */
+}
+
+/* ============================================================================
+ *  КОНЕЦ ФАЙЛА
+ * ==========================================================================*/

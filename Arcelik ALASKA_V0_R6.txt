@@ -1,0 +1,10 @@
+Холодильник BEKO CNX 321100 ??
+модуль - Arcelik ALASKA_V0_R6 
+на стикере: 4326992685
+                 V01R4
+                 1005098R-102
+                 B-794 BEKO
+чип ATMega16L_8AU корпус TQFP-44
+==============
+Fuses : High =0x99
+           Low =0xA3
