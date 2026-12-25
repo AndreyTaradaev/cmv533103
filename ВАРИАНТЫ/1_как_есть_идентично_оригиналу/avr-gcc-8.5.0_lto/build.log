@@ -1,0 +1,7 @@
+toolchain: D:\Users\andrey\AppData\Local\Arduino15\packages\arduino\tools\avr-gcc\avr-gcc-8.5.0-2-x64-windows\bin
+flags: -mmcu=atmega16 -DF_CPU=4000000UL -Os -Wall -flto
+.text                      11252         0
+.data                         16   8388704
+.bss                         224   8388720
+flash binary: 11268 bytes, SHA256 443E0A0E5CF4B3ED7FFE14BAD0A2B9EDC821996FAED98A8248F876AA7CD6BD57
+output dir: avr-gcc-8.5.0_lto
