@@ -9,7 +9,8 @@
 #
 # Note on -Lto: for this project (single translation unit) -flto changes only the layout
 # (order of functions and of .data items); sizes and instruction sequences stay identical.
-# See the report SBORKA_s_flto_i_avr-gcc-8.5.0.md at the project root.
+# See the report SBORKA_s_flto_i_avr-gcc-8.5.0.md in the VARYANTY folder (one level up:
+# ..\SBORKA_s_flto_i_avr-gcc-8.5.0.md).
 param(
   [string]$Toolchain = 'auto',
   [switch]$Lto,

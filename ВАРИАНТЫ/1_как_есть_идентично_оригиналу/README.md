@@ -33,7 +33,7 @@
 | `main.elf` | 23 388 Б | ELF сборки |
 | `main.hex` | 31 755 Б | Intel HEX |
 | `main_rebuilt_flash.bin` | 11 282 Б | «прошивка» (для avrdude/diff с R) |
-| `main_rebuilt_dump.asm` | 440 302 Б | дизасм сборки (`avr-objdump -d -S`) |
+| `main_rebuilt_dump.asm` | 440 488 Б | дизасм сборки (`avr-objdump -d -S`) |
 | `СРАВНЕНИЕ_сборки_main_с_R.md` | — | отчёт сверки сборки с эталоном R (числа устарели, см. §врезку) |
 | `ОТЧЁТ_диспетчер_mode_code.md` | — | отчёт по этой правке (диспетчер `mode_code`) |
 | `build.ps1` | — | сборка одной командой |
@@ -71,6 +71,21 @@ avr-objcopy -O binary -R .eeprom -R .fuse -R .lock -R .signature main.elf main_r
 avr-objdump -d -S main.elf > main_rebuilt_dump.asm
 avr-size    --mcu=atmega16 --format=avr main.elf
 ```
+
+### Параметры `build.ps1` и второй тулчейн
+
+| параметр | смысл |
+|---|---|
+| `-Toolchain 8.5.0` | собрать avr-gcc 8.5.0 (по умолчанию — 7.3.0) |
+| `-Lto` | добавить `-flto` (в проекте меняет **только раскладку**, не код и не размеры) |
+| `-OutDir <папка>` | положить артефакты в отдельную папку, ничего не перезаписывая |
+
+avr-gcc 8.5.0 даёт `.text` на 14 Б меньше (11 252 против 11 266) — из-за четырёх
+перекодированных функций и вынесенной в отдельную секцию таблицы `switch`
+(`.jumptables.gcc.main`, 32 Б). Поведение то же. В binutils 2.40 (тулчейн 8.5.0)
+**нет** опции `avr-size --mcu=…` — `build.ps1` определяет это сам и печатает
+`avr-size -A`. Полная матрица 12 сборок и доказательства «LTO = чистая перестановка» —
+`..\SBORKA_s_flto_i_avr-gcc-8.5.0.md`.
 
 ## Зачем этот вариант
 

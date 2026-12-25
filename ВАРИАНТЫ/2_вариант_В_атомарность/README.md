@@ -34,7 +34,7 @@
 | `main.elf` | 23 488 Б | ELF сборки |
 | `main.hex` | 31 898 Б | Intel HEX |
 | `main_rebuilt_flash.bin` | 11 334 Б | «прошивка» (+52 Б к варианту 1) |
-| `main_rebuilt_dump.asm` | 442 282 Б | дизасм сборки |
+| `main_rebuilt_dump.asm` | 442 454 Б | дизасм сборки |
 | `ОТЧЁТ_диспетчер_mode_code.md` | — | отчёт по последней правке |
 | `build.ps1` | — | сборка одной командой |
 | полный diff | 14 173 Б | `..\diff_вариант1_вариант2.txt` |
@@ -125,3 +125,6 @@ special_mode_setting 0x00A5  (SRAM, по `avr-nm -n`)
 powershell -File build.ps1
 ```
 (команды — те же, что в варианте 1; результат — см. таблицу выше)
+
+Параметры сборки `-Toolchain 8.5.0` / `-Lto` / `-OutDir <папка>` и разбор эффекта
+LTO и второго тулчейна — `..\SBORKA_s_flto_i_avr-gcc-8.5.0.md`.
