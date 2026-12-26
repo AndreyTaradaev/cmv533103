@@ -1,0 +1,353 @@
+﻿    2b00:	08 60       	ori	r16, 0x08	; 8
+    2b02:	00 83       	st	Z, r16
+    2b04:	ea ed       	ldi	r30, 0xDA	; 218
+    2b06:	f0 e0       	ldi	r31, 0x00	; 0
+    2b08:	00 81       	ld	r16, Z
+    2b0a:	08 60       	ori	r16, 0x08	; 8
+    2b0c:	00 83       	st	Z, r16
+    2b0e:	e8 ed       	ldi	r30, 0xD8	; 216
+    2b10:	f0 e0       	ldi	r31, 0x00	; 0
+    2b12:	00 81       	ld	r16, Z
+    2b14:	0b 7f       	andi	r16, 0xFB	; 251
+    2b16:	08 60       	ori	r16, 0x08	; 8
+    2b18:	00 83       	st	Z, r16
+    2b1a:	eb ed       	ldi	r30, 0xDB	; 219
+    2b1c:	f0 e0       	ldi	r31, 0x00	; 0
+    2b1e:	00 81       	ld	r16, Z
+    2b20:	07 7f       	andi	r16, 0xF7	; 247
+    2b22:	00 83       	st	Z, r16
+    2b24:	ec ed       	ldi	r30, 0xDC	; 220
+    2b26:	f0 e0       	ldi	r31, 0x00	; 0
+    2b28:	00 81       	ld	r16, Z
+    2b2a:	07 7f       	andi	r16, 0xF7	; 247
+    2b2c:	00 83       	st	Z, r16
+    2b2e:	ed ed       	ldi	r30, 0xDD	; 221
+    2b30:	f0 e0       	ldi	r31, 0x00	; 0
+    2b32:	00 81       	ld	r16, Z
+    2b34:	07 7f       	andi	r16, 0xF7	; 247
+    2b36:	00 83       	st	Z, r16
+    2b38:	ee ed       	ldi	r30, 0xDE	; 222
+    2b3a:	f0 e0       	ldi	r31, 0x00	; 0
+    2b3c:	00 81       	ld	r16, Z
+    2b3e:	07 7f       	andi	r16, 0xF7	; 247
+    2b40:	00 83       	st	Z, r16
+    2b42:	00 91 d7 00 	lds	r16, 0x00D7	;  0x8000d7
+    2b46:	00 93 0b 02 	sts	0x020B, r16	;  0x80020b
+    2b4a:	00 91 d8 00 	lds	r16, 0x00D8	;  0x8000d8
+    2b4e:	00 93 0c 02 	sts	0x020C, r16	;  0x80020c
+    2b52:	00 91 d9 00 	lds	r16, 0x00D9	;  0x8000d9
+    2b56:	00 93 0d 02 	sts	0x020D, r16	;  0x80020d
+    2b5a:	00 91 da 00 	lds	r16, 0x00DA	;  0x8000da
+    2b5e:	00 93 0e 02 	sts	0x020E, r16	;  0x80020e
+    2b62:	00 91 db 00 	lds	r16, 0x00DB	;  0x8000db
+    2b66:	00 93 0f 02 	sts	0x020F, r16	;  0x80020f
+    2b6a:	00 91 dc 00 	lds	r16, 0x00DC	;  0x8000dc
+    2b6e:	00 93 10 02 	sts	0x0210, r16	;  0x800210
+    2b72:	00 91 dd 00 	lds	r16, 0x00DD	;  0x8000dd
+    2b76:	00 93 11 02 	sts	0x0211, r16	;  0x800211
+    2b7a:	00 91 de 00 	lds	r16, 0x00DE	;  0x8000de
+    2b7e:	00 93 12 02 	sts	0x0212, r16	;  0x800212
+    2b82:	08 e0       	ldi	r16, 0x08	; 8
+    2b84:	00 93 f3 01 	sts	0x01F3, r16	;  0x8001f3
+    2b88:	e4 ea       	ldi	r30, 0xA4	; 164
+    2b8a:	f0 e0       	ldi	r31, 0x00	; 0
+    2b8c:	00 81       	ld	r16, Z
+    2b8e:	11 81       	ldd	r17, Z+1	; 0x01
+    2b90:	22 81       	ldd	r18, Z+2	; 0x02
+    2b92:	33 81       	ldd	r19, Z+3	; 0x03
+    2b94:	01 2b       	or	r16, r17
+    2b96:	02 2b       	or	r16, r18
+    2b98:	03 2b       	or	r16, r19
+    2b9a:	a9 f4       	brne	.+42     	;  0x2bc6
+    2b9c:	e8 ea       	ldi	r30, 0xA8	; 168
+    2b9e:	f0 e0       	ldi	r31, 0x00	; 0
+    2ba0:	00 81       	ld	r16, Z
+    2ba2:	11 81       	ldd	r17, Z+1	; 0x01
+    2ba4:	22 81       	ldd	r18, Z+2	; 0x02
+    2ba6:	33 81       	ldd	r19, Z+3	; 0x03
+    2ba8:	01 2b       	or	r16, r17
+    2baa:	02 2b       	or	r16, r18
+    2bac:	03 2b       	or	r16, r19
+    2bae:	59 f4       	brne	.+22     	;  0x2bc6
+    2bb0:	00 91 bf 00 	lds	r16, 0x00BF	;  0x8000bf
+    2bb4:	00 fd       	sbrc	r16, 0
+    2bb6:	07 c0       	rjmp	.+14     	;  0x2bc6
+    2bb8:	e1 e2       	ldi	r30, 0x21	; 33
+    2bba:	f2 e0       	ldi	r31, 0x02	; 2
+    2bbc:	00 81       	ld	r16, Z
+    2bbe:	02 ff       	sbrs	r16, 2
+    2bc0:	02 c0       	rjmp	.+4      	;  0x2bc6
+    2bc2:	0b 7f       	andi	r16, 0xFB	; 251
+    2bc4:	00 83       	st	Z, r16
+    2bc6:	e0 ea       	ldi	r30, 0xA0	; 160
+    2bc8:	f0 e0       	ldi	r31, 0x00	; 0
+    2bca:	00 81       	ld	r16, Z
+    2bcc:	11 81       	ldd	r17, Z+1	; 0x01
+    2bce:	22 81       	ldd	r18, Z+2	; 0x02
+    2bd0:	33 81       	ldd	r19, Z+3	; 0x03
+    2bd2:	0b 3f       	cpi	r16, 0xFB	; 251
+    2bd4:	10 40       	sbci	r17, 0x00	; 0
+    2bd6:	20 40       	sbci	r18, 0x00	; 0
+    2bd8:	30 40       	sbci	r19, 0x00	; 0
+    2bda:	48 f1       	brcs	.+82     	;  0x2c2e
+    2bdc:	e4 ea       	ldi	r30, 0xA4	; 164
+    2bde:	f0 e0       	ldi	r31, 0x00	; 0
+    2be0:	00 81       	ld	r16, Z
+    2be2:	11 81       	ldd	r17, Z+1	; 0x01
+    2be4:	22 81       	ldd	r18, Z+2	; 0x02
+    2be6:	33 81       	ldd	r19, Z+3	; 0x03
+    2be8:	01 2b       	or	r16, r17
+    2bea:	02 2b       	or	r16, r18
+    2bec:	03 2b       	or	r16, r19
+    2bee:	f9 f4       	brne	.+62     	;  0x2c2e
+    2bf0:	e8 ea       	ldi	r30, 0xA8	; 168
+    2bf2:	f0 e0       	ldi	r31, 0x00	; 0
+    2bf4:	00 81       	ld	r16, Z
+    2bf6:	11 81       	ldd	r17, Z+1	; 0x01
+    2bf8:	22 81       	ldd	r18, Z+2	; 0x02
+    2bfa:	33 81       	ldd	r19, Z+3	; 0x03
+    2bfc:	01 2b       	or	r16, r17
+    2bfe:	02 2b       	or	r16, r18
+    2c00:	03 2b       	or	r16, r19
+    2c02:	a9 f4       	brne	.+42     	;  0x2c2e
+    2c04:	ec ea       	ldi	r30, 0xAC	; 172
+    2c06:	f0 e0       	ldi	r31, 0x00	; 0
+    2c08:	00 81       	ld	r16, Z
+    2c0a:	11 81       	ldd	r17, Z+1	; 0x01
+    2c0c:	22 81       	ldd	r18, Z+2	; 0x02
+    2c0e:	33 81       	ldd	r19, Z+3	; 0x03
+    2c10:	01 2b       	or	r16, r17
+    2c12:	02 2b       	or	r16, r18
+    2c14:	03 2b       	or	r16, r19
+    2c16:	59 f4       	brne	.+22     	;  0x2c2e
+    2c18:	00 91 c0 00 	lds	r16, 0x00C0	;  0x8000c0
+    2c1c:	01 70       	andi	r16, 0x01	; 1
+    2c1e:	10 91 bf 00 	lds	r17, 0x00BF	;  0x8000bf
+    2c22:	11 70       	andi	r17, 0x01	; 1
+    2c24:	10 2b       	or	r17, r16
+    2c26:	09 f0       	breq	.+2      	;  0x2c2a
+    2c28:	6a c0       	rjmp	.+212    	;  0x2cfe
+    2c2a:	09 e0       	ldi	r16, 0x09	; 9
+    2c2c:	66 c0       	rjmp	.+204    	;  0x2cfa
+    2c2e:	ec ea       	ldi	r30, 0xAC	; 172
+    2c30:	f0 e0       	ldi	r31, 0x00	; 0
+    2c32:	00 81       	ld	r16, Z
+    2c34:	11 81       	ldd	r17, Z+1	; 0x01
+    2c36:	22 81       	ldd	r18, Z+2	; 0x02
+    2c38:	33 81       	ldd	r19, Z+3	; 0x03
+    2c3a:	0b 3f       	cpi	r16, 0xFB	; 251
+    2c3c:	10 40       	sbci	r17, 0x00	; 0
+    2c3e:	20 40       	sbci	r18, 0x00	; 0
+    2c40:	30 40       	sbci	r19, 0x00	; 0
+    2c42:	40 f1       	brcs	.+80     	;  0x2c94
+    2c44:	e0 ea       	ldi	r30, 0xA0	; 160
+    2c46:	f0 e0       	ldi	r31, 0x00	; 0
+    2c48:	00 81       	ld	r16, Z
+    2c4a:	11 81       	ldd	r17, Z+1	; 0x01
+    2c4c:	22 81       	ldd	r18, Z+2	; 0x02
+    2c4e:	33 81       	ldd	r19, Z+3	; 0x03
+    2c50:	01 2b       	or	r16, r17
+    2c52:	02 2b       	or	r16, r18
+    2c54:	03 2b       	or	r16, r19
+    2c56:	f1 f4       	brne	.+60     	;  0x2c94
+    2c58:	e4 ea       	ldi	r30, 0xA4	; 164
+    2c5a:	f0 e0       	ldi	r31, 0x00	; 0
+    2c5c:	00 81       	ld	r16, Z
+    2c5e:	11 81       	ldd	r17, Z+1	; 0x01
+    2c60:	22 81       	ldd	r18, Z+2	; 0x02
+    2c62:	33 81       	ldd	r19, Z+3	; 0x03
+    2c64:	01 2b       	or	r16, r17
+    2c66:	02 2b       	or	r16, r18
+    2c68:	03 2b       	or	r16, r19
+    2c6a:	a1 f4       	brne	.+40     	;  0x2c94
+    2c6c:	e8 ea       	ldi	r30, 0xA8	; 168
+    2c6e:	f0 e0       	ldi	r31, 0x00	; 0
+    2c70:	00 81       	ld	r16, Z
+    2c72:	11 81       	ldd	r17, Z+1	; 0x01
+    2c74:	22 81       	ldd	r18, Z+2	; 0x02
+    2c76:	33 81       	ldd	r19, Z+3	; 0x03
+    2c78:	01 2b       	or	r16, r17
+    2c7a:	02 2b       	or	r16, r18
+    2c7c:	03 2b       	or	r16, r19
+    2c7e:	51 f4       	brne	.+20     	;  0x2c94
+    2c80:	00 91 21 02 	lds	r16, 0x0221	;  0x800221
+    2c84:	05 fd       	sbrc	r16, 5
+    2c86:	3b c0       	rjmp	.+118    	;  0x2cfe
+    2c88:	00 91 bf 00 	lds	r16, 0x00BF	;  0x8000bf
+    2c8c:	00 fd       	sbrc	r16, 0
+    2c8e:	37 c0       	rjmp	.+110    	;  0x2cfe
+    2c90:	03 e0       	ldi	r16, 0x03	; 3
+    2c92:	33 c0       	rjmp	.+102    	;  0x2cfa
+    2c94:	e8 ea       	ldi	r30, 0xA8	; 168
+    2c96:	f0 e0       	ldi	r31, 0x00	; 0
+    2c98:	00 81       	ld	r16, Z
+    2c9a:	11 81       	ldd	r17, Z+1	; 0x01
+    2c9c:	22 81       	ldd	r18, Z+2	; 0x02
+    2c9e:	33 81       	ldd	r19, Z+3	; 0x03
+    2ca0:	0b 3f       	cpi	r16, 0xFB	; 251
+    2ca2:	10 40       	sbci	r17, 0x00	; 0
+    2ca4:	20 40       	sbci	r18, 0x00	; 0
+    2ca6:	30 40       	sbci	r19, 0x00	; 0
+    2ca8:	50 f1       	brcs	.+84     	;  0x2cfe
+    2caa:	ec ea       	ldi	r30, 0xAC	; 172
+    2cac:	f0 e0       	ldi	r31, 0x00	; 0
+    2cae:	00 81       	ld	r16, Z
+    2cb0:	11 81       	ldd	r17, Z+1	; 0x01
+    2cb2:	22 81       	ldd	r18, Z+2	; 0x02
+    2cb4:	33 81       	ldd	r19, Z+3	; 0x03
+    2cb6:	0b 3f       	cpi	r16, 0xFB	; 251
+    2cb8:	10 40       	sbci	r17, 0x00	; 0
+    2cba:	20 40       	sbci	r18, 0x00	; 0
+    2cbc:	30 40       	sbci	r19, 0x00	; 0
+    2cbe:	f8 f0       	brcs	.+62     	;  0x2cfe
+    2cc0:	e0 ea       	ldi	r30, 0xA0	; 160
+    2cc2:	f0 e0       	ldi	r31, 0x00	; 0
+    2cc4:	00 81       	ld	r16, Z
+    2cc6:	11 81       	ldd	r17, Z+1	; 0x01
+    2cc8:	22 81       	ldd	r18, Z+2	; 0x02
+    2cca:	33 81       	ldd	r19, Z+3	; 0x03
+    2ccc:	01 2b       	or	r16, r17
+    2cce:	02 2b       	or	r16, r18
+    2cd0:	03 2b       	or	r16, r19
+    2cd2:	a9 f4       	brne	.+42     	;  0x2cfe
+    2cd4:	e4 ea       	ldi	r30, 0xA4	; 164
+    2cd6:	f0 e0       	ldi	r31, 0x00	; 0
+    2cd8:	00 81       	ld	r16, Z
+    2cda:	11 81       	ldd	r17, Z+1	; 0x01
+    2cdc:	22 81       	ldd	r18, Z+2	; 0x02
+    2cde:	33 81       	ldd	r19, Z+3	; 0x03
+    2ce0:	01 2b       	or	r16, r17
+    2ce2:	02 2b       	or	r16, r18
+    2ce4:	03 2b       	or	r16, r19
+    2ce6:	59 f4       	brne	.+22     	;  0x2cfe
+    2ce8:	00 91 bf 00 	lds	r16, 0x00BF	;  0x8000bf
+    2cec:	00 fd       	sbrc	r16, 0
+    2cee:	07 c0       	rjmp	.+14     	;  0x2cfe
+    2cf0:	00 91 21 02 	lds	r16, 0x0221	;  0x800221
+    2cf4:	02 fd       	sbrc	r16, 2
+    2cf6:	03 c0       	rjmp	.+6      	;  0x2cfe
+    2cf8:	01 e0       	ldi	r16, 0x01	; 1
+    2cfa:	00 93 f3 01 	sts	0x01F3, r16	;  0x8001f3
+    2cfe:	e0 eb       	ldi	r30, 0xB0	; 176
+    2d00:	f0 e0       	ldi	r31, 0x00	; 0
+    2d02:	00 81       	ld	r16, Z
+    2d04:	11 81       	ldd	r17, Z+1	; 0x01
+    2d06:	22 81       	ldd	r18, Z+2	; 0x02
+    2d08:	33 81       	ldd	r19, Z+3	; 0x03
+    2d0a:	0b 3f       	cpi	r16, 0xFB	; 251
+    2d0c:	10 40       	sbci	r17, 0x00	; 0
+    2d0e:	20 40       	sbci	r18, 0x00	; 0
+    2d10:	30 40       	sbci	r19, 0x00	; 0
+    2d12:	50 f1       	brcs	.+84     	;  0x2d68
+    2d14:	e4 eb       	ldi	r30, 0xB4	; 180
+    2d16:	f0 e0       	ldi	r31, 0x00	; 0
+    2d18:	00 81       	ld	r16, Z
+    2d1a:	11 81       	ldd	r17, Z+1	; 0x01
+    2d1c:	22 81       	ldd	r18, Z+2	; 0x02
+    2d1e:	33 81       	ldd	r19, Z+3	; 0x03
+    2d20:	0b 3f       	cpi	r16, 0xFB	; 251
+    2d22:	10 40       	sbci	r17, 0x00	; 0
+    2d24:	20 40       	sbci	r18, 0x00	; 0
+    2d26:	30 40       	sbci	r19, 0x00	; 0
+    2d28:	f8 f0       	brcs	.+62     	;  0x2d68
+    2d2a:	e3 e1       	ldi	r30, 0x13	; 19
+    2d2c:	f2 e0       	ldi	r31, 0x02	; 2
+    2d2e:	00 81       	ld	r16, Z
+    2d30:	11 81       	ldd	r17, Z+1	; 0x01
+    2d32:	22 81       	ldd	r18, Z+2	; 0x02
+    2d34:	33 81       	ldd	r19, Z+3	; 0x03
+    2d36:	01 2b       	or	r16, r17
+    2d38:	02 2b       	or	r16, r18
+    2d3a:	03 2b       	or	r16, r19
+    2d3c:	a9 f4       	brne	.+42     	;  0x2d68
+    2d3e:	e7 e1       	ldi	r30, 0x17	; 23
+    2d40:	f2 e0       	ldi	r31, 0x02	; 2
+    2d42:	00 81       	ld	r16, Z
+    2d44:	11 81       	ldd	r17, Z+1	; 0x01
+    2d46:	22 81       	ldd	r18, Z+2	; 0x02
+    2d48:	33 81       	ldd	r19, Z+3	; 0x03
+    2d4a:	01 2b       	or	r16, r17
+    2d4c:	02 2b       	or	r16, r18
+    2d4e:	03 2b       	or	r16, r19
+    2d50:	59 f4       	brne	.+22     	;  0x2d68
+    2d52:	00 91 bf 00 	lds	r16, 0x00BF	;  0x8000bf
+    2d56:	00 fd       	sbrc	r16, 0
+    2d58:	07 c0       	rjmp	.+14     	;  0x2d68
+    2d5a:	00 91 21 02 	lds	r16, 0x0221	;  0x800221
+    2d5e:	02 fd       	sbrc	r16, 2
+    2d60:	03 c0       	rjmp	.+6      	;  0x2d68
+    2d62:	01 e0       	ldi	r16, 0x01	; 1
+    2d64:	00 93 f3 01 	sts	0x01F3, r16	;  0x8001f3
+    2d68:	e0 ea       	ldi	r30, 0xA0	; 160
+    2d6a:	f0 e0       	ldi	r31, 0x00	; 0
+    2d6c:	00 81       	ld	r16, Z
+    2d6e:	11 81       	ldd	r17, Z+1	; 0x01
+    2d70:	22 81       	ldd	r18, Z+2	; 0x02
+    2d72:	33 81       	ldd	r19, Z+3	; 0x03
+    2d74:	0d 32       	cpi	r16, 0x2D	; 45
+    2d76:	11 40       	sbci	r17, 0x01	; 1
+    2d78:	20 40       	sbci	r18, 0x00	; 0
+    2d7a:	30 40       	sbci	r19, 0x00	; 0
+    2d7c:	30 f1       	brcs	.+76     	;  0x2dca
+    2d7e:	e4 ea       	ldi	r30, 0xA4	; 164
+    2d80:	f0 e0       	ldi	r31, 0x00	; 0
+    2d82:	00 81       	ld	r16, Z
+    2d84:	11 81       	ldd	r17, Z+1	; 0x01
+    2d86:	22 81       	ldd	r18, Z+2	; 0x02
+    2d88:	33 81       	ldd	r19, Z+3	; 0x03
+    2d8a:	0d 32       	cpi	r16, 0x2D	; 45
+    2d8c:	11 40       	sbci	r17, 0x01	; 1
+    2d8e:	20 40       	sbci	r18, 0x00	; 0
+    2d90:	30 40       	sbci	r19, 0x00	; 0
+    2d92:	d8 f0       	brcs	.+54     	;  0x2dca
+    2d94:	e8 ea       	ldi	r30, 0xA8	; 168
+    2d96:	f0 e0       	ldi	r31, 0x00	; 0
+    2d98:	00 81       	ld	r16, Z
+    2d9a:	11 81       	ldd	r17, Z+1	; 0x01
+    2d9c:	22 81       	ldd	r18, Z+2	; 0x02
+    2d9e:	33 81       	ldd	r19, Z+3	; 0x03
+    2da0:	01 2b       	or	r16, r17
+    2da2:	02 2b       	or	r16, r18
+    2da4:	03 2b       	or	r16, r19
+    2da6:	89 f4       	brne	.+34     	;  0x2dca
+    2da8:	ec ea       	ldi	r30, 0xAC	; 172
+    2daa:	f0 e0       	ldi	r31, 0x00	; 0
+    2dac:	00 81       	ld	r16, Z
+    2dae:	11 81       	ldd	r17, Z+1	; 0x01
+    2db0:	22 81       	ldd	r18, Z+2	; 0x02
+    2db2:	33 81       	ldd	r19, Z+3	; 0x03
+    2db4:	01 2b       	or	r16, r17
+    2db6:	02 2b       	or	r16, r18
+    2db8:	03 2b       	or	r16, r19
+    2dba:	39 f4       	brne	.+14     	;  0x2dca
+    2dbc:	00 91 bf 00 	lds	r16, 0x00BF	;  0x8000bf
+    2dc0:	03 70       	andi	r16, 0x03	; 3
+    2dc2:	19 f4       	brne	.+6      	;  0x2dca
+    2dc4:	05 e0       	ldi	r16, 0x05	; 5
+    2dc6:	00 93 f3 01 	sts	0x01F3, r16	;  0x8001f3
+    2dca:	08 95       	ret
+    2dcc:	e1 99       	sbic	0x1c, 1	; 28
+    2dce:	fe cf       	rjmp	.-4      	;  0x2dcc
+    2dd0:	1f bb       	out	0x1f, r17	; 31
+    2dd2:	0e bb       	out	0x1e, r16	; 30
+    2dd4:	2d bb       	out	0x1d, r18	; 29
+    2dd6:	e2 9a       	sbi	0x1c, 2	; 28
+    2dd8:	e1 9a       	sbi	0x1c, 1	; 28
+    2dda:	08 95       	ret
+    2ddc:	e1 99       	sbic	0x1c, 1	; 28
+    2dde:	fe cf       	rjmp	.-4      	;  0x2ddc
+    2de0:	1f bb       	out	0x1f, r17	; 31
+    2de2:	0e bb       	out	0x1e, r16	; 30
+    2de4:	e0 9a       	sbi	0x1c, 0	; 28
+    2de6:	0d b3       	in	r16, 0x1d	; 29
+    2de8:	08 95       	ret
+    2dea:	9d 01       	movw	r18, r26
+    2dec:	e1 ec       	ldi	r30, 0xC1	; 193
+    2dee:	f1 e0       	ldi	r31, 0x01	; 1
+    2df0:	00 81       	ld	r16, Z
+    2df2:	00 ff       	sbrs	r16, 0
+    2df4:	64 c0       	rjmp	.+200    	;  0x2ebe
+    2df6:	00 91 23 02 	lds	r16, 0x0223	;  0x800223
+    2dfa:	0a 95       	dec	r16
+    2dfc:	49 f0       	breq	.+18     	;  0x2e10
+    2dfe:	0a 95       	dec	r16

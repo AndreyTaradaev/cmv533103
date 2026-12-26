@@ -1,0 +1,24 @@
+﻿0x00000000 in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+Breakpoint 1 at 0x306c
+Note: automatically using hardware breakpoints for read-only addresses.
+Breakpoint 2 at 0x1bd8
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+=== AFTER_100_HITS_OF_1BD8 ===
+Num     Type           Disp Enb Address    What
+1       breakpoint     keep y   0x0000306c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+12396>
+	breakpoint already hit 1 time
+2       breakpoint     keep y   0x00001bd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+7128>
+	ignore next 100 hits
+Breakpoint 3 at 0x7c8
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+=== AFTER_100_HITS_OF_7C8 ===
+Num     Type           Disp Enb Address    What
+1       breakpoint     keep y   0x0000306c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+12396>
+	breakpoint already hit 2 times
+2       breakpoint     keep y   0x00001bd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+7128>
+	ignore next 100 hits
+3       breakpoint     keep y   0x000007c8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+1992>
+	ignore next 100 hits
+[Inferior 1 (Remote target) detached]

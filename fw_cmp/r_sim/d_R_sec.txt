@@ -1,0 +1,42 @@
+﻿0x00000000 in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+Breakpoint 1 at 0x306c
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+=== R_T500 ===
+0x8001a7:	0x00
+0x8001a8:	0x00
+0x8000c9:	0x00
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+=== R_T1500 ===
+0x8001a7:	0x01
+0x8001a8:	0x00
+0x8000c9:	0x00
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+=== R_T2500 ===
+0x8001a7:	0x02
+0x8001a8:	0x00
+0x8000c9:	0x00
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+=== R_T3500 ===
+0x8001a7:	0x03
+0x8001a8:	0x00
+0x8000c9:	0x00
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+Breakpoint 1, 0x0000306c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+=== R_T8500 ===
+0x8001a7:	0x08
+0x8001a8:	0x00
+0x8000c9:	0x00
+[Inferior 1 (Remote target) detached]

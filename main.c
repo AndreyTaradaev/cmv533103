@@ -265,8 +265,17 @@ static volatile uint8_t defrost_retry_cnt;   /* число неудачных о
 static volatile uint8_t cfg_val_19;          /* 0x00CC: значение EEPROM[0x19] */
 static volatile uint8_t defrost_counter;     /* счётчик таймера оттайки     */
 static volatile uint8_t reset_state_flag;
-static volatile uint8_t test_timer;
+static volatile uint8_t test_timer;          /* R 0x00CF: отсчёт сервисного теста
+                                            * (перезаряжается в 0x1E, убывает 1 раз/с,
+                                            * по нулю → service_flags |= 0x08) */
 static volatile uint8_t test_step;
+/* R 0x01CF: тики НЕИЗМЕННОГО кода режима (насыщение на 0xFF, порог 0x21 в
+ * предварительном блоке диспетчера). Прирастает 1 раз на вызов обработчика
+ * кнопок, т.е. на цикл опроса АЦП (~4,2 мс; замер в simavr: 249 инкрементов
+ * за 1,04 с). Раньше этот счётчик был слит с test_timer (0x00CF): сброс
+ * удержания обнулял 30-тиковый отсчёт сервисного теста. Стартует нулём
+ * (SRAM 0x01A1…0x022C стартап R обнуляет дескриптором №2). */
+static volatile uint8_t btn_hold_tick;
 static volatile uint8_t output_state;
 
 static volatile uint8_t wdt_timeout_cnt;
@@ -354,6 +363,16 @@ static volatile uint8_t comp_timer_lo;
 /* --- Кнопки: антидребезг и состояние --- */
 static volatile uint8_t btn_edge_flags;
 static volatile uint8_t btn_latch_flags;
+/* --- Код режима (R 0x01F3 / 0x01F2) и счётчик удержания режима (R 0x01C2) ---
+ * mode_code вычисляется в button_mode_update() (R 0x2B88…0x2DCA, вызов — в
+ * хвосте формирователя образа индикации, R 0x2B82) и потребляется диспетчером
+ * в handle_button_events() (R 0x20A8…0x21D8). Оба байта стартап обнуляет. */
+static volatile uint8_t mode_code;        /* R 0x01F3: 0/1/3/5/8/9               */
+static volatile uint8_t mode_code_prev;   /* R 0x01F2: код на предыдущем вызове  */
+/* Счётчик удержания режима R 0x01C2 в реконструкции назван start_delay_15
+ * (объявлен выше, стр. ~397): он же обнуляется ветвями диспетчера кода
+ * режима (R 0x210E…0x21AE), он же растёт в минутном тике (R 0x7E2-0x7F8)
+ * и по нему ставится SENSOR_VALID (R 0x1BD8). Отдельная переменная не нужна. */
 static volatile uint8_t btn_sm_state;
 static volatile uint8_t btn_adc_mux;
 static volatile uint8_t btn_scan_lo;
@@ -437,6 +456,7 @@ static void     check_sensors_and_errors(void);
 static void     update_timers_1sec(void);
 static void     process_adc_filters(void);
 static void     handle_button_events(void);
+static void     button_mode_update(void);  /* R 0x2B88…0x2DCA: выбор кода режима */
 static void     update_display_leds(void);
 static void     run_service_test_mode(void);
 static void     display_service_sensor_value(uint8_t v);
@@ -1677,6 +1697,15 @@ static void update_timers_1sec(void)
     sec_cnt++;
     if (reset_state_flag) reset_state_flag--;
 
+    /* ОТКРЫТЫЙ ПУНКТ (снято 26.12.2026): правило SENSOR_VALID R 0x1BD8-0x1BF4
+     * (0x00C0.3 = 0x00C0.2 && счётчик удержания 0x01C2 >= 0x0B, вызов в R 0x120)
+     * в 1-секундный блок НЕ переносится: эксперимент в simavr показал другую
+     * частоту/порядок (при принудительно выставленных 0x00C0 = 0x06 и
+     * 0x01C2 = 0x0B R даёт 0x00C0 = 0x00 к ~1,5 с, а вариант с правилом в 1-с
+     * блоке — 0x08). Нужен отдельный разбор очерёдности блоков внутри прохода.
+     * Счётчик 0x01C2 (start_delay_15) готов и инкрементится верно (минутный
+     * тик, R 0x7E2-0x7F8, гвард 0x00C0.2 — проверено). */
+
     /* Таймер мигания оттайки (перезапуск каждые 2 c) */
     if (defrost_tmr4 == 0) {
         if (mode_state & 0x21) defrost_tmr4 = 2;
@@ -1930,6 +1959,13 @@ static void process_adc_filters(void)
         sensor4_raw = sensor_filtered[3];
     }
 
+    /* ВНИМАНИЕ ПО ТАЙМИНГУ (проверено симуляцией 26.12.2026). Флаг ставится
+     * здесь — после обхода 4 каналов АЦП, ровно как в R: там флаг задачи
+     * кнопок 0x00B9.5 выставляется в той же функции АЦП после счётчика
+     * 0x01A2 == 4 (R 0xBFE…0xC52). Замер в simavr: 1000 прерываний Т2 (~1,04 с)
+     * дают у R btn_hold_tick (0x01CF) = 0xF9 = 249 → темп ≈ 4,2 мс, т.е. один
+     * цикл АЦП, а НЕ 1 с. Поэтому обработчик кнопок вызывается из главного
+     * цикла по этому флагу, а не из 1-секундного блока. */
     task_flags |= TASK_BUTTONS;
 }
 
@@ -1938,14 +1974,127 @@ static void process_adc_filters(void)
  * ==========================================================================*/
 static void handle_button_events(void)
 {
-    if (btn_state[1] == btn_state[2]) {
-        if (test_timer != 0xFF) test_timer++;
-    } else {
-        status_flags_2 &= ~0x20;
-        test_timer = 0;
-        btn_edge_flags &= 0x1F;
-        btn_latch_flags &= 0x7C;
-        service_flags &= ~0x40;
+    /* --- Условие входа: смена КОДА РЕЖИМА (R 0x01F2/0x01F3, R 0x2056-0x2060) ---
+     * ИСПРАВЛЕНО 26.12.2026 (перенесено из ВАРИАНТЫ\1).
+     * БЫЛО (дефект разбора): сравнивались сегменты индикатора
+     * `btn_state[1] == btn_state[2]` (байты SRAM 0x020C/0x020D) — ветка «смена»
+     * срабатывала по картинке на экране. В R командой `cp` сравниваются
+     * mode_code_prev (0x01F2) и mode_code (0x01F3).
+     * Второе исправление: счётчик удержания — байт 0x01CF (btn_hold_tick), а НЕ
+     * 0x00CF (test_timer): слияние обнуляло 30-тиковый отсчёт сервисного теста
+     * при каждой смене кода режима. */
+    if (mode_code_prev == mode_code) {
+        if (btn_hold_tick != 0xFF) btn_hold_tick++;      /* R 0x2090-0x209E */
+    } else {                                             /* R 0x2062-0x208E */
+        status_flags_2 &= ~0x20;                         /* R 0x2062-0x206A: 0x01BD.5 */
+        btn_hold_tick = 0;                               /* R 0x206C-0x2070: 0x01CF   */
+        btn_edge_flags &= 0x1F;                          /* R 0x2072-0x207A: 0x01F4   */
+        btn_latch_flags &= 0x7C;                         /* R 0x207C-0x2084: 0x01F5   */
+        service_flags &= ~0x40;                          /* R 0x2086-0x208E: 0x00BF.6 */
+    }
+
+    mode_code_prev = mode_code;                          /* R 0x20A0-0x20A6 */
+
+    /* ========================================================================
+     *  ДИСПЕТЧЕР ПО КОДУ РЕЖИМА   (R 0x20A8…0x21D8)
+     *  ВНЕСЁН 26.12.2026 (перенос из ВАРИАНТЫ\1, где разобран 25.12.2026).
+     *  ПОЧЕМУ: в корневой реконструкции этот блок отсутствовал целиком, поэтому
+     *  обработка кнопки с кодом 3 (R 0x217A) не была воспроизведена — последний
+     *  известный несведённый участок (см. СРАВНЕНИЕ_сборки_main_с_R.md §7).
+     *
+     *  Фильтр R 0x20A8-0x20BE: коды 2, 4, 6, 8 уходят сразу на общий хвост
+     *  0x21D8 — ни предварительный блок, ни switch для них не выполняются.
+     *  Предварительный блок R 0x20C0-0x20EC: если btn_hold_tick >= 0x21, счётчик
+     *  обнуляется и однократно ставится btn_latch_flags.7 (+ писк, если нет
+     *  края 0x01).
+     *
+     *  Ветви mode_code:
+     *    0 (R 0x20F0-0x2106): btn_edge_flags |= 0x84 (если бит7 не стоит);
+     *    1 (R 0x2108-0x213A): start_delay_15 = 0; при cmd_flags.6 —
+     *                         btn_latch_flags |= 0x40 и снять cmd_flags.6;
+     *                         btn_edge_flags |= 0x21 (если бит5 не стоит);
+     *    3 (R 0x217A-0x21A6): start_delay_15 = 0; инвертировать cfg_val_19
+     *                         (R 0x00CC) и записать его в EEPROM 0x19;
+     *                         periodic_flags |= 0x20 (R 0x0221);
+     *    5 (R 0x2162-0x2178): start_delay_15 = 0; service_flags |= 0x60 (если
+     *                         бит6 не стоит);
+     *    7 (R 0x213C-0x2160): start_delay_15 = 0; если btn_latch_flags.0 == 0, то
+     *                         btn_edge_flags |= 0x08 и btn_latch_flags |= 0x01;
+     *    9 (R 0x21A8-0x21D6): start_delay_15 = 0; инвертировать бит1 байта
+     *                         0x00C0, выставить бит0, новое значение бита1 —
+     *                         в EEPROM 0x4B;
+     *    прочие (R 0x21AA → 0x21D8): ничего.
+     *
+     *  Тайминг (измерено в simavr 26.12.2026): в R обработчик вызывается по
+     *  флагу 0x00B9.5, который ставится в функции АЦП после обхода 4 каналов
+     *  (R 0xBFE…0xC52), т.е. раз в ~4,2 мс. При 1000 прерываниях Т2 (~1,04 с)
+     *  R даёт 0x01CF = 0xF9 (249 инкрементов). Реконструкция вызывает
+     *  обработчик так же — по TASK_BUTTONS в конце process_adc_filters.
+     * ====================================================================== */
+    if (mode_code != 2 && mode_code != 4 && mode_code != 6 && mode_code != 8) {
+        if (btn_hold_tick >= 0x21) {                     /* R 0x20C0-0x20C8 */
+            btn_hold_tick = 0;                           /* R 0x20CA-0x20CE */
+            if (!(btn_latch_flags & 0x80)) {             /* R 0x20D0-0x20D8 */
+                btn_latch_flags |= 0x80;                 /* R 0x20DA-0x20DC */
+                if (!(btn_edge_flags & 0x01))            /* R 0x20DE-0x20E4 */
+                    buzzer_beep(0x0F, 0, 0);             /* R 0x20E6-0x20EC */
+            }
+        }
+    }
+
+    switch (mode_code) {
+    case 0:                                              /* R 0x20F0-0x2106 */
+        if (!(btn_edge_flags & 0x80)) btn_edge_flags |= 0x84;
+        break;
+
+    case 1:                                              /* R 0x2108-0x213A */
+        start_delay_15 = 0;                              /* R 0x210C-0x210E */
+        if (cmd_flags & 0x40) {                          /* R 0x2112-0x2118: 0x00BA.6 */
+            btn_latch_flags |= 0x40;                     /* R 0x211A-0x2122 */
+            cmd_flags &= ~0x40;                          /* R 0x2124-0x212C */
+        }
+        if (!(btn_edge_flags & 0x20))                    /* R 0x212E-0x2136 */
+            btn_edge_flags |= 0x21;                      /* R 0x2138 → 0x2104 */
+        break;
+
+    case 3:                                              /* R 0x217A-0x21A6 */
+        start_delay_15 = 0;                              /* R 0x217E-0x2180 */
+        /* Кнопка «код режима 3»: инверсия настройки EEPROM 0x19.
+         * R 0x2184-0x2192: 0x00CC != 0 ? 0 : 1 */
+        cfg_val_19 = cfg_val_19 ? 0 : 1;
+        periodic_flags |= 0x20;                          /* R 0x2196-0x219E: 0x0221.5 */
+        eeprom_write(0x19, cfg_val_19);                  /* R 0x21A0-0x21A6 → 0x21D2 */
+        break;
+
+    case 5:                                              /* R 0x2162-0x2178 */
+        start_delay_15 = 0;                              /* R 0x2166-0x2168 */
+        if (!(service_flags & 0x40))                     /* R 0x216C-0x2174 */
+            service_flags |= 0x60;                       /* R 0x2176 → 0x2104 */
+        break;
+
+    case 7:                                              /* R 0x213C-0x2160 */
+        start_delay_15 = 0;                              /* R 0x2140-0x2142 */
+        if (!(btn_latch_flags & 0x01)) {                 /* R 0x2146-0x214C */
+            btn_edge_flags |= 0x08;                      /* R 0x214E-0x2156 */
+            btn_latch_flags |= 0x01;                     /* R 0x2158 → 0x2104 */
+        }
+        break;
+
+    case 9:                                              /* R 0x21A8-0x21D6 */
+        start_delay_15 = 0;                              /* R 0x21AC-0x21AE */
+        {
+            /* R 0x21B2-0x21CA: бит1 байта 0x00C0 инвертируется, бит0 ставится
+             * (в R — bst/bld, а не операции над байтом). Новое значение бита1
+             * уходит в EEPROM 0x4B (R 0x21CC-0x21D4). */
+            uint8_t bit1 = (sensor_status & 0x02) ? 0 : 1;
+            sensor_status = (uint8_t)((sensor_status & ~0x02) |
+                                      (bit1 ? 0x02 : 0x00)) | 0x01;
+            eeprom_write(0x4B, bit1);
+        }
+        break;
+
+    default:                                             /* прочие коды */
+        break;                                           /* R 0x21AA → 0x21D8 */
     }
 
     /* --- Кнопка 0: питание / сброс режима --- */
@@ -2206,6 +2355,72 @@ final_copy:
     btn_state[3] = disp_seg[5];
     btn_state[4] = disp_seg[6];
     btn_state[5] = disp_seg[7];
+
+    /* --- R 0x2B82-0x2B84: сразу за снимком образа — выбор кода режима --- */
+    button_mode_update();
+}
+
+/* ============================================================================
+ *  ВЫБОР КОДА РЕЖИМА   (R 0x2B88…0x2DCA — хвост формирователя образа)
+ *
+ *  ВНЕСЕНО 26.12.2026 (перенос из ВАРИАНТЫ\1; там разобрано 25.12.2026).
+ *  В R этот код идёт сразу за снимком 0x00D7…0x00DE → 0x020B…0x0212 и
+ *  присвоением mode_code = 8 (R 0x2B82). Код уточняется по 32-битным счётчикам
+ *  удержания кнопок (btn_hold_cnt[0..5], btn_aux_cnt, btn_aux2_cnt).
+ *  Порог «длинного» удержания — 0xFB (251 такт опроса), для режима 5 —
+ *  0x012D (301 такт). Блоки 9/3/1 не завершают выбор: далее всегда проверяются
+ *  условия 1 (по btn_hold_cnt[4..5]) и 5 (по btn_hold_cnt[0..1]). Фактический
+ *  приоритет: 5 > 1 > 9 > 3 > 1 > 8 (значение по умолчанию).
+ * ==========================================================================*/
+static void button_mode_update(void)
+{
+    mode_code = 8;                                        /* R 0x2B82-0x2B84 */
+
+    /* R 0x2B88-0x2BC4: кнопки 2 и 3 не удерживаются — снять блокировку */
+    if (btn_hold_cnt[1] == 0 && btn_hold_cnt[2] == 0) {
+        if (!(service_flags & 0x01)) {
+            if (periodic_flags & 0x04)                     /* R 0x2BB8-0x2BC4 */
+                periodic_flags &= ~0x04;
+        }
+    }
+
+    /* --- R 0x2BC6: кандидат 9 (удержана кнопка 0, счётчики 1..3 нулевые) --- */
+    if (btn_hold_cnt[0] < 0xFB) goto l_2c2e;              /* R 0x2BDA */
+    if (btn_hold_cnt[1] || btn_hold_cnt[2] || btn_hold_cnt[3]) goto l_2c2e;
+    if (((sensor_status & 0x01) | (service_flags & 0x01)) == 0)
+        mode_code = 9;                                    /* R 0x2C2A-0x2C2C */
+    goto l_2cfe;                                          /* R 0x2C28 */
+
+l_2c2e:
+    /* --- R 0x2C2E: кандидат 3 (удержана кнопка 3, счётчики 0..2 нулевые) --- */
+    if (btn_hold_cnt[3] < 0xFB) goto l_2c94;              /* R 0x2C42 */
+    if (btn_hold_cnt[0] || btn_hold_cnt[1] || btn_hold_cnt[2]) goto l_2c94;
+    if ((periodic_flags & 0x20) || (service_flags & 0x01))
+        goto l_2cfe;                                      /* R 0x2C86 / 0x2C8E */
+    mode_code = 3;                                        /* R 0x2C90-0x2C92 */
+    goto l_2cfe;
+
+l_2c94:
+    /* --- R 0x2C94: кандидат 1 (удержаны кнопки 2 и 3, 0..1 нулевые) --- */
+    if (btn_hold_cnt[2] < 0xFB) goto l_2cfe;
+    if (btn_hold_cnt[3] < 0xFB) goto l_2cfe;
+    if (btn_hold_cnt[0] || btn_hold_cnt[1]) goto l_2cfe;
+    if (service_flags & 0x01) goto l_2cfe;                /* R 0x2CE8-0x2CEE */
+    if (periodic_flags & 0x04) goto l_2cfe;               /* R 0x2CF0-0x2CF6 */
+    mode_code = 1;                                        /* R 0x2CF8-0x2CFC */
+
+l_2cfe:
+    /* --- R 0x2CFE: кандидат 1 по aux-счётчикам (удержаны кнопки 4 и 5) --- */
+    if (btn_hold_cnt[4] >= 0xFB && btn_hold_cnt[5] >= 0xFB &&
+        btn_aux_cnt == 0 && btn_aux2_cnt == 0 &&
+        !(service_flags & 0x01) && !(periodic_flags & 0x04))
+        mode_code = 1;                                    /* R 0x2D62-0x2D64 */
+
+    /* --- R 0x2D68: кандидат 5 (кнопки 0 и 1 удержаны по 0x012D такта) --- */
+    if (btn_hold_cnt[0] >= 0x12D && btn_hold_cnt[1] >= 0x12D &&
+        btn_hold_cnt[2] == 0 && btn_hold_cnt[3] == 0 &&
+        !(service_flags & 0x03))
+        mode_code = 5;                                    /* R 0x2DC4-0x2DC6 */
 }
 
 /* ============================================================================

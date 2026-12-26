@@ -190,3 +190,36 @@ python fw_cmp\cmp4_diff.py
 ```
 
 Остаётся незакрытым (см. §5): прогон со **стимуляцией входов** (VCD-входы ADC/двери/кнопки) — без неё поведение вырожденное (все датчики «авария», образ = аварийный).
+
+---
+
+## 8. Прогон 26.12.2026: плата без подключений, диспетчер `mode_code` (скрипты `d_*`)
+
+Актуальный путь инструментов (заменяет MicroCore из §1):
+
+| что | путь |
+|---|---|
+| simavr | `D:\Users\andrey\AppData\Local\Arduino15\packages\MiniCore\tools\avrocd-tools\1.1.2\bin\simavr.exe` |
+| avr-gdb | `D:\Users\andrey\AppData\Local\Arduino15\packages\MiniCore\tools\avrocd-tools\1.1.2\avr-gdb.exe` |
+
+Схема запуска та же; условия «плата отключена от всего» (АЦП = 0, PD3/PD4 «открыты», EEPROM после прошивки
+пустая). Прогоны (по 3,1 с модели) и файлы:
+
+| скрипт | что снимает | результат |
+|---|---|---|
+| `d_R_state.gdb` / `d_rc_state.gdb` | R / recon: состояние при 1000 и 3100 прерываниях Т2 | `d_R_state.txt`, `d_rc_state.txt` |
+| `d_R_sec.gdb` | темп счётчиков `0x01A7` (секунды) и `0x01A8` (минуты) | `d_R_sec.txt` |
+| `d_R_mht.gdb` / `d_rc_mht.gdb` | принудительный `0x00C0 = 0x06` (FF_READY) — темп `0x01C2` | `d_R_mht.txt`, `d_rc_mht.txt` |
+| `d_R_sv.gdb` / `d_rc_sv.gdb` | принудительные `0x00C0 = 0x06` и `0x01C2 = 0x0B` — контроль `SENSOR_VALID` | `d_R_sv.txt`, `d_rc_sv.txt` |
+| `d_R_extra.gdb` | R: `0x00BE`, `0x00D1`, `0x01F4/0x01F5`, `0x01BC`, `0x00C3` | `d_R_extra.txt` |
+
+Главный результат: `btn_hold_tick` (`0x01CF`) за 1000 прерываний Т2 = `0xF9` (249) и у R, и у recon ⇒
+обработчик кнопок вызывается **каждый цикл АЦП (~4,2 мс)**, а не раз в секунду; `mode_code` = `0x08`,
+`sensor_status` = `0x00`, `cfg_val_19` = `0x00`, `periodic_flags` = `0x01`, образ индикации
+`1F 0D 1E 1F 1F 1F 1F 0F`, I/O `0x20…0x57` — совпадают 1:1; при 3100 прерываниях `alarm_flags` = `0x1D`
+у обоих. Полные таблицы, расхождения и открытые пункты — §9 отчёта `..\..\СРАВНЕНИЕ_сборки_main_с_R.md`.
+
+Рабочие мелочи: скрипт gdb должен быть **актуален символам** (после удаления дубля `mode_hold_tick` старый
+скрипт падал с `No symbol`); симулятор надо убивать между прогонами (`Get-Process simavr | Stop-Process -Force`),
+иначе порт 1234 занят; при сборке с `.osccal` simavr пишет `Unexpected extra Flash data: 1 bytes at 3ff0` — безвредно.
+

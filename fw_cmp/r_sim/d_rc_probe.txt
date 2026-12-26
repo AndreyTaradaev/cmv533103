@@ -1,0 +1,13 @@
+﻿`d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\main.elf' has changed; re-reading symbols.
+0x00000000 in __vectors ()
+warning: could not convert 'main' from the host encoding (CP1252) to UTF-32.
+This normally should not happen, please file a bug report.
+Breakpoint 1 at 0x9fe
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, 0x000009fe in __vector_4 ()
+=== RC_PROBE ===
+$1 = 0x4ff
+fw_cmp\r_sim\d_rc_probe.gdb:10: Error in sourced command file:
+'mode_code' has unknown type; cast it to its declared type
+[Inferior 1 (Remote target) detached]

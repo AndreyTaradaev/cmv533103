@@ -1,0 +1,33 @@
+﻿`d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\main.elf' has changed; re-reading symbols.
+0x00000000 in __vectors ()
+warning: could not convert 'main' from the host encoding (CP1252) to UTF-32.
+This normally should not happen, please file a bug report.
+Breakpoint 1 at 0x9fe
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, 0x000009fe in __vector_4 ()
+=== RC_SET_SS_06 ===
+0x800126 <sensor_status>:	0x06
+0x8000b1 <mode_hold_tick>:	0x00
+
+Breakpoint 1, 0x000009fe in __vector_4 ()
+
+Breakpoint 1, 0x000009fe in __vector_4 ()
+=== RC_AFTER_1000 ===
+0x8000b1 <mode_hold_tick>:	0x01
+0x800126 <sensor_status>:	0x00
+
+Breakpoint 1, 0x000009fe in __vector_4 ()
+
+Breakpoint 1, 0x000009fe in __vector_4 ()
+=== RC_AFTER_2000 ===
+0x8000b1 <mode_hold_tick>:	0x01
+0x800126 <sensor_status>:	0x00
+
+Breakpoint 1, 0x000009fe in __vector_4 ()
+
+Breakpoint 1, 0x000009fe in __vector_4 ()
+=== RC_AFTER_4000 ===
+0x8000b1 <mode_hold_tick>:	0x01
+0x800126 <sensor_status>:	0x00
+[Inferior 1 (Remote target) detached]
