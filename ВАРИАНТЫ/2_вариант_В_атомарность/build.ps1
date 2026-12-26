@@ -3,8 +3,8 @@
 # Usage (default behaviour is unchanged: first available toolchain = avr-gcc 7.3.0, no LTO):
 #   powershell -File build.ps1                             -> main.elf/.hex/... in this folder
 #   powershell -File build.ps1 -Lto                        -> same toolchain + -flto
-#   powershell -File build.ps1 -Toolchain 8.5.0            -> force avr-gcc 8.5.0
-#   powershell -File build.ps1 -Toolchain 8.5.0 -Lto -OutDir lto
+#   (avr-gcc 8.5.0 is disabled: only avr-gcc 7.3.0 is used)
+#   powershell -File build.ps1 -Lto -OutDir lto
 #                                                          -> artifacts go to .\lto (nothing is overwritten)
 #
 # Note on -Lto: for this project (single translation unit) -flto changes only the layout
@@ -20,8 +20,8 @@ $ErrorActionPreference = 'Stop'
 
 $cands = @(
   'D:\Users\andrey\AppData\Local\Arduino15\packages\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin',
-  'D:\Users\andrey\Documents\Arduino\7.3.0-atmel3.6.1-arduino7\bin',
-  'D:\Users\andrey\AppData\Local\Arduino15\packages\arduino\tools\avr-gcc\avr-gcc-8.5.0-2-x64-windows\bin'
+  'D:\Users\andrey\Documents\Arduino\7.3.0-atmel3.6.1-arduino7\bin'
+  # (avr-gcc 8.5.0 excluded -- builds use avr-gcc 7.3.0 only)
 )
 $avail = $cands | Where-Object { Test-Path (Join-Path $_ 'avr-gcc.exe') }
 if ($Toolchain -eq 'auto') {
@@ -30,7 +30,7 @@ if ($Toolchain -eq 'auto') {
   if (Test-Path (Join-Path $Toolchain 'avr-gcc.exe')) { $tc = $Toolchain }
   else { $tc = $avail | Where-Object { $_ -like "*$Toolchain*" } | Select-Object -First 1 }
 }
-if (-not $tc) { throw "avr-gcc not found (requested: $Toolchain)" }
+if (-not $tc) { throw "avr-gcc not found (requested: $Toolchain)" }; if ($tc -match '8\.5\.0') { throw "avr-gcc 8.5.0 is disabled; use only 7.3.0 (got: $tc)" }
 Write-Host "toolchain: $tc"
 
 $cflags = @('-mmcu=atmega16', '-DF_CPU=4000000UL', '-Os', '-Wall')
@@ -50,7 +50,7 @@ try {
   & "$tc\avr-gcc.exe"     $cflags -o $elf main.c
   if ($LASTEXITCODE -ne 0) { throw "avr-gcc failed: $LASTEXITCODE" }
   & "$tc\avr-objcopy.exe" -O ihex -R .eeprom $elf $hex
-  & "$tc\avr-objcopy.exe" -O binary -R .eeprom -R .fuse -R .lock -R .signature $elf $bin
+  & "$tc\avr-objcopy.exe" -O binary --gap-fill 0xFF -R .eeprom -R .fuse -R .lock -R .signature $elf $bin
   & "$tc\avr-objdump.exe" -d -S $elf > $dmp
   # avr-size --mcu=atmega16 is unsupported by binutils 2.40 -> fall back to section sizes
   $hasMcu = ((& "$tc\avr-size.exe" --help) -join "`n") -match "--mcu"

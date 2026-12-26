@@ -1,0 +1,164 @@
+    if (service_flags & 0x01) goto final_copy;                  /* R 0x260C: 0x00BF.0 */
+
+    /* ================= Ветвь A (R 0x261C): датчики валидны =================
+     * Образ «всё погашено»: 0x00D7=0xFE, 0x00D8..0x00DE=0xFF; при 0x021F==1
+     * поверх выставляются аварийные иконки, иначе — сразу копирование. */
+    if (sensor_status & SENSOR_VALID) {                          /* R 0x2614: 0x00C0.3 */
+        disp_seg[0] = 0xFE;
+        for (uint8_t i = 1; i < 8; i++) disp_seg[i] = 0xFF;
+
+        if (buzzer_timer == 1) {                                 /* R 0x2640: 0x021F == 1 */
+            if (alarm_flags & ALARM_SENSOR3)       disp_seg[0] = 0x1E;  /* 0x00BC.3 -> 0x00D7 */
+            if (alarm_flags & ALARM_SENSOR2)       disp_seg[1] = 0x1F;  /* 0x00BC.2 -> 0x00D8 */
+            if (alarm_flags & ALARM_SENSOR1)       disp_seg[7] = 0x1F;  /* 0x00BC.0 -> 0x00DE */
+            if (alarm_flags & ALARM_SENSOR4)       disp_seg[6] = 0x1F;  /* 0x00BC.4 -> 0x00DD */
+            if (alarm_flags & ALARM_DEFROST_FAULT) disp_seg[5] = 0x1F;  /* 0x00BC.7 -> 0x00DC */
+
+            if ((alarm_flags & ALARM_COMP_OVERHEAT) || (state_flags & 0x40))
+                disp_seg[0] &= ~0x02;                            /* R 0x269A: 0x00BC.6 || 0x00BD.6 */
+            else
+                disp_seg[0] |=  0x02;
+
+            if (alarm_flags) disp_seg[0] &= ~0x02;               /* R 0x26BE */
+            else             disp_seg[0] |=  0x02;
+        }
+        goto final_copy;
+    }
+
+    /* ============== Ветвь B (R 0x26D8): датчики не валидны ================= */
+    for (uint8_t i = 0; i < 8; i++) disp_seg[i] = 0x1F;
+    disp_seg[2] = 0x1E;                                          /* R 0x26FA: 0x00D9 */
+
+    switch (ff_temp_val) {                                       /* R 0x2702: 0x00C2 */
+        case 1:  disp_seg[6] = 0x0F; break;                      /* 0x00DD */
+        case 2:  disp_seg[5] = 0x0F; break;                      /* 0x00DC */
+        case 3:  disp_seg[4] = 0x0F; break;                      /* 0x00DB */
+        default: disp_seg[7] = 0x0F; break;                      /* 0x00DE */
+    }
+
+    if (state_flags & 0x02)   disp_seg[3] = 0x1D;                /* R 0x272C: 0x00BD.1 */
+    if (sensor_status & 0x04) disp_seg[0] = 0x1E;                /* R 0x273C: 0x00C0.2 */
+    if (state_flags & 0x01)   disp_seg[2] = 0x1C;                /* R 0x274C: 0x00BD.0 */
+
+    /* Уставка FRZ: R 0x275C — switch (0x00C3); «default» охватывает 0 и >= 3 */
+    switch (frz_temp_set) {
+        case 1:                                                  /* R 0x2792 */
+            disp_seg[0] |= 0x10; disp_seg[2] &= ~0x10;
+            disp_seg[3] |= 0x10; break;
+        case 2:                                                  /* R 0x27A6 */
+            disp_seg[0] |= 0x10; disp_seg[2] |=  0x10;
+            disp_seg[3] |= 0x10; disp_seg[1] =  0x0F; break;
+        default:                                                 /* R 0x276A */
+            if (disp_seg[0] == 0) {                              /* R 0x2770 -> 0x27CC */
+                disp_seg[0] &= ~0x10; disp_seg[2] |= 0x10;
+                disp_seg[3] |=  0x10;
+            } else {
+                disp_seg[0] |=  0x10; disp_seg[2] |= 0x10;
+                disp_seg[3] &= ~0x10; disp_seg[1] =  0x1D;       /* R 0x278A */
+            }
+            break;
+    }
+
+    /* R 0x27E4 / 0x2868: гейт по 0x021F — иконки гасятся битами 0xE0 либо маской 0x1F */
+    if (buzzer_timer == 1) {
+        if (alarm_flags & ALARM_SENSOR3)       disp_seg[0] |= 0xE0;
+        if (alarm_flags & ALARM_SENSOR2)       disp_seg[1] |= 0xE0;
+        if (alarm_flags & ALARM_SENSOR1)       disp_seg[7] |= 0xE0;
+        if (alarm_flags & ALARM_SENSOR4)       disp_seg[6] |= 0xE0;
+        if (alarm_flags & ALARM_DEFROST_FAULT) disp_seg[5] |= 0xE0;
+
+        if ((alarm_flags & ALARM_COMP_OVERHEAT) || (state_flags & 0x40))
+            disp_seg[0] &= ~0x02;                                /* R 0x2846 */
+        else
+            disp_seg[0] |=  0x02;
+    } else if (buzzer_timer == 0) {
+        disp_seg[0] &= 0x1F; disp_seg[1] &= 0x1F; disp_seg[2] &= 0x1F;
+        disp_seg[5] &= 0x1F; disp_seg[6] &= 0x1F; disp_seg[7] &= 0x1F;
+        if (alarm_flags) disp_seg[0] &= ~0x02;                   /* R 0x28A8 */
+        else             disp_seg[0] |=  0x02;
+    }
+
+    /* --- Дверь / режим (R 0x28BA) --- */
+    if ((ff_temp_val != 0 && !(state_flags & 0x04)) || (door_flags & 0x21))
+        disp_seg[1] |=  0x02;
+    else
+        disp_seg[1] &= ~0x02;
+
+    if (door_flags & DOOR_COMP_OFF) {                            /* R 0x28E6: 0x01BC.5 */
+        disp_seg[0] &= ~0x04;
+        disp_seg[0] |=  0x08;
+    } else {
+        disp_seg[0] |= 0x0C;
+    }
+
+    disp_seg[1] |= 0x08;                                         /* R 0x2900 */
+    disp_seg[2] |= 0x08;
+    disp_seg[3] |= 0x08;
+
+    if (door_flags & DOOR_CLOSED) disp_seg[1] &= ~0x04;          /* R 0x291E: 0x01BC.0 */
+    else                          disp_seg[1] |=  0x04;
+
+    disp_seg[4] |= 0x08;                                         /* R 0x2936 */
+    disp_seg[5] |= 0x08;
+    disp_seg[6] |= 0x08;
+    disp_seg[7] |= 0x08;
+
+    /* --- Мигание при оттайке: R 0x295E / 0x299A / 0x29E6 (0x01EB == 2) --- */
+    if ((door_flags & 0x21) == 0x21 && defrost_tmr4 == 2) {       /* R 0x2972 */
+        disp_seg[0] &= 0xF3;
+        disp_seg[2] |= 0x08;
+        disp_seg[3] |= 0x08;
+        disp_seg[1] &= 0xF3;
+        disp_seg[4] &= ~0x08;
+        disp_seg[5] &= ~0x08;
+        disp_seg[6] |= 0x08;
+        disp_seg[7] |= 0x08;
+    } else if ((door_flags & DOOR_COMP_OFF) && defrost_tmr4 == 2) { /* R 0x29A0 */
+        disp_seg[0] &= 0xF3;
+        disp_seg[2] |= 0x08;
+        disp_seg[3] |= 0x08;
+        disp_seg[1] &= ~0x08; disp_seg[1] |= 0x04;
+        disp_seg[4] |= 0x08;
+        disp_seg[5] |= 0x08;
+        disp_seg[6] |= 0x08;
+        disp_seg[7] |= 0x08;
+    } else if ((door_flags & DOOR_CLOSED) && defrost_tmr4 == 2) { /* R 0x29EC */
+        disp_seg[0] |= 0x0C;
+        disp_seg[2] |= 0x08;
+        disp_seg[3] |= 0x08;
+        disp_seg[1] &= ~0x04; disp_seg[1] |= 0x08;
+        disp_seg[4] &= ~0x08;
+        disp_seg[5] &= ~0x08;
+        disp_seg[6] |= 0x08;
+        disp_seg[7] |= 0x08;
+    /* --- те же ветви при 0x01EB == 1: R 0x2A52 / 0x2A88 / 0x2AE8 --- */
+    } else if ((door_flags & 0x21) == 0x21 && defrost_tmr4 == 1) { /* R 0x2A52 */
+        disp_seg[0] &= 0xF3;
+        disp_seg[2] &= ~0x08;
+        disp_seg[3] &= ~0x08;
+        disp_seg[1] &= 0xF3;
+        disp_seg[4] &= ~0x08;
+        disp_seg[5] &= ~0x08;
+        disp_seg[6] &= ~0x08;
+        disp_seg[7] &= ~0x08;
+    } else if ((door_flags & DOOR_COMP_OFF) && defrost_tmr4 == 1) { /* R 0x2A88 */
+        disp_seg[0] &= 0xF3;
+        disp_seg[2] &= ~0x08;
+        disp_seg[3] &= ~0x08;
+        disp_seg[1] &= ~0x08; disp_seg[1] |= 0x04;
+        disp_seg[4] |= 0x08;
+        disp_seg[5] |= 0x08;
+        disp_seg[6] |= 0x08;
+        disp_seg[7] |= 0x08;
+    } else if ((door_flags & DOOR_CLOSED) && defrost_tmr4 == 1) {  /* R 0x2AE8 */
+        disp_seg[0] |= 0x0C;
+        disp_seg[2] |= 0x08;
+        disp_seg[3] |= 0x08;
+        disp_seg[1] &= ~0x04; disp_seg[1] |= 0x08;
+        disp_seg[4] &= ~0x08;
+        disp_seg[5] &= ~0x08;
+        disp_seg[6] &= ~0x08;
+        disp_seg[7] &= ~0x08;
+    }
+
+    /* --- Хвост R 0x2B42: копия 0x00D7..0x00DE -> 0x020B..0x0212 (порядок 1:1) --- */

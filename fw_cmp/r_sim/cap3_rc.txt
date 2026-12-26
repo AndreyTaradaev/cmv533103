@@ -1,0 +1,3 @@
+0x00000000 in __vectors ()
+Breakpoint 1 at 0x494
+Note: automatically using hardware breakpoints for read-only addresses.

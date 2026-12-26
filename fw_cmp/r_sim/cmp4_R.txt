@@ -1,0 +1,1206 @@
+0x00000000 in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+Breakpoint 1 at 0x385c
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+100 row=$1 = 0xdf
+100 seg=$2 = 0x1e
+100 img0=$3 = 0x1f
+100 img1=$4 = 0xd
+100 img2=$5 = 0x1e
+100 img3=$6 = 0x1f
+100 img4=$7 = 0x1f
+100 img5=$8 = 0x1f
+100 img6=$9 = 0x1f
+100 img7=$10 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+101 row=$11 = 0xef
+101 seg=$12 = 0x1f
+101 img0=$13 = 0x1f
+101 img1=$14 = 0xd
+101 img2=$15 = 0x1e
+101 img3=$16 = 0x1f
+101 img4=$17 = 0x1f
+101 img5=$18 = 0x1f
+101 img6=$19 = 0x1f
+101 img7=$20 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+102 row=$21 = 0xf7
+102 seg=$22 = 0x1f
+102 img0=$23 = 0x1f
+102 img1=$24 = 0xd
+102 img2=$25 = 0x1e
+102 img3=$26 = 0x1f
+102 img4=$27 = 0x1f
+102 img5=$28 = 0x1f
+102 img6=$29 = 0x1f
+102 img7=$30 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+103 row=$31 = 0xfb
+103 seg=$32 = 0x1f
+103 img0=$33 = 0x1f
+103 img1=$34 = 0xd
+103 img2=$35 = 0x1e
+103 img3=$36 = 0x1f
+103 img4=$37 = 0x1f
+103 img5=$38 = 0x1f
+103 img6=$39 = 0x1f
+103 img7=$40 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+104 row=$41 = 0xfd
+104 seg=$42 = 0x1f
+104 img0=$43 = 0x1f
+104 img1=$44 = 0xd
+104 img2=$45 = 0x1e
+104 img3=$46 = 0x1f
+104 img4=$47 = 0x1f
+104 img5=$48 = 0x1f
+104 img6=$49 = 0x1f
+104 img7=$50 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+105 row=$51 = 0xfe
+105 seg=$52 = 0xf
+105 img0=$53 = 0x1f
+105 img1=$54 = 0xd
+105 img2=$55 = 0x1e
+105 img3=$56 = 0x1f
+105 img4=$57 = 0x1f
+105 img5=$58 = 0x1f
+105 img6=$59 = 0x1f
+105 img7=$60 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+106 row=$61 = 0x7f
+106 seg=$62 = 0x1f
+106 img0=$63 = 0x1f
+106 img1=$64 = 0xd
+106 img2=$65 = 0x1e
+106 img3=$66 = 0x1f
+106 img4=$67 = 0x1f
+106 img5=$68 = 0x1f
+106 img6=$69 = 0x1f
+106 img7=$70 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+107 row=$71 = 0xbf
+107 seg=$72 = 0xd
+107 img0=$73 = 0x1f
+107 img1=$74 = 0xd
+107 img2=$75 = 0x1e
+107 img3=$76 = 0x1f
+107 img4=$77 = 0x1f
+107 img5=$78 = 0x1f
+107 img6=$79 = 0x1f
+107 img7=$80 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+108 row=$81 = 0xdf
+108 seg=$82 = 0x1e
+108 img0=$83 = 0x1f
+108 img1=$84 = 0xd
+108 img2=$85 = 0x1e
+108 img3=$86 = 0x1f
+108 img4=$87 = 0x1f
+108 img5=$88 = 0x1f
+108 img6=$89 = 0x1f
+108 img7=$90 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+109 row=$91 = 0xef
+109 seg=$92 = 0x1f
+109 img0=$93 = 0x1f
+109 img1=$94 = 0xd
+109 img2=$95 = 0x1e
+109 img3=$96 = 0x1f
+109 img4=$97 = 0x1f
+109 img5=$98 = 0x1f
+109 img6=$99 = 0x1f
+109 img7=$100 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+110 row=$101 = 0xf7
+110 seg=$102 = 0x1f
+110 img0=$103 = 0x1f
+110 img1=$104 = 0xd
+110 img2=$105 = 0x1e
+110 img3=$106 = 0x1f
+110 img4=$107 = 0x1f
+110 img5=$108 = 0x1f
+110 img6=$109 = 0x1f
+110 img7=$110 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+111 row=$111 = 0xfb
+111 seg=$112 = 0x1f
+111 img0=$113 = 0x1f
+111 img1=$114 = 0xd
+111 img2=$115 = 0x1e
+111 img3=$116 = 0x1f
+111 img4=$117 = 0x1f
+111 img5=$118 = 0x1f
+111 img6=$119 = 0x1f
+111 img7=$120 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+112 row=$121 = 0xfd
+112 seg=$122 = 0x1f
+112 img0=$123 = 0x1f
+112 img1=$124 = 0xd
+112 img2=$125 = 0x1e
+112 img3=$126 = 0x1f
+112 img4=$127 = 0x1f
+112 img5=$128 = 0x1f
+112 img6=$129 = 0x1f
+112 img7=$130 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+113 row=$131 = 0xfe
+113 seg=$132 = 0xf
+113 img0=$133 = 0x1f
+113 img1=$134 = 0xd
+113 img2=$135 = 0x1e
+113 img3=$136 = 0x1f
+113 img4=$137 = 0x1f
+113 img5=$138 = 0x1f
+113 img6=$139 = 0x1f
+113 img7=$140 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+114 row=$141 = 0x7f
+114 seg=$142 = 0x1f
+114 img0=$143 = 0x1f
+114 img1=$144 = 0xd
+114 img2=$145 = 0x1e
+114 img3=$146 = 0x1f
+114 img4=$147 = 0x1f
+114 img5=$148 = 0x1f
+114 img6=$149 = 0x1f
+114 img7=$150 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+115 row=$151 = 0xbf
+115 seg=$152 = 0xd
+115 img0=$153 = 0x1f
+115 img1=$154 = 0xd
+115 img2=$155 = 0x1e
+115 img3=$156 = 0x1f
+115 img4=$157 = 0x1f
+115 img5=$158 = 0x1f
+115 img6=$159 = 0x1f
+115 img7=$160 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+116 row=$161 = 0xdf
+116 seg=$162 = 0x1e
+116 img0=$163 = 0x1f
+116 img1=$164 = 0xd
+116 img2=$165 = 0x1e
+116 img3=$166 = 0x1f
+116 img4=$167 = 0x1f
+116 img5=$168 = 0x1f
+116 img6=$169 = 0x1f
+116 img7=$170 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+117 row=$171 = 0xef
+117 seg=$172 = 0x1f
+117 img0=$173 = 0x1f
+117 img1=$174 = 0xd
+117 img2=$175 = 0x1e
+117 img3=$176 = 0x1f
+117 img4=$177 = 0x1f
+117 img5=$178 = 0x1f
+117 img6=$179 = 0x1f
+117 img7=$180 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+118 row=$181 = 0xf7
+118 seg=$182 = 0x1f
+118 img0=$183 = 0x1f
+118 img1=$184 = 0xd
+118 img2=$185 = 0x1e
+118 img3=$186 = 0x1f
+118 img4=$187 = 0x1f
+118 img5=$188 = 0x1f
+118 img6=$189 = 0x1f
+118 img7=$190 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+119 row=$191 = 0xfb
+119 seg=$192 = 0x1f
+119 img0=$193 = 0x1f
+119 img1=$194 = 0xd
+119 img2=$195 = 0x1e
+119 img3=$196 = 0x1f
+119 img4=$197 = 0x1f
+119 img5=$198 = 0x1f
+119 img6=$199 = 0x1f
+119 img7=$200 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+120 row=$201 = 0xfd
+120 seg=$202 = 0x1f
+120 img0=$203 = 0x1f
+120 img1=$204 = 0xd
+120 img2=$205 = 0x1e
+120 img3=$206 = 0x1f
+120 img4=$207 = 0x1f
+120 img5=$208 = 0x1f
+120 img6=$209 = 0x1f
+120 img7=$210 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+121 row=$211 = 0xfe
+121 seg=$212 = 0xf
+121 img0=$213 = 0x1f
+121 img1=$214 = 0xd
+121 img2=$215 = 0x1e
+121 img3=$216 = 0x1f
+121 img4=$217 = 0x1f
+121 img5=$218 = 0x1f
+121 img6=$219 = 0x1f
+121 img7=$220 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+122 row=$221 = 0x7f
+122 seg=$222 = 0x1f
+122 img0=$223 = 0x1f
+122 img1=$224 = 0xd
+122 img2=$225 = 0x1e
+122 img3=$226 = 0x1f
+122 img4=$227 = 0x1f
+122 img5=$228 = 0x1f
+122 img6=$229 = 0x1f
+122 img7=$230 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+123 row=$231 = 0xbf
+123 seg=$232 = 0xd
+123 img0=$233 = 0x1f
+123 img1=$234 = 0xd
+123 img2=$235 = 0x1e
+123 img3=$236 = 0x1f
+123 img4=$237 = 0x1f
+123 img5=$238 = 0x1f
+123 img6=$239 = 0x1f
+123 img7=$240 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+124 row=$241 = 0xdf
+124 seg=$242 = 0x1e
+124 img0=$243 = 0x1f
+124 img1=$244 = 0xd
+124 img2=$245 = 0x1e
+124 img3=$246 = 0x1f
+124 img4=$247 = 0x1f
+124 img5=$248 = 0x1f
+124 img6=$249 = 0x1f
+124 img7=$250 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+125 row=$251 = 0xef
+125 seg=$252 = 0x1f
+125 img0=$253 = 0x1f
+125 img1=$254 = 0xd
+125 img2=$255 = 0x1e
+125 img3=$256 = 0x1f
+125 img4=$257 = 0x1f
+125 img5=$258 = 0x1f
+125 img6=$259 = 0x1f
+125 img7=$260 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+126 row=$261 = 0xf7
+126 seg=$262 = 0x1f
+126 img0=$263 = 0x1f
+126 img1=$264 = 0xd
+126 img2=$265 = 0x1e
+126 img3=$266 = 0x1f
+126 img4=$267 = 0x1f
+126 img5=$268 = 0x1f
+126 img6=$269 = 0x1f
+126 img7=$270 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+127 row=$271 = 0xfb
+127 seg=$272 = 0x1f
+127 img0=$273 = 0x1f
+127 img1=$274 = 0xd
+127 img2=$275 = 0x1e
+127 img3=$276 = 0x1f
+127 img4=$277 = 0x1f
+127 img5=$278 = 0x1f
+127 img6=$279 = 0x1f
+127 img7=$280 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+128 row=$281 = 0xfd
+128 seg=$282 = 0x1f
+128 img0=$283 = 0x1f
+128 img1=$284 = 0xd
+128 img2=$285 = 0x1e
+128 img3=$286 = 0x1f
+128 img4=$287 = 0x1f
+128 img5=$288 = 0x1f
+128 img6=$289 = 0x1f
+128 img7=$290 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+129 row=$291 = 0xfe
+129 seg=$292 = 0xf
+129 img0=$293 = 0x1f
+129 img1=$294 = 0xd
+129 img2=$295 = 0x1e
+129 img3=$296 = 0x1f
+129 img4=$297 = 0x1f
+129 img5=$298 = 0x1f
+129 img6=$299 = 0x1f
+129 img7=$300 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+130 row=$301 = 0x7f
+130 seg=$302 = 0x1f
+130 img0=$303 = 0x1f
+130 img1=$304 = 0xd
+130 img2=$305 = 0x1e
+130 img3=$306 = 0x1f
+130 img4=$307 = 0x1f
+130 img5=$308 = 0x1f
+130 img6=$309 = 0x1f
+130 img7=$310 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+131 row=$311 = 0xbf
+131 seg=$312 = 0xd
+131 img0=$313 = 0x1f
+131 img1=$314 = 0xd
+131 img2=$315 = 0x1e
+131 img3=$316 = 0x1f
+131 img4=$317 = 0x1f
+131 img5=$318 = 0x1f
+131 img6=$319 = 0x1f
+131 img7=$320 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+132 row=$321 = 0xdf
+132 seg=$322 = 0x1e
+132 img0=$323 = 0x1f
+132 img1=$324 = 0xd
+132 img2=$325 = 0x1e
+132 img3=$326 = 0x1f
+132 img4=$327 = 0x1f
+132 img5=$328 = 0x1f
+132 img6=$329 = 0x1f
+132 img7=$330 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+133 row=$331 = 0xef
+133 seg=$332 = 0x1f
+133 img0=$333 = 0x1f
+133 img1=$334 = 0xd
+133 img2=$335 = 0x1e
+133 img3=$336 = 0x1f
+133 img4=$337 = 0x1f
+133 img5=$338 = 0x1f
+133 img6=$339 = 0x1f
+133 img7=$340 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+134 row=$341 = 0xf7
+134 seg=$342 = 0x1f
+134 img0=$343 = 0x1f
+134 img1=$344 = 0xd
+134 img2=$345 = 0x1e
+134 img3=$346 = 0x1f
+134 img4=$347 = 0x1f
+134 img5=$348 = 0x1f
+134 img6=$349 = 0x1f
+134 img7=$350 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+135 row=$351 = 0xfb
+135 seg=$352 = 0x1f
+135 img0=$353 = 0x1f
+135 img1=$354 = 0xd
+135 img2=$355 = 0x1e
+135 img3=$356 = 0x1f
+135 img4=$357 = 0x1f
+135 img5=$358 = 0x1f
+135 img6=$359 = 0x1f
+135 img7=$360 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+136 row=$361 = 0xfd
+136 seg=$362 = 0x1f
+136 img0=$363 = 0x1f
+136 img1=$364 = 0xd
+136 img2=$365 = 0x1e
+136 img3=$366 = 0x1f
+136 img4=$367 = 0x1f
+136 img5=$368 = 0x1f
+136 img6=$369 = 0x1f
+136 img7=$370 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+137 row=$371 = 0xfe
+137 seg=$372 = 0xf
+137 img0=$373 = 0x1f
+137 img1=$374 = 0xd
+137 img2=$375 = 0x1e
+137 img3=$376 = 0x1f
+137 img4=$377 = 0x1f
+137 img5=$378 = 0x1f
+137 img6=$379 = 0x1f
+137 img7=$380 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+138 row=$381 = 0x7f
+138 seg=$382 = 0x1f
+138 img0=$383 = 0x1f
+138 img1=$384 = 0xd
+138 img2=$385 = 0x1e
+138 img3=$386 = 0x1f
+138 img4=$387 = 0x1f
+138 img5=$388 = 0x1f
+138 img6=$389 = 0x1f
+138 img7=$390 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+139 row=$391 = 0xbf
+139 seg=$392 = 0xd
+139 img0=$393 = 0x1f
+139 img1=$394 = 0xd
+139 img2=$395 = 0x1e
+139 img3=$396 = 0x1f
+139 img4=$397 = 0x1f
+139 img5=$398 = 0x1f
+139 img6=$399 = 0x1f
+139 img7=$400 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+140 row=$401 = 0xdf
+140 seg=$402 = 0x1e
+140 img0=$403 = 0x1f
+140 img1=$404 = 0xd
+140 img2=$405 = 0x1e
+140 img3=$406 = 0x1f
+140 img4=$407 = 0x1f
+140 img5=$408 = 0x1f
+140 img6=$409 = 0x1f
+140 img7=$410 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+141 row=$411 = 0xef
+141 seg=$412 = 0x1f
+141 img0=$413 = 0x1f
+141 img1=$414 = 0xd
+141 img2=$415 = 0x1e
+141 img3=$416 = 0x1f
+141 img4=$417 = 0x1f
+141 img5=$418 = 0x1f
+141 img6=$419 = 0x1f
+141 img7=$420 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+142 row=$421 = 0xf7
+142 seg=$422 = 0x1f
+142 img0=$423 = 0x1f
+142 img1=$424 = 0xd
+142 img2=$425 = 0x1e
+142 img3=$426 = 0x1f
+142 img4=$427 = 0x1f
+142 img5=$428 = 0x1f
+142 img6=$429 = 0x1f
+142 img7=$430 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+143 row=$431 = 0xfb
+143 seg=$432 = 0x1f
+143 img0=$433 = 0x1f
+143 img1=$434 = 0xd
+143 img2=$435 = 0x1e
+143 img3=$436 = 0x1f
+143 img4=$437 = 0x1f
+143 img5=$438 = 0x1f
+143 img6=$439 = 0x1f
+143 img7=$440 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+144 row=$441 = 0xfd
+144 seg=$442 = 0x1f
+144 img0=$443 = 0x1f
+144 img1=$444 = 0xd
+144 img2=$445 = 0x1e
+144 img3=$446 = 0x1f
+144 img4=$447 = 0x1f
+144 img5=$448 = 0x1f
+144 img6=$449 = 0x1f
+144 img7=$450 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+145 row=$451 = 0xfe
+145 seg=$452 = 0xf
+145 img0=$453 = 0x1f
+145 img1=$454 = 0xd
+145 img2=$455 = 0x1e
+145 img3=$456 = 0x1f
+145 img4=$457 = 0x1f
+145 img5=$458 = 0x1f
+145 img6=$459 = 0x1f
+145 img7=$460 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+146 row=$461 = 0x7f
+146 seg=$462 = 0x1f
+146 img0=$463 = 0x1f
+146 img1=$464 = 0xd
+146 img2=$465 = 0x1e
+146 img3=$466 = 0x1f
+146 img4=$467 = 0x1f
+146 img5=$468 = 0x1f
+146 img6=$469 = 0x1f
+146 img7=$470 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+147 row=$471 = 0xbf
+147 seg=$472 = 0xd
+147 img0=$473 = 0x1f
+147 img1=$474 = 0xd
+147 img2=$475 = 0x1e
+147 img3=$476 = 0x1f
+147 img4=$477 = 0x1f
+147 img5=$478 = 0x1f
+147 img6=$479 = 0x1f
+147 img7=$480 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+148 row=$481 = 0xdf
+148 seg=$482 = 0x1e
+148 img0=$483 = 0x1f
+148 img1=$484 = 0xd
+148 img2=$485 = 0x1e
+148 img3=$486 = 0x1f
+148 img4=$487 = 0x1f
+148 img5=$488 = 0x1f
+148 img6=$489 = 0x1f
+148 img7=$490 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+149 row=$491 = 0xef
+149 seg=$492 = 0x1f
+149 img0=$493 = 0x1f
+149 img1=$494 = 0xd
+149 img2=$495 = 0x1e
+149 img3=$496 = 0x1f
+149 img4=$497 = 0x1f
+149 img5=$498 = 0x1f
+149 img6=$499 = 0x1f
+149 img7=$500 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+150 row=$501 = 0xf7
+150 seg=$502 = 0x1f
+150 img0=$503 = 0x1f
+150 img1=$504 = 0xd
+150 img2=$505 = 0x1e
+150 img3=$506 = 0x1f
+150 img4=$507 = 0x1f
+150 img5=$508 = 0x1f
+150 img6=$509 = 0x1f
+150 img7=$510 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+151 row=$511 = 0xfb
+151 seg=$512 = 0x1f
+151 img0=$513 = 0x1f
+151 img1=$514 = 0xd
+151 img2=$515 = 0x1e
+151 img3=$516 = 0x1f
+151 img4=$517 = 0x1f
+151 img5=$518 = 0x1f
+151 img6=$519 = 0x1f
+151 img7=$520 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+152 row=$521 = 0xfd
+152 seg=$522 = 0x1f
+152 img0=$523 = 0x1f
+152 img1=$524 = 0xd
+152 img2=$525 = 0x1e
+152 img3=$526 = 0x1f
+152 img4=$527 = 0x1f
+152 img5=$528 = 0x1f
+152 img6=$529 = 0x1f
+152 img7=$530 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+153 row=$531 = 0xfe
+153 seg=$532 = 0xf
+153 img0=$533 = 0x1f
+153 img1=$534 = 0xd
+153 img2=$535 = 0x1e
+153 img3=$536 = 0x1f
+153 img4=$537 = 0x1f
+153 img5=$538 = 0x1f
+153 img6=$539 = 0x1f
+153 img7=$540 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+154 row=$541 = 0x7f
+154 seg=$542 = 0x1f
+154 img0=$543 = 0x1f
+154 img1=$544 = 0xd
+154 img2=$545 = 0x1e
+154 img3=$546 = 0x1f
+154 img4=$547 = 0x1f
+154 img5=$548 = 0x1f
+154 img6=$549 = 0x1f
+154 img7=$550 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+155 row=$551 = 0xbf
+155 seg=$552 = 0xd
+155 img0=$553 = 0x1f
+155 img1=$554 = 0xd
+155 img2=$555 = 0x1e
+155 img3=$556 = 0x1f
+155 img4=$557 = 0x1f
+155 img5=$558 = 0x1f
+155 img6=$559 = 0x1f
+155 img7=$560 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+156 row=$561 = 0xdf
+156 seg=$562 = 0x1e
+156 img0=$563 = 0x1f
+156 img1=$564 = 0xd
+156 img2=$565 = 0x1e
+156 img3=$566 = 0x1f
+156 img4=$567 = 0x1f
+156 img5=$568 = 0x1f
+156 img6=$569 = 0x1f
+156 img7=$570 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+157 row=$571 = 0xef
+157 seg=$572 = 0x1f
+157 img0=$573 = 0x1f
+157 img1=$574 = 0xd
+157 img2=$575 = 0x1e
+157 img3=$576 = 0x1f
+157 img4=$577 = 0x1f
+157 img5=$578 = 0x1f
+157 img6=$579 = 0x1f
+157 img7=$580 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+158 row=$581 = 0xf7
+158 seg=$582 = 0x1f
+158 img0=$583 = 0x1f
+158 img1=$584 = 0xd
+158 img2=$585 = 0x1e
+158 img3=$586 = 0x1f
+158 img4=$587 = 0x1f
+158 img5=$588 = 0x1f
+158 img6=$589 = 0x1f
+158 img7=$590 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+159 row=$591 = 0xfb
+159 seg=$592 = 0x1f
+159 img0=$593 = 0x1f
+159 img1=$594 = 0xd
+159 img2=$595 = 0x1e
+159 img3=$596 = 0x1f
+159 img4=$597 = 0x1f
+159 img5=$598 = 0x1f
+159 img6=$599 = 0x1f
+159 img7=$600 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+160 row=$601 = 0xfd
+160 seg=$602 = 0x1f
+160 img0=$603 = 0x1f
+160 img1=$604 = 0xd
+160 img2=$605 = 0x1e
+160 img3=$606 = 0x1f
+160 img4=$607 = 0x1f
+160 img5=$608 = 0x1f
+160 img6=$609 = 0x1f
+160 img7=$610 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+161 row=$611 = 0xfe
+161 seg=$612 = 0xf
+161 img0=$613 = 0x1f
+161 img1=$614 = 0xd
+161 img2=$615 = 0x1e
+161 img3=$616 = 0x1f
+161 img4=$617 = 0x1f
+161 img5=$618 = 0x1f
+161 img6=$619 = 0x1f
+161 img7=$620 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+162 row=$621 = 0x7f
+162 seg=$622 = 0x1f
+162 img0=$623 = 0x1f
+162 img1=$624 = 0xd
+162 img2=$625 = 0x1e
+162 img3=$626 = 0x1f
+162 img4=$627 = 0x1f
+162 img5=$628 = 0x1f
+162 img6=$629 = 0x1f
+162 img7=$630 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+163 row=$631 = 0xbf
+163 seg=$632 = 0xd
+163 img0=$633 = 0x1f
+163 img1=$634 = 0xd
+163 img2=$635 = 0x1e
+163 img3=$636 = 0x1f
+163 img4=$637 = 0x1f
+163 img5=$638 = 0x1f
+163 img6=$639 = 0x1f
+163 img7=$640 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+164 row=$641 = 0xdf
+164 seg=$642 = 0x1e
+164 img0=$643 = 0x1f
+164 img1=$644 = 0xd
+164 img2=$645 = 0x1e
+164 img3=$646 = 0x1f
+164 img4=$647 = 0x1f
+164 img5=$648 = 0x1f
+164 img6=$649 = 0x1f
+164 img7=$650 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+165 row=$651 = 0xef
+165 seg=$652 = 0x1f
+165 img0=$653 = 0x1f
+165 img1=$654 = 0xd
+165 img2=$655 = 0x1e
+165 img3=$656 = 0x1f
+165 img4=$657 = 0x1f
+165 img5=$658 = 0x1f
+165 img6=$659 = 0x1f
+165 img7=$660 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+166 row=$661 = 0xf7
+166 seg=$662 = 0x1f
+166 img0=$663 = 0x1f
+166 img1=$664 = 0xd
+166 img2=$665 = 0x1e
+166 img3=$666 = 0x1f
+166 img4=$667 = 0x1f
+166 img5=$668 = 0x1f
+166 img6=$669 = 0x1f
+166 img7=$670 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+167 row=$671 = 0xfb
+167 seg=$672 = 0x1f
+167 img0=$673 = 0x1f
+167 img1=$674 = 0xd
+167 img2=$675 = 0x1e
+167 img3=$676 = 0x1f
+167 img4=$677 = 0x1f
+167 img5=$678 = 0x1f
+167 img6=$679 = 0x1f
+167 img7=$680 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+168 row=$681 = 0xfd
+168 seg=$682 = 0x1f
+168 img0=$683 = 0x1f
+168 img1=$684 = 0xd
+168 img2=$685 = 0x1e
+168 img3=$686 = 0x1f
+168 img4=$687 = 0x1f
+168 img5=$688 = 0x1f
+168 img6=$689 = 0x1f
+168 img7=$690 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+169 row=$691 = 0xfe
+169 seg=$692 = 0xf
+169 img0=$693 = 0x1f
+169 img1=$694 = 0xd
+169 img2=$695 = 0x1e
+169 img3=$696 = 0x1f
+169 img4=$697 = 0x1f
+169 img5=$698 = 0x1f
+169 img6=$699 = 0x1f
+169 img7=$700 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+170 row=$701 = 0x7f
+170 seg=$702 = 0x1f
+170 img0=$703 = 0x1f
+170 img1=$704 = 0xd
+170 img2=$705 = 0x1e
+170 img3=$706 = 0x1f
+170 img4=$707 = 0x1f
+170 img5=$708 = 0x1f
+170 img6=$709 = 0x1f
+170 img7=$710 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+171 row=$711 = 0xbf
+171 seg=$712 = 0xd
+171 img0=$713 = 0x1f
+171 img1=$714 = 0xd
+171 img2=$715 = 0x1e
+171 img3=$716 = 0x1f
+171 img4=$717 = 0x1f
+171 img5=$718 = 0x1f
+171 img6=$719 = 0x1f
+171 img7=$720 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+172 row=$721 = 0xdf
+172 seg=$722 = 0x1e
+172 img0=$723 = 0x1f
+172 img1=$724 = 0xd
+172 img2=$725 = 0x1e
+172 img3=$726 = 0x1f
+172 img4=$727 = 0x1f
+172 img5=$728 = 0x1f
+172 img6=$729 = 0x1f
+172 img7=$730 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+173 row=$731 = 0xef
+173 seg=$732 = 0x1f
+173 img0=$733 = 0x1f
+173 img1=$734 = 0xd
+173 img2=$735 = 0x1e
+173 img3=$736 = 0x1f
+173 img4=$737 = 0x1f
+173 img5=$738 = 0x1f
+173 img6=$739 = 0x1f
+173 img7=$740 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+174 row=$741 = 0xf7
+174 seg=$742 = 0x1f
+174 img0=$743 = 0x1f
+174 img1=$744 = 0xd
+174 img2=$745 = 0x1e
+174 img3=$746 = 0x1f
+174 img4=$747 = 0x1f
+174 img5=$748 = 0x1f
+174 img6=$749 = 0x1f
+174 img7=$750 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+175 row=$751 = 0xfb
+175 seg=$752 = 0x1f
+175 img0=$753 = 0x1f
+175 img1=$754 = 0xd
+175 img2=$755 = 0x1e
+175 img3=$756 = 0x1f
+175 img4=$757 = 0x1f
+175 img5=$758 = 0x1f
+175 img6=$759 = 0x1f
+175 img7=$760 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+176 row=$761 = 0xfd
+176 seg=$762 = 0x1f
+176 img0=$763 = 0x1f
+176 img1=$764 = 0xd
+176 img2=$765 = 0x1e
+176 img3=$766 = 0x1f
+176 img4=$767 = 0x1f
+176 img5=$768 = 0x1f
+176 img6=$769 = 0x1f
+176 img7=$770 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+177 row=$771 = 0xfe
+177 seg=$772 = 0xf
+177 img0=$773 = 0x1f
+177 img1=$774 = 0xd
+177 img2=$775 = 0x1e
+177 img3=$776 = 0x1f
+177 img4=$777 = 0x1f
+177 img5=$778 = 0x1f
+177 img6=$779 = 0x1f
+177 img7=$780 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+178 row=$781 = 0x7f
+178 seg=$782 = 0x1f
+178 img0=$783 = 0x1f
+178 img1=$784 = 0xd
+178 img2=$785 = 0x1e
+178 img3=$786 = 0x1f
+178 img4=$787 = 0x1f
+178 img5=$788 = 0x1f
+178 img6=$789 = 0x1f
+178 img7=$790 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+179 row=$791 = 0xbf
+179 seg=$792 = 0xd
+179 img0=$793 = 0x1f
+179 img1=$794 = 0xd
+179 img2=$795 = 0x1e
+179 img3=$796 = 0x1f
+179 img4=$797 = 0x1f
+179 img5=$798 = 0x1f
+179 img6=$799 = 0x1f
+179 img7=$800 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+180 row=$801 = 0xdf
+180 seg=$802 = 0x1e
+180 img0=$803 = 0x1f
+180 img1=$804 = 0xd
+180 img2=$805 = 0x1e
+180 img3=$806 = 0x1f
+180 img4=$807 = 0x1f
+180 img5=$808 = 0x1f
+180 img6=$809 = 0x1f
+180 img7=$810 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+181 row=$811 = 0xef
+181 seg=$812 = 0x1f
+181 img0=$813 = 0x1f
+181 img1=$814 = 0xd
+181 img2=$815 = 0x1e
+181 img3=$816 = 0x1f
+181 img4=$817 = 0x1f
+181 img5=$818 = 0x1f
+181 img6=$819 = 0x1f
+181 img7=$820 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+182 row=$821 = 0xf7
+182 seg=$822 = 0x1f
+182 img0=$823 = 0x1f
+182 img1=$824 = 0xd
+182 img2=$825 = 0x1e
+182 img3=$826 = 0x1f
+182 img4=$827 = 0x1f
+182 img5=$828 = 0x1f
+182 img6=$829 = 0x1f
+182 img7=$830 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+183 row=$831 = 0xfb
+183 seg=$832 = 0x1f
+183 img0=$833 = 0x1f
+183 img1=$834 = 0xd
+183 img2=$835 = 0x1e
+183 img3=$836 = 0x1f
+183 img4=$837 = 0x1f
+183 img5=$838 = 0x1f
+183 img6=$839 = 0x1f
+183 img7=$840 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+184 row=$841 = 0xfd
+184 seg=$842 = 0x1f
+184 img0=$843 = 0x1f
+184 img1=$844 = 0xd
+184 img2=$845 = 0x1e
+184 img3=$846 = 0x1f
+184 img4=$847 = 0x1f
+184 img5=$848 = 0x1f
+184 img6=$849 = 0x1f
+184 img7=$850 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+185 row=$851 = 0xfe
+185 seg=$852 = 0xf
+185 img0=$853 = 0x1f
+185 img1=$854 = 0xd
+185 img2=$855 = 0x1e
+185 img3=$856 = 0x1f
+185 img4=$857 = 0x1f
+185 img5=$858 = 0x1f
+185 img6=$859 = 0x1f
+185 img7=$860 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+186 row=$861 = 0x7f
+186 seg=$862 = 0x1f
+186 img0=$863 = 0x1f
+186 img1=$864 = 0xd
+186 img2=$865 = 0x1e
+186 img3=$866 = 0x1f
+186 img4=$867 = 0x1f
+186 img5=$868 = 0x1f
+186 img6=$869 = 0x1f
+186 img7=$870 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+187 row=$871 = 0xbf
+187 seg=$872 = 0xd
+187 img0=$873 = 0x1f
+187 img1=$874 = 0xd
+187 img2=$875 = 0x1e
+187 img3=$876 = 0x1f
+187 img4=$877 = 0x1f
+187 img5=$878 = 0x1f
+187 img6=$879 = 0x1f
+187 img7=$880 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+188 row=$881 = 0xdf
+188 seg=$882 = 0x1e
+188 img0=$883 = 0x1f
+188 img1=$884 = 0xd
+188 img2=$885 = 0x1e
+188 img3=$886 = 0x1f
+188 img4=$887 = 0x1f
+188 img5=$888 = 0x1f
+188 img6=$889 = 0x1f
+188 img7=$890 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+189 row=$891 = 0xef
+189 seg=$892 = 0x1f
+189 img0=$893 = 0x1f
+189 img1=$894 = 0xd
+189 img2=$895 = 0x1e
+189 img3=$896 = 0x1f
+189 img4=$897 = 0x1f
+189 img5=$898 = 0x1f
+189 img6=$899 = 0x1f
+189 img7=$900 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+190 row=$901 = 0xf7
+190 seg=$902 = 0x1f
+190 img0=$903 = 0x1f
+190 img1=$904 = 0xd
+190 img2=$905 = 0x1e
+190 img3=$906 = 0x1f
+190 img4=$907 = 0x1f
+190 img5=$908 = 0x1f
+190 img6=$909 = 0x1f
+190 img7=$910 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+191 row=$911 = 0xfb
+191 seg=$912 = 0x1f
+191 img0=$913 = 0x1f
+191 img1=$914 = 0xd
+191 img2=$915 = 0x1e
+191 img3=$916 = 0x1f
+191 img4=$917 = 0x1f
+191 img5=$918 = 0x1f
+191 img6=$919 = 0x1f
+191 img7=$920 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+192 row=$921 = 0xfd
+192 seg=$922 = 0x1f
+192 img0=$923 = 0x1f
+192 img1=$924 = 0xd
+192 img2=$925 = 0x1e
+192 img3=$926 = 0x1f
+192 img4=$927 = 0x1f
+192 img5=$928 = 0x1f
+192 img6=$929 = 0x1f
+192 img7=$930 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+193 row=$931 = 0xfe
+193 seg=$932 = 0xf
+193 img0=$933 = 0x1f
+193 img1=$934 = 0xd
+193 img2=$935 = 0x1e
+193 img3=$936 = 0x1f
+193 img4=$937 = 0x1f
+193 img5=$938 = 0x1f
+193 img6=$939 = 0x1f
+193 img7=$940 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+194 row=$941 = 0x7f
+194 seg=$942 = 0x1f
+194 img0=$943 = 0x1f
+194 img1=$944 = 0xd
+194 img2=$945 = 0x1e
+194 img3=$946 = 0x1f
+194 img4=$947 = 0x1f
+194 img5=$948 = 0x1f
+194 img6=$949 = 0x1f
+194 img7=$950 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+195 row=$951 = 0xbf
+195 seg=$952 = 0xd
+195 img0=$953 = 0x1f
+195 img1=$954 = 0xd
+195 img2=$955 = 0x1e
+195 img3=$956 = 0x1f
+195 img4=$957 = 0x1f
+195 img5=$958 = 0x1f
+195 img6=$959 = 0x1f
+195 img7=$960 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+196 row=$961 = 0xdf
+196 seg=$962 = 0x1e
+196 img0=$963 = 0x1f
+196 img1=$964 = 0xd
+196 img2=$965 = 0x1e
+196 img3=$966 = 0x1f
+196 img4=$967 = 0x1f
+196 img5=$968 = 0x1f
+196 img6=$969 = 0x1f
+196 img7=$970 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+197 row=$971 = 0xef
+197 seg=$972 = 0x1f
+197 img0=$973 = 0x1f
+197 img1=$974 = 0xd
+197 img2=$975 = 0x1e
+197 img3=$976 = 0x1f
+197 img4=$977 = 0x1f
+197 img5=$978 = 0x1f
+197 img6=$979 = 0x1f
+197 img7=$980 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+198 row=$981 = 0xf7
+198 seg=$982 = 0x1f
+198 img0=$983 = 0x1f
+198 img1=$984 = 0xd
+198 img2=$985 = 0x1e
+198 img3=$986 = 0x1f
+198 img4=$987 = 0x1f
+198 img5=$988 = 0x1f
+198 img6=$989 = 0x1f
+198 img7=$990 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+199 row=$991 = 0xfb
+199 seg=$992 = 0x1f
+199 img0=$993 = 0x1f
+199 img1=$994 = 0xd
+199 img2=$995 = 0x1e
+199 img3=$996 = 0x1f
+199 img4=$997 = 0x1f
+199 img5=$998 = 0x1f
+199 img6=$999 = 0x1f
+199 img7=$1000 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+[Inferior 1 (Remote target) detached]

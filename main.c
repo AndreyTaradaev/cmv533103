@@ -94,13 +94,16 @@
 #define EVENT_1S_TICK       0x01
 #define EVENT_ALARM_BLINK   0x10
 
-/* --- door_flags --- */
-#define DOOR_CLOSED         0x01   /* обе двери закрыты                      */
-#define DOOR_ANY_OPEN       0x02
-#define DOOR_DEFROST_LOCK   0x04
-#define DOOR1_OPEN          0x08
-#define DOOR2_OPEN          0x10
-#define DOOR_COMP_OFF       0x20
+/* --- mode_state (SRAM 0x01BC) — флаги РЕЖИМОВ/СОСТОЯНИЙ, а НЕ «двери».
+ *  ИСПРАВЛЕНО 25.12 (было `door_flags` / DOOR_*): тумблеры Super Cool/Freeze
+ *  ставят ТОЛЬКО биты 0 и 5 (R 0x24C4/0x24DC), а дверная функция R 0x0C5A
+ *  трогает лишь биты 1 (открыта любая), 3 (дверь №1), 4 (дверь №2). --- */
+#define MODE_SUPER_COOL     0x01   /* активен Super Cool (ставит тумблер)    */
+#define MODE_ANY_DOOR_OPEN  0x02   /* открыта хотя бы одна дверь             */
+#define MODE_DEFROST        0x04   /* активна оттайка                        */
+#define MODE_DOOR1_OPEN     0x08   /* дверь №1 открыта (по дебонсу)          */
+#define MODE_DOOR2_OPEN     0x10   /* дверь №2 открыта (по дебонсу)          */
+#define MODE_SUPER_FREEZE   0x20   /* активен Super Freeze (ставит тумблер)  */
 
 /* --- output_state (активный НИЗКИЙ на пинах) --- */
 #define OUT_COMPRESSOR      0x01   /* PD5 */
@@ -147,16 +150,25 @@ static const uint8_t adc_channel_table[4] = { 0x61, 0x62, 0x63, 0x60 };
 /* ----------------------------------------------------------------------------
  *  ОБРАЗ ИНИЦИАЛИЗИРОВАННЫХ ДАННЫХ ИЗ ПЗУ (копия ROM оригинала)
  *
- *  В оригинале (ALASKA_V0_R6) штатный стартап (__do_copy_data) копирует этот
- *  блок из ПЗУ в SRAM по двум дескрипторам:
- *     len=0x101  dst=0x00A0  src=0x3AC8
- *     len=0x8C   dst=0x01A1  src=0x3BC9
- *  Т.е. один непрерывный образ ROM 0x3AC8..0x3C54 (397 байт) ->
- *  SRAM 0x00A0..0x022C, правило: SRAM = 0x00A0 + (ROM - 0x3AC8).
+ *  В оригинале (ALASKA_V0_R6) штатный стартап копирует образ из ПЗУ в SRAM
+ *  по двум дескрипторам таблицы R 0x3ABC (драйвер R 0x3A86):
+ *     len=0x101  dst=0x00A0  src=0x3AC8   -> КОПИРОВАНИЕ (цикл lpm/st, R 0x3A72)
+ *     len=0x8C   dst=0x01A1  src=0x0000   -> ОБНУЛЕНИЕ (.bss, R 0x3A6A: ldi r18,0)
+ *  Т.е. реально копируются только 257 байт ROM 0x3AC8..0x3BC8 ->
+ *  SRAM 0x00A0..0x01A0 (правило: SRAM = 0x00A0 + (ROM - 0x3AC8)),
+ *  а хвост SRAM 0x01A1..0x022C стартап ОБНУЛЯЕТ.
  *
- *  Здесь образ хранится во Flash (PROGMEM) и используется функцией
- *  init_sram_defaults() для установки начальных значений переменных.
- *  Содержимое побайтово равно дампу R (проверено скриптом).
+ *  БЫЛО (закомментировано, дефект разбора): дескриптор №2 читался как
+ *     len=0x8C   dst=0x01A1  src=0x3BC9
+ *  и образ считался непрерывным: 397 байт ROM 0x3AC8..0x3C54 -> SRAM
+ *  0x00A0..0x022C. Тогда 0xFF стёртого флеша (ПЗУ 0x3BC9…) попадали в SRAM
+ *  как «начальные значения» (см. alarm_blink_toggle в init_sram_defaults()).
+ *  ПОЧЕМУ исправлено: байты таблицы по дампу R — 01 01 A0 00 C8 3A | 8C 00 A1 01
+ *  00 00 (dst=0x01A1, src=0x0000), а драйвер R 0x3A86 при src==0 уходит в цикл
+ *  обнуления R 0x3A6A. Проверено 25.12.2026 по Arcelik ALASKA_V0_R6.bin.
+ *
+ *  Здесь хранится только копируемая часть (257 байт, PROGMEM); она побайтово
+ *  равна дампу R на диапазоне ROM 0x3AC8..0x3BC8 (проверено скриптом).
  *
  *  Ключевые смещения от базы 0x00A0:
  *     +0x24 (36)  = 0x00C4 = 02
@@ -172,7 +184,9 @@ static const uint8_t adc_channel_table[4] = { 0x61, 0x62, 0x63, 0x60 };
  *     +0x9F (159) = маски мигания (01 02 04 08 10 20 40 80)
  *     +0xAD (173) = таблица указателей на переменные SRAM (42 слова)
  * ------------------------------------------------------------------------- */
-static const uint8_t rom_init_image[397] PROGMEM = {
+/* ИСПРАВЛЕНО 25.12.2026: было [397] с 0xFF-хвостом стёртого флеша (см. БЫЛО
+ * в комментарии выше). В R копируются только 257 байт ROM 0x3AC8..0x3BC8. */
+static const uint8_t rom_init_image[257] PROGMEM = {
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  /* 0x00A0 */
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  /* 0x00A8 */
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,  /* 0x00B0 */
@@ -205,24 +219,11 @@ static const uint8_t rom_init_image[397] PROGMEM = {
     0x01, 0xE8, 0x01, 0xE9, 0x01, 0xEA, 0x01, 0xEC,  /* 0x0188 */
     0x01, 0xD0, 0x01, 0xD4, 0x00, 0xD5, 0x00, 0xBD,  /* 0x0190 */
     0x00, 0xDF, 0x01, 0xE1, 0x01, 0xDD, 0x01, 0x29,  /* 0x0198 */
-    0x02, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01A0 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01A8 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01B0 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01B8 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01C0 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01C8 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01D0 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01D8 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01E0 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01E8 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01F0 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x01F8 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0200 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0208 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0210 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0218 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF,  /* 0x0220 */
-    0xFF, 0xFF, 0xFF, 0xFF, 0xFF,                          /* 0x0228 */
+    0x02,                                 /* 0x01A0 — последний КОПИРУЕМЫЙ байт R */
+    /* БЫЛО (закомментировано, дефект разбора): далее в образе лежали 140 байт
+     * 0xFF (SRAM 0x01A1..0x022C — стёртый флеш ПЗУ 0x3BC9…). В R эти байты НЕ
+     * копируются: область обнуляется стартапом (дескриптор №2), поэтому
+     * 0xFF-хвост из образа удалён. */
 };
 
 /* ============================================================================
@@ -261,7 +262,7 @@ static volatile uint8_t sensor4_raw;
 static volatile uint8_t work_minutes;
 static volatile uint8_t save_cycle_cnt;
 static volatile uint8_t defrost_retry_cnt;   /* число неудачных оттаек      */
-static volatile uint8_t defrost_time_set;
+static volatile uint8_t cfg_val_19;          /* 0x00CC: значение EEPROM[0x19] */
 static volatile uint8_t defrost_counter;     /* счётчик таймера оттайки     */
 static volatile uint8_t reset_state_flag;
 static volatile uint8_t test_timer;
@@ -311,7 +312,7 @@ static volatile uint8_t alarm_blink_idx;
 /* --- Датчики / двери --- */
 static volatile uint8_t door1_debounce;
 static volatile uint8_t door2_debounce;
-static volatile uint8_t door_flags;
+static volatile uint8_t mode_state;
 static volatile uint8_t status_flags_2;
 static volatile uint8_t door_open_timer;
 static volatile uint8_t door_closed_flag;
@@ -600,8 +601,15 @@ static void init_sram_defaults(void)
     }
     /* alarm_blink_phase <- 0x00DF (0x1A) */
     alarm_blink_phase  = pgm_read_byte(&rom_init_image[0x3F]);
-    /* alarm_blink_toggle <- 0x0220 (0xFF) */
-    alarm_blink_toggle = pgm_read_byte(&rom_init_image[0x180]);
+    /* alarm_blink_toggle <- 0x0220 */
+    /* БЫЛО (закомментировано, дефект разбора): значение бралось из стёртого
+     * флеша — alarm_blink_toggle = pgm_read_byte(&rom_init_image[0x180]);  (= 0xFF) */
+    /* ИСПРАВЛЕНО 25.12.2026 (внесено в варианты 1/3/4). ПОЧЕМУ: байт SRAM 0x0220 лежит в
+     * области .bss R 0x01A1…0x022C, которую стартап ОБНУЛЯЕТ (дескриптор
+     * 0x3ABC+6 = 8C 00 A1 01 00 00: len=0x8C, dst=0x01A1, src=0), поэтому
+     * стартовое значение — 0x00, а не 0xFF. В R условия alarm_blink_toggle != 0
+     * при включении ложны. */
+    alarm_blink_toggle = 0;
 }
 
 static void init_hardware(void)
@@ -651,29 +659,43 @@ static void init_hardware(void)
     alarm_flags      = 0;
     defrost_flags    = 0;
 
-    /* --- EEPROM: проверка магии и дефолты --- */
-    uint8_t magic = eeprom_read(0xAA);
-    if (magic != 0xAA) {
-        eeprom_write(0x00, 0x02);   /* ff_temp_val       */
-        eeprom_write(0x01, 0x02);   /* frz_temp_set      */
-        eeprom_write(0x02, 0x00);   /* defrost_counter   */
-        eeprom_write(0x03, 0x00);   /* defrost_retry_cnt */
-        eeprom_write(0x04, 0x19);   /* defrost_time_set  */
-        eeprom_write(0x05, 0x00);   /* work_minutes      */
-        eeprom_write(0xAA, 0xAA);
+    /* --- EEPROM: проверка маркера и дефолты  [R 0x10E8..0x1148] --- */
+    if (eeprom_read(0x7F) != 0xAA) {       /* маркер «EEPROM инициализирована» */
+        eeprom_write(0x4B, 0x00);   /* статус датчиков/флаги (→ 0x00BD.0)  */
+        eeprom_write(0x19, 0x00);   /* флаг настроек (→ 0x00CC, 0x00BD.0)  */
+        eeprom_write(0x7F, 0xAA);   /* маркер                              */
+        eeprom_write(0x05, 0x00);   /* уставка ХК  (→ 0x00C1/0x00C2)       */
+        eeprom_write(0x41, 0x02);   /* уставка МК  (→ 0x00C3/0x00C4)       */
+        eeprom_write(0x0F, 0x0D);   /* счётчик оттайки (→ 0x00CD)          */
+        eeprom_write(0x2D, 0x00);   /* повторы оттайки (→ 0x00CB)          */
+        eeprom_write(0x37, 0x00);   /* флаги       (→ 0x00BD.1)            */
     }
 
-    ff_temp_val       = eeprom_read(0x00);
-    ff_temp_set       = ff_temp_val;
-    frz_temp_set      = eeprom_read(0x01);
-    frz_temp_val      = frz_temp_set;
-    defrost_counter   = eeprom_read(0x02);
-    defrost_time_set  = eeprom_read(0x04);
-    defrost_retry_cnt = eeprom_read(0x03);
+    /* sensor_status (0x00C0): бит1 = EEPROM[0x4B].0, бит2 = копия бита1
+     *  [R 0x1148..0x1168] */
+    if (eeprom_read(0x4B) & 0x01) sensor_status |=  0x06;
+    else                          sensor_status &= ~0x06;
 
-    sensor_status |= (SENSOR_STATUS_ADMUX | SENSOR_STATUS_FF_READY);
+    /* state_flags (0x00BD): бит0 = (EEPROM[0x19] == 1)   [R 0x116A..0x1186] */
+    if (eeprom_read(0x19) == 0x01) state_flags |=  0x01;
+    else                           state_flags &= ~0x01;
 
-    work_minutes = 0;
+    /* Уставки температур: 0x00C2/0x00C1 (ХК), 0x00C4/0x00C3 (МК)
+     *  [R 0x1188..0x11AC] */
+    ff_temp_val  = eeprom_read(0x05);      /* 0x00C2 */
+    ff_temp_set  = ff_temp_val;            /* 0x00C1 */
+    frz_temp_val = eeprom_read(0x41);      /* 0x00C4 */
+    frz_temp_set = frz_temp_val;           /* 0x00C3 */
+
+    /* Счётчики оттайки  [R 0x11B0..0x11C6] */
+    defrost_counter   = eeprom_read(0x0F); /* 0x00CD */
+    defrost_retry_cnt = eeprom_read(0x2D); /* 0x00CB */
+
+    /* state_flags (0x00BD): бит1 = EEPROM[0x37].0   [R 0x11C8..0x11DC] */
+    if (eeprom_read(0x37) & 0x01) state_flags |=  0x02;
+    else                          state_flags &= ~0x02;
+
+    work_minutes = 0;                      /* 0x00C9 = 0   [R 0x11DE] */
 
     /* --- Начальные параметры оттайки --- */
     if ((sensor_valid_flags & SV_CH1) && !(alarm_flags & ALARM_SENSOR2)) {
@@ -871,9 +893,21 @@ ISR(USART_UDRE_vect)
 /* ============================================================================
  *  ГЛАВНЫЙ ЦИКЛ (app_init)
  * ==========================================================================*/
+/* ----------------------------------------------------------------------------
+ *  Калибровочный байт внутреннего RC.
+ *  В оригинале R байт лежит в САМОМ образе Flash по адресу 0x3FF0 (значение
+ *  0xAC), а старт (R @0x54: ldi r30,0xF0 / ldi r31,0x3F / lpm r16,Z+ /
+ *  out 0x31,r16) читает его в OSCCAL. Чтобы реконструкция вела себя 1:1
+ *  (а не получала 0xFF из «стёртого» флеша), байт размещён отдельной секцией,
+ *  которую линкер кладёт ровно по адресу 0x3FF0:
+ *      -Wl,--section-start=.osccal=0x3FF0
+ * --------------------------------------------------------------------------*/
+__attribute__((used, section(".osccal")))
+const uint8_t osccal_calib_byte = 0xAC;
+
 int main(void)
 {
-    /* 1. Калибровка внутреннего RC из Flash[0x3FF0] */
+    /* 1. Калибровка внутреннего RC из Flash[0x3FF0] (как R @0x54) */
     OSCCAL = pgm_read_byte((const uint8_t *)0x3FF0);
 
     /* 2. Инициализация периферии */
@@ -934,8 +968,8 @@ int main(void)
                 /* ------- Сохранение в EEPROM ------- */
                 if (cmd_flags & CMD_EEPROM_SAVE) {
                     cmd_flags &= ~CMD_EEPROM_SAVE;
-                    eeprom_write(0x02, defrost_counter);
-                    eeprom_write(0x03, defrost_retry_cnt);
+                    eeprom_write(0x0F, defrost_counter);   /* R 0x014A: eeprom[0x0F] <- 0x00CD */
+                    eeprom_write(0x2D, defrost_retry_cnt); /* R 0x0156: eeprom[0x2D] <- 0x00CB */
                     if (save_cycle_cnt < 0x18) save_cycle_cnt++;
                 }
             }
@@ -952,20 +986,48 @@ int main(void)
                 defrost_retry_cnt = 4;
             }
 
-            /* ------- Чтение параметров из EEPROM (один раз) ------- */
+            /* ------- Чтение параметров из EEPROM (один раз) -------
+             *  R 0x0192..0x0288: под флагом [0x00B9].3 (TASK_SENSOR_SYNC),
+             *  однократно — латч [0x00BB].1 (recon: mode_flags & 0x02). */
             if ((task_flags & TASK_SENSOR_SYNC) && !(mode_flags & 0x02)) {
                 mode_flags |= 0x02;
+
+                /* R 0x01A2: код АЦП канала 0x00C5 >= 0x9F → дефолты */
                 if (sensor4_raw > 0x9E) {
-                    for (uint8_t i = 0; i < 6; i++) eeprom_write(i, 0);
+                    eeprom_write(0x19, 0x00);
+                    eeprom_write(0x4B, 0x00);
+                    eeprom_write(0x05, 0x00);
+                    eeprom_write(0x41, 0x02);
+                    eeprom_write(0x0F, 0x0D);
+                    eeprom_write(0x37, 0x00);
                 }
-                defrost_time_set  = eeprom_read(0x04);
-                ff_temp_val       = eeprom_read(0x00);
-                ff_temp_set       = ff_temp_val;
-                frz_temp_set      = eeprom_read(0x01);
-                frz_temp_val      = frz_temp_set;
-                defrost_counter   = eeprom_read(0x02);
-                defrost_retry_cnt = eeprom_read(0x03);
-                state_flags &= ~0x02;
+
+                /* sensor_status (0x00C0): бит1 = [0x4B].0, бит2 = бит1
+                 *  [R 0x01E6..0x020E] */
+                if (eeprom_read(0x4B) & 0x01) sensor_status |=  0x06;
+                else                          sensor_status &= ~0x06;
+
+                /* state_flags (0x00BD) бит0 = ([0x19] == 1); 0x00CC
+                 *  [R 0x0210..0x022C] */
+                cfg_val_19 = eeprom_read(0x19);
+                if (cfg_val_19 == 0x01) state_flags |=  0x01;
+                else                    state_flags &= ~0x01;
+
+                /* Уставки: 0x00C2/0x00C1 (ХК), 0x00C4/0x00C3 (МК)
+                 *  [R 0x022E..0x0254] */
+                ff_temp_val  = eeprom_read(0x05);
+                ff_temp_set  = ff_temp_val;
+                frz_temp_val = eeprom_read(0x41);
+                frz_temp_set = frz_temp_val;
+
+                /* Счётчики: 0x00CD ← [0x0F], 0x00CB ← [0x2D]
+                 *  [R 0x0256..0x026C] */
+                defrost_counter   = eeprom_read(0x0F);
+                defrost_retry_cnt = eeprom_read(0x2D);
+
+                /* state_flags (0x00BD) бит1 = [0x37].0   [R 0x026E..0x0288] */
+                if (eeprom_read(0x37) & 0x01) state_flags |=  0x02;
+                else                          state_flags &= ~0x02;
             }
         }
 
@@ -1020,7 +1082,9 @@ int main(void)
                 test_timer    = 0x1E;
                 output_state  = 0;
                 test_step     = 1;
-                eeprom_write(0xAA, 0xAA);
+                /* ВНИМАНИЕ 26.12.2026: в R записи eeprom[0xAA] НЕТ.
+                 * Ранее здесь было eeprom_write(0xAA, 0xAA) — вероятно, спутано
+                 * с маркером eeprom[0x7F]=0xAA (init-ветка R @0x1112). Убрано. */
             }
         }
 
@@ -1044,7 +1108,7 @@ static void power_on_startup_sequence(void)
         case 2:  output_state |= OUT_DAMPER; break;
         case 4:  output_state = 0; break;
         case 5:
-            if (!(door_flags & DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
+            if (!(mode_state & MODE_DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
             else                            output_state &= ~OUT_FAN_EVAP;
             output_state |= OUT_RELAY_PB4;
             break;
@@ -1053,7 +1117,7 @@ static void power_on_startup_sequence(void)
         case 8:  output_state |= OUT_RELAY_PD6;  break;
         case 9:  output_state = 0; break;
         case 10:
-            if (!(door_flags & DOOR2_OPEN)) output_state |=  OUT_RELAY_PB1;
+            if (!(mode_state & MODE_DOOR2_OPEN)) output_state |=  OUT_RELAY_PB1;
             else                            output_state &= ~OUT_RELAY_PB1;
             break;
         case 11: output_state = 0; break;
@@ -1129,7 +1193,7 @@ static void emergency_compressor_cycle(void)
  * ==========================================================================*/
 static void check_super_cool_timer(void)
 {
-    if (!(door_flags & DOOR_CLOSED)) return;
+    if (!(mode_state & MODE_SUPER_COOL)) return;
 
     timer_16_a = 0;
 
@@ -1139,8 +1203,8 @@ static void check_super_cool_timer(void)
         if (alarm_flags & 0x09) return;
     }
 
-    defrost_flags &= ~DEFROST_SUPER_COOL;
-    ff_temp_set    = ff_temp_val;
+    mode_state   &= ~MODE_SUPER_COOL;       /* R 0x1B7E: сброс 0x01BC.0 */
+    ff_temp_set   = ff_temp_val;
 }
 
 /* ============================================================================
@@ -1149,7 +1213,7 @@ static void check_super_cool_timer(void)
  * ==========================================================================*/
 static void check_super_freeze_timer(void)
 {
-    if (!(door_flags & DOOR_CLOSED)) return;
+    if (!(mode_state & MODE_SUPER_FREEZE)) return;   /* R 0x1B96: бит 5! */
 
     timer_16_b = 0;
 
@@ -1159,7 +1223,7 @@ static void check_super_freeze_timer(void)
         if (alarm_flags & 0x09) return;
     }
 
-    defrost_flags &= ~0x10;                 /* снять запрос super freeze    */
+    mode_state    &= ~MODE_SUPER_FREEZE;    /* R 0x1BC8: сброс 0x01BC.5 */
     frz_temp_set   = frz_temp_val;
 }
 
@@ -1175,13 +1239,13 @@ static void check_defrost_start_conditions(void)
 
     if (defrost_counter >= stage_timeout_val &&
         (sensor_valid_flags & SV_CH1) &&
-        !(door_flags & 0x21) &&
+        !(mode_state & 0x21) &&
         !(alarm_flags & ALARM_COMP_OVERHEAT)) {
 
         defrost_flags |= DEFROST_ACTIVE;
         sensor_valid_flags = (uint8_t)((sensor_valid_flags & ~0x0C) | SV_CH2);
 
-        if ((door_flags & DOOR_DEFROST_LOCK)) defrost_work_state = 5;
+        if ((mode_state & MODE_DEFROST)) defrost_work_state = 5;
         else                                  defrost_work_state = 0;
     }
 }
@@ -1216,7 +1280,7 @@ static void defrost_heating_phase(void)
 
     /* Компрессор + клапан при фазе нагрева */
     if ((sensor_valid_flags & 0x06) == 0x02) {
-        if (!(door_flags & DOOR1_OPEN)) {
+        if (!(mode_state & MODE_DOOR1_OPEN)) {
             output_state |=  (OUT_COMPRESSOR | OUT_RELAY_PB1);
             output_state &= ~OUT_FAN_EVAP;
         } else {
@@ -1249,7 +1313,7 @@ static void defrost_drip_phase(void)
 
     /* Счётчик неудачных оттаек */
     if ((sensor_valid_flags & SV_CH3) && !(alarm_flags & ALARM_SENSOR4)) {
-        if (!(door_flags & DOOR_DEFROST_LOCK) && (sensor_valid_flags & SV_CH1)) {
+        if (!(mode_state & MODE_DEFROST) && (sensor_valid_flags & SV_CH1)) {
             /* нормальный путь */
         } else {
             if (defrost_retry_cnt < 4) {
@@ -1268,13 +1332,13 @@ static void defrost_drip_phase(void)
     output_state &= ~(OUT_COMPRESSOR | OUT_RELAY_PB1 |
                       OUT_RELAY_PD6 | OUT_FAN_EVAP | OUT_DAMPER);
 
-    if (!(door_flags & DOOR_DEFROST_LOCK)) sensor_valid_flags |=  SV_CH1;
+    if (!(mode_state & MODE_DEFROST)) sensor_valid_flags |=  SV_CH1;
     else                                   sensor_valid_flags &= ~SV_CH1;
 
     /* Вентилятор / заслонка по sensor3 */
     if (sensor3_raw < frz_fan_hi && timer_16_d == 0) {
         if (sensor_valid_flags & 0x0C) {
-            if (!(door_flags & DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
+            if (!(mode_state & MODE_DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
             else                            output_state &= ~OUT_FAN_EVAP;
             output_state |= OUT_DAMPER;
         }
@@ -1326,10 +1390,10 @@ static void defrost_exit_to_normal(void)
 after:
     output_state &= ~(OUT_FAN_EVAP | OUT_DAMPER);
 
-    if (!(door_flags & DOOR_DEFROST_LOCK)) sensor_valid_flags |=  SV_CH1;
+    if (!(mode_state & MODE_DEFROST)) sensor_valid_flags |=  SV_CH1;
     else                                   sensor_valid_flags &= ~SV_CH1;
 
-    door_flags &= ~DOOR_DEFROST_LOCK;
+    mode_state &= ~MODE_DEFROST;
 }
 
 /* ============================================================================
@@ -1349,7 +1413,7 @@ static void update_eco_mode_flag(void)
  * ==========================================================================*/
 static void update_compressor_delay_flag(void)
 {
-    if (door_flags & DOOR_ANY_OPEN)
+    if (mode_state & MODE_ANY_DOOR_OPEN)
         defrost_flags |= DEFROST_LOCK;
     else
         defrost_flags &= ~DEFROST_LOCK;
@@ -1360,7 +1424,7 @@ static void update_compressor_delay_flag(void)
  * ==========================================================================*/
 static void control_compressor(void)
 {
-    if ((cmd_flags & CMD_COMP_INHIBIT) && !(door_flags & DOOR_ANY_OPEN)) {
+    if ((cmd_flags & CMD_COMP_INHIBIT) && !(mode_state & MODE_ANY_DOOR_OPEN)) {
 
         if ((output_state & 0x13) == 0x10) {
             if (!(comp_flags & 0x80)) {
@@ -1374,7 +1438,7 @@ static void control_compressor(void)
         }
 
         if (!(comp_flags & 0x80)) {
-            if (!(door_flags & DOOR_ANY_OPEN) &&
+            if (!(mode_state & MODE_ANY_DOOR_OPEN) &&
                 !(cmd_flags & CMD_COMP_INHIBIT) &&
                 !(output_state & OUT_RELAY_PB4)) {
                 comp_timer_16++;
@@ -1384,7 +1448,7 @@ static void control_compressor(void)
 
     if (comp_timer_lo) {
         if ((output_state & 0x12) == 0x10) {
-            if (!(door_flags & DOOR_ANY_OPEN)) {
+            if (!(mode_state & MODE_ANY_DOOR_OPEN)) {
                 if (!(output_state & OUT_COMPRESSOR)) {
                     output_state |= OUT_RELAY_PB4;
                     comp_timer_lo--;
@@ -1396,7 +1460,7 @@ static void control_compressor(void)
     if (!(mode_flags & 0x01)) {
         if (comp_timer_16 >= 0xE0) {
             if ((output_state & 0x12) == 0x10 &&
-                !(door_flags & DOOR_ANY_OPEN) &&
+                !(mode_state & MODE_ANY_DOOR_OPEN) &&
                 !(output_state & OUT_COMPRESSOR)) {
                 output_state |= OUT_RELAY_PB4;
                 comp_timer_lo = 0x0F;
@@ -1406,7 +1470,7 @@ static void control_compressor(void)
     } else {
         if (comp_timer_16 >= 0x78) {
             if ((output_state & 0x12) == 0x10 &&
-                !(door_flags & DOOR_ANY_OPEN) &&
+                !(mode_state & MODE_ANY_DOOR_OPEN) &&
                 !(output_state & OUT_COMPRESSOR)) {
                 output_state |= OUT_RELAY_PB4;
                 comp_timer_lo = 0x0F;
@@ -1417,7 +1481,7 @@ static void control_compressor(void)
     }
 
     if (output_state & OUT_FAN_EVAP) {
-        if (comp_timer_lo && !(door_flags & DOOR_ANY_OPEN)) {
+        if (comp_timer_lo && !(mode_state & MODE_ANY_DOOR_OPEN)) {
             if ((output_state & 0x03) == 0x03) {
                 output_state &= ~OUT_RELAY_PB4;
             }
@@ -1436,7 +1500,7 @@ static void control_evaporator_fan(void)
 {
     uint8_t thr_lo, thr_hi;
 
-    if (!(door_flags & DOOR_CLOSED)) {
+    if (!(mode_state & MODE_SUPER_COOL)) {
         thr_lo = (uint8_t)(frz_temp_val - 0x0C);   /* -12 */
         thr_hi = (uint8_t)(frz_temp_val - 7);      /* -7  */
     } else {
@@ -1444,7 +1508,7 @@ static void control_evaporator_fan(void)
         thr_hi = 0xFD;
     }
 
-    if (!(door_flags & DOOR_DEFROST_LOCK) &&
+    if (!(mode_state & MODE_DEFROST) &&
         (sensor_valid_flags & SV_CH1) &&
         !(defrost_flags & DEFROST_ECO) &&
         (output_state & OUT_COMPRESSOR)) {
@@ -1476,7 +1540,7 @@ static void control_evaporator_fan(void)
     }
 
     if (defrost_flags & DEFROST_FAN_INHIBIT) {
-        if (!(door_flags & DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
+        if (!(mode_state & MODE_DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
         else                            output_state &= ~OUT_FAN_EVAP;
     }
 }
@@ -1488,7 +1552,7 @@ static void control_damper_or_second_zone(void)
 {
     uint8_t thr_lo, thr_hi;
 
-    if (!(door_flags & DOOR_CLOSED)) {
+    if (!(mode_state & MODE_SUPER_COOL)) {
         thr_lo = (uint8_t)(frz_temp_val - 0x16);   /* -22 */
         thr_hi = (uint8_t)(frz_temp_val - 0x11);   /* -17 */
     } else {
@@ -1513,7 +1577,7 @@ static void control_condenser_fan_or_valve(void)
 {
     /* Управление клапаном PB1 по sensor4 (конденсатор) */
     if ((output_state & OUT_COMPRESSOR) &&
-        !(door_flags & DOOR_ANY_OPEN)) {
+        !(mode_state & MODE_ANY_DOOR_OPEN)) {
         if (sensor4_raw > 0x4A && !(alarm_flags & ALARM_SENSOR4))
             output_state |= OUT_RELAY_PB1;
         else
@@ -1528,15 +1592,16 @@ static void control_condenser_fan_or_valve(void)
  * ==========================================================================*/
 static void check_door_switches(void)
 {
-    if (door1_debounce < 0x32) door_flags |=  DOOR1_OPEN;
-    else                       door_flags &= ~DOOR1_OPEN;
+    if (door1_debounce < 0x32) mode_state |=  MODE_DOOR1_OPEN;
+    else                       mode_state &= ~MODE_DOOR1_OPEN;
 
-    if (door2_debounce < 0x32) door_flags |=  DOOR2_OPEN;
-    else                       door_flags &= ~DOOR2_OPEN;
+    if (door2_debounce < 0x32) mode_state |=  MODE_DOOR2_OPEN;
+    else                       mode_state &= ~MODE_DOOR2_OPEN;
 
-    if ((door_flags & (DOOR1_OPEN | DOOR2_OPEN)) == 0) {
-        door_flags |= DOOR_CLOSED;
-        door_flags &= ~DOOR_ANY_OPEN;
+    /* R 0x0C82..0x0CD0: дверная функция трогает только биты 1/3/4;
+     * биты 0 и 5 (Super Cool/Freeze) ставит лишь тумблер — здесь их НЕ трогаем. */
+    if ((mode_state & (MODE_DOOR1_OPEN | MODE_DOOR2_OPEN)) == 0) {
+        mode_state &= ~MODE_ANY_DOOR_OPEN;
         door_open_timer = 0;
         door_closed_flag = 0;
         cmd_flags &= ~CMD_DOOR_ALARM;
@@ -1544,8 +1609,7 @@ static void check_door_switches(void)
         return;
     }
 
-    door_flags &= ~DOOR_CLOSED;
-    door_flags |=  DOOR_ANY_OPEN;
+    mode_state |=  MODE_ANY_DOOR_OPEN;
 
     if (work_minutes > 7) cmd_flags |= CMD_COMP_INHIBIT;
 
@@ -1615,7 +1679,7 @@ static void update_timers_1sec(void)
 
     /* Таймер мигания оттайки (перезапуск каждые 2 c) */
     if (defrost_tmr4 == 0) {
-        if (door_flags & 0x21) defrost_tmr4 = 2;
+        if (mode_state & 0x21) defrost_tmr4 = 2;
     } else {
         defrost_tmr4--;
     }
@@ -1638,23 +1702,23 @@ static void update_timers_1sec(void)
     if (service_flags & 0x01) test_elapsed++;
 
     /* --- Фазовые переходы оттайки --- */
-    if ((door_flags & 0x06) == 0x02) {
-        door_flags |= DOOR_DEFROST_LOCK;
+    if ((mode_state & 0x06) == 0x02) {
+        mode_state |= MODE_DEFROST;
         heating_time_cnt = 0;
     }
 
-    if (!(door_flags & DOOR_DEFROST_LOCK) &&
+    if (!(mode_state & MODE_DEFROST) &&
         (sensor_valid_flags & SV_CH1) &&
         !(defrost_flags & DEFROST_ACTIVE) &&
         !(alarm_flags & ALARM_SENSOR2) &&
         timer_16_d >= 7) {
-        door_flags |= DOOR_DEFROST_LOCK;
+        mode_state |= MODE_DEFROST;
         heating_time_cnt = 0;
         timer_16_d = 0;
     }
 
     /* --- Пороги для оттайки --- */
-    if (!(door_flags & DOOR_DEFROST_LOCK) &&
+    if (!(mode_state & MODE_DEFROST) &&
         (sensor_valid_flags & SV_CH1) &&
         !(alarm_flags & ALARM_SENSOR2)) {
         stage_timeout_val = 0x32;   /* 50 */
@@ -1667,7 +1731,7 @@ static void update_timers_1sec(void)
     }
 
     /* --- Запуск нагрева --- */
-    if ((door_flags & DOOR_DEFROST_LOCK) &&
+    if ((mode_state & MODE_DEFROST) &&
         (sensor_valid_flags & SV_CH1) &&
         defrost_counter > 0x18) {
         defrost_flag_2 = 2;
@@ -1686,7 +1750,7 @@ static void update_timers_1sec(void)
     else                      defrost_flags &= ~0x40;
 
     /* --- 16-битный uptime --- */
-    if (!(door_flags & DOOR_ANY_OPEN)) {
+    if (!(mode_state & MODE_ANY_DOOR_OPEN)) {
         if ((uptime_hi < 0x54 || (uint8_t)(uptime_hi + 0xAC) < (uptime_lo < 0x60)) &&
             !(defrost_flags & DEFROST_ACTIVE)) {
             uptime_lo++;
@@ -1751,14 +1815,14 @@ static void update_timers_1sec(void)
             if (defrost_tmr3) defrost_tmr3--;
         }
 
-        if ((door_flags & DOOR_CLOSED) && sensor1_raw <= 0x2F &&
+        if ((mode_state & MODE_SUPER_COOL) && sensor1_raw <= 0x2F &&
             !(defrost_flags & DEFROST_ACTIVE)) {
             if (defrost_tmr2) defrost_tmr2--;
         } else {
             defrost_tmr2 = 0x3C;
         }
 
-        if ((door_flags & DOOR_COMP_OFF) && sensor3_raw <= 0x84 &&
+        if ((mode_state & MODE_SUPER_FREEZE) && sensor3_raw <= 0x84 &&
             !(defrost_flags & DEFROST_ACTIVE)) {
             if (defrost_tmr5) defrost_tmr5--;
         } else {
@@ -1781,7 +1845,7 @@ static void update_timers_1sec(void)
         }
 
         if (work_minutes > 7) {
-            if (!(door_flags & DOOR_ANY_OPEN) &&
+            if (!(mode_state & MODE_ANY_DOOR_OPEN) &&
                 !(cmd_flags & CMD_COMP_INHIBIT) &&
                 !(output_state & OUT_RELAY_PB4)) {
                 timer_16_b++;
@@ -1797,7 +1861,7 @@ static void update_timers_1sec(void)
             }
         }
 
-        if (door_flags & DOOR_COMP_OFF) {
+        if (mode_state & MODE_SUPER_FREEZE) {
             if (comp_off_timer != 0xFF) comp_off_timer++;
         }
         if (defrost_delay_cnt) defrost_delay_cnt--;
@@ -1819,7 +1883,7 @@ static void update_timers_1sec(void)
 
         if (comp_run_min == 0xFF ||
             (alarm_flags & ALARM_SENSOR2) ||
-            (door_flags & 0x21)) {
+            (mode_state & 0x21)) {
             if (alarm_flags & ALARM_SENSOR2) {
                 precool_time_val = timing_param_1;
                 comp_run_min     = timing_param_2;
@@ -1913,7 +1977,7 @@ static void handle_button_events(void)
             if (ff_temp_val < 3) ff_temp_set++;
             else                 ff_temp_set = 0;
             ff_temp_val = ff_temp_set;
-            eeprom_write(0x00, ff_temp_val);
+            eeprom_write(0x05, ff_temp_val);   /* R 0x2250: eeprom[0x05] <- 0x00C2 */
         } else {
             if (!(service_flags & 0x10) && test_step != 1) test_step++;
         }
@@ -1930,7 +1994,7 @@ static void handle_button_events(void)
             if (frz_temp_val < 3) frz_temp_set++;
             else                  frz_temp_set = 0;
             frz_temp_val = frz_temp_set;
-            eeprom_write(0x01, frz_temp_val);
+            eeprom_write(0x41, frz_temp_val);   /* R 0x231C: eeprom[0x41] <- 0x00C3 */
         } else {
             if (!(service_flags & 0x10) && test_step != 1) test_step++;
         }
@@ -1940,7 +2004,8 @@ static void handle_button_events(void)
     if (btn_edge_flags & 0x08) {
         start_delay_15 = 0;
         if (!(service_flags & 0x01)) {
-            eeprom_write(0x37, 0);
+            /* ВНИМАНИЕ 26.12.2026: в R при входе в сервис записи eeprom[0x37] НЕТ.
+             * 0x37 пишется только в init и по кнопке питания (@0x25A6). Убрано. */
             btn_edge_flags &= ~0x08;
             status_flags_2 |= 0x10;
             service_flags |= 0x02;
@@ -1955,7 +2020,7 @@ static void handle_button_events(void)
             if (ff_temp_val < 3) ff_temp_set++;
             else                 ff_temp_set = 0;
             ff_temp_val = ff_temp_set;
-            eeprom_write(0x00, ff_temp_val);
+            eeprom_write(0x05, ff_temp_val);   /* R 0x2250: eeprom[0x05] <- 0x00C2 */
         }
     }
 }
@@ -1967,109 +2032,170 @@ static void handle_button_events(void)
  * ==========================================================================*/
 static void update_display_leds(void)
 {
-    if (service_flags & 0x01) goto final_copy;
+    if (service_flags & 0x01) goto final_copy;                  /* R 0x260C: 0x00BF.0 */
 
-    if (!(sensor_status & SENSOR_VALID)) {
-        for (uint8_t i = 0; i < 8; i++) disp_seg[i] = 0x1F;
+    /* ================= Ветвь A (R 0x261C): датчики валидны =================
+     * Образ «всё погашено»: 0x00D7=0xFE, 0x00D8..0x00DE=0xFF; при 0x021F==1
+     * поверх выставляются аварийные иконки, иначе — сразу копирование. */
+    if (sensor_status & SENSOR_VALID) {                          /* R 0x2614: 0x00C0.3 */
+        disp_seg[0] = 0xFE;
+        for (uint8_t i = 1; i < 8; i++) disp_seg[i] = 0xFF;
 
-        disp_seg[2] = 0x0F;
+        if (buzzer_timer == 1) {                                 /* R 0x2640: 0x021F == 1 */
+            if (alarm_flags & ALARM_SENSOR3)       disp_seg[0] = 0x1E;  /* 0x00BC.3 -> 0x00D7 */
+            if (alarm_flags & ALARM_SENSOR2)       disp_seg[1] = 0x1F;  /* 0x00BC.2 -> 0x00D8 */
+            if (alarm_flags & ALARM_SENSOR1)       disp_seg[7] = 0x1F;  /* 0x00BC.0 -> 0x00DE */
+            if (alarm_flags & ALARM_SENSOR4)       disp_seg[6] = 0x1F;  /* 0x00BC.4 -> 0x00DD */
+            if (alarm_flags & ALARM_DEFROST_FAULT) disp_seg[5] = 0x1F;  /* 0x00BC.7 -> 0x00DC */
 
-        switch (ff_temp_val) {
-            case 1:  disp_seg[6] = 0xDD; break;
-            case 2:  disp_seg[5] = 0xDC; break;
-            case 3:  disp_seg[4] = 0xDB; break;
-            default: disp_seg[7] = 0xDE; break;
+            if ((alarm_flags & ALARM_COMP_OVERHEAT) || (state_flags & 0x40))
+                disp_seg[0] &= ~0x02;                            /* R 0x269A: 0x00BC.6 || 0x00BD.6 */
+            else
+                disp_seg[0] |=  0x02;
+
+            if (alarm_flags) disp_seg[0] &= ~0x02;               /* R 0x26BE */
+            else             disp_seg[0] |=  0x02;
         }
-
-        if (state_flags & 0x02)   disp_seg[3] = 0x1D;
-        if (sensor_status & 0x04) disp_seg[0] = 0x1E;
-        if (state_flags & 0x01)   disp_seg[2] = 0x1C;
-
-        /* Уставка FRZ */
-        switch (frz_temp_set) {
-            case 1:
-                disp_seg[0] |= 0x10; disp_seg[2] &= ~0x10;
-                disp_seg[3] |= 0x10; disp_seg[1] = 0x0F; break;
-            case 2:
-                disp_seg[0] |= 0x10; disp_seg[2] |=  0x10;
-                disp_seg[3] |= 0x10; disp_seg[1] = 0x0F; break;
-            case 3:
-                disp_seg[0] |= 0x10; disp_seg[2] |=  0x10;
-                disp_seg[3] |= 0x10; disp_seg[1] = 0x1D; break;
-            default:
-                disp_seg[0] |= 0x10; disp_seg[2] |=  0x10;
-                disp_seg[3] &= ~0x10; disp_seg[1] = 0x1D; break;
-        }
-    } else {
-        /* Обычная работа — отображение аварий */
-        for (uint8_t i = 0; i < 8; i++) disp_seg[i] = 0x1F;
-
-        if (alarm_flags & ALARM_SENSOR3)       disp_seg[0] = 0x1E;
-        if (alarm_flags & ALARM_SENSOR2)       disp_seg[1] = 0x1F;
-        if (alarm_flags & ALARM_SENSOR1)       disp_seg[6] = 0x1F;
-        if (alarm_flags & ALARM_SENSOR4)       disp_seg[5] = 0x1F;
-        if (alarm_flags & ALARM_DEFROST_FAULT) disp_seg[4] = 0x1F;
-
-        if (alarm_flags & ALARM_COMP_OVERHEAT)  disp_seg[0] &= ~0x02;
-        else if (state_flags & 0x40)            disp_seg[0] &= ~0x02;
-        else                                    disp_seg[0] |=  0x02;
+        goto final_copy;
     }
 
-    /* Мигание по фазе буззера */
+    /* ============== Ветвь B (R 0x26D8): датчики не валидны ================= */
+    for (uint8_t i = 0; i < 8; i++) disp_seg[i] = 0x1F;
+    disp_seg[2] = 0x1E;                                          /* R 0x26FA: 0x00D9 */
+
+    switch (ff_temp_val) {                                       /* R 0x2702: 0x00C2 */
+        case 1:  disp_seg[6] = 0x0F; break;                      /* 0x00DD */
+        case 2:  disp_seg[5] = 0x0F; break;                      /* 0x00DC */
+        case 3:  disp_seg[4] = 0x0F; break;                      /* 0x00DB */
+        default: disp_seg[7] = 0x0F; break;                      /* 0x00DE */
+    }
+
+    if (state_flags & 0x02)   disp_seg[3] = 0x1D;                /* R 0x272C: 0x00BD.1 */
+    if (sensor_status & 0x04) disp_seg[0] = 0x1E;                /* R 0x273C: 0x00C0.2 */
+    if (state_flags & 0x01)   disp_seg[2] = 0x1C;                /* R 0x274C: 0x00BD.0 */
+
+    /* Уставка FRZ: R 0x275C — switch (0x00C3); «default» охватывает 0 и >= 3 */
+    switch (frz_temp_set) {
+        case 1:                                                  /* R 0x2792 */
+            disp_seg[0] |= 0x10; disp_seg[2] &= ~0x10;
+            disp_seg[3] |= 0x10; break;
+        case 2:                                                  /* R 0x27A6 */
+            disp_seg[0] |= 0x10; disp_seg[2] |=  0x10;
+            disp_seg[3] |= 0x10; disp_seg[1] =  0x0F; break;
+        default:                                                 /* R 0x276A */
+            if (disp_seg[0] == 0) {                              /* R 0x2770 -> 0x27CC */
+                disp_seg[0] &= ~0x10; disp_seg[2] |= 0x10;
+                disp_seg[3] |=  0x10;
+            } else {
+                disp_seg[0] |=  0x10; disp_seg[2] |= 0x10;
+                disp_seg[3] &= ~0x10; disp_seg[1] =  0x1D;       /* R 0x278A */
+            }
+            break;
+    }
+
+    /* R 0x27E4 / 0x2868: гейт по 0x021F — иконки гасятся битами 0xE0 либо маской 0x1F */
     if (buzzer_timer == 1) {
         if (alarm_flags & ALARM_SENSOR3)       disp_seg[0] |= 0xE0;
         if (alarm_flags & ALARM_SENSOR2)       disp_seg[1] |= 0xE0;
         if (alarm_flags & ALARM_SENSOR1)       disp_seg[7] |= 0xE0;
         if (alarm_flags & ALARM_SENSOR4)       disp_seg[6] |= 0xE0;
         if (alarm_flags & ALARM_DEFROST_FAULT) disp_seg[5] |= 0xE0;
+
+        if ((alarm_flags & ALARM_COMP_OVERHEAT) || (state_flags & 0x40))
+            disp_seg[0] &= ~0x02;                                /* R 0x2846 */
+        else
+            disp_seg[0] |=  0x02;
     } else if (buzzer_timer == 0) {
-        for (uint8_t i = 0; i < 8; i++) disp_seg[i] &= 0x1F;
-        if (alarm_flags) disp_seg[0] |= 0x02;
-        else             disp_seg[0] &= ~0x02;
+        disp_seg[0] &= 0x1F; disp_seg[1] &= 0x1F; disp_seg[2] &= 0x1F;
+        disp_seg[5] &= 0x1F; disp_seg[6] &= 0x1F; disp_seg[7] &= 0x1F;
+        if (alarm_flags) disp_seg[0] &= ~0x02;                   /* R 0x28A8 */
+        else             disp_seg[0] |=  0x02;
     }
 
-    /* Дверь / режим */
-    if (!ff_temp_val || (state_flags & 0x04) || (door_flags & 0x21))
+    /* --- Дверь / режим (R 0x28BA) --- */
+    if ((ff_temp_val != 0 && !(state_flags & 0x04)) || (mode_state & 0x21))
         disp_seg[1] |=  0x02;
     else
         disp_seg[1] &= ~0x02;
 
-    if (door_flags & DOOR_COMP_OFF) {
+    if (mode_state & MODE_SUPER_FREEZE) {                            /* R 0x28E6: 0x01BC.5 */
         disp_seg[0] &= ~0x04;
         disp_seg[0] |=  0x08;
     } else {
         disp_seg[0] |= 0x0C;
     }
 
-    disp_seg[1] |= 0x08;
+    disp_seg[1] |= 0x08;                                         /* R 0x2900 */
     disp_seg[2] |= 0x08;
     disp_seg[3] |= 0x08;
 
-    if (!(door_flags & DOOR_CLOSED)) disp_seg[1] |=  0x04;
-    else                            disp_seg[1] &= ~0x04;
+    if (mode_state & MODE_SUPER_COOL) disp_seg[1] &= ~0x04;          /* R 0x291E: 0x01BC.0 */
+    else                          disp_seg[1] |=  0x04;
 
-    disp_seg[4] |= 0x08;
+    disp_seg[4] |= 0x08;                                         /* R 0x2936 */
     disp_seg[5] |= 0x08;
     disp_seg[6] |= 0x08;
     disp_seg[7] |= 0x08;
 
-    /* Мигание при оттайке */
-    if ((door_flags & 0x21) == 0x21 && defrost_tmr4 == 2) {
-        disp_seg[0] &= ~0x0C;
-        disp_seg[1] |=  0x08;
-        disp_seg[2] |=  0x08;
-        disp_seg[3] &= ~0x0C;
+    /* --- Мигание при оттайке: R 0x295E / 0x299A / 0x29E6 (0x01EB == 2) --- */
+    if ((mode_state & 0x21) == 0x21 && defrost_tmr4 == 2) {       /* R 0x2972 */
+        disp_seg[0] &= 0xF3;
+        disp_seg[2] |= 0x08;
+        disp_seg[3] |= 0x08;
+        disp_seg[1] &= 0xF3;
         disp_seg[4] &= ~0x08;
         disp_seg[5] &= ~0x08;
-        disp_seg[6] |=  0x08;
-        disp_seg[7] |=  0x08;
-    } else if ((door_flags & DOOR_COMP_OFF) && defrost_tmr4 == 2) {
-        disp_seg[0] &= ~0x0C;
-        disp_seg[1] &= ~0x0C;
-        disp_seg[2] |=  0x08;
-        disp_seg[3] |=  0x08;
+        disp_seg[6] |= 0x08;
+        disp_seg[7] |= 0x08;
+    } else if ((mode_state & MODE_SUPER_FREEZE) && defrost_tmr4 == 2) { /* R 0x29A0 */
+        disp_seg[0] &= 0xF3;
+        disp_seg[2] |= 0x08;
+        disp_seg[3] |= 0x08;
+        disp_seg[1] &= ~0x08; disp_seg[1] |= 0x04;
+        disp_seg[4] |= 0x08;
+        disp_seg[5] |= 0x08;
+        disp_seg[6] |= 0x08;
+        disp_seg[7] |= 0x08;
+    } else if ((mode_state & MODE_SUPER_COOL) && defrost_tmr4 == 2) { /* R 0x29EC */
+        disp_seg[0] |= 0x0C;
+        disp_seg[2] |= 0x08;
+        disp_seg[3] |= 0x08;
+        disp_seg[1] &= ~0x04; disp_seg[1] |= 0x08;
+        disp_seg[4] &= ~0x08;
+        disp_seg[5] &= ~0x08;
+        disp_seg[6] |= 0x08;
+        disp_seg[7] |= 0x08;
+    /* --- те же ветви при 0x01EB == 1: R 0x2A52 / 0x2A88 / 0x2AE8 --- */
+    } else if ((mode_state & 0x21) == 0x21 && defrost_tmr4 == 1) { /* R 0x2A52 */
+        disp_seg[0] &= 0xF3;
+        disp_seg[2] &= ~0x08;
+        disp_seg[3] &= ~0x08;
+        disp_seg[1] &= 0xF3;
+        disp_seg[4] &= ~0x08;
+        disp_seg[5] &= ~0x08;
+        disp_seg[6] &= ~0x08;
+        disp_seg[7] &= ~0x08;
+    } else if ((mode_state & MODE_SUPER_FREEZE) && defrost_tmr4 == 1) { /* R 0x2A88 */
+        disp_seg[0] &= 0xF3;
+        disp_seg[2] &= ~0x08;
+        disp_seg[3] &= ~0x08;
+        disp_seg[1] &= ~0x08; disp_seg[1] |= 0x04;
+        disp_seg[4] |= 0x08;
+        disp_seg[5] |= 0x08;
+        disp_seg[6] |= 0x08;
+        disp_seg[7] |= 0x08;
+    } else if ((mode_state & MODE_SUPER_COOL) && defrost_tmr4 == 1) {  /* R 0x2AE8 */
+        disp_seg[0] |= 0x0C;
+        disp_seg[2] |= 0x08;
+        disp_seg[3] |= 0x08;
+        disp_seg[1] &= ~0x04; disp_seg[1] |= 0x08;
+        disp_seg[4] &= ~0x08;
+        disp_seg[5] &= ~0x08;
+        disp_seg[6] &= ~0x08;
+        disp_seg[7] &= ~0x08;
     }
 
+    /* --- Хвост R 0x2B42: копия 0x00D7..0x00DE -> 0x020B..0x0212 (порядок 1:1) --- */
 final_copy:
     /* Копирование в буфер, который читает ISR */
     btn_scan_lo = disp_seg[0];

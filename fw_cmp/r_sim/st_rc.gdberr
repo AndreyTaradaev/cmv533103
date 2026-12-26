@@ -1,0 +1,4 @@
+warning: could not convert 'main' from the host encoding (CP1252) to UTF-32.
+This normally should not happen, please file a bug report.
+d:/Users/andrey/Documents/Arduino/avrdudeprog33/12/fw_cmp/r_sim\st_rc.gdb:11: Error in sourced command file:
+'alarm_flags' has unknown type; cast it to its declared type

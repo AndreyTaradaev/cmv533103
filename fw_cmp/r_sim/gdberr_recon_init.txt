@@ -1,0 +1,15 @@
+warning: could not convert 'main' from the host encoding (CP1252) to UTF-32.
+This normally should not happen, please file a bug report.
+warning: (Error: pc 0x800020 in address map, but not in symtab.)
+warning: (Internal error: pc 0x800028 in read in CU, but not in symtab.)
+warning: (Error: pc 0x800028 in address map, but not in symtab.)
+warning: (Internal error: pc 0x800030 in read in CU, but not in symtab.)
+warning: (Error: pc 0x800030 in address map, but not in symtab.)
+warning: (Internal error: pc 0x800038 in read in CU, but not in symtab.)
+warning: (Error: pc 0x800038 in address map, but not in symtab.)
+warning: (Internal error: pc 0x800040 in read in CU, but not in symtab.)
+warning: (Error: pc 0x800040 in address map, but not in symtab.)
+warning: (Internal error: pc 0x800048 in read in CU, but not in symtab.)
+warning: (Error: pc 0x800048 in address map, but not in symtab.)
+warning: (Internal error: pc 0x800050 in read in CU, but not in symtab.)
+warning: (Error: pc 0x800050 in address map, but not in symtab.)

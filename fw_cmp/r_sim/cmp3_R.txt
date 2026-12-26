@@ -1,0 +1,230 @@
+0x00000000 in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+Breakpoint 1 at 0x385c
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+===== frame 100 of R =====
+sensor_status=$1 = 0x0
+ff_temp_set=$2 = 0x0
+ff_temp_val=$3 = 0x0
+frz_temp_set=$4 = 0x2
+frz_temp_val=$5 = 0x2
+state_flags=$6 = 0x0
+defrost_flags=$7 = 0x0
+alarm_flags=$8 = 0x0
+mode_state=$9 = 0x0
+defrost_counter=$10 = 0xd
+defrost_retry=$11 = 0x0
+work_minutes=$12 = 0x0
+output_state=$13 = 0x0
+event_flags=$14 = 0x0
+btn_adc_mux=$15 = 0x1e
+btn_sm_state=$16 = 0xdf
+disp_seg0=$17 = 0x1f
+disp_seg1=$18 = 0xd
+disp_seg2=$19 = 0x1e
+disp_seg3=$20 = 0x1f
+disp_seg4=$21 = 0x1f
+disp_seg5=$22 = 0x1f
+disp_seg6=$23 = 0x1f
+disp_seg7=$24 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+===== frame 101 of R =====
+sensor_status=$25 = 0x0
+ff_temp_set=$26 = 0x0
+ff_temp_val=$27 = 0x0
+frz_temp_set=$28 = 0x2
+frz_temp_val=$29 = 0x2
+state_flags=$30 = 0x0
+defrost_flags=$31 = 0x0
+alarm_flags=$32 = 0x0
+mode_state=$33 = 0x0
+defrost_counter=$34 = 0xd
+defrost_retry=$35 = 0x0
+work_minutes=$36 = 0x0
+output_state=$37 = 0x0
+event_flags=$38 = 0x0
+btn_adc_mux=$39 = 0x1f
+btn_sm_state=$40 = 0xef
+disp_seg0=$41 = 0x1f
+disp_seg1=$42 = 0xd
+disp_seg2=$43 = 0x1e
+disp_seg3=$44 = 0x1f
+disp_seg4=$45 = 0x1f
+disp_seg5=$46 = 0x1f
+disp_seg6=$47 = 0x1f
+disp_seg7=$48 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+===== frame 102 of R =====
+sensor_status=$49 = 0x0
+ff_temp_set=$50 = 0x0
+ff_temp_val=$51 = 0x0
+frz_temp_set=$52 = 0x2
+frz_temp_val=$53 = 0x2
+state_flags=$54 = 0x0
+defrost_flags=$55 = 0x0
+alarm_flags=$56 = 0x0
+mode_state=$57 = 0x0
+defrost_counter=$58 = 0xd
+defrost_retry=$59 = 0x0
+work_minutes=$60 = 0x0
+output_state=$61 = 0x0
+event_flags=$62 = 0x0
+btn_adc_mux=$63 = 0x1f
+btn_sm_state=$64 = 0xf7
+disp_seg0=$65 = 0x1f
+disp_seg1=$66 = 0xd
+disp_seg2=$67 = 0x1e
+disp_seg3=$68 = 0x1f
+disp_seg4=$69 = 0x1f
+disp_seg5=$70 = 0x1f
+disp_seg6=$71 = 0x1f
+disp_seg7=$72 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+===== frame 103 of R =====
+sensor_status=$73 = 0x0
+ff_temp_set=$74 = 0x0
+ff_temp_val=$75 = 0x0
+frz_temp_set=$76 = 0x2
+frz_temp_val=$77 = 0x2
+state_flags=$78 = 0x0
+defrost_flags=$79 = 0x0
+alarm_flags=$80 = 0x0
+mode_state=$81 = 0x0
+defrost_counter=$82 = 0xd
+defrost_retry=$83 = 0x0
+work_minutes=$84 = 0x0
+output_state=$85 = 0x0
+event_flags=$86 = 0x0
+btn_adc_mux=$87 = 0x1f
+btn_sm_state=$88 = 0xfb
+disp_seg0=$89 = 0x1f
+disp_seg1=$90 = 0xd
+disp_seg2=$91 = 0x1e
+disp_seg3=$92 = 0x1f
+disp_seg4=$93 = 0x1f
+disp_seg5=$94 = 0x1f
+disp_seg6=$95 = 0x1f
+disp_seg7=$96 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+===== frame 104 of R =====
+sensor_status=$97 = 0x0
+ff_temp_set=$98 = 0x0
+ff_temp_val=$99 = 0x0
+frz_temp_set=$100 = 0x2
+frz_temp_val=$101 = 0x2
+state_flags=$102 = 0x0
+defrost_flags=$103 = 0x0
+alarm_flags=$104 = 0x0
+mode_state=$105 = 0x0
+defrost_counter=$106 = 0xd
+defrost_retry=$107 = 0x0
+work_minutes=$108 = 0x0
+output_state=$109 = 0x0
+event_flags=$110 = 0x0
+btn_adc_mux=$111 = 0x1f
+btn_sm_state=$112 = 0xfd
+disp_seg0=$113 = 0x1f
+disp_seg1=$114 = 0xd
+disp_seg2=$115 = 0x1e
+disp_seg3=$116 = 0x1f
+disp_seg4=$117 = 0x1f
+disp_seg5=$118 = 0x1f
+disp_seg6=$119 = 0x1f
+disp_seg7=$120 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+===== frame 105 of R =====
+sensor_status=$121 = 0x0
+ff_temp_set=$122 = 0x0
+ff_temp_val=$123 = 0x0
+frz_temp_set=$124 = 0x2
+frz_temp_val=$125 = 0x2
+state_flags=$126 = 0x0
+defrost_flags=$127 = 0x0
+alarm_flags=$128 = 0x0
+mode_state=$129 = 0x0
+defrost_counter=$130 = 0xd
+defrost_retry=$131 = 0x0
+work_minutes=$132 = 0x0
+output_state=$133 = 0x0
+event_flags=$134 = 0x0
+btn_adc_mux=$135 = 0xf
+btn_sm_state=$136 = 0xfe
+disp_seg0=$137 = 0x1f
+disp_seg1=$138 = 0xd
+disp_seg2=$139 = 0x1e
+disp_seg3=$140 = 0x1f
+disp_seg4=$141 = 0x1f
+disp_seg5=$142 = 0x1f
+disp_seg6=$143 = 0x1f
+disp_seg7=$144 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+===== frame 106 of R =====
+sensor_status=$145 = 0x0
+ff_temp_set=$146 = 0x0
+ff_temp_val=$147 = 0x0
+frz_temp_set=$148 = 0x2
+frz_temp_val=$149 = 0x2
+state_flags=$150 = 0x0
+defrost_flags=$151 = 0x0
+alarm_flags=$152 = 0x0
+mode_state=$153 = 0x0
+defrost_counter=$154 = 0xd
+defrost_retry=$155 = 0x0
+work_minutes=$156 = 0x0
+output_state=$157 = 0x0
+event_flags=$158 = 0x0
+btn_adc_mux=$159 = 0x1f
+btn_sm_state=$160 = 0x7f
+disp_seg0=$161 = 0x1f
+disp_seg1=$162 = 0xd
+disp_seg2=$163 = 0x1e
+disp_seg3=$164 = 0x1f
+disp_seg4=$165 = 0x1f
+disp_seg5=$166 = 0x1f
+disp_seg6=$167 = 0x1f
+disp_seg7=$168 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+
+===== frame 107 of R =====
+sensor_status=$169 = 0x0
+ff_temp_set=$170 = 0x0
+ff_temp_val=$171 = 0x0
+frz_temp_set=$172 = 0x2
+frz_temp_val=$173 = 0x2
+state_flags=$174 = 0x0
+defrost_flags=$175 = 0x0
+alarm_flags=$176 = 0x0
+mode_state=$177 = 0x0
+defrost_counter=$178 = 0xd
+defrost_retry=$179 = 0x0
+work_minutes=$180 = 0x0
+output_state=$181 = 0x0
+event_flags=$182 = 0x0
+btn_adc_mux=$183 = 0xd
+btn_sm_state=$184 = 0xbf
+disp_seg0=$185 = 0x1f
+disp_seg1=$186 = 0xd
+disp_seg2=$187 = 0x1e
+disp_seg3=$188 = 0x1f
+disp_seg4=$189 = 0x1f
+disp_seg5=$190 = 0x1f
+disp_seg6=$191 = 0x1f
+disp_seg7=$192 = 0xf
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+[Inferior 1 (Remote target) detached]

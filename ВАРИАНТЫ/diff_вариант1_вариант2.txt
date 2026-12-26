@@ -1,7 +1,7 @@
-diff --git "a/D:\\Users\\andrey\\Documents\\Arduino\\avrdudeprog33\\12\\\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\1_\320\272\320\260\320\272_\320\265\321\201\321\202\321\214_\320\270\320\264\320\265\320\275\321\202\320\270\321\207\320\275\320\276_\320\276\321\200\320\270\320\263\320\270\320\275\320\260\320\273\321\203\\main.c" "b/D:\\Users\\andrey\\Documents\\Arduino\\avrdudeprog33\\12\\\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\2_\320\262\320\260\321\200\320\270\320\260\320\275\321\202_\320\222_\320\260\321\202\320\276\320\274\320\260\321\200\320\275\320\276\321\201\321\202\321\214\\main.c"
-index f09db9f..a786c0e 100644
---- "a/D:\\Users\\andrey\\Documents\\Arduino\\avrdudeprog33\\12\\\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\1_\320\272\320\260\320\272_\320\265\321\201\321\202\321\214_\320\270\320\264\320\265\320\275\321\202\320\270\321\207\320\275\320\276_\320\276\321\200\320\270\320\263\320\270\320\275\320\260\320\273\321\203\\main.c"
-+++ "b/D:\\Users\\andrey\\Documents\\Arduino\\avrdudeprog33\\12\\\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\2_\320\262\320\260\321\200\320\270\320\260\320\275\321\202_\320\222_\320\260\321\202\320\276\320\274\320\260\321\200\320\275\320\276\321\201\321\202\321\214\\main.c"
+diff --git "a/\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\1_\320\272\320\260\320\272_\320\265\321\201\321\202\321\214_\320\270\320\264\320\265\320\275\321\202\320\270\321\207\320\275\320\276_\320\276\321\200\320\270\320\263\320\270\320\275\320\260\320\273\321\203\\main.c" "b/\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\2_\320\262\320\260\321\200\320\270\320\260\320\275\321\202_\320\222_\320\260\321\202\320\276\320\274\320\260\321\200\320\275\320\276\321\201\321\202\321\214\\main.c"
+index d275e4a..030a104 100644
+--- "a/\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\1_\320\272\320\260\320\272_\320\265\321\201\321\202\321\214_\320\270\320\264\320\265\320\275\321\202\320\270\321\207\320\275\320\276_\320\276\321\200\320\270\320\263\320\270\320\275\320\260\320\273\321\203\\main.c"
++++ "b/\320\222\320\220\320\240\320\230\320\220\320\235\320\242\320\253\\2_\320\262\320\260\321\200\320\270\320\260\320\275\321\202_\320\222_\320\260\321\202\320\276\320\274\320\260\321\200\320\275\320\276\321\201\321\202\321\214\\main.c"
 @@ -20,6 +20,22 @@
   *  помечены метками NOTE и BLANK.
   * ==========================================================================*/
@@ -25,7 +25,41 @@ index f09db9f..a786c0e 100644
  #define F_CPU 4000000UL
  
  #include <avr/io.h>
-@@ -462,6 +478,40 @@ static void watchdog_reset(void)
+@@ -262,32 +278,7 @@ static volatile uint8_t defrost_retry_cnt;   /* число неудачных о
+ static volatile uint8_t defrost_time_set;
+ static volatile uint8_t defrost_counter;     /* счётчик таймера оттайки     */
+ static volatile uint8_t reset_state_flag;
+-/* ИСПРАВЛЕНО 25.12.2026 (перенесено из варианта 4). ПОЧЕМУ: в R это ДВА разных
+- * байта SRAM, а реконструкция держала ОДИН test_timer на оба (дефект разбора
+- * «по смыслу»):
+- *   0x00CF — отсчёт сервисного теста (30 тиков): читается один раз (R 0x0A98),
+- *            убывает по 1/с (R 0x0AA0-0x0AAC), перезаряжается 0x1E
+- *            (R 0x226C/0x2334/0x23E6/0x2498);
+- *   0x01CF — тики НЕИЗМЕННОГО кода режима («долгое» удержание): сброс при смене
+- *            кода (R 0x206E), насыщающийся инкремент (R 0x2090-0x209E), порог
+- *            0x21 (R 0x20C0-0x20CE).
+- * Из-за слияния сброс счётчика удержания обнулял и 30-тиковый отсчёт теста —
+- * вход в сервисный тест по нулю отсчёта (R 0x0A98/0x00CF) терялся.
+- * Стартовые значения (проверено 25.12.2026 по дампу): байты 0x01A1…0x022C в R
+- * обнуляются при старте — дескриптор №2 таблицы 0x3ABC равен
+- * `8C 00 A1 01 00 00` (len=0x8C, dst=0x01A1, src=0), и цикл 0x3A6A заливает
+- * нули. Значит btn_hold_tick (0x01CF) стартует НУЛЁМ, а не 0xFF: 0xFF — только
+- * насыщение счётчика. 0xFF в ПЗУ 0x3BC9…0x3C54 — стёртый флеш, он не копируется.
+- * БЫЛО (закомментировано, дефект разбора): одно объявление обслуживало оба
+- * байта, отдельного объявления для R 0x01CF не существовало.
+- *     static volatile uint8_t test_timer;                                  */
+-static volatile uint8_t test_timer;      /* R 0x00CF: отсчёт сервисного теста
+-                                          * (перезаряжается в 0x1E, убывает по 1
+-                                          * за секунду при service_flags.0,
+-                                          * по нулю → service_flags |= 0x08) */
+-static volatile uint8_t btn_hold_tick;   /* R 0x01CF: тики НЕИЗМЕННОГО кода
+-                                          * режима (насыщение на 0xFF, порог
+-                                          * 0x21 → «долгое» удержание) */
++static volatile uint8_t test_timer;
+ static volatile uint8_t test_step;
+ static volatile uint8_t output_state;
+ 
+@@ -499,6 +490,40 @@ static void watchdog_reset(void)
      wdt_reset();
  }
  
@@ -66,7 +100,7 @@ index f09db9f..a786c0e 100644
  static void delay_ms(uint16_t ms)
  {
      /* В прошивке — пустой цикл (thunk_FUN_code_1832). Точная длительность
-@@ -536,11 +586,15 @@ static void disp_output_16(uint8_t lo, uint8_t hi)
+@@ -573,11 +598,15 @@ static void disp_output_16(uint8_t lo, uint8_t hi)
   * ==========================================================================*/
  static void buzzer_beep(uint8_t on_10ms, uint8_t off_10ms, uint8_t repeats)
  {
@@ -82,7 +116,7 @@ index f09db9f..a786c0e 100644
  
      TCCR0 = 0x6A;   /* Fast PWM, clk/8, non-inverting  */
      OCR0  = 0xBF;   /* duty 75%                        */
-@@ -548,6 +602,9 @@ static void buzzer_beep(uint8_t on_10ms, uint8_t off_10ms, uint8_t repeats)
+@@ -585,6 +614,9 @@ static void buzzer_beep(uint8_t on_10ms, uint8_t off_10ms, uint8_t repeats)
  
  static void buzzer_update_state(void)
  {
@@ -92,7 +126,7 @@ index f09db9f..a786c0e 100644
      if (TCCR0 == 0x6A) {                 /* фаза звука завершена */
          if (beep_on_cnt == 0) {
              TCCR0 = 0x68;                /* тишина               */
-@@ -561,6 +618,8 @@ static void buzzer_update_state(void)
+@@ -598,6 +630,8 @@ static void buzzer_update_state(void)
              }
          }
      }
@@ -101,7 +135,16 @@ index f09db9f..a786c0e 100644
  }
  
  /* ============================================================================
-@@ -899,9 +958,7 @@ int main(void)
+@@ -737,6 +771,8 @@ static void init_hardware(void)
+      * ПОЧЕМУ ЭТО ЗДЕСЬ: в R этот блок идёт сразу за чтением уставок из EEPROM,
+      * и без него отключённый (0x00C0.2 = 0) или «неразблокированный»
+      * (0x00C0.0 = 0) спецрежим выглядит так же, как включённый.
++     * Критическая секция не нужна: в этот момент прерывания ещё запрещены
++     * (sei() в main вызывается после init_sram_defaults()).
+      * Подробности и что осталось вне диспетчера — ОТЧЁТ_диспетчер_mode_code.md */
+     {
+         uint8_t ee4b = eeprom_read(0x4B);
+@@ -967,9 +1003,7 @@ int main(void)
      while (1) {
          /* --- Сброс счётчиков кнопок --- */
          if (reset_state_flag) {
@@ -112,7 +155,7 @@ index f09db9f..a786c0e 100644
              reset_state_flag--;
          }
  
-@@ -985,29 +1042,34 @@ int main(void)
+@@ -1053,29 +1087,34 @@ int main(void)
          /* ------- 1-секундные задачи ------- */
          if (event_flags & EVENT_1S_TICK) {
              update_timers_1sec();
@@ -154,7 +197,7 @@ index f09db9f..a786c0e 100644
          }
  
          /* ------- UART (диагностический разъём; без тестера — можно игнорировать) ------- */
-@@ -1076,7 +1138,7 @@ static void power_on_startup_sequence(void)
+@@ -1144,7 +1183,7 @@ static void power_on_startup_sequence(void)
  
          /* После 15 c — переход к обычному циклу */
          if (sec_cnt >= 15) {
@@ -163,7 +206,7 @@ index f09db9f..a786c0e 100644
          }
      } else if (!(defrost_flags & DEFROST_SERVICE)) {
          /* Есть авария — сразу в сервисный/аварийный режим */
-@@ -1550,7 +1612,7 @@ static void check_door_switches(void)
+@@ -1618,7 +1657,7 @@ static void check_door_switches(void)
          door_open_timer = 0;
          door_closed_flag = 0;
          cmd_flags &= ~CMD_DOOR_ALARM;
@@ -172,7 +215,7 @@ index f09db9f..a786c0e 100644
          return;
      }
  
-@@ -1606,11 +1668,11 @@ static void check_sensors_and_errors(void)
+@@ -1674,11 +1713,11 @@ static void check_sensors_and_errors(void)
              if (alarm_blink_idx >= 8) alarm_blink_idx = 0;
  
              if (blink_masks[alarm_blink_idx] & alarm_mask_copy) {
@@ -187,7 +230,7 @@ index f09db9f..a786c0e 100644
          }
      }
  }
-@@ -1710,7 +1772,7 @@ static void update_timers_1sec(void)
+@@ -1778,7 +1817,7 @@ static void update_timers_1sec(void)
      }
  
      /* --- Периодическое мигание аварии --- */
@@ -196,7 +239,7 @@ index f09db9f..a786c0e 100644
  
      /* --- Таймер test_submode --- */
      if (test_submode == 0) flags_0202 &= ~0x20;
-@@ -1745,7 +1807,7 @@ static void update_timers_1sec(void)
+@@ -1813,7 +1852,7 @@ static void update_timers_1sec(void)
              door_close_cnt3--;
          } else if (!door_close_cnt3 && (defrost_flags & DEFROST_SERVICE)) {
              defrost_flags &= ~DEFROST_SERVICE;
@@ -205,7 +248,7 @@ index f09db9f..a786c0e 100644
          }
  
          if (door_close_cnt1 && (output_state & OUT_COMPRESSOR)) door_close_cnt1--;
-@@ -1867,7 +1929,7 @@ static void process_adc_filters(void)
+@@ -1935,7 +1974,7 @@ static void process_adc_filters(void)
              }
          }
  
@@ -214,7 +257,7 @@ index f09db9f..a786c0e 100644
  
          /* Применение к 4 датчикам */
          sensor1_raw = sensor_filtered[0];
-@@ -1876,7 +1938,7 @@ static void process_adc_filters(void)
+@@ -1944,7 +1983,7 @@ static void process_adc_filters(void)
          sensor4_raw = sensor_filtered[3];
      }
  
@@ -223,27 +266,150 @@ index f09db9f..a786c0e 100644
  }
  
  /* ============================================================================
-@@ -1894,14 +1956,15 @@ static void handle_button_events(void)
-      * срабатывала по картинке на экране: test_timer сбрасывался (вход в
-      * сервисный тест по test_timer == 0x1E становился практически недостижим),
+@@ -1959,30 +1998,18 @@ static void handle_button_events(void)
+      * R (0x2056-0x2060) через `cp` сравниваются mode_code_prev (R 0x01F2) и
+      * mode_code (R 0x01F3), т.е. условие входа — СМЕНА КОДА РЕЖИМА, а не
+      * равенство сегментов индикатора. Из-за дефекта ветка «не равны»
+-     * срабатывала по картинке на экране: сбрасывался счётчик удержания (до
+-     * 25.12.2026 он был слит с test_timer: обнулялся и 30-тиковый отсчёт
+-     * сервисного теста, вход в тест по нулю отсчёта терялся),
++     * срабатывала по картинке на экране: test_timer сбрасывался (вход в
++     * сервисный тест по test_timer == 0x1E становился практически недостижим),
       * гасились биты btn_edge_flags/btn_latch_flags, service_flags.0x40 и
 -     * status_flags_2.0x20. Подробности и последствия — ОТЧЁТ_лид_01F3.md. */
 +     * status_flags_2.0x20. Подробности и последствия — ОТЧЁТ_лид_01F3.md.
 +     * Атомарность (вариант 2): сбросы сделаны через flags_clr по-прежнему. */
      if (mode_code_prev == mode_code) {
-         if (test_timer != 0xFF) test_timer++;   /* R 0x2090-0x209E */
-     } else {                                    /* R 0x2062-0x208E */
+-        /* ИСПРАВЛЕНО 25.12.2026 (перенесено из варианта 4). ПОЧЕМУ: в R
+-         * инкремент идёт по байту 0x01CF (тики удержания), а не по 0x00CF
+-         * (отсчёт сервисного теста).
+-         * БЫЛО (закомментировано, дефект разбора): */
+-        /* if (test_timer != 0xFF) test_timer++; */
+-        if (btn_hold_tick != 0xFF) btn_hold_tick++;  /* R 0x2090-0x209E: байт 0x01CF */
+-    } else {                                         /* R 0x2062-0x208E */
 -        status_flags_2 &= ~0x20;
-+        flags_clr(&status_flags_2, 0x20);
-         test_timer = 0;
+-        /* ИСПРАВЛЕНО 25.12.2026 (перенесено из варианта 4). ПОЧЕМУ: сброс при
+-         * СМЕНЕ кода режима (R 0x206E-0x2070) относится к счётчику удержания
+-         * 0x01CF; направленный на 0x00CF, он обнулял 30-тиковый отсчёт
+-         * сервисного теста.
+-         * БЫЛО (закомментировано, дефект разбора): */
+-        /* test_timer = 0; */
+-        btn_hold_tick = 0;                           /* R 0x206E-0x2070: байт 0x01CF,
+-                                                      * НЕ test_timer (R 0x00CF) */
 -        btn_edge_flags &= 0x1F;
 -        btn_latch_flags &= 0x7C;
++        if (test_timer != 0xFF) test_timer++;   /* R 0x2090-0x209E */
++    } else {                                    /* R 0x2062-0x208E */
++        flags_clr(&status_flags_2, 0x20);
++        test_timer = 0;
 +        flags_clr(&btn_edge_flags, 0xE0);     /* было &= 0x1F */
 +        flags_clr(&btn_latch_flags, 0x83);    /* было &= 0x7C */
          service_flags &= ~0x40;
      }
  
-@@ -1911,13 +1974,18 @@ static void handle_button_events(void)
+@@ -1995,9 +2022,12 @@ static void handle_button_events(void)
+      *  ПОЧЕМУ: код режима mode_code вычислялся (button_mode_update), но ни на
+      *  что не влиял: весь блок действий, который в R идёт сразу за
+      *  `mode_code_prev = mode_code` (0x20A0-0x20A6), в реконструкции
+-     *  отсутствовал (в отчёте значился как неразобранный). Здесь
+-     *  воспроизведён целиком: rjmp-фильтр кодов 2/4/6/8, предварительный блок
+-     *  по btn_hold_tick (R 0x01CF) и switch по mode_code.
++     *  отсутствовал. Здесь воспроизведён целиком: rjmp-фильтр кодов 2/4/6/8,
++     *  предварительный блок по test_timer (0x01CF) и switch по mode_code.
++     *  Атомарность (вариант 2): RMW по btn_edge_flags и btn_latch_flags —
++     *  через flags_set/flags_clr, как и в остальных местах этого варианта;
++     *  service_flags/door_flags/periodic_flags записаны напрямую — ровно так,
++     *  как в остальном коде варианта 2 (там они тоже прямой RMW).
+      *
+      *  Фильтр R 0x20A8-0x20BE: коды 2, 4, 6, 8 уходят сразу на общий хвост
+      *  0x21D8 — ни предварительный блок, ни switch для них не выполняются.
+@@ -2005,17 +2035,14 @@ static void handle_button_events(void)
+      *  поэтому и здесь — отдельные сравнения, а не case.
+      *
+      *  Предварительный блок R 0x20C0-0x20EC (для остальных кодов):
+-     *    если btn_hold_tick >= 0x21, то btn_hold_tick = 0 и, если
+-     *    btn_latch_flags.7
++     *    если test_timer >= 0x21, то test_timer = 0 и, если btn_latch_flags.7
+      *    ещё не выставлен, выставить его и — при btn_edge_flags.0 == 0 —
+      *    пискнуть (buzzer_beep(0x0F,0,0), R 0x20E6-0x20EC).
+      *
+-     *  ВНИМАНИЕ (закрыто 25.12.2026, перенесено из варианта 4): в R это байт
+-     *  0x01CF, а НЕ 0x00CF. Реконструкция держала один test_timer на оба байта,
+-     *  поэтому сброс test_timer здесь задевал и 30-секундный таймер сервисного
+-     *  теста (R 0x00CF). Теперь счётчики разделены: btn_hold_tick = R 0x01CF,
+-     *  test_timer = R 0x00CF. См. ОТЧЁТ_диспетчер_mode_code.md §5.1 и README
+-     *  варианта 4.
++     *  ВНИМАНИЕ (открытый дефект): в R это байт 0x01CF, а НЕ 0x00CF.
++     *  Реконструкция пока держит один test_timer на оба байта, поэтому
++     *  сброс test_timer здесь задевает и 30-секундный таймер сервисного
++     *  теста (R 0x00CF). См. ОТЧЁТ_диспетчер_mode_code.md §5.1.
+      *
+      *  Ветви mode_code:
+      *    0 (R 0x20F8-0x2106): btn_edge_flags |= 0x84 (если бит7 не стоит);
+@@ -2041,17 +2068,10 @@ static void handle_button_events(void)
+      *  (R 0x1BD8-0x1BF4), дублирование бита1 в 0x00C0.2 на ходу (R 0x25E2).
+      * ====================================================================== */
+     if (mode_code != 2 && mode_code != 4 && mode_code != 6 && mode_code != 8) {
+-        /* ИСПРАВЛЕНО 25.12.2026 (перенесено из варианта 4). ПОЧЕМУ: порог 0x21
+-         * предварительного блока (R 0x20C0-0x20CE) читает и сбрасывает байт
+-         * 0x01CF (удержание), а не 0x00CF. Сброс по 0x00CF обнулял 30-тиковый
+-         * отсчёт сервисного теста — вход в тест по нулю отсчёта терялся.
+-         * БЫЛО (закомментировано, дефект разбора): */
+-        /* if (test_timer >= 0x21) { */
+-        /*     test_timer = 0;      */
+-        if (btn_hold_tick >= 0x21) {                     /* R 0x20C0-0x20C8: байт 0x01CF */
+-            btn_hold_tick = 0;                           /* R 0x20CA-0x20CE: байт 0x01CF */
++        if (test_timer >= 0x21) {                       /* R 0x20C0-0x20C8 */
++            test_timer = 0;                             /* R 0x20CA-0x20CE */
+             if (!(btn_latch_flags & 0x80)) {            /* R 0x20D0-0x20D8 */
+-                btn_latch_flags |= 0x80;                /* R 0x20DA-0x20DC */
++                flags_set(&btn_latch_flags, 0x80);      /* R 0x20DA-0x20DC */
+                 if (!(btn_edge_flags & 0x01))           /* R 0x20DE-0x20E4 */
+                     buzzer_beep(0x0F, 0, 0);            /* R 0x20E6-0x20EC */
+             }
+@@ -2060,17 +2080,17 @@ static void handle_button_events(void)
+ 
+     switch (mode_code) {
+     case 0:                                             /* R 0x20F0-0x2106 */
+-        if (!(btn_edge_flags & 0x80)) btn_edge_flags |= 0x84;
++        if (!(btn_edge_flags & 0x80)) flags_set(&btn_edge_flags, 0x84);
+         break;
+ 
+     case 1:                                             /* R 0x2108-0x213A */
+         mode_hold_tick = 0;                             /* R 0x210C-0x210E */
+         if (door_flags & 0x40) {                        /* R 0x2112-0x2118 */
+-            btn_latch_flags |= 0x40;                    /* R 0x211A-0x2122 */
++            flags_set(&btn_latch_flags, 0x40);          /* R 0x211A-0x2122 */
+             door_flags &= ~0x40;                        /* R 0x2124-0x212C */
+         }
+         if (!(btn_edge_flags & 0x20))                   /* R 0x212E-0x2136 */
+-            btn_edge_flags |= 0x21;                     /* R 0x2138 → 0x2104 */
++            flags_set(&btn_edge_flags, 0x21);           /* R 0x2138 → 0x2104 */
+         break;
+ 
+     case 3:                                             /* R 0x217A-0x21A6 */
+@@ -2089,8 +2109,8 @@ static void handle_button_events(void)
+     case 7:                                             /* R 0x213C-0x2160 */
+         mode_hold_tick = 0;                             /* R 0x2140-0x2142 */
+         if (!(btn_latch_flags & 0x01)) {                /* R 0x2146-0x214C */
+-            btn_edge_flags |= 0x08;                     /* R 0x214E-0x2156 */
+-            btn_latch_flags |= 0x01;                    /* R 0x2158 → 0x2104 */
++            flags_set(&btn_edge_flags, 0x08);           /* R 0x214E-0x2156 */
++            flags_set(&btn_latch_flags, 0x01);          /* R 0x2158 → 0x2104 */
+         }
+         break;
+ 
+@@ -2098,7 +2118,8 @@ static void handle_button_events(void)
+         mode_hold_tick = 0;                             /* R 0x21AC-0x21AE */
+         {
+             /* R 0x21B2-0x21CA: бит1 заменяется на инверсию старого,
+-               бит0 выставляется. В R это bst/bld, а не операция над байтом. */
++               бит0 выставляется. В R это bst/bld, а не операция над байтом.
++               mode_toggle_bits — байт только главного цикла, cli() не нужен. */
+             uint8_t bit1 = (mode_toggle_bits & 0x02) ? 0 : 1;
+             mode_toggle_bits = (uint8_t)((mode_toggle_bits & ~0x02) |
+                                          (bit1 ? 0x02 : 0x00)) | 0x01;
+@@ -2115,13 +2136,18 @@ static void handle_button_events(void)
      if (btn_edge_flags & 0x01) {
          reset_state_flag = 2;
          start_delay_15 = 0;
@@ -265,7 +431,7 @@ index f09db9f..a786c0e 100644
              } else {
                  state_flags &= ~0x02;
              }
-@@ -1928,8 +1996,8 @@ static void handle_button_events(void)
+@@ -2132,8 +2158,8 @@ static void handle_button_events(void)
      /* --- Кнопка 1: уставка FF (в сервисе — шаг теста) --- */
      if (btn_edge_flags & 0x02) {
          start_delay_15 = 0;
@@ -276,7 +442,7 @@ index f09db9f..a786c0e 100644
          buzzer_beep(0x0F, 0, 0);
  
          if (!(service_flags & 0x01)) {
-@@ -1945,8 +2013,8 @@ static void handle_button_events(void)
+@@ -2149,8 +2175,8 @@ static void handle_button_events(void)
      /* --- Кнопка 2: уставка FRZ --- */
      if (btn_edge_flags & 0x04) {
          start_delay_15 = 0;
@@ -287,8 +453,8 @@ index f09db9f..a786c0e 100644
          buzzer_beep(0x0F, 0, 0);
  
          if (!(service_flags & 0x01)) {
-@@ -1964,8 +2032,8 @@ static void handle_button_events(void)
-         start_delay_15 = 0;
+@@ -2169,8 +2195,8 @@ static void handle_button_events(void)
+         mode_hold_tick = 0;     /* R 0x21E0-0x21E2: ldi r16,0 / sts 0x01C2,r16 */
          if (!(service_flags & 0x01)) {
              eeprom_write(0x37, 0);
 -            btn_edge_flags &= ~0x08;

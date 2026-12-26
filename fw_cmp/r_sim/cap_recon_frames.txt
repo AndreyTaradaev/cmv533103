@@ -1,0 +1,29 @@
+0x00000000 in __vectors ()
+Breakpoint 1 at 0x494
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, 0x00000494 in __vector_4 ()
+HIT 1\n0x8000af <btn_adc_mux>:	0x1f	0xbf
+
+Breakpoint 1, 0x00000494 in __vector_4 ()
+HIT 2\n0x8000af <btn_adc_mux>:	0x1f	0xdf
+
+Breakpoint 1, 0x00000494 in __vector_4 ()
+HIT 3\n0x8000af <btn_adc_mux>:	0x1f	0xef
+
+Breakpoint 1, 0x00000494 in __vector_4 ()
+HIT 4\n0x8000af <btn_adc_mux>:	0x1f	0xf7
+
+Breakpoint 1, 0x00000494 in __vector_4 ()
+HIT 5\n0x8000af <btn_adc_mux>:	0x1c	0xfb
+
+Breakpoint 1, 0x00000494 in __vector_4 ()
+HIT 6\n0x8000af <btn_adc_mux>:	0x1f	0xfd
+
+Breakpoint 1, 0x00000494 in __vector_4 ()
+HIT 7\n0x8000af <btn_adc_mux>:	0x1f	0xfe
+
+Breakpoint 1, 0x00000494 in __vector_4 ()
+HIT 8\n0x8000af <btn_adc_mux>:	0x1c	0x7f
+0x800104 <disp_seg>:	0x1c	0x0d	0x1f	0x1f	0x1f	0x1c	0x1f	0x1f
+[Inferior 1 (Remote target) detached]

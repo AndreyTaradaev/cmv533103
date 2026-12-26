@@ -15,7 +15,7 @@ D:\Users\andrey\AppData\Local\Arduino15\packages\arduino\tools\avr-gcc\7.3.0-atm
 Версии в системе (все три полные, с AVR-таргетом):
 - `...\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino7\bin\` ← используем (avr-gcc 7.3.0, binutils 2.26)
 - `...\arduino\tools\avr-gcc\7.3.0-atmel3.6.1-arduino5\bin\`
-- `...\arduino\tools\avr-gcc\avr-gcc-8.5.0-2-x64-windows\bin\` (свежее, binutils новее)
+- `...\arduino\tools\avr-gcc\avr-gcc-8.5.0-2-x64-windows\bin\` (свежее, binutils новее) — **26.12.2026 ОТКЛЮЧЁН**: во всех `build.ps1` оставлен только 7.3.0, этот путь удалён из `$cands`, а guard `-Toolchain 8.5.0` бросает ошибку `avr-gcc not found (requested: 8.5.0)`
 
 Проверено запуском: `avr-gcc.exe (GCC) 7.3.0`, `GNU objdump (GNU Binutils) 2.26.20160125`.
 

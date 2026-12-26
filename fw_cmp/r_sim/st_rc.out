@@ -1,0 +1,7 @@
+0x00000000 in __vectors ()
+Breakpoint 1 at 0xae6
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, 0x00000ae6 in __vector_4 ()
+== 1 ==0x800104 <disp_seg>:	0x1e	0x0b	0x1e	0x1f	0x1f	0x0f	0x1f	0x1f
+[Inferior 1 (Remote target) detached]
