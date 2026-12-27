@@ -5,3 +5,32 @@ P19: samples=400 step=961 (1.00 c), старт тик 100000 (104.0 c), окно
    R    : 25 проб (121 c) wall 87 c
    recon: 50 проб (146 c) wall 108 c
    R    : 50 проб (146 c) wall 110 c
+   recon: 75 проб (171 c) wall 130 c
+   R    : 75 проб (171 c) wall 132 c
+   recon: 100 проб (196 c) wall 152 c
+   R    : 100 проб (196 c) wall 156 c
+   recon: 125 проб (221 c) wall 174 c
+   R    : 125 проб (221 c) wall 178 c
+   recon: 150 проб (246 c) wall 196 c
+   R    : 150 проб (246 c) wall 200 c
+   recon: 175 проб (271 c) wall 217 c
+   R    : 175 проб (271 c) wall 223 c
+   recon: 200 проб (296 c) wall 239 c
+   R    : 200 проб (296 c) wall 246 c
+   recon: 225 проб (321 c) wall 261 c
+   R    : 225 проб (321 c) wall 268 c
+   recon: 250 проб (346 c) wall 283 c
+   R    : 250 проб (346 c) wall 290 c
+   recon: 275 проб (371 c) wall 305 c
+   R    : 275 проб (371 c) wall 313 c
+   recon: 300 проб (396 c) wall 326 c
+   R    : 300 проб (396 c) wall 336 c
+   recon: 325 проб (421 c) wall 348 c
+   R    : 325 проб (421 c) wall 358 c
+   recon: 350 проб (446 c) wall 370 c
+   R    : 350 проб (446 c) wall 381 c
+   recon: 375 проб (471 c) wall 392 c
+   R    : 375 проб (471 c) wall 403 c
+   recon: проб 385, модельного времени 481 c, wall 701 c |  | таймаут continue на тике 462305
+   R    : проб 385, модельного времени 481 c, wall 712 c |  | таймаут continue на тике 462305
+GPIO diffs 8/385, image diffs 116/385 -> d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p19_otchet.txt

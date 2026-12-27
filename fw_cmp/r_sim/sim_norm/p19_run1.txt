@@ -1,0 +1,28 @@
+P19: samples=300 step=1000 (1.04 c), старт тик 0 (0.0 c), окно 312 c, VCD p11_all.vcd
+   recon: 25 проб (18 c) wall 18 c
+   R    : 25 проб (18 c) wall 20 c
+   recon: 50 проб (44 c) wall 40 c
+   R    : 50 проб (44 c) wall 44 c
+   recon: 75 проб (70 c) wall 63 c
+   R    : 75 проб (70 c) wall 69 c
+   recon: 100 проб (96 c) wall 83 c
+   R    : 100 проб (96 c) wall 90 c
+   recon: 125 проб (122 c) wall 102 c
+   R    : 125 проб (122 c) wall 111 c
+   recon: 150 проб (148 c) wall 124 c
+   R    : 150 проб (148 c) wall 135 c
+   recon: 175 проб (174 c) wall 146 c
+   R    : 175 проб (174 c) wall 160 c
+   recon: 200 проб (200 c) wall 170 c
+   R    : 200 проб (200 c) wall 186 c
+   recon: 225 проб (226 c) wall 193 c
+   R    : 225 проб (226 c) wall 211 c
+   recon: 250 проб (252 c) wall 216 c
+   R    : 250 проб (252 c) wall 236 c
+   recon: 275 проб (278 c) wall 239 c
+   R    : 275 проб (278 c) wall 259 c
+   recon: 300 проб (304 c) wall 260 c
+   recon: проб 300, модельного времени 304 c, wall 261 c | OK
+   R    : 300 проб (304 c) wall 281 c
+   R    : проб 300, модельного времени 304 c, wall 281 c | OK
+GPIO diffs 1/300, image(copy) diffs 0/300 -> d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p19_otchet.txt

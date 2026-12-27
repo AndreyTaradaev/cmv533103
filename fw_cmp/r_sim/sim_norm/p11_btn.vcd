@@ -1,0 +1,57 @@
+$timescale 1us $end
+$scope module logic $end
+$var wire 1 % iogD_3 $end
+$var wire 1 & iogD_4 $end
+$var wire 1 @ iogA_4 $end
+$var real 32 a adc0_0 $end
+$var real 32 b adc0_1 $end
+$var real 32 c adc0_2 $end
+$var real 32 d adc0_3 $end
+$var real 32 e adc0_4 $end
+$var real 32 f adc0_5 $end
+$var real 32 g adc0_6 $end
+$var real 32 h adc0_7 $end
+$upscope $end
+$enddefinitions $end
+#0
+r1245.2a
+r1245.2b
+r1245.2c
+r1245.2d
+r1245.2e
+r1245.2f
+r1245.2g
+r1245.2h
+0%
+0&
+0@
+#5000000
+1@
+#8000000
+0@
+#15000000
+1@
+#18000000
+0@
+#25000000
+1@
+#30000000
+0@
+#40000000
+1@
+#43000000
+0@
+#60000000
+1@
+#64000000
+0@
+#80000000
+1@
+#82000000
+0@
+#113000000
+0@
+0%
+0&
+#113000001
+0@

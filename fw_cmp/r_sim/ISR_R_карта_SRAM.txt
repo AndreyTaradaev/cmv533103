@@ -1,0 +1,89 @@
+# Обработчики строк (sts 0x0209 -> следующий код строки):
+  0x30FC -> row 0x7F
+  0x32AC -> row 0xBF
+  0x3466 -> row 0xDF
+  0x3620 -> row 0xEF
+  0x37D2 -> row 0xF7
+  0x37DE -> row 0xFB
+  0x37EA -> row 0xFD
+  0x37F6 -> row 0xFE
+
+# Диспетчер/вход: 0x3060..30FC
+
+===== ROW 0x7F =====
+  0x311E ld  0213   <- -
+  0x314E ld  0213   <- -
+  0x3164 ld  01F5   <- cpi r16, 0x10 ; brcs .+44
+  0x316E ld  00BA   <- -
+  0x319C ld  0213   <- -
+  0x31B0 sts 01C2   <- cpi r16, 0x10 ; brcs .+10
+  0x31E4 ld  00A0   <- -
+  0x3202 ld  01F4   <- -
+  0x321C ld  00A0   <- -
+  0x3242 ld  00A4   <- -
+  0x3270 ld  01F4   <- -
+  0x3282 ld  01F5   <- -
+  0x328C ld  00BA   <- -
+  0x32A4 ld  00C0   <- -
+
+===== ROW 0xBF =====
+  0x32CE ld  0217   <- -
+  0x32FE ld  0217   <- -
+  0x3314 ld  01F5   <- cpi r16, 0x10 ; brcs .+44
+  0x331E ld  00BA   <- -
+  0x334C ld  0217   <- -
+  0x3360 sts 01C2   <- cpi r16, 0x10 ; brcs .+10
+  0x3394 ld  00A4   <- -
+  0x33B2 ld  01F5   <- -
+  0x33CC ld  00A4   <- -
+  0x33F2 ld  00A0   <- -
+  0x3420 ld  01F4   <- -
+  0x342A ld  01F5   <- -
+  0x343C ld  01F5   <- -
+  0x3446 ld  00BA   <- -
+  0x345E ld  0221   <- -
+
+===== ROW 0xDF =====
+  0x3488 ld  00B4   <- -
+  0x34B8 ld  00B4   <- -
+  0x34CE ld  01F5   <- cpi r16, 0x10 ; brcs .+44
+  0x34D8 ld  00BA   <- -
+  0x3506 ld  00B4   <- -
+  0x351A sts 01C2   <- cpi r16, 0x10 ; brcs .+10
+  0x354E ld  00AC   <- -
+  0x356C ld  01F4   <- -
+  0x3586 ld  00AC   <- -
+  0x35AC ld  00A8   <- -
+  0x35DA ld  01F4   <- -
+  0x35EC ld  01F5   <- -
+  0x35F6 ld  00BA   <- -
+  0x360E ld  00BF   <- -
+  0x3618 ld  0221   <- -
+
+===== ROW 0xEF =====
+  0x3642 ld  00B0   <- -
+  0x3672 ld  00B0   <- -
+  0x3688 ld  01F5   <- cpi r16, 0x10 ; brcs .+44
+  0x3692 ld  00BA   <- -
+  0x36C0 ld  00B0   <- -
+  0x36D4 sts 01C2   <- cpi r16, 0x10 ; brcs .+10
+  0x3708 ld  00A8   <- -
+  0x3726 ld  01F5   <- -
+  0x3740 ld  00A8   <- -
+  0x375E ld  00AC   <- -
+  0x378C ld  01F4   <- -
+  0x3796 ld  01F5   <- -
+  0x37A8 ld  01F5   <- -
+  0x37B2 ld  00BA   <- -
+  0x37CA ld  0221   <- -
+
+===== ROW 0xFE =====
+  0x37FE sts 020A   <- -
+
+===== ROW ? =====
+  0x3096 ld  00D3   <- -
+  0x30A8 sts 00D2   <- breq .+8
+  0x30B0 ld  01BE   <- -
+  0x30B8 ld  01BE   <- breq .+12
+  0x30C8 ld  0221   <- -
+

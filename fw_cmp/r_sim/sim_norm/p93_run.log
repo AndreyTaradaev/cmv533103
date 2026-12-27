@@ -1,0 +1,37 @@
+P93: стимул p11_btn.vcd (окна [(5, 8), (15, 18), (25, 30), (40, 43), (60, 64), (80, 82)]), код датчиков 0x60, samples=423 step=250 (0.260 c), окно 110 c
+   recon: 25 проб (4 c) wall 10 c
+   R    : 25 проб (4 c) wall 12 c
+   recon: 50 проб (11 c) wall 20 c
+   R    : 50 проб (11 c) wall 23 c
+   recon: 75 проб (17 c) wall 30 c
+   R    : 75 проб (17 c) wall 35 c
+   recon: 100 проб (24 c) wall 40 c
+   R    : 100 проб (24 c) wall 46 c
+   recon: 125 проб (30 c) wall 50 c
+   R    : 125 проб (30 c) wall 58 c
+   recon: 150 проб (37 c) wall 60 c
+   R    : 150 проб (37 c) wall 70 c
+   recon: 175 проб (43 c) wall 70 c
+   recon: 200 проб (50 c) wall 80 c
+   R    : 175 проб (43 c) wall 82 c
+   recon: 225 проб (56 c) wall 90 c
+   R    : 200 проб (50 c) wall 93 c
+   recon: 250 проб (63 c) wall 100 c
+   R    : 225 проб (56 c) wall 104 c
+   recon: 275 проб (69 c) wall 109 c
+   R    : 250 проб (63 c) wall 115 c
+   recon: 300 проб (76 c) wall 119 c
+   R    : 275 проб (69 c) wall 127 c
+   recon: 325 проб (82 c) wall 129 c
+   R    : 300 проб (76 c) wall 138 c
+   recon: 350 проб (89 c) wall 138 c
+   recon: 375 проб (95 c) wall 148 c
+   R    : 325 проб (82 c) wall 150 c
+   recon: 400 проб (102 c) wall 158 c
+   R    : 350 проб (89 c) wall 162 c
+   recon: проб 423, модельного времени 108 c, wall 168 c | OK
+   R    : 375 проб (95 c) wall 173 c
+   R    : 400 проб (102 c) wall 184 c
+   R    : проб 423, модельного времени 108 c, wall 195 c | OK
+P93: PA4 4/423, GPIO 0/423, image 385/423, cnt 422/423 -> d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p93_otchet.txt
+wall 197 c

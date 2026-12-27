@@ -1,0 +1,48 @@
+# Обработчики строк (sts 0x0209 -> следующий код строки):
+
+# Диспетчер/вход: 0x3060..2E60
+
+===== ROW ? =====
+  0x2B46 sts 020B   <- -
+  0x2B4E sts 020C   <- -
+  0x2B56 sts 020D   <- -
+  0x2B5E sts 020E   <- -
+  0x2B66 sts 020F   <- -
+  0x2B6E sts 0210   <- -
+  0x2B76 sts 0211   <- -
+  0x2B7E sts 0212   <- -
+  0x2B84 sts 01F3   <- ldi r16, 0x08
+  0x2B8C ld  00A4   <- -
+  0x2BA0 ld  00A8   <- brne .+42
+  0x2BBC ld  0221   <- sbrc r16, 0
+  0x2BCA ld  00A0   <- -
+  0x2BE0 ld  00A4   <- cpi r16, 0xFB ; brcs .+82
+  0x2BF4 ld  00A8   <- brne .+62
+  0x2C08 ld  00AC   <- brne .+42
+  0x2C32 ld  00AC   <- andi r17, 0x01 ; breq .+2 ; ldi r16, 0x09
+  0x2C48 ld  00A0   <- cpi r16, 0xFB ; brcs .+80
+  0x2C5C ld  00A4   <- brne .+60
+  0x2C70 ld  00A8   <- brne .+40
+  0x2C98 ld  00A8   <- sbrc r16, 0 ; ldi r16, 0x03
+  0x2CAE ld  00AC   <- cpi r16, 0xFB ; brcs .+84
+  0x2CC4 ld  00A0   <- cpi r16, 0xFB ; brcs .+62
+  0x2CD8 ld  00A4   <- brne .+42
+  0x2CFA sts 01F3   <- sbrc r16, 2 ; ldi r16, 0x01
+  0x2D02 ld  00B0   <- -
+  0x2D18 ld  00B4   <- cpi r16, 0xFB ; brcs .+84
+  0x2D2E ld  0213   <- cpi r16, 0xFB ; brcs .+62
+  0x2D42 ld  0217   <- brne .+42
+  0x2D64 sts 01F3   <- sbrc r16, 2 ; ldi r16, 0x01
+  0x2D6C ld  00A0   <- -
+  0x2D82 ld  00A4   <- cpi r16, 0x2D ; brcs .+76
+  0x2D98 ld  00A8   <- cpi r16, 0x2D ; brcs .+54
+  0x2DAC ld  00AC   <- brne .+34
+  0x2DC6 sts 01F3   <- andi r16, 0x03 ; brne .+6 ; ldi r16, 0x05
+  0x2DF0 ld  01C1   <- -
+  0x2E20 ld  01C1   <- cpi r16, 0x06 ; brcc .+20 ; ldi r17, 0x00 ; subi r30, 0xB9
+  0x2E22 sts 01A1   <- -
+  0x2E2C ld  01C1   <- -
+  0x2E44 ld  01C1   <- cpi r16, 0x2A ; brcc .-14 ; ldi r17, 0x02 ; subi r30, 0xB3
+  0x2E52 sts 0228   <- ldi r16, 0xAA ; ldi r16, 0x00
+  0x2E58 sts 0229   <- ldi r16, 0xFF
+

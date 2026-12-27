@@ -1,0 +1,10 @@
+P96: стимул p11_btn.vcd (окна [(5, 8), (15, 18), (25, 30), (40, 43), (60, 64), (80, 82)]), горизонт 15 c
+  #01 PC=? t=00:00:00  tick=00  mode=08/prev=00  mode_state=00 test_tmr=00  cnt=[0 0 0 0 0 0]
+  #02 PC=? t=00:00:07  tick=FF  mode=05/prev=08  mode_state=00 test_tmr=00  cnt=[362 362 0 0 0 0]
+  #03 PC=? t=00:00:07  tick=00  mode=08/prev=05  mode_state=00 test_tmr=00  cnt=[0 0 0 0 0 0]
+  #04 PC=? t=00:00:1C  tick=FF  mode=05/prev=08  mode_state=00 test_tmr=00  cnt=[603 603 0 0 0 0]
+  #05 PC=? t=00:00:1C  tick=00  mode=08/prev=05  mode_state=00 test_tmr=00  cnt=[0 0 0 0 0 0]
+  #06 PC=? t=00:00:29  tick=FF  mode=01/prev=08  mode_state=00 test_tmr=00  cnt=[0 0 362 362 0 0]
+  #07 PC=? t=00:00:29  tick=00  mode=08/prev=01  mode_state=00 test_tmr=00  cnt=[0 0 0 0 0 0]
+  #08 PC=? t=00:01:01  tick=FF  mode=09/prev=08  mode_state=00 test_tmr=00  cnt=[482 0 0 0 0 0]
+  #09 PC=? t=00:01:01  tick=00  mode=08/prev=09  mode_state=00 test_tmr=00  cnt=[0 0 0 0 0 0]

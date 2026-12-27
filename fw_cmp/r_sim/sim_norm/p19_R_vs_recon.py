@@ -60,7 +60,9 @@ RECON_ISR = recon_isr()
 
 BIN = {
     'R': dict(hex=L.HEX, elf=L.ELF, isr=L.ISR_ENTRY,
-              dumps=[(0x00B0, 49), (0x01B0, 56), (0x0208, 12)]),
+              # B1: 0x01B0..0x01E7, B3: 0x01E8..0x01FF (код режима 0x01F2/0x01F3,
+              # счётчики двери 0x01F6/0x01F7, таймер двери 0x01FB, кнопки 0x01F4)
+              dumps=[(0x00B0, 49), (0x01B0, 56), (0x0208, 12), (0x01E8, 24)]),
     'recon': dict(hex=RECON_ELF, elf=RECON_ELF, isr=RECON_ISR,
                   dumps=[(0x00B0, 80), (0x0100, 80)]),
 }
@@ -79,8 +81,33 @@ MAP = [
     ('defrost_retry',   0x00CB, 0x0130),
     ('cfg_val_19',      0x00CC, 0x012F),
     ('defrost_counter', 0x00CD, 0x012E),
-    ('mode_state',      0x00CE, 0x00F2),
-    ('alarm_flags',     0x00CF, 0x013F),
+    # ВНИМАНИЕ: здесь раньше стояло ('mode_state', 0x00CE, 0x00F2) -- ОШИБКА.
+    # R 0x00CE -- это НЕ режим, а 2-секундная блокировка буфера клавиш
+    # (R 0x252E / 0x25B8: 0x00CE=2; R 0x0088..0x00C4: при 0x00CE!=0 буфер 0x00A0..0x00B7
+    # обнуляется; декремент в секундном такте R 0x0550). В реконструкции соответствие
+    # не найдено -- ОТКРЫТЫЙ ПУНКТ, поэтому пара исключена, а не сравнивается наугад.
+    # Настоящий mode_state -- R 0x01BC (см. main.c:97, 1326, 2427).
+    ('mode_state',      0x01BC, 0x00F2),
+    ('status_flags_2',  0x01BD, 0x00F1),
+    ('start_delay_15',  0x01C2, 0x00B3),
+    ('btn_hold_tick',   0x01CF, 0x012A),
+    ('mode_code',       0x01F3, 0x00C8),
+    ('mode_code_prev',  0x01F2, 0x00C7),
+    ('btn_edge_flags',  0x01F4, 0x00CA),
+    ('door1_debounce',  0x01F6, 0x00F4),
+    ('door2_debounce',  0x01F7, 0x00F3),
+    ('door_open_timer', 0x01FB, 0x00F0),
+    # ИСПРАВЛЕНО 27.12.2026: было ('alarm_flags', 0x00CF, ...) -- ОШИБКА.
+    # R 0x00CF -- это test_timer (сервисный отсчёт 0x1E = 30 тиков; R 0x226C, 0x2334,
+    # 0x23E6, 0x2498 пишут 0x1E, читает R 0xA98 -- декремент в секундном такте).
+    # Байт аварий -- R 0x00BC: R 0x0430-0x044E (проверка датчика 0x00C6 < 0xFB и > 4
+    # => бит0: ori 0x01 / andi 0xFE) -- точная копия main.c:1793-1794 (sensor1_raw).
+    # В R 0x00BC: 37 чтений и записи ТОЛЬКО через Z (ldi r30,0xBC), ни одного sts --
+    # поэтому раньше адрес и был перепутан.
+    ('alarm_flags',     0x00BC, 0x013F),
+    ('test_timer',      0x00CF, 0x012C),
+    ('mode_flags',      0x00BB, 0x0140),
+    ('task_flags',      0x00B9, 0x0142),
 ]
 # датчики: R 0x00C5..0x00C8 (коды каналов C5/C6/C7/C8) <-> recon sensor_filtered
 SENS_MAP = [('sensor_c5', 0x00C5, 0x0101), ('sensor_c6', 0x00C6, 0x0102),
@@ -135,7 +162,7 @@ def snap(g, spec, tick):
     return (tick, io, blocks)
 
 
-def run_one(tag, port, ns, step, ph0=8, start=0):
+def run_one(tag, port, ns, step, ph0=8, start=0, out_tag=None):
     spec = BIN[tag]
     logp = os.path.join(L.RDIR, 'p19_%s.log' % tag)
     sim = L.Sim(in_vcd=os.path.join(L.RDIR, 'p11_%s.vcd' % VCD_TAG), out_vcd=None,
@@ -188,7 +215,7 @@ def run_one(tag, port, ns, step, ph0=8, start=0):
     finally:
         sim.kill()
     wall = time.time() - t0
-    out = os.path.join(L.RDIR, 'p19_%s.txt' % tag)
+    out = os.path.join(L.RDIR, 'p19_%s.txt' % (out_tag or tag))
     with open(out, 'w', encoding='utf-8') as f:
         f.write('# %s: tick t_s | ' % tag + ' '.join(PORTN)
                 + ' | ' + ' '.join('B%d' % i for i in range(len(spec['dumps'])))
@@ -237,16 +264,30 @@ def cmp_timeline(a, b, lines):
     return cnt
 
 
+def copy_img(row, tag):
+    """8 байт, которые РЕАЛЬНО читает ISR панели (копия образа, а не рабочий массив).
+
+    R     : копия писалась 8 sts в конце формирователя (R 0x2B46..) -> 0x020B..0x0212
+    recon : btn_scan_lo 0x00C4 = d[0], btn_scan_hi 0x00C3 = d[1],
+            btn_state[0..5] 0x00BD..0x00C2 = d[2..7]       (main.c:2507..2514)    """
+    if tag == 'R':
+        return block(row, 'R', 0x020B, 8)
+    return ([val(row, 'recon', 0x00C4), val(row, 'recon', 0x00C3)]
+            + block(row, 'recon', 0x00BD, 6))
+
+
 def cmp_disp(a, b, lines):
     n = min(len(a), len(b))
     lines.append('')
-    lines.append('----- B. ОБРАЗ ИНДИКАЦИИ: R disp_seg 0x00D7..0x00DE vs recon disp_seg 0x011C..0x0123 -----')
+    lines.append('----- B. ОБРАЗ ИНДИКАЦИИ: КОПИЯ для ISR панели == то, что выводится -----')
+    lines.append('  R 0x020B..0x0212 (R 0x2B46..) <-> recon btn_scan_lo/hi 0x00C4/0x00C3'
+                 ' + btn_state 0x00BD..0x00C2')
     cnt = 0
     first = None
     prev = None
     for i in range(n):
-        xr = block(a[i], 'R', DISP_R, 8)
-        yr = block(b[i], 'recon', DISP_C, 8)
+        xr = copy_img(a[i], 'R')
+        yr = copy_img(b[i], 'recon')
         sr = ' '.join('%02X' % v for v in xr)
         sy = ' '.join('%02X' % v for v in yr)
         ch = (sr != sy)
@@ -259,21 +300,34 @@ def cmp_disp(a, b, lines):
                          % (a[i][0] * L.TICK_S, 'DIFF' if ch else 'ok', sr,
                             'DIFF' if ch else 'ok', sy))
         prev = sr
-    lines.append('  проб с расхождением образа: %d из %d%s'
+    lines.append('  проб с расхождением КОПИИ (то, что реально выводится): %d из %d%s'
                  % (cnt, n, '' if first is None else
                     ' (первое t=%.2f c)' % (a[first][0] * L.TICK_S)))
+    # рабочий массив (R 0x00D7..0x00DE / recon 0x011C..0x0123): как ПОВЕДЕНИЕ сравнивать
+    # нельзя -- дамп ловит формирователь в середине обновления (гонка с ISR).
+    wr, wc, wdiff = set(), set(), 0
+    for i in range(n):
+        x, y = tuple(block(a[i], 'R', DISP_R, 8)), tuple(block(b[i], 'recon', DISP_C, 8))
+        wr.add(x)
+        wc.add(y)
+        if x != y:
+            wdiff += 1
+    lines.append('  рабочий массив disp_seg (R 0x00D7../recon 0x011C..) ИНФОРМАЦИОННО:'
+                 ' расхождений %d/%d, уникальных R %d / recon %d, общих %d'
+                 % (wdiff, n, len(wr), len(wc), len(wr & wc)))
+    lines.append('    ^ гонка: обновление = 8+ записей подряд, дамп попадает в середину.')
     # репертуар: какие ЗНАЧЕНИЯ байтов вообще встречаются (отсекает переходные состояния)
     ra_, rc_ = {}, {}
     for i in range(n):
-        x, y = block(a[i], 'R', DISP_R, 8), block(b[i], 'recon', DISP_C, 8)
+        x, y = copy_img(a[i], 'R'), copy_img(b[i], 'recon')
         for k in range(8):
             ra_.setdefault(k, set()).add(x[k])
             rc_.setdefault(k, set()).add(y[k])
     foreign = [k for k in range(8) if rc_[k] - ra_[k]]
     sa_, sc_ = set(), set()
     for i in range(n):
-        sa_.add(tuple(block(a[i], 'R', DISP_R, 8)))
-        sc_.add(tuple(block(b[i], 'recon', DISP_C, 8)))
+        sa_.add(tuple(copy_img(a[i], 'R')))
+        sc_.add(tuple(copy_img(b[i], 'recon')))
     lines.append('  РЕПЕРТУАР по байтам (только те байты, где значения различаются):')
     for k in range(8):
         if ra_[k] != rc_[k]:
@@ -288,11 +342,10 @@ def cmp_disp(a, b, lines):
     lines.append('  ЦЕЛЫЕ образы: уникальных R %d, recon %d, общих %d;'
                  ' образов recon вне репертуара R: %d'
                  % (len(sa_), len(sc_), len(sa_ & sc_), len(sc_ - sa_)))
-    lines.append('  => расхождение "%d" -- это ТОЛЬКО переходные состояния пересборки'
-                 ' (разные такты выборки),' % cnt)
-    lines.append('     а не расхождение поведения: чужих значений у recon -- %d байт,'
-                 ' чужих образов -- %d.'
-                 % (len(foreign), len(sc_ - sa_)))
+    lines.append('  => расхождение КОПИИ "%d": чужих значений у recon %d байт,'
+                 ' чужих образов %d.' % (cnt, len(foreign), len(sc_ - sa_)))
+    lines.append('     (расхождение рабочего массива -- только такт выборки переходных'
+                 ' состояний, см. примечание выше)')
     return cnt
 
 
@@ -480,12 +533,10 @@ def main():
     lines.append('')
     lines.append('===== ВЕРДИКТ =====')
     lines.append('  расхождение GPIO: %d проб из %d' % (c1, len(a)))
-    lines.append('  расхождение образа индикации: %d проб из %d' % (c2, len(a)))
-    lines.append('    но по РЕПЕРТУАРУ (раздел B): байтов с чужим значением у recon -- 0/8,')
-    lines.append('    образов recon вне репертуара R -- 0 => расхождение только в такте'
-                 ' выборки переходных')
-    lines.append('    состояний, а не в поведении; искомые доли переключений совпадают'
-                 ' в пределах 4%.')
+    lines.append('  расхождение образа индикации (КОПИЯ для ISR): %d проб из %d'
+                 % (c2, len(a)))
+    lines.append('    рабочий массив disp_seg -- ИНФОРМАЦИОННО (гонка такта выборки:')
+    lines.append('    обновление 8+ записей подряд), репертуар значений общий -- раздел B.')
     lines.append('  панель (строка->сегменты), строк с чужим сегментом: %d' % c3)
     lines.append('    => итог: чужих пар строка/сегменты по существу нет (проверено p81 на'
                  ' тактовой сетке).')
@@ -493,7 +544,8 @@ def main():
     p = os.path.join(L.RDIR, 'p19_otchet.txt')
     with open(p, 'w', encoding='utf-8') as f:
         f.write(txt)
-    print('GPIO diffs %d/%d, image diffs %d/%d -> %s' % (c1, len(a), c2, len(a), p))
+    print('GPIO diffs %d/%d, image(copy) diffs %d/%d -> %s' % (c1, len(a), c2, len(a), p))
 
 
-main()
+if __name__ == '__main__':
+    main()

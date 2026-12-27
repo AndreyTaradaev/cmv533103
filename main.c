@@ -644,18 +644,41 @@ static void button_scan_poll(uint8_t idx)
     else if (idx == 6) cnt = &btn_aux_cnt;
     else               cnt = &btn_aux2_cnt;
 
-    if (pressed && ((state_flags & 0x02) || (sensor_status & SENSOR_VALID))) {
-        if (*cnt != 0xFFFFFFFFUL) (*cnt)++;
+    /* ПРАВКА 27.12.2026: было — инкремент ВСЕХ счётчиков при
+     * ((state_flags & 0x02) || (sensor_status & SENSOR_VALID));
+     * почему — в R счётчики SRAM 0x00A0/0x00A4/0x00A8/0x00AC (idx 0..3)
+     * считают при ОБРАТНОМ условии: нажато && (R 0x00BD & 0x02)==0 &&
+     * (R 0x00C0 & 0x08)==0 (R 0x337C..0x3390, R 0x36F0..0x3704), а
+     * 0x00B0/0x00B4 (idx 4/5) — как было: при флагах != 0
+     * (R 0x3470..0x3484, R 0x362A..0x363E). Проверено прогоном со стимулом
+     * кнопок: в R при нулевых флагах растут именно 0x00A0..0x00AC, а
+     * 0x00B0/0x00B4 стоят -> в реконструкции все стояли на нуле, порог
+     * 0x10 не достигался, «пика» буззера PB3 не было (R 0x33EE/0x342C). */
+    {
+        bool flg = (state_flags & 0x02) || (sensor_status & SENSOR_VALID);
+        bool inc = (idx < 4) ? !flg : flg;
+        if (pressed && inc) {
+            if (*cnt != 0xFFFFFFFFUL) (*cnt)++;
+        }
     }
 
-    if (*cnt == 0x10) {                  /* порог удержания               */
-        start_delay_15 = 0;
-        buzzer_beep(0x0F, 0x00, 0x00);   /* 150 мс                        */
-        btn_edge_flags  |= (uint8_t)(1u << idx);
-        btn_latch_flags |= (uint8_t)(1u << idx);
-    }
-
+    /* ПРАВКА 27.12.2026: было — событие по порогу `*cnt == 0x10` выдавалось прямо
+     * во время удержания (в ветке "нажато"); почему — в R порог 0x10 проверяется
+     * ТОЛЬКО в ветке ОТПУСКАНИЯ: R 0x3224 `cpi r16,0x10` + brcs -> R 0x3292
+     * (сброс счётчика 0x00A0), то же для 0x00B4 (R 0x34C0), 0x00AC (R 0x358E),
+     * 0x00A8 (R 0x35BA), 0x00B0 (R 0x367A/0x36C0); нажатие только инкрементирует
+     * (R 0x0E60/0x0E6C/0x0E7E). Из-за досрочного срабатывания в recon запускался
+     * потребитель «край 0» (R 0x2522: инверсия 0x00BD.1) -> гейт инкремента
+     * инвертировался, и рост счётчиков 0..3 переключался на 4..5, а писк PB3
+     * (R 0x3258/R 0x342C) звучал на нажатии, а не на отпускании — расхождение,
+     * найденное прогоном p93/p100. */
     if (!pressed) {
+        if (*cnt >= 0x10) {              /* R 0x3224: порог только при отпускании */
+            start_delay_15 = 0;
+            buzzer_beep(0x0F, 0x00, 0x00);   /* 150 мс                    */
+            btn_edge_flags  |= (uint8_t)(1u << idx);
+            btn_latch_flags |= (uint8_t)(1u << idx);
+        }
         *cnt = 0;
     }
 }
@@ -2254,81 +2277,183 @@ static void handle_button_events(void)
         break;                                           /* R 0x21AA → 0x21D8 */
     }
 
-    /* --- Кнопка 0: питание / сброс режима --- */
-    if (btn_edge_flags & 0x01) {
-        reset_state_flag = 2;
-        start_delay_15 = 0;
-        btn_edge_flags &= ~0x01;
-        status_flags_2 |= 0x04;
+    /* ========================================================================
+     *  ПОТРЕБИТЕЛИ КРАЕВ КНОПОК  (R 0x21D8…0x260A) — ПРИВЕДЕНО К R 26.12.2026
+     *
+     *  В R пять потребителей идут в порядке краёв 3 → 4 → 2 → 1 → 0, после них
+     *  общий хвост 0x25AA…0x260A (выполняется при КАЖДОМ вызове обработчика).
+     *  Исправленные ошибки прежней редакции:
+     *   1) тела были перепутаны: у R край 0x02 (кнопка 1) переключает Super Cool
+     *      (0x01BC.0), край 0x04 (кнопка 2) — Super Freeze (0x01BC.5), уставку ХК
+     *      (0x00C1) меняет край 0x08 (кнопка 3), уставку МК (0x00C3) — край 0x10
+     *      (кнопка 4);
+     *   2) сервисные экраны теста у R выполняются при service_flags.0 == 1, а
+     *      цикл уставок / выход из Super — при 0 (в реконструкции было наоборот);
+     *   3) побочные записи идут в R 0x0221 (periodic_flags), НЕ в R 0x01BD
+     *      (status_flags_2) — это разные байты;
+     *   4) блока «край 0x80» (кнопка 7) в R-потребителе НЕТ;
+     *   5) общий хвост стоял внутри потребителя кнопки 0 — в R он общий.
+     * ====================================================================== */
 
-        if (!(service_flags & 0x01)) {
-            if (!(alarm_flags & ALARM_SENSOR1)) {
-                state_flags |= 0x02;
-                btn_hold_cnt[1] = 0;
+    /* --- Край 3 (0x08): уставка ХК / экран сервиса  (R 0x21D8…0x2254) --- */
+    if (btn_edge_flags & 0x08) {
+        start_delay_15 = 0;                              /* R 0x21E0-0x21E2 */
+        if (service_flags & 0x01) {                      /* R 0x21EA-0x21EC */
+            /* Сервис: экран подрежима 2 */
+            btn_edge_flags &= ~0x08;                     /* R 0x2256-0x225E */
+            periodic_flags |= 0x10;                      /* R 0x2260-0x2268 */
+            test_timer = 0x1E;                           /* R 0x226A-0x226C */
+            if (test_step == 4) {                        /* R 0x2270-0x2276 */
+                output_state ^= OUT_RELAY_PB4;           /* R 0x2278-0x228C: 0x00D1.1 */
+                test_submode = 2;                        /* R 0x228E-0x2292: 0x0204 */
+            } else if (test_step < 4 && (service_flags & 0x10)) {  /* R 0x2296-0x229E */
+                if (test_step != 1) test_step++;         /* R 0x22A0-0x22AE */
+            }
+        } else {
+            buzzer_beep(0x0F, 0x00, 0x00);               /* R 0x21EE-0x21F4: call 0x1FF0 */
+            btn_edge_flags &= ~0x08;                     /* R 0x21F8-0x2200 */
+            periodic_flags |= 0x10;                      /* R 0x2202-0x220A */
+            if (mode_state & MODE_SUPER_COOL) {          /* R 0x220C-0x2214 */
+                mode_state &= ~MODE_SUPER_COOL;          /* R 0x2216-0x221A */
+                ff_temp_set = ff_temp_val;               /* R 0x221C-0x2220 */
+            } else if (ff_temp_set < 3) {                /* R 0x2226-0x222C */
+                ff_temp_set++;                           /* R 0x2236-0x223E */
             } else {
-                state_flags &= ~0x02;
+                ff_temp_set = 0;                         /* R 0x222E-0x2234 */
+            }
+            ff_temp_val = ff_temp_set;                   /* R 0x2240-0x2244 */
+            eeprom_write(0x05, ff_temp_val);             /* R 0x2248-0x2250 */
+        }
+    }
+
+    /* --- Край 4 (0x10): уставка МК / выход из SF / экран сервиса (R 0x22B0…0x241E) --- */
+    if (btn_edge_flags & 0x10) {
+        start_delay_15 = 0;                              /* R 0x22B8-0x22BA */
+        if (service_flags & 0x01) {                      /* R 0x22BE-0x22C8 */
+            /* Сервис: экран подрежима 3 */
+            btn_edge_flags &= ~0x10;                     /* R 0x2322-0x2326 */
+            periodic_flags |= 0x80;                      /* R 0x2328-0x2330 */
+            test_timer = 0x1E;                           /* R 0x2332-0x2334 */
+            if (test_step == 4) {                        /* R 0x2338-0x233E */
+                output_state ^= OUT_DAMPER;              /* R 0x2340-0x2354: 0x00D1.5 */
+                if (mode_state & MODE_DOOR1_OPEN)        /* R 0x2356-0x235A */
+                    output_state &= ~OUT_FAN_EVAP;       /* R 0x235E-0x2362: 0x00D1.4 */
+                else
+                    output_state ^= OUT_FAN_EVAP;        /* R 0x2364-0x2374 */
+                if (mode_state & MODE_DOOR2_OPEN)        /* R 0x2376-0x237A */
+                    output_state &= ~OUT_RELAY_PB4;      /* R 0x237E-0x2382: 0x00D1.2 */
+                else
+                    output_state ^= OUT_RELAY_PB4;       /* R 0x2384-0x2394 */
+                test_submode = 3;                        /* R 0x2396-0x2398 */
+            } else if (test_step < 4 && (service_flags & 0x10)) {  /* R 0x239E-0x23A4 */
+                if (test_step != 1) test_step++;         /* R 0x23A8-0x23B6 */
+            }
+        } else {
+            btn_edge_flags &= ~0x10;                     /* R 0x22CA-0x22CE */
+            periodic_flags |= 0x80;                      /* R 0x22D0-0x22D8 */
+            if (mode_state & MODE_SUPER_FREEZE) {        /* R 0x22DA-0x22E0 */
+                mode_state &= ~MODE_SUPER_FREEZE;        /* R 0x22E4-0x22E6 */
+                frz_temp_val = frz_temp_set;             /* R 0x22E8-0x22EE */
+            } else {
+                if (frz_temp_val < 3) frz_temp_val++;    /* R 0x22F2-0x22F8 */
+                else                  frz_temp_val = 0;  /* R 0x22FA-0x2300 */
+                frz_temp_set = frz_temp_val;             /* R 0x230C-0x2310 */
+            }
+            eeprom_write(0x41, frz_temp_set);            /* R 0x2314-0x231C */
+        }
+    }
+
+    /* --- Край 2 (0x04): Super Freeze (МК) / экран сервиса  (R 0x23B8…0x2466) --- */
+    if (btn_edge_flags & 0x04) {
+        start_delay_15 = 0;                              /* R 0x23C2-0x23C4 */
+        btn_edge_flags &= ~0x04;                         /* R 0x23C8-0x23CC */
+        /* R 0x23CE-0x23D8: 0x01C3 = 0, 0x01C4 = 0. В реконструкции эти два байта
+         * не заведены (в R читаются только через Z); см. отчёт по сверке. */
+        if (service_flags & 0x01) {                      /* R 0x23DA-0x23E2 */
+            /* Сервис: экран подрежима 5 */
+            test_timer = 0x1E;                           /* R 0x23E4-0x23E6 */
+            if (test_step == 4) {                        /* R 0x23EA-0x23F0 */
+                output_state ^= OUT_COMPRESSOR;          /* R 0x23F2-0x2402: 0x00D1.0 */
+                test_submode = 5;                        /* R 0x2404-0x2406 */
+            } else if (test_step < 4 && (service_flags & 0x10)) {  /* R 0x240C-0x2410 */
+                if (test_step != 1) test_step++;         /* R 0x2414-0x241C */
+            }
+        } else {
+            mode_state ^= MODE_SUPER_FREEZE;             /* R 0x2420-0x2434: 0x01BC.5 */
+            if (mode_state & MODE_SUPER_FREEZE) {        /* R 0x2436-0x2438 */
+                frz_temp_val = frz_temp_set;             /* R 0x243A-0x243E */
+                /* R 0x2442/0x2446: 0x01EA = 0, 0x01EC = 0 — мёртвые записи,
+                 * ниже сразу перезаписываются */
+                frz_temp_set = frz_temp_val;             /* R 0x2450-0x2454 */
+                frz_temp_val = 4;                        /* R 0x2458-0x245A */
+                defrost_tmr3 = 0x78;                     /* R 0x245E-0x2460: 0x01EA */
+                defrost_tmr5 = 0x05;                     /* R 0x2464-0x2466: 0x01EC */
             }
         }
-        eeprom_write(0x37, (state_flags >> 1) & 1);
     }
 
-    /* --- Кнопка 1: уставка FF (в сервисе — шаг теста) --- */
+    /* --- Край 1 (0x02): Super Cool (ХК) / экран сервиса  (R 0x246A…0x251E) --- */
     if (btn_edge_flags & 0x02) {
-        start_delay_15 = 0;
-        btn_edge_flags &= ~0x02;
-        status_flags_2 |= 0x04;
-        buzzer_beep(0x0F, 0, 0);
-
-        if (!(service_flags & 0x01)) {
-            if (ff_temp_val < 3) ff_temp_set++;
-            else                 ff_temp_set = 0;
-            ff_temp_val = ff_temp_set;
-            eeprom_write(0x05, ff_temp_val);   /* R 0x2250: eeprom[0x05] <- 0x00C2 */
+        start_delay_15 = 0;                              /* R 0x2474-0x2476 */
+        btn_edge_flags &= ~0x02;                         /* R 0x247A-0x247E */
+        /* R 0x2480-0x248A: 0x01C3 = 0, 0x01C4 = 0 (байты не заведены) */
+        if (service_flags & 0x01) {                      /* R 0x248C-0x2494 */
+            /* Сервис: экран подрежима 4 */
+            test_timer = 0x1E;                           /* R 0x2496-0x2498 */
+            if (test_step == 4) {                        /* R 0x249C-0x24A2 */
+                output_state ^= OUT_RELAY_PD6;           /* R 0x24A4-0x24B8: 0x00D1.3 */
+                test_submode = 4;                        /* R 0x24BA-0x24BC */
+            } else if (test_step < 4 && (output_state & OUT_FAN_EVAP)) {
+                /* ВНИМАНИЕ: в R здесь проверяется НЕ service_flags.4, а бит 4
+                 * образа приводов 0x00D1 (R 0x24C4-0x24C8) — особенность R. */
+                if (test_step != 1) test_step++;         /* R 0x24CA-0x24D8 */
+            }
         } else {
-            if (!(service_flags & 0x10) && test_step != 1) test_step++;
+            mode_state ^= MODE_SUPER_COOL;               /* R 0x24DC-0x24EC: 0x01BC.0 */
+            if (mode_state & MODE_SUPER_COOL) {          /* R 0x24EE-0x24F0 */
+                ff_temp_set = ff_temp_val;               /* R 0x24F2-0x24F6 */
+                /* R 0x24FA/0x24FE: 0x01E8 = 0, 0x01E9 = 0 — мёртвые записи */
+                ff_temp_val = ff_temp_set;               /* R 0x2502-0x250C */
+                ff_temp_set = 4;                         /* R 0x2510-0x2512 */
+                defrost_tmr1 = 0xF0;                     /* R 0x2516-0x2518: 0x01E8 */
+                defrost_tmr2 = 0x3C;                     /* R 0x251C-0x251E: 0x01E9 */
+            }
         }
     }
 
-    /* --- Кнопка 2: уставка FRZ --- */
-    if (btn_edge_flags & 0x04) {
-        start_delay_15 = 0;
-        btn_edge_flags &= ~0x04;
-        status_flags_2 |= 0x04;
-        buzzer_beep(0x0F, 0, 0);
-
-        if (!(service_flags & 0x01)) {
-            if (frz_temp_val < 3) frz_temp_set++;
-            else                  frz_temp_set = 0;
-            frz_temp_val = frz_temp_set;
-            eeprom_write(0x41, frz_temp_val);   /* R 0x231C: eeprom[0x41] <- 0x00C3 */
-        } else {
-            if (!(service_flags & 0x10) && test_step != 1) test_step++;
+    /* --- Край 0 (0x01): питание / сброс режима  (R 0x2522…0x25A8) --- */
+    if (btn_edge_flags & 0x01) {
+        reset_state_flag = 2;                            /* R 0x252C-0x252E: 0x00CE */
+        start_delay_15 = 0;                              /* R 0x2532-0x2534 */
+        btn_edge_flags &= ~0x01;                         /* R 0x2538-0x253C */
+        periodic_flags |= 0x04;                          /* R 0x253E-0x2546: 0x0221.2 */
+        if (!(service_flags & 0x01)) {                   /* R 0x2548-0x254E */
+            /* В R это ИНВЕРСИЯ бита (bst/bld/com), а не «поставить/снять»:
+             * R 0x2564-0x2574 и R 0x2586-0x2596. */
+            state_flags ^= 0x02;                         /* R 0x00BD.1 */
+            if (!(alarm_flags & ALARM_SENSOR1))          /* R 0x2558-0x2562: 0x00BC.0 */
+                btn_hold_cnt[1] = 0;                     /* R 0x2576-0x2582: 0x00A4..0x00A7 */
         }
+        eeprom_write(0x37, (state_flags >> 1) & 1);      /* R 0x2598-0x25A6 */
     }
 
-    /* --- Кнопка 3: вход в сервисный режим --- */
-    if (btn_edge_flags & 0x08) {
-        start_delay_15 = 0;
-        if (!(service_flags & 0x01)) {
-            /* ВНИМАНИЕ 26.12.2026: в R при входе в сервис записи eeprom[0x37] НЕТ.
-             * 0x37 пишется только в init и по кнопке питания (@0x25A6). Убрано. */
-            btn_edge_flags &= ~0x08;
-            status_flags_2 |= 0x10;
-            service_flags |= 0x02;
-            if (test_timer == 0x1E) test_step = 1;
-        }
+    /* ================== ОБЩИЙ ХВОСТ обработчика  (R 0x25AA…0x260A) ==========
+     * В R выполняется при КАЖДОМ вызове (в него ведут все ветви потребителей). */
+    if ((service_flags & 0x22) == 0x20) {                /* R 0x25AA-0x25B4 */
+        reset_state_flag = 2;                            /* R 0x25B6-0x25B8 */
+        service_flags &= ~0x20;                          /* R 0x25BC-0x25C0 */
+        service_flags |= 0x1A;                           /* R 0x25C2-0x25C4 */
+        state_flags &= ~0x02;                            /* R 0x25C6-0x25CE */
+        /* R 0x25D0-0x25DE: 0x021B…0x021E = 0 — в реконструкции байты не заведены */
     }
-
-    /* --- Кнопка 7: переключение --- */
-    if (btn_edge_flags & 0x80) {
-        start_delay_15 = 0;
-        if (!(service_flags & 0x01)) {
-            if (ff_temp_val < 3) ff_temp_set++;
-            else                 ff_temp_set = 0;
-            ff_temp_val = ff_temp_set;
-            eeprom_write(0x05, ff_temp_val);   /* R 0x2250: eeprom[0x05] <- 0x00C2 */
-        }
-    }
+    if (sensor_status & 0x02)                            /* R 0x25E2-0x25F2: */
+        sensor_status |= 0x04;                           /*   бит1 → бит2 (зеркало) */
+    else
+        sensor_status &= ~0x04;
+    if (cfg_val_19 == 0)                                 /* R 0x25F4-0x2608 */
+        state_flags &= ~0x01;                            /*  0x00BD.0 = !0x00CC */
+    else
+        state_flags |= 0x01;
 }
 
 /* ============================================================================
@@ -2776,6 +2901,24 @@ static void uart_service_protocol(void)
  *       (это датчик оттайки МК, ADC1/выв.36, он же в проверке +10 °C / 0x9F)
  *  Контроль: сборка 0 предупреждений, flash 16369, OSCCAL 0xAC;
  *  результаты — fw_cmp\r_sim\sim_norm\ОТЧЁТ_P13_R_vs_recon.md
+ *  27.12.2026 — P95/P97/P98, прогон со стимулом кнопок (расхождение PB3):
+ *   12. button_scan_poll: гейт инкремента для idx 0..3 инвертирован
+ *       R 0x337C..0x3390, R 0x36F0..0x3704 (счётчики 0x00A0/0x00A4/
+ *       0x00A8/0x00AC растут при (0x00BD & 0x02)==0 и (0x00C0 & 0x08)==0);
+ *       idx 4/5 (0x00B0/0x00B4) — без изменений, гейт != 0 (R 0x3470,
+ *       R 0x362A); idx 6/7 гейт в R не установлен, оставлено как было
+ *  27.12.2026 — P101, разбор расхождения счётчиков кнопок и PB3:
+ *   13. button_scan_poll: событие (start_delay_15 = 0, писк, btn_edge_flags/
+ *       btn_latch_flags |= 1<<idx) перенесено из ветки "нажато" (порог
+ *       *cnt == 0x10) в ветку ОТПУСКАНИЯ при *cnt >= 0x10 — в R порог
+ *       проверяется только там (R 0x3224/0x34C0/0x358E/0x35BA/0x367A/0x36C0),
+ *       нажатие лишь инкрементирует счётчик (R 0x0E60/0x0E6C/0x0E7E).
+ *       ОТКРЫТО: маски 1<<idx в R различаются по классу ключа (проверено для
+ *       ключа со счётчиком 0x00A0: R 0x3272 `0x01F4 |= 0x84` = край 0x04 +
+ *       защёлка 0x80, сброс защёлки — R 0x3204 `&= 0x7F`; для 0x00AC:
+ *       R 0x35DC `0x01F4 |= 0x42`; для класса 0x00B0/0x00B4 — только защёлка
+ *       R 0x34D0/R 0x35EE `0x01F5 |= 0x40` + снятие 0x00BA.6) — не перенесено,
+ *       нужна полная таблица «индекс recon -> пин/маска R».
  * ==========================================================================*/
 
 /* ============================================================================
