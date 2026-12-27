@@ -1,0 +1,5 @@
+﻿0x00000000 in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+Hardware assisted breakpoint 1 at 0x385c
+
+Breakpoint 1, 0x0000385c in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+SPEED_DONE[Inferior 1 (Remote target) detached]

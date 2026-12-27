@@ -1,0 +1,11 @@
+P19: samples=200 step=1000 (1.04 c), window 208 c, VCD p11_all.vcd
+   R    : 25 проб (18 c) wall 17 c
+   R    : 50 проб (44 c) wall 35 c
+   R    : 75 проб (70 c) wall 54 c
+   R    : 100 проб (96 c) wall 73 c
+   R    : 125 проб (122 c) wall 92 c
+   R    : 150 проб (148 c) wall 110 c
+   R    : 175 проб (174 c) wall 128 c
+   R    : 200 проб (200 c) wall 146 c
+   R    : проб 200, модельного времени 200 c, wall 147 c | OK
+   recon: проб 8, модельного времени 0 c, wall 304 c |  | таймаут continue на тике 8

@@ -1,0 +1,21 @@
+P19F: анкеры R 0x39E8 / recon 0x0CFC, проб 200 (окно 208 c), VCD p11_all.vcd
+   R      25 проб (26 c модельного), wall 7 c
+   recon  25 проб (26 c модельного), wall 8 c
+   R      50 проб (52 c модельного), wall 13 c
+   recon  50 проб (52 c модельного), wall 14 c
+   R      75 проб (78 c модельного), wall 18 c
+   recon  75 проб (78 c модельного), wall 20 c
+   R     100 проб (104 c модельного), wall 23 c
+   recon 100 проб (104 c модельного), wall 25 c
+   R     125 проб (130 c модельного), wall 28 c
+   recon 125 проб (130 c модельного), wall 31 c
+   R     150 проб (156 c модельного), wall 33 c
+   recon 150 проб (156 c модельного), wall 37 c
+   R     175 проб (182 c модельного), wall 38 c
+   recon 175 проб (182 c модельного), wall 43 c
+   R     200 проб (208 c модельного), wall 43 c
+   R     проб 200, модельного 208 c, wall 44 c | OK
+   recon 200 проб (208 c модельного), wall 49 c
+   recon проб 200, модельного 208 c, wall 49 c | OK
+строк: R 200, recon 200
+отчёт: d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p19f_otchet.md

@@ -1,0 +1,152 @@
+P19: samples=1850 step=250 (0.26 c), старт тик 0 (0.0 c), окно 481 c, VCD p11_all.vcd
+   recon: 25 проб (4 c) wall 12 c
+   R    : 25 проб (4 c) wall 13 c
+   recon: 50 проб (11 c) wall 25 c
+   R    : 50 проб (11 c) wall 26 c
+   recon: 75 проб (17 c) wall 37 c
+   R    : 75 проб (17 c) wall 39 c
+   recon: 100 проб (24 c) wall 51 c
+   R    : 100 проб (24 c) wall 53 c
+   recon: 125 проб (30 c) wall 63 c
+   R    : 125 проб (30 c) wall 66 c
+   recon: 150 проб (37 c) wall 77 c
+   R    : 150 проб (37 c) wall 79 c
+   recon: 175 проб (43 c) wall 89 c
+   R    : 175 проб (43 c) wall 93 c
+   recon: 200 проб (50 c) wall 101 c
+   R    : 200 проб (50 c) wall 105 c
+   recon: 225 проб (56 c) wall 113 c
+   R    : 225 проб (56 c) wall 117 c
+   recon: 250 проб (63 c) wall 125 c
+   R    : 250 проб (63 c) wall 131 c
+   recon: 275 проб (69 c) wall 138 c
+   R    : 275 проб (69 c) wall 144 c
+   recon: 300 проб (76 c) wall 151 c
+   R    : 300 проб (76 c) wall 158 c
+   recon: 325 проб (82 c) wall 164 c
+   R    : 325 проб (82 c) wall 171 c
+   recon: 350 проб (89 c) wall 176 c
+   R    : 350 проб (89 c) wall 182 c
+   recon: 375 проб (95 c) wall 185 c
+   R    : 375 проб (95 c) wall 191 c
+   recon: 400 проб (102 c) wall 195 c
+   R    : 400 проб (102 c) wall 203 c
+   recon: 425 проб (108 c) wall 206 c
+   R    : 425 проб (108 c) wall 216 c
+   recon: 450 проб (115 c) wall 218 c
+   R    : 450 проб (115 c) wall 228 c
+   recon: 475 проб (121 c) wall 230 c
+   R    : 475 проб (121 c) wall 241 c
+   recon: 500 проб (128 c) wall 243 c
+   R    : 500 проб (128 c) wall 253 c
+   recon: 525 проб (134 c) wall 254 c
+   recon: 550 проб (141 c) wall 265 c
+   R    : 525 проб (134 c) wall 266 c
+   recon: 575 проб (147 c) wall 278 c
+   R    : 550 проб (141 c) wall 279 c
+   recon: 600 проб (154 c) wall 291 c
+   R    : 575 проб (147 c) wall 292 c
+   recon: 625 проб (160 c) wall 304 c
+   R    : 600 проб (154 c) wall 305 c
+   recon: 650 проб (167 c) wall 315 c
+   R    : 625 проб (160 c) wall 318 c
+   recon: 675 проб (173 c) wall 327 c
+   R    : 650 проб (167 c) wall 330 c
+   recon: 700 проб (180 c) wall 339 c
+   R    : 675 проб (173 c) wall 342 c
+   recon: 725 проб (186 c) wall 350 c
+   R    : 700 проб (180 c) wall 354 c
+   recon: 750 проб (193 c) wall 363 c
+   R    : 725 проб (186 c) wall 367 c
+   recon: 775 проб (199 c) wall 376 c
+   R    : 750 проб (193 c) wall 380 c
+   recon: 800 проб (206 c) wall 388 c
+   R    : 775 проб (199 c) wall 393 c
+   recon: 825 проб (212 c) wall 402 c
+   R    : 800 проб (206 c) wall 407 c
+   recon: 850 проб (219 c) wall 414 c
+   R    : 825 проб (212 c) wall 420 c
+   recon: 875 проб (225 c) wall 427 c
+   R    : 850 проб (219 c) wall 433 c
+   recon: 900 проб (232 c) wall 440 c
+   R    : 875 проб (225 c) wall 446 c
+   recon: 925 проб (238 c) wall 451 c
+   R    : 900 проб (232 c) wall 458 c
+   recon: 950 проб (245 c) wall 462 c
+   R    : 925 проб (238 c) wall 470 c
+   recon: 975 проб (251 c) wall 474 c
+   R    : 950 проб (245 c) wall 481 c
+   recon: 1000 проб (258 c) wall 486 c
+   R    : 975 проб (251 c) wall 495 c
+   recon: 1025 проб (264 c) wall 498 c
+   R    : 1000 проб (258 c) wall 508 c
+   recon: 1050 проб (271 c) wall 511 c
+   R    : 1025 проб (264 c) wall 521 c
+   recon: 1075 проб (277 c) wall 523 c
+   R    : 1050 проб (271 c) wall 533 c
+   recon: 1100 проб (284 c) wall 536 c
+   R    : 1075 проб (277 c) wall 547 c
+   recon: 1125 проб (290 c) wall 548 c
+   R    : 1100 проб (284 c) wall 560 c
+   recon: 1150 проб (297 c) wall 561 c
+   R    : 1125 проб (290 c) wall 573 c
+   recon: 1175 проб (303 c) wall 574 c
+   R    : 1150 проб (297 c) wall 586 c
+   recon: 1200 проб (310 c) wall 586 c
+   recon: 1225 проб (316 c) wall 598 c
+   R    : 1175 проб (303 c) wall 598 c
+   recon: 1250 проб (323 c) wall 610 c
+   R    : 1200 проб (310 c) wall 611 c
+   recon: 1275 проб (329 c) wall 623 c
+   R    : 1225 проб (316 c) wall 624 c
+   recon: 1300 проб (336 c) wall 635 c
+   R    : 1250 проб (323 c) wall 637 c
+   recon: 1325 проб (342 c) wall 647 c
+   R    : 1275 проб (329 c) wall 649 c
+   recon: 1350 проб (349 c) wall 658 c
+   R    : 1300 проб (336 c) wall 662 c
+   recon: 1375 проб (355 c) wall 671 c
+   R    : 1325 проб (342 c) wall 674 c
+   recon: 1400 проб (362 c) wall 683 c
+   R    : 1350 проб (349 c) wall 687 c
+   recon: 1425 проб (368 c) wall 695 c
+   R    : 1375 проб (355 c) wall 699 c
+   recon: 1450 проб (375 c) wall 707 c
+   R    : 1400 проб (362 c) wall 712 c
+   recon: 1475 проб (381 c) wall 718 c
+   R    : 1425 проб (368 c) wall 723 c
+   recon: 1500 проб (388 c) wall 729 c
+   R    : 1450 проб (375 c) wall 735 c
+   recon: 1525 проб (394 c) wall 741 c
+   R    : 1475 проб (381 c) wall 748 c
+   recon: 1550 проб (401 c) wall 753 c
+   R    : 1500 проб (388 c) wall 761 c
+   recon: 1575 проб (407 c) wall 765 c
+   R    : 1525 проб (394 c) wall 773 c
+   recon: 1600 проб (414 c) wall 776 c
+   R    : 1550 проб (401 c) wall 786 c
+   recon: 1625 проб (420 c) wall 789 c
+   R    : 1575 проб (407 c) wall 799 c
+   recon: 1650 проб (427 c) wall 802 c
+   R    : 1600 проб (414 c) wall 812 c
+   recon: 1675 проб (433 c) wall 814 c
+   R    : 1625 проб (420 c) wall 823 c
+   recon: 1700 проб (440 c) wall 825 c
+   R    : 1650 проб (427 c) wall 835 c
+   recon: 1725 проб (446 c) wall 836 c
+   recon: 1750 проб (453 c) wall 848 c
+   R    : 1675 проб (433 c) wall 848 c
+   recon: 1775 проб (459 c) wall 860 c
+   R    : 1700 проб (440 c) wall 860 c
+   recon: 1800 проб (466 c) wall 870 c
+   R    : 1725 проб (446 c) wall 872 c
+   recon: 1825 проб (472 c) wall 881 c
+   R    : 1750 проб (453 c) wall 883 c
+   recon: 1850 проб (479 c) wall 892 c
+   recon: проб 1850, модельного времени 479 c, wall 892 c | OK
+   R    : 1775 проб (459 c) wall 894 c
+   R    : 1800 проб (466 c) wall 906 c
+   R    : 1825 проб (472 c) wall 919 c
+   R    : 1850 проб (479 c) wall 931 c
+   R    : проб 1850, модельного времени 479 c, wall 932 c | OK
+GPIO diffs 2/1850, image diffs 1387/1850 -> d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p19_otchet.txt

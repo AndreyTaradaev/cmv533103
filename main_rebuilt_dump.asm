@@ -16,8 +16,8 @@ Disassembly of section .text:
       20:	0c 94 c8 00 	jmp	0x190	; 0x190 <__bad_interrupt>
       24:	0c 94 c8 00 	jmp	0x190	; 0x190 <__bad_interrupt>
       28:	0c 94 c8 00 	jmp	0x190	; 0x190 <__bad_interrupt>
-      2c:	0c 94 87 06 	jmp	0xd0e	; 0xd0e <__vector_11>
-      30:	0c 94 f6 06 	jmp	0xdec	; 0xdec <__vector_12>
+      2c:	0c 94 89 06 	jmp	0xd12	; 0xd12 <__vector_11>
+      30:	0c 94 f8 06 	jmp	0xdf0	; 0xdf0 <__vector_12>
       34:	0c 94 c8 00 	jmp	0x190	; 0x190 <__bad_interrupt>
       38:	0c 94 c8 00 	jmp	0x190	; 0x190 <__bad_interrupt>
       3c:	0c 94 c8 00 	jmp	0x190	; 0x190 <__bad_interrupt>
@@ -94,7 +94,7 @@ Disassembly of section .text:
       fe:	0f 00       	.word	0x000f	; ????
      100:	00 d1       	rcall	.+512    	; 0x302 <update_timers_1sec+0x64>
      102:	00 c3       	rjmp	.+1536   	; 0x704 <__stack+0x2a5>
-     104:	00 c7       	rjmp	.+3584   	; 0xf06 <main+0x8e>
+     104:	00 c7       	rjmp	.+3584   	; 0xf06 <main+0x8a>
      106:	00 c8       	rjmp	.-4096   	; 0xfffff108 <__eeprom_end+0xff7ef108>
      108:	00 c6       	rjmp	.+3072   	; 0xd0a <__vector_4+0x36c>
      10a:	00 c5       	rjmp	.+2560   	; 0xb0c <__vector_4+0x16e>
@@ -104,20 +104,20 @@ Disassembly of section .text:
      112:	01 d3       	rcall	.+1538   	; 0x716 <__stack+0x2b7>
      114:	01 d4       	rcall	.+2050   	; 0x918 <check_door_switches+0x24>
      116:	01 d5       	rcall	.+2562   	; 0xb1a <__vector_4+0x17c>
-     118:	01 d6       	rcall	.+3074   	; 0xd1c <__vector_11+0xe>
+     118:	01 d6       	rcall	.+3074   	; 0xd1c <__vector_11+0xa>
      11a:	01 bc       	out	0x21, r0	; 33
      11c:	00 20       	and	r0, r0
      11e:	02 df       	rcall	.-508    	; 0xffffff24 <__eeprom_end+0xff7eff24>
      120:	00 db       	rcall	.-2560   	; 0xfffff722 <__eeprom_end+0xff7ef722>
      122:	01 bc       	out	0x21, r0	; 33
      124:	01 e3       	ldi	r16, 0x31	; 49
-     126:	01 d6       	rcall	.+3074   	; 0xd2a <__vector_11+0x1c>
+     126:	01 d6       	rcall	.+3074   	; 0xd2a <__vector_11+0x18>
      128:	00 e7       	ldi	r16, 0x70	; 112
      12a:	01 cd       	rjmp	.-1534   	; 0xfffffb2e <__eeprom_end+0xff7efb2e>
      12c:	00 e4       	ldi	r16, 0x40	; 64
      12e:	01 be       	out	0x31, r0	; 49
      130:	00 f1       	brcs	.+64     	; 0x172 <__do_copy_data+0x10>
-     132:	01 c6       	rjmp	.+3074   	; 0xd36 <__vector_11+0x28>
+     132:	01 c6       	rjmp	.+3074   	; 0xd36 <__vector_11+0x24>
      134:	01 da       	rcall	.-3070   	; 0xfffff538 <__eeprom_end+0xff7ef538>
      136:	01 dc       	rcall	.-2046   	; 0xfffff93a <__eeprom_end+0xff7ef93a>
      138:	01 d9       	rcall	.-3582   	; 0xfffff33c <__eeprom_end+0xff7ef33c>
@@ -148,18 +148,18 @@ Disassembly of section .text:
      162:	10 e0       	ldi	r17, 0x00	; 0
      164:	a0 e6       	ldi	r26, 0x60	; 96
      166:	b0 e0       	ldi	r27, 0x00	; 0
-     168:	ec e9       	ldi	r30, 0x9C	; 156
-     16a:	fd e2       	ldi	r31, 0x2D	; 45
+     168:	ee eb       	ldi	r30, 0xBE	; 190
+     16a:	fe e2       	ldi	r31, 0x2E	; 46
      16c:	02 c0       	rjmp	.+4      	; 0x172 <__do_copy_data+0x10>
      16e:	05 90       	lpm	r0, Z+
      170:	0d 92       	st	X+, r0
-     172:	a0 37       	cpi	r26, 0x70	; 112
+     172:	a6 38       	cpi	r26, 0x86	; 134
      174:	b1 07       	cpc	r27, r17
      176:	d9 f7       	brne	.-10     	; 0x16e <__do_copy_data+0xc>
 
 00000178 <__do_clear_bss>:
      178:	21 e0       	ldi	r18, 0x01	; 1
-     17a:	a0 e7       	ldi	r26, 0x70	; 112
+     17a:	a6 e8       	ldi	r26, 0x86	; 134
      17c:	b0 e0       	ldi	r27, 0x00	; 0
      17e:	01 c0       	rjmp	.+2      	; 0x182 <.do_clear_bss_start>
 
@@ -167,11 +167,11 @@ Disassembly of section .text:
      180:	1d 92       	st	X+, r1
 
 00000182 <.do_clear_bss_start>:
-     182:	ae 34       	cpi	r26, 0x4E	; 78
+     182:	a4 36       	cpi	r26, 0x64	; 100
      184:	b2 07       	cpc	r27, r18
      186:	e1 f7       	brne	.-8      	; 0x180 <.do_clear_bss_loop>
-     188:	0e 94 3c 07 	call	0xe78	; 0xe78 <main>
-     18c:	0c 94 cc 16 	jmp	0x2d98	; 0x2d98 <_exit>
+     188:	0e 94 3e 07 	call	0xe7c	; 0xe7c <main>
+     18c:	0c 94 5d 17 	jmp	0x2eba	; 0x2eba <_exit>
 
 00000190 <__bad_interrupt>:
      190:	0c 94 00 00 	jmp	0	; 0x0 <__vectors>
@@ -201,11 +201,11 @@ Disassembly of section .text:
      1ba:	08 95       	ret
 
 000001bc <buzzer_beep>:
-     1bc:	80 93 96 00 	sts	0x0096, r24	; 0x800096 <beep_on_cnt>
-     1c0:	60 93 95 00 	sts	0x0095, r22	; 0x800095 <beep_off_cnt>
-     1c4:	80 93 94 00 	sts	0x0094, r24	; 0x800094 <beep_on_saved>
-     1c8:	60 93 93 00 	sts	0x0093, r22	; 0x800093 <beep_off_saved>
-     1cc:	40 93 92 00 	sts	0x0092, r20	; 0x800092 <beep_repeats>
+     1bc:	80 93 ac 00 	sts	0x00AC, r24	; 0x8000ac <beep_on_cnt>
+     1c0:	60 93 ab 00 	sts	0x00AB, r22	; 0x8000ab <beep_off_cnt>
+     1c4:	80 93 aa 00 	sts	0x00AA, r24	; 0x8000aa <beep_on_saved>
+     1c8:	60 93 a9 00 	sts	0x00A9, r22	; 0x8000a9 <beep_off_saved>
+     1cc:	40 93 a8 00 	sts	0x00A8, r20	; 0x8000a8 <beep_repeats>
      1d0:	8a e6       	ldi	r24, 0x6A	; 106
      1d2:	83 bf       	out	0x33, r24	; 51
      1d4:	8f eb       	ldi	r24, 0xBF	; 191
@@ -226,14 +226,14 @@ Disassembly of section .text:
      1ee:	89 9f       	mul	r24, r25
      1f0:	e0 01       	movw	r28, r0
      1f2:	11 24       	eor	r1, r1
-     1f4:	ca 5c       	subi	r28, 0xCA	; 202
+     1f4:	c4 5b       	subi	r28, 0xB4	; 180
      1f6:	de 4f       	sbci	r29, 0xFE	; 254
      1f8:	00 23       	and	r16, r16
      1fa:	e9 f0       	breq	.+58     	; 0x236 <button_scan_poll+0x5c>
-     1fc:	90 91 28 01 	lds	r25, 0x0128	; 0x800128 <state_flags>
+     1fc:	90 91 3e 01 	lds	r25, 0x013E	; 0x80013e <state_flags>
      200:	91 fd       	sbrc	r25, 1
      202:	04 c0       	rjmp	.+8      	; 0x20c <button_scan_poll+0x32>
-     204:	90 91 25 01 	lds	r25, 0x0125	; 0x800125 <sensor_status>
+     204:	90 91 3b 01 	lds	r25, 0x013B	; 0x80013b <sensor_status>
      208:	93 ff       	sbrs	r25, 3
      20a:	15 c0       	rjmp	.+42     	; 0x236 <button_scan_poll+0x5c>
      20c:	48 81       	ld	r20, Y
@@ -267,7 +267,7 @@ Disassembly of section .text:
      244:	71 05       	cpc	r23, r1
      246:	c1 f4       	brne	.+48     	; 0x278 <button_scan_poll+0x9e>
      248:	18 2f       	mov	r17, r24
-     24a:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
+     24a:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
      24e:	40 e0       	ldi	r20, 0x00	; 0
      250:	60 e0       	ldi	r22, 0x00	; 0
      252:	8f e0       	ldi	r24, 0x0F	; 15
@@ -278,12 +278,12 @@ Disassembly of section .text:
      25e:	88 0f       	add	r24, r24
      260:	1a 95       	dec	r17
      262:	ea f7       	brpl	.-6      	; 0x25e <button_scan_poll+0x84>
-     264:	90 91 b4 00 	lds	r25, 0x00B4	; 0x8000b4 <btn_edge_flags>
+     264:	90 91 ca 00 	lds	r25, 0x00CA	; 0x8000ca <btn_edge_flags>
      268:	98 2b       	or	r25, r24
-     26a:	90 93 b4 00 	sts	0x00B4, r25	; 0x8000b4 <btn_edge_flags>
-     26e:	90 91 b3 00 	lds	r25, 0x00B3	; 0x8000b3 <btn_latch_flags>
+     26a:	90 93 ca 00 	sts	0x00CA, r25	; 0x8000ca <btn_edge_flags>
+     26e:	90 91 c9 00 	lds	r25, 0x00C9	; 0x8000c9 <btn_latch_flags>
      272:	89 2b       	or	r24, r25
-     274:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <btn_latch_flags>
+     274:	80 93 c9 00 	sts	0x00C9, r24	; 0x8000c9 <btn_latch_flags>
      278:	01 11       	cpse	r16, r1
      27a:	04 c0       	rjmp	.+8      	; 0x284 <button_scan_poll+0xaa>
      27c:	18 82       	st	Y, r1
@@ -295,631 +295,631 @@ Disassembly of section .text:
      288:	1f 91       	pop	r17
      28a:	0f 91       	pop	r16
      28c:	08 95       	ret
-     28e:	ce e2       	ldi	r28, 0x2E	; 46
+     28e:	c4 e4       	ldi	r28, 0x44	; 68
      290:	d1 e0       	ldi	r29, 0x01	; 1
      292:	86 30       	cpi	r24, 0x06	; 6
      294:	09 f0       	breq	.+2      	; 0x298 <button_scan_poll+0xbe>
      296:	b0 cf       	rjmp	.-160    	; 0x1f8 <button_scan_poll+0x1e>
-     298:	c2 e3       	ldi	r28, 0x32	; 50
+     298:	c8 e4       	ldi	r28, 0x48	; 72
      29a:	d1 e0       	ldi	r29, 0x01	; 1
      29c:	ad cf       	rjmp	.-166    	; 0x1f8 <button_scan_poll+0x1e>
 
 0000029e <update_timers_1sec>:
-     29e:	80 91 e4 00 	lds	r24, 0x00E4	; 0x8000e4 <sec_cnt>
+     29e:	80 91 fa 00 	lds	r24, 0x00FA	; 0x8000fa <sec_cnt>
      2a2:	8f 5f       	subi	r24, 0xFF	; 255
-     2a4:	80 93 e4 00 	sts	0x00E4, r24	; 0x8000e4 <sec_cnt>
-     2a8:	80 91 17 01 	lds	r24, 0x0117	; 0x800117 <reset_state_flag>
+     2a4:	80 93 fa 00 	sts	0x00FA, r24	; 0x8000fa <sec_cnt>
+     2a8:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <reset_state_flag>
      2ac:	88 23       	and	r24, r24
      2ae:	29 f0       	breq	.+10     	; 0x2ba <update_timers_1sec+0x1c>
-     2b0:	80 91 17 01 	lds	r24, 0x0117	; 0x800117 <reset_state_flag>
+     2b0:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <reset_state_flag>
      2b4:	81 50       	subi	r24, 0x01	; 1
-     2b6:	80 93 17 01 	sts	0x0117, r24	; 0x800117 <reset_state_flag>
-     2ba:	80 91 bf 00 	lds	r24, 0x00BF	; 0x8000bf <defrost_tmr4>
+     2b6:	80 93 2d 01 	sts	0x012D, r24	; 0x80012d <reset_state_flag>
+     2ba:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <defrost_tmr4>
      2be:	81 11       	cpse	r24, r1
      2c0:	ec c1       	rjmp	.+984    	; 0x69a <__stack+0x23b>
-     2c2:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     2c2:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      2c6:	81 72       	andi	r24, 0x21	; 33
      2c8:	19 f0       	breq	.+6      	; 0x2d0 <update_timers_1sec+0x32>
      2ca:	82 e0       	ldi	r24, 0x02	; 2
-     2cc:	80 93 bf 00 	sts	0x00BF, r24	; 0x8000bf <defrost_tmr4>
-     2d0:	80 91 9b 00 	lds	r24, 0x009B	; 0x80009b <buzzer_timer>
+     2cc:	80 93 d5 00 	sts	0x00D5, r24	; 0x8000d5 <defrost_tmr4>
+     2d0:	80 91 b1 00 	lds	r24, 0x00B1	; 0x8000b1 <buzzer_timer>
      2d4:	81 11       	cpse	r24, r1
      2d6:	e5 c1       	rjmp	.+970    	; 0x6a2 <__stack+0x243>
      2d8:	81 e0       	ldi	r24, 0x01	; 1
-     2da:	80 93 9b 00 	sts	0x009B, r24	; 0x80009b <buzzer_timer>
-     2de:	80 91 d1 00 	lds	r24, 0x00D1	; 0x8000d1 <timer_16_a>
-     2e2:	90 91 d2 00 	lds	r25, 0x00D2	; 0x8000d2 <timer_16_a+0x1>
+     2da:	80 93 b1 00 	sts	0x00B1, r24	; 0x8000b1 <buzzer_timer>
+     2de:	80 91 e7 00 	lds	r24, 0x00E7	; 0x8000e7 <timer_16_a>
+     2e2:	90 91 e8 00 	lds	r25, 0x00E8	; 0x8000e8 <timer_16_a+0x1>
      2e6:	89 2b       	or	r24, r25
      2e8:	49 f0       	breq	.+18     	; 0x2fc <update_timers_1sec+0x5e>
-     2ea:	80 91 d1 00 	lds	r24, 0x00D1	; 0x8000d1 <timer_16_a>
-     2ee:	90 91 d2 00 	lds	r25, 0x00D2	; 0x8000d2 <timer_16_a+0x1>
+     2ea:	80 91 e7 00 	lds	r24, 0x00E7	; 0x8000e7 <timer_16_a>
+     2ee:	90 91 e8 00 	lds	r25, 0x00E8	; 0x8000e8 <timer_16_a+0x1>
      2f2:	01 97       	sbiw	r24, 0x01	; 1
-     2f4:	90 93 d2 00 	sts	0x00D2, r25	; 0x8000d2 <timer_16_a+0x1>
-     2f8:	80 93 d1 00 	sts	0x00D1, r24	; 0x8000d1 <timer_16_a>
-     2fc:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
+     2f4:	90 93 e8 00 	sts	0x00E8, r25	; 0x8000e8 <timer_16_a+0x1>
+     2f8:	80 93 e7 00 	sts	0x00E7, r24	; 0x8000e7 <timer_16_a>
+     2fc:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
      300:	80 ff       	sbrs	r24, 0
      302:	d3 c1       	rjmp	.+934    	; 0x6aa <__stack+0x24b>
-     304:	80 91 a6 00 	lds	r24, 0x00A6	; 0x8000a6 <btn1_hold_timer>
+     304:	80 91 bc 00 	lds	r24, 0x00BC	; 0x8000bc <btn1_hold_timer>
      308:	8f 3f       	cpi	r24, 0xFF	; 255
      30a:	09 f4       	brne	.+2      	; 0x30e <update_timers_1sec+0x70>
      30c:	ce c1       	rjmp	.+924    	; 0x6aa <__stack+0x24b>
-     30e:	80 91 a6 00 	lds	r24, 0x00A6	; 0x8000a6 <btn1_hold_timer>
+     30e:	80 91 bc 00 	lds	r24, 0x00BC	; 0x8000bc <btn1_hold_timer>
      312:	8f 5f       	subi	r24, 0xFF	; 255
-     314:	80 93 a6 00 	sts	0x00A6, r24	; 0x8000a6 <btn1_hold_timer>
-     318:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
+     314:	80 93 bc 00 	sts	0x00BC, r24	; 0x8000bc <btn1_hold_timer>
+     318:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
      31c:	81 ff       	sbrs	r24, 1
      31e:	c8 c1       	rjmp	.+912    	; 0x6b0 <__stack+0x251>
-     320:	80 91 a5 00 	lds	r24, 0x00A5	; 0x8000a5 <btn2_hold_timer>
+     320:	80 91 bb 00 	lds	r24, 0x00BB	; 0x8000bb <btn2_hold_timer>
      324:	8f 3f       	cpi	r24, 0xFF	; 255
      326:	09 f4       	brne	.+2      	; 0x32a <update_timers_1sec+0x8c>
      328:	c3 c1       	rjmp	.+902    	; 0x6b0 <__stack+0x251>
-     32a:	80 91 a5 00 	lds	r24, 0x00A5	; 0x8000a5 <btn2_hold_timer>
+     32a:	80 91 bb 00 	lds	r24, 0x00BB	; 0x8000bb <btn2_hold_timer>
      32e:	8f 5f       	subi	r24, 0xFF	; 255
-     330:	80 93 a5 00 	sts	0x00A5, r24	; 0x8000a5 <btn2_hold_timer>
-     334:	80 91 bd 00 	lds	r24, 0x00BD	; 0x8000bd <defrost_lock_cnt>
+     330:	80 93 bb 00 	sts	0x00BB, r24	; 0x8000bb <btn2_hold_timer>
+     334:	80 91 d3 00 	lds	r24, 0x00D3	; 0x8000d3 <defrost_lock_cnt>
      338:	88 23       	and	r24, r24
      33a:	29 f0       	breq	.+10     	; 0x346 <update_timers_1sec+0xa8>
-     33c:	80 91 bd 00 	lds	r24, 0x00BD	; 0x8000bd <defrost_lock_cnt>
+     33c:	80 91 d3 00 	lds	r24, 0x00D3	; 0x8000d3 <defrost_lock_cnt>
      340:	81 50       	subi	r24, 0x01	; 1
-     342:	80 93 bd 00 	sts	0x00BD, r24	; 0x8000bd <defrost_lock_cnt>
-     346:	80 91 a2 00 	lds	r24, 0x00A2	; 0x8000a2 <test_hold_cnt>
+     342:	80 93 d3 00 	sts	0x00D3, r24	; 0x8000d3 <defrost_lock_cnt>
+     346:	80 91 b8 00 	lds	r24, 0x00B8	; 0x8000b8 <test_hold_cnt>
      34a:	8f 3f       	cpi	r24, 0xFF	; 255
      34c:	29 f0       	breq	.+10     	; 0x358 <update_timers_1sec+0xba>
-     34e:	80 91 a2 00 	lds	r24, 0x00A2	; 0x8000a2 <test_hold_cnt>
+     34e:	80 91 b8 00 	lds	r24, 0x00B8	; 0x8000b8 <test_hold_cnt>
      352:	8f 5f       	subi	r24, 0xFF	; 255
-     354:	80 93 a2 00 	sts	0x00A2, r24	; 0x8000a2 <test_hold_cnt>
-     358:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
+     354:	80 93 b8 00 	sts	0x00B8, r24	; 0x8000b8 <test_hold_cnt>
+     358:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
      35c:	80 ff       	sbrs	r24, 0
      35e:	05 c0       	rjmp	.+10     	; 0x36a <update_timers_1sec+0xcc>
-     360:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <test_elapsed>
+     360:	80 91 b9 00 	lds	r24, 0x00B9	; 0x8000b9 <test_elapsed>
      364:	8f 5f       	subi	r24, 0xFF	; 255
-     366:	80 93 a3 00 	sts	0x00A3, r24	; 0x8000a3 <test_elapsed>
-     36a:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     366:	80 93 b9 00 	sts	0x00B9, r24	; 0x8000b9 <test_elapsed>
+     36a:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      36e:	86 70       	andi	r24, 0x06	; 6
      370:	82 30       	cpi	r24, 0x02	; 2
      372:	39 f4       	brne	.+14     	; 0x382 <update_timers_1sec+0xe4>
-     374:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     374:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      378:	84 60       	ori	r24, 0x04	; 4
-     37a:	80 93 dc 00 	sts	0x00DC, r24	; 0x8000dc <mode_state>
-     37e:	10 92 b8 00 	sts	0x00B8, r1	; 0x8000b8 <heating_time_cnt>
-     382:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     37a:	80 93 f2 00 	sts	0x00F2, r24	; 0x8000f2 <mode_state>
+     37e:	10 92 ce 00 	sts	0x00CE, r1	; 0x8000ce <heating_time_cnt>
+     382:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      386:	82 fd       	sbrc	r24, 2
      388:	1d c0       	rjmp	.+58     	; 0x3c4 <update_timers_1sec+0x126>
-     38a:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
+     38a:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
      38e:	80 ff       	sbrs	r24, 0
      390:	19 c0       	rjmp	.+50     	; 0x3c4 <update_timers_1sec+0x126>
-     392:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     392:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      396:	82 fd       	sbrc	r24, 2
      398:	15 c0       	rjmp	.+42     	; 0x3c4 <update_timers_1sec+0x126>
-     39a:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
+     39a:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
      39e:	82 fd       	sbrc	r24, 2
      3a0:	11 c0       	rjmp	.+34     	; 0x3c4 <update_timers_1sec+0x126>
-     3a2:	80 91 cb 00 	lds	r24, 0x00CB	; 0x8000cb <timer_16_d>
-     3a6:	90 91 cc 00 	lds	r25, 0x00CC	; 0x8000cc <timer_16_d+0x1>
+     3a2:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <timer_16_d>
+     3a6:	90 91 e2 00 	lds	r25, 0x00E2	; 0x8000e2 <timer_16_d+0x1>
      3aa:	07 97       	sbiw	r24, 0x07	; 7
      3ac:	58 f0       	brcs	.+22     	; 0x3c4 <update_timers_1sec+0x126>
-     3ae:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     3ae:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      3b2:	84 60       	ori	r24, 0x04	; 4
-     3b4:	80 93 dc 00 	sts	0x00DC, r24	; 0x8000dc <mode_state>
-     3b8:	10 92 b8 00 	sts	0x00B8, r1	; 0x8000b8 <heating_time_cnt>
-     3bc:	10 92 cc 00 	sts	0x00CC, r1	; 0x8000cc <timer_16_d+0x1>
-     3c0:	10 92 cb 00 	sts	0x00CB, r1	; 0x8000cb <timer_16_d>
-     3c4:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     3b4:	80 93 f2 00 	sts	0x00F2, r24	; 0x8000f2 <mode_state>
+     3b8:	10 92 ce 00 	sts	0x00CE, r1	; 0x8000ce <heating_time_cnt>
+     3bc:	10 92 e2 00 	sts	0x00E2, r1	; 0x8000e2 <timer_16_d+0x1>
+     3c0:	10 92 e1 00 	sts	0x00E1, r1	; 0x8000e1 <timer_16_d>
+     3c4:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      3c8:	82 fd       	sbrc	r24, 2
      3ca:	75 c1       	rjmp	.+746    	; 0x6b6 <__stack+0x257>
-     3cc:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
+     3cc:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
      3d0:	80 ff       	sbrs	r24, 0
      3d2:	71 c1       	rjmp	.+738    	; 0x6b6 <__stack+0x257>
-     3d4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
+     3d4:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
      3d8:	82 fd       	sbrc	r24, 2
      3da:	6d c1       	rjmp	.+730    	; 0x6b6 <__stack+0x257>
      3dc:	82 e3       	ldi	r24, 0x32	; 50
-     3de:	80 93 ba 00 	sts	0x00BA, r24	; 0x8000ba <stage_timeout_val>
+     3de:	80 93 d0 00 	sts	0x00D0, r24	; 0x8000d0 <stage_timeout_val>
      3e2:	84 e0       	ldi	r24, 0x04	; 4
-     3e4:	80 93 10 01 	sts	0x0110, r24	; 0x800110 <timing_param_1>
+     3e4:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <timing_param_1>
      3e8:	88 e0       	ldi	r24, 0x08	; 8
-     3ea:	80 93 0f 01 	sts	0x010F, r24	; 0x80010f <timing_param_2>
-     3ee:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     3ea:	80 93 25 01 	sts	0x0125, r24	; 0x800125 <timing_param_2>
+     3ee:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      3f2:	82 ff       	sbrs	r24, 2
      3f4:	10 c0       	rjmp	.+32     	; 0x416 <__LOCK_REGION_LENGTH__+0x16>
-     3f6:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
+     3f6:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
      3fa:	80 ff       	sbrs	r24, 0
      3fc:	0c c0       	rjmp	.+24     	; 0x416 <__LOCK_REGION_LENGTH__+0x16>
-     3fe:	80 91 18 01 	lds	r24, 0x0118	; 0x800118 <defrost_counter>
+     3fe:	80 91 2e 01 	lds	r24, 0x012E	; 0x80012e <defrost_counter>
      402:	89 31       	cpi	r24, 0x19	; 25
      404:	40 f0       	brcs	.+16     	; 0x416 <__LOCK_REGION_LENGTH__+0x16>
      406:	82 e0       	ldi	r24, 0x02	; 2
-     408:	80 93 0e 01 	sts	0x010E, r24	; 0x80010e <defrost_flag_2>
-     40c:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     408:	80 93 24 01 	sts	0x0124, r24	; 0x800124 <defrost_flag_2>
+     40c:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      410:	88 60       	ori	r24, 0x08	; 8
-     412:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-     416:	80 91 cd 00 	lds	r24, 0x00CD	; 0x8000cd <timer_16_c>
-     41a:	90 91 ce 00 	lds	r25, 0x00CE	; 0x8000ce <timer_16_c+0x1>
+     412:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+     416:	80 91 e3 00 	lds	r24, 0x00E3	; 0x8000e3 <timer_16_c>
+     41a:	90 91 e4 00 	lds	r25, 0x00E4	; 0x8000e4 <timer_16_c+0x1>
      41e:	89 2b       	or	r24, r25
      420:	69 f0       	breq	.+26     	; 0x43c <__LOCK_REGION_LENGTH__+0x3c>
-     422:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
+     422:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
      426:	80 ff       	sbrs	r24, 0
      428:	09 c0       	rjmp	.+18     	; 0x43c <__LOCK_REGION_LENGTH__+0x3c>
-     42a:	80 91 cd 00 	lds	r24, 0x00CD	; 0x8000cd <timer_16_c>
-     42e:	90 91 ce 00 	lds	r25, 0x00CE	; 0x8000ce <timer_16_c+0x1>
+     42a:	80 91 e3 00 	lds	r24, 0x00E3	; 0x8000e3 <timer_16_c>
+     42e:	90 91 e4 00 	lds	r25, 0x00E4	; 0x8000e4 <timer_16_c+0x1>
      432:	01 97       	sbiw	r24, 0x01	; 1
-     434:	90 93 ce 00 	sts	0x00CE, r25	; 0x8000ce <timer_16_c+0x1>
-     438:	80 93 cd 00 	sts	0x00CD, r24	; 0x8000cd <timer_16_c>
-     43c:	80 91 cb 00 	lds	r24, 0x00CB	; 0x8000cb <timer_16_d>
-     440:	90 91 cc 00 	lds	r25, 0x00CC	; 0x8000cc <timer_16_d+0x1>
+     434:	90 93 e4 00 	sts	0x00E4, r25	; 0x8000e4 <timer_16_c+0x1>
+     438:	80 93 e3 00 	sts	0x00E3, r24	; 0x8000e3 <timer_16_c>
+     43c:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <timer_16_d>
+     440:	90 91 e2 00 	lds	r25, 0x00E2	; 0x8000e2 <timer_16_d+0x1>
      444:	89 2b       	or	r24, r25
      446:	49 f0       	breq	.+18     	; 0x45a <__LOCK_REGION_LENGTH__+0x5a>
-     448:	80 91 cb 00 	lds	r24, 0x00CB	; 0x8000cb <timer_16_d>
-     44c:	90 91 cc 00 	lds	r25, 0x00CC	; 0x8000cc <timer_16_d+0x1>
+     448:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <timer_16_d>
+     44c:	90 91 e2 00 	lds	r25, 0x00E2	; 0x8000e2 <timer_16_d+0x1>
      450:	01 97       	sbiw	r24, 0x01	; 1
-     452:	90 93 cc 00 	sts	0x00CC, r25	; 0x8000cc <timer_16_d+0x1>
-     456:	80 93 cb 00 	sts	0x00CB, r24	; 0x8000cb <timer_16_d>
-     45a:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
+     452:	90 93 e2 00 	sts	0x00E2, r25	; 0x8000e2 <timer_16_d+0x1>
+     456:	80 93 e1 00 	sts	0x00E1, r24	; 0x8000e1 <timer_16_d>
+     45a:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
      45e:	80 fd       	sbrc	r24, 0
      460:	32 c1       	rjmp	.+612    	; 0x6c6 <__stack+0x267>
      462:	8a e0       	ldi	r24, 0x0A	; 10
-     464:	80 93 d8 00 	sts	0x00D8, r24	; 0x8000d8 <door_close_cnt1>
-     468:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <door_close_cnt4>
+     464:	80 93 ee 00 	sts	0x00EE, r24	; 0x8000ee <door_close_cnt1>
+     468:	80 91 eb 00 	lds	r24, 0x00EB	; 0x8000eb <door_close_cnt4>
      46c:	81 11       	cpse	r24, r1
      46e:	2f c1       	rjmp	.+606    	; 0x6ce <__stack+0x26f>
-     470:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     470:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      474:	80 64       	ori	r24, 0x40	; 64
-     476:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-     47a:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     476:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+     47a:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      47e:	81 fd       	sbrc	r24, 1
      480:	2a c1       	rjmp	.+596    	; 0x6d6 <__stack+0x277>
-     482:	80 91 c3 00 	lds	r24, 0x00C3	; 0x8000c3 <uptime_hi>
+     482:	80 91 d9 00 	lds	r24, 0x00D9	; 0x8000d9 <uptime_hi>
      486:	84 35       	cpi	r24, 0x54	; 84
      488:	48 f0       	brcs	.+18     	; 0x49c <__stack+0x3d>
-     48a:	80 91 c3 00 	lds	r24, 0x00C3	; 0x8000c3 <uptime_hi>
-     48e:	90 91 c4 00 	lds	r25, 0x00C4	; 0x8000c4 <uptime_lo>
+     48a:	80 91 d9 00 	lds	r24, 0x00D9	; 0x8000d9 <uptime_hi>
+     48e:	90 91 da 00 	lds	r25, 0x00DA	; 0x8000da <uptime_lo>
      492:	84 55       	subi	r24, 0x54	; 84
      494:	90 36       	cpi	r25, 0x60	; 96
      496:	a0 f4       	brcc	.+40     	; 0x4c0 <__stack+0x61>
      498:	81 30       	cpi	r24, 0x01	; 1
      49a:	90 f4       	brcc	.+36     	; 0x4c0 <__stack+0x61>
-     49c:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     49c:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      4a0:	82 fd       	sbrc	r24, 2
      4a2:	0e c0       	rjmp	.+28     	; 0x4c0 <__stack+0x61>
-     4a4:	80 91 c4 00 	lds	r24, 0x00C4	; 0x8000c4 <uptime_lo>
+     4a4:	80 91 da 00 	lds	r24, 0x00DA	; 0x8000da <uptime_lo>
      4a8:	8f 5f       	subi	r24, 0xFF	; 255
-     4aa:	80 93 c4 00 	sts	0x00C4, r24	; 0x8000c4 <uptime_lo>
-     4ae:	80 91 c4 00 	lds	r24, 0x00C4	; 0x8000c4 <uptime_lo>
+     4aa:	80 93 da 00 	sts	0x00DA, r24	; 0x8000da <uptime_lo>
+     4ae:	80 91 da 00 	lds	r24, 0x00DA	; 0x8000da <uptime_lo>
      4b2:	81 11       	cpse	r24, r1
      4b4:	05 c0       	rjmp	.+10     	; 0x4c0 <__stack+0x61>
-     4b6:	80 91 c3 00 	lds	r24, 0x00C3	; 0x8000c3 <uptime_hi>
+     4b6:	80 91 d9 00 	lds	r24, 0x00D9	; 0x8000d9 <uptime_hi>
      4ba:	8f 5f       	subi	r24, 0xFF	; 255
-     4bc:	80 93 c3 00 	sts	0x00C3, r24	; 0x8000c3 <uptime_hi>
-     4c0:	80 91 e4 00 	lds	r24, 0x00E4	; 0x8000e4 <sec_cnt>
+     4bc:	80 93 d9 00 	sts	0x00D9, r24	; 0x8000d9 <uptime_hi>
+     4c0:	80 91 fa 00 	lds	r24, 0x00FA	; 0x8000fa <sec_cnt>
      4c4:	80 ff       	sbrs	r24, 0
      4c6:	05 c0       	rjmp	.+10     	; 0x4d2 <__stack+0x73>
-     4c8:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <event_flags>
+     4c8:	80 91 43 01 	lds	r24, 0x0143	; 0x800143 <event_flags>
      4cc:	80 61       	ori	r24, 0x10	; 16
-     4ce:	80 93 2d 01 	sts	0x012D, r24	; 0x80012d <event_flags>
-     4d2:	80 91 a4 00 	lds	r24, 0x00A4	; 0x8000a4 <test_submode>
+     4ce:	80 93 43 01 	sts	0x0143, r24	; 0x800143 <event_flags>
+     4d2:	80 91 ba 00 	lds	r24, 0x00BA	; 0x8000ba <test_submode>
      4d6:	81 11       	cpse	r24, r1
      4d8:	0e c1       	rjmp	.+540    	; 0x6f6 <__stack+0x297>
-     4da:	80 91 a0 00 	lds	r24, 0x00A0	; 0x8000a0 <flags_0202>
+     4da:	80 91 b6 00 	lds	r24, 0x00B6	; 0x8000b6 <flags_0202>
      4de:	8f 7d       	andi	r24, 0xDF	; 223
-     4e0:	80 93 a0 00 	sts	0x00A0, r24	; 0x8000a0 <flags_0202>
-     4e4:	80 91 e4 00 	lds	r24, 0x00E4	; 0x8000e4 <sec_cnt>
+     4e0:	80 93 b6 00 	sts	0x00B6, r24	; 0x8000b6 <flags_0202>
+     4e4:	80 91 fa 00 	lds	r24, 0x00FA	; 0x8000fa <sec_cnt>
      4e8:	8e 31       	cpi	r24, 0x1E	; 30
      4ea:	48 f0       	brcs	.+18     	; 0x4fe <__stack+0x9f>
-     4ec:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
+     4ec:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
      4f0:	80 fd       	sbrc	r24, 0
      4f2:	05 c0       	rjmp	.+10     	; 0x4fe <__stack+0x9f>
-     4f4:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
+     4f4:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
      4f8:	82 60       	ori	r24, 0x02	; 2
-     4fa:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <service_flags>
-     4fe:	80 91 e4 00 	lds	r24, 0x00E4	; 0x8000e4 <sec_cnt>
+     4fa:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <service_flags>
+     4fe:	80 91 fa 00 	lds	r24, 0x00FA	; 0x8000fa <sec_cnt>
      502:	8c 33       	cpi	r24, 0x3C	; 60
      504:	08 f4       	brcc	.+2      	; 0x508 <__stack+0xa9>
      506:	a1 c1       	rjmp	.+834    	; 0x84a <__stack+0x3eb>
-     508:	10 92 e4 00 	sts	0x00E4, r1	; 0x8000e4 <sec_cnt>
-     50c:	80 91 e3 00 	lds	r24, 0x00E3	; 0x8000e3 <min_cnt>
+     508:	10 92 fa 00 	sts	0x00FA, r1	; 0x8000fa <sec_cnt>
+     50c:	80 91 f9 00 	lds	r24, 0x00F9	; 0x8000f9 <min_cnt>
      510:	8f 5f       	subi	r24, 0xFF	; 255
-     512:	80 93 e3 00 	sts	0x00E3, r24	; 0x8000e3 <min_cnt>
-     516:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
+     512:	80 93 f9 00 	sts	0x00F9, r24	; 0x8000f9 <min_cnt>
+     516:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
      51a:	82 ff       	sbrs	r24, 2
      51c:	09 c0       	rjmp	.+18     	; 0x530 <__stack+0xd1>
-     51e:	80 91 9d 00 	lds	r24, 0x009D	; 0x80009d <start_delay_15>
+     51e:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <start_delay_15>
      522:	8f 30       	cpi	r24, 0x0F	; 15
      524:	28 f4       	brcc	.+10     	; 0x530 <__stack+0xd1>
-     526:	80 91 9d 00 	lds	r24, 0x009D	; 0x80009d <start_delay_15>
+     526:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <start_delay_15>
      52a:	8f 5f       	subi	r24, 0xFF	; 255
-     52c:	80 93 9d 00 	sts	0x009D, r24	; 0x80009d <start_delay_15>
-     530:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     52c:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <start_delay_15>
+     530:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      534:	83 fd       	sbrc	r24, 3
      536:	e3 c0       	rjmp	.+454    	; 0x6fe <__stack+0x29f>
-     538:	10 92 b8 00 	sts	0x00B8, r1	; 0x8000b8 <heating_time_cnt>
-     53c:	80 91 b9 00 	lds	r24, 0x00B9	; 0x8000b9 <defrost_accum_min>
+     538:	10 92 ce 00 	sts	0x00CE, r1	; 0x8000ce <heating_time_cnt>
+     53c:	80 91 cf 00 	lds	r24, 0x00CF	; 0x8000cf <defrost_accum_min>
      540:	8c 33       	cpi	r24, 0x3C	; 60
      542:	08 f0       	brcs	.+2      	; 0x546 <__stack+0xe7>
      544:	e2 c0       	rjmp	.+452    	; 0x70a <__stack+0x2ab>
-     546:	80 91 b9 00 	lds	r24, 0x00B9	; 0x8000b9 <defrost_accum_min>
+     546:	80 91 cf 00 	lds	r24, 0x00CF	; 0x8000cf <defrost_accum_min>
      54a:	8f 5f       	subi	r24, 0xFF	; 255
-     54c:	80 93 b9 00 	sts	0x00B9, r24	; 0x8000b9 <defrost_accum_min>
-     550:	80 91 fe 00 	lds	r24, 0x00FE	; 0x8000fe <defrost_work_state>
+     54c:	80 93 cf 00 	sts	0x00CF, r24	; 0x8000cf <defrost_accum_min>
+     550:	80 91 14 01 	lds	r24, 0x0114	; 0x800114 <defrost_work_state>
      554:	88 23       	and	r24, r24
      556:	29 f0       	breq	.+10     	; 0x562 <__stack+0x103>
-     558:	80 91 fe 00 	lds	r24, 0x00FE	; 0x8000fe <defrost_work_state>
+     558:	80 91 14 01 	lds	r24, 0x0114	; 0x800114 <defrost_work_state>
      55c:	81 50       	subi	r24, 0x01	; 1
-     55e:	80 93 fe 00 	sts	0x00FE, r24	; 0x8000fe <defrost_work_state>
-     562:	80 91 d6 00 	lds	r24, 0x00D6	; 0x8000d6 <door_close_cnt3>
+     55e:	80 93 14 01 	sts	0x0114, r24	; 0x800114 <defrost_work_state>
+     562:	80 91 ec 00 	lds	r24, 0x00EC	; 0x8000ec <door_close_cnt3>
      566:	88 23       	and	r24, r24
      568:	09 f4       	brne	.+2      	; 0x56c <__stack+0x10d>
      56a:	de c0       	rjmp	.+444    	; 0x728 <__stack+0x2c9>
-     56c:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
+     56c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
      570:	80 fd       	sbrc	r24, 0
      572:	da c0       	rjmp	.+436    	; 0x728 <__stack+0x2c9>
-     574:	80 91 d6 00 	lds	r24, 0x00D6	; 0x8000d6 <door_close_cnt3>
+     574:	80 91 ec 00 	lds	r24, 0x00EC	; 0x8000ec <door_close_cnt3>
      578:	81 50       	subi	r24, 0x01	; 1
-     57a:	80 93 d6 00 	sts	0x00D6, r24	; 0x8000d6 <door_close_cnt3>
-     57e:	80 91 d8 00 	lds	r24, 0x00D8	; 0x8000d8 <door_close_cnt1>
+     57a:	80 93 ec 00 	sts	0x00EC, r24	; 0x8000ec <door_close_cnt3>
+     57e:	80 91 ee 00 	lds	r24, 0x00EE	; 0x8000ee <door_close_cnt1>
      582:	88 23       	and	r24, r24
      584:	49 f0       	breq	.+18     	; 0x598 <__stack+0x139>
-     586:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
+     586:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
      58a:	80 ff       	sbrs	r24, 0
      58c:	05 c0       	rjmp	.+10     	; 0x598 <__stack+0x139>
-     58e:	80 91 d8 00 	lds	r24, 0x00D8	; 0x8000d8 <door_close_cnt1>
+     58e:	80 91 ee 00 	lds	r24, 0x00EE	; 0x8000ee <door_close_cnt1>
      592:	81 50       	subi	r24, 0x01	; 1
-     594:	80 93 d8 00 	sts	0x00D8, r24	; 0x8000d8 <door_close_cnt1>
-     598:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
+     594:	80 93 ee 00 	sts	0x00EE, r24	; 0x8000ee <door_close_cnt1>
+     598:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
      59c:	80 fd       	sbrc	r24, 0
      59e:	d7 c0       	rjmp	.+430    	; 0x74e <__stack+0x2ef>
-     5a0:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <door_close_cnt4>
+     5a0:	80 91 eb 00 	lds	r24, 0x00EB	; 0x8000eb <door_close_cnt4>
      5a4:	88 23       	and	r24, r24
      5a6:	29 f0       	breq	.+10     	; 0x5b2 <__stack+0x153>
-     5a8:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <door_close_cnt4>
+     5a8:	80 91 eb 00 	lds	r24, 0x00EB	; 0x8000eb <door_close_cnt4>
      5ac:	81 50       	subi	r24, 0x01	; 1
-     5ae:	80 93 d5 00 	sts	0x00D5, r24	; 0x8000d5 <door_close_cnt4>
-     5b2:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     5ae:	80 93 eb 00 	sts	0x00EB, r24	; 0x8000eb <door_close_cnt4>
+     5b2:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      5b6:	82 fd       	sbrc	r24, 2
      5b8:	16 c0       	rjmp	.+44     	; 0x5e6 <__stack+0x187>
-     5ba:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
+     5ba:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
      5be:	86 fd       	sbrc	r24, 6
      5c0:	12 c0       	rjmp	.+36     	; 0x5e6 <__stack+0x187>
-     5c2:	80 91 c2 00 	lds	r24, 0x00C2	; 0x8000c2 <defrost_tmr1>
+     5c2:	80 91 d8 00 	lds	r24, 0x00D8	; 0x8000d8 <defrost_tmr1>
      5c6:	88 23       	and	r24, r24
      5c8:	29 f0       	breq	.+10     	; 0x5d4 <__stack+0x175>
-     5ca:	80 91 c2 00 	lds	r24, 0x00C2	; 0x8000c2 <defrost_tmr1>
+     5ca:	80 91 d8 00 	lds	r24, 0x00D8	; 0x8000d8 <defrost_tmr1>
      5ce:	81 50       	subi	r24, 0x01	; 1
-     5d0:	80 93 c2 00 	sts	0x00C2, r24	; 0x8000c2 <defrost_tmr1>
-     5d4:	80 91 c0 00 	lds	r24, 0x00C0	; 0x8000c0 <defrost_tmr3>
+     5d0:	80 93 d8 00 	sts	0x00D8, r24	; 0x8000d8 <defrost_tmr1>
+     5d4:	80 91 d6 00 	lds	r24, 0x00D6	; 0x8000d6 <defrost_tmr3>
      5d8:	88 23       	and	r24, r24
      5da:	29 f0       	breq	.+10     	; 0x5e6 <__stack+0x187>
-     5dc:	80 91 c0 00 	lds	r24, 0x00C0	; 0x8000c0 <defrost_tmr3>
+     5dc:	80 91 d6 00 	lds	r24, 0x00D6	; 0x8000d6 <defrost_tmr3>
      5e0:	81 50       	subi	r24, 0x01	; 1
-     5e2:	80 93 c0 00 	sts	0x00C0, r24	; 0x8000c0 <defrost_tmr3>
-     5e6:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     5e2:	80 93 d6 00 	sts	0x00D6, r24	; 0x8000d6 <defrost_tmr3>
+     5e6:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      5ea:	80 ff       	sbrs	r24, 0
      5ec:	bb c0       	rjmp	.+374    	; 0x764 <__stack+0x305>
-     5ee:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <sensor1_raw>
+     5ee:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <sensor1_raw>
      5f2:	80 33       	cpi	r24, 0x30	; 48
      5f4:	08 f0       	brcs	.+2      	; 0x5f8 <__stack+0x199>
      5f6:	b6 c0       	rjmp	.+364    	; 0x764 <__stack+0x305>
-     5f8:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     5f8:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      5fc:	82 fd       	sbrc	r24, 2
      5fe:	b2 c0       	rjmp	.+356    	; 0x764 <__stack+0x305>
-     600:	80 91 c1 00 	lds	r24, 0x00C1	; 0x8000c1 <defrost_tmr2>
+     600:	80 91 d7 00 	lds	r24, 0x00D7	; 0x8000d7 <defrost_tmr2>
      604:	88 23       	and	r24, r24
      606:	29 f0       	breq	.+10     	; 0x612 <__stack+0x1b3>
-     608:	80 91 c1 00 	lds	r24, 0x00C1	; 0x8000c1 <defrost_tmr2>
+     608:	80 91 d7 00 	lds	r24, 0x00D7	; 0x8000d7 <defrost_tmr2>
      60c:	81 50       	subi	r24, 0x01	; 1
-     60e:	80 93 c1 00 	sts	0x00C1, r24	; 0x8000c1 <defrost_tmr2>
-     612:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     60e:	80 93 d7 00 	sts	0x00D7, r24	; 0x8000d7 <defrost_tmr2>
+     612:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      616:	85 ff       	sbrs	r24, 5
      618:	a7 c0       	rjmp	.+334    	; 0x768 <__stack+0x309>
-     61a:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <sensor3_raw>
+     61a:	80 91 34 01 	lds	r24, 0x0134	; 0x800134 <sensor3_raw>
      61e:	85 38       	cpi	r24, 0x85	; 133
      620:	08 f0       	brcs	.+2      	; 0x624 <__stack+0x1c5>
      622:	a2 c0       	rjmp	.+324    	; 0x768 <__stack+0x309>
-     624:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     624:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      628:	82 fd       	sbrc	r24, 2
      62a:	9e c0       	rjmp	.+316    	; 0x768 <__stack+0x309>
-     62c:	80 91 be 00 	lds	r24, 0x00BE	; 0x8000be <defrost_tmr5>
+     62c:	80 91 d4 00 	lds	r24, 0x00D4	; 0x8000d4 <defrost_tmr5>
      630:	88 23       	and	r24, r24
      632:	29 f0       	breq	.+10     	; 0x63e <__stack+0x1df>
-     634:	80 91 be 00 	lds	r24, 0x00BE	; 0x8000be <defrost_tmr5>
+     634:	80 91 d4 00 	lds	r24, 0x00D4	; 0x8000d4 <defrost_tmr5>
      638:	81 50       	subi	r24, 0x01	; 1
-     63a:	80 93 be 00 	sts	0x00BE, r24	; 0x8000be <defrost_tmr5>
-     63e:	80 91 fc 00 	lds	r24, 0x00FC	; 0x8000fc <alarm_blink_toggle>
+     63a:	80 93 d4 00 	sts	0x00D4, r24	; 0x8000d4 <defrost_tmr5>
+     63e:	80 91 12 01 	lds	r24, 0x0112	; 0x800112 <alarm_blink_toggle>
      642:	88 23       	and	r24, r24
      644:	49 f0       	breq	.+18     	; 0x658 <__stack+0x1f9>
-     646:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
+     646:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
      64a:	89 70       	andi	r24, 0x09	; 9
      64c:	29 f0       	breq	.+10     	; 0x658 <__stack+0x1f9>
-     64e:	80 91 fc 00 	lds	r24, 0x00FC	; 0x8000fc <alarm_blink_toggle>
+     64e:	80 91 12 01 	lds	r24, 0x0112	; 0x800112 <alarm_blink_toggle>
      652:	81 50       	subi	r24, 0x01	; 1
-     654:	80 93 fc 00 	sts	0x00FC, r24	; 0x8000fc <alarm_blink_toggle>
-     658:	80 91 fd 00 	lds	r24, 0x00FD	; 0x8000fd <alarm_blink_phase>
+     654:	80 93 12 01 	sts	0x0112, r24	; 0x800112 <alarm_blink_toggle>
+     658:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <alarm_blink_phase>
      65c:	88 23       	and	r24, r24
      65e:	49 f0       	breq	.+18     	; 0x672 <__stack+0x213>
-     660:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
+     660:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
      664:	89 70       	andi	r24, 0x09	; 9
      666:	29 f0       	breq	.+10     	; 0x672 <__stack+0x213>
-     668:	80 91 fd 00 	lds	r24, 0x00FD	; 0x8000fd <alarm_blink_phase>
+     668:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <alarm_blink_phase>
      66c:	81 50       	subi	r24, 0x01	; 1
-     66e:	80 93 fd 00 	sts	0x00FD, r24	; 0x8000fd <alarm_blink_phase>
-     672:	80 91 fc 00 	lds	r24, 0x00FC	; 0x8000fc <alarm_blink_toggle>
+     66e:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <alarm_blink_phase>
+     672:	80 91 12 01 	lds	r24, 0x0112	; 0x800112 <alarm_blink_toggle>
      676:	81 30       	cpi	r24, 0x01	; 1
      678:	09 f0       	breq	.+2      	; 0x67c <__stack+0x21d>
      67a:	78 c0       	rjmp	.+240    	; 0x76c <__stack+0x30d>
-     67c:	10 92 fc 00 	sts	0x00FC, r1	; 0x8000fc <alarm_blink_toggle>
+     67c:	10 92 12 01 	sts	0x0112, r1	; 0x800112 <alarm_blink_toggle>
      680:	8a e1       	ldi	r24, 0x1A	; 26
-     682:	80 93 fd 00 	sts	0x00FD, r24	; 0x8000fd <alarm_blink_phase>
-     686:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     682:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <alarm_blink_phase>
+     686:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      68a:	82 ff       	sbrs	r24, 2
      68c:	74 c0       	rjmp	.+232    	; 0x776 <__stack+0x317>
-     68e:	10 92 fd 00 	sts	0x00FD, r1	; 0x8000fd <alarm_blink_phase>
+     68e:	10 92 13 01 	sts	0x0113, r1	; 0x800113 <alarm_blink_phase>
      692:	84 e2       	ldi	r24, 0x24	; 36
-     694:	80 93 fc 00 	sts	0x00FC, r24	; 0x8000fc <alarm_blink_toggle>
+     694:	80 93 12 01 	sts	0x0112, r24	; 0x800112 <alarm_blink_toggle>
      698:	6e c0       	rjmp	.+220    	; 0x776 <__stack+0x317>
-     69a:	80 91 bf 00 	lds	r24, 0x00BF	; 0x8000bf <defrost_tmr4>
+     69a:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <defrost_tmr4>
      69e:	81 50       	subi	r24, 0x01	; 1
      6a0:	15 ce       	rjmp	.-982    	; 0x2cc <update_timers_1sec+0x2e>
-     6a2:	80 91 9b 00 	lds	r24, 0x009B	; 0x80009b <buzzer_timer>
+     6a2:	80 91 b1 00 	lds	r24, 0x00B1	; 0x8000b1 <buzzer_timer>
      6a6:	81 50       	subi	r24, 0x01	; 1
      6a8:	18 ce       	rjmp	.-976    	; 0x2da <update_timers_1sec+0x3c>
-     6aa:	10 92 a6 00 	sts	0x00A6, r1	; 0x8000a6 <btn1_hold_timer>
+     6aa:	10 92 bc 00 	sts	0x00BC, r1	; 0x8000bc <btn1_hold_timer>
      6ae:	34 ce       	rjmp	.-920    	; 0x318 <update_timers_1sec+0x7a>
-     6b0:	10 92 a5 00 	sts	0x00A5, r1	; 0x8000a5 <btn2_hold_timer>
+     6b0:	10 92 bb 00 	sts	0x00BB, r1	; 0x8000bb <btn2_hold_timer>
      6b4:	3f ce       	rjmp	.-898    	; 0x334 <update_timers_1sec+0x96>
      6b6:	89 e1       	ldi	r24, 0x19	; 25
-     6b8:	80 93 ba 00 	sts	0x00BA, r24	; 0x8000ba <stage_timeout_val>
+     6b8:	80 93 d0 00 	sts	0x00D0, r24	; 0x8000d0 <stage_timeout_val>
      6bc:	83 e0       	ldi	r24, 0x03	; 3
-     6be:	80 93 10 01 	sts	0x0110, r24	; 0x800110 <timing_param_1>
+     6be:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <timing_param_1>
      6c2:	84 e0       	ldi	r24, 0x04	; 4
      6c4:	92 ce       	rjmp	.-732    	; 0x3ea <update_timers_1sec+0x14c>
      6c6:	86 e0       	ldi	r24, 0x06	; 6
-     6c8:	80 93 d6 00 	sts	0x00D6, r24	; 0x8000d6 <door_close_cnt3>
+     6c8:	80 93 ec 00 	sts	0x00EC, r24	; 0x8000ec <door_close_cnt3>
      6cc:	cd ce       	rjmp	.-614    	; 0x468 <__stack+0x9>
-     6ce:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     6ce:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      6d2:	8f 7b       	andi	r24, 0xBF	; 191
      6d4:	d0 ce       	rjmp	.-608    	; 0x476 <__stack+0x17>
-     6d6:	80 91 da 00 	lds	r24, 0x00DA	; 0x8000da <door_open_timer>
+     6d6:	80 91 f0 00 	lds	r24, 0x00F0	; 0x8000f0 <door_open_timer>
      6da:	8c 33       	cpi	r24, 0x3C	; 60
      6dc:	28 f4       	brcc	.+10     	; 0x6e8 <__stack+0x289>
-     6de:	80 91 da 00 	lds	r24, 0x00DA	; 0x8000da <door_open_timer>
+     6de:	80 91 f0 00 	lds	r24, 0x00F0	; 0x8000f0 <door_open_timer>
      6e2:	8f 5f       	subi	r24, 0xFF	; 255
-     6e4:	80 93 da 00 	sts	0x00DA, r24	; 0x8000da <door_open_timer>
-     6e8:	10 92 c4 00 	sts	0x00C4, r1	; 0x8000c4 <uptime_lo>
-     6ec:	10 92 c3 00 	sts	0x00C3, r1	; 0x8000c3 <uptime_hi>
-     6f0:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
+     6e4:	80 93 f0 00 	sts	0x00F0, r24	; 0x8000f0 <door_open_timer>
+     6e8:	10 92 da 00 	sts	0x00DA, r1	; 0x8000da <uptime_lo>
+     6ec:	10 92 d9 00 	sts	0x00D9, r1	; 0x8000d9 <uptime_hi>
+     6f0:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
      6f4:	e5 ce       	rjmp	.-566    	; 0x4c0 <__stack+0x61>
-     6f6:	80 91 a0 00 	lds	r24, 0x00A0	; 0x8000a0 <flags_0202>
+     6f6:	80 91 b6 00 	lds	r24, 0x00B6	; 0x8000b6 <flags_0202>
      6fa:	81 50       	subi	r24, 0x01	; 1
      6fc:	f1 ce       	rjmp	.-542    	; 0x4e0 <__stack+0x81>
-     6fe:	80 91 b8 00 	lds	r24, 0x00B8	; 0x8000b8 <heating_time_cnt>
+     6fe:	80 91 ce 00 	lds	r24, 0x00CE	; 0x8000ce <heating_time_cnt>
      702:	8f 5f       	subi	r24, 0xFF	; 255
-     704:	80 93 b8 00 	sts	0x00B8, r24	; 0x8000b8 <heating_time_cnt>
+     704:	80 93 ce 00 	sts	0x00CE, r24	; 0x8000ce <heating_time_cnt>
      708:	19 cf       	rjmp	.-462    	; 0x53c <__stack+0xdd>
-     70a:	10 92 b9 00 	sts	0x00B9, r1	; 0x8000b9 <defrost_accum_min>
-     70e:	80 91 18 01 	lds	r24, 0x0118	; 0x800118 <defrost_counter>
+     70a:	10 92 cf 00 	sts	0x00CF, r1	; 0x8000cf <defrost_accum_min>
+     70e:	80 91 2e 01 	lds	r24, 0x012E	; 0x80012e <defrost_counter>
      712:	8f 3f       	cpi	r24, 0xFF	; 255
      714:	31 f0       	breq	.+12     	; 0x722 <__stack+0x2c3>
-     716:	80 91 18 01 	lds	r24, 0x0118	; 0x800118 <defrost_counter>
+     716:	80 91 2e 01 	lds	r24, 0x012E	; 0x80012e <defrost_counter>
      71a:	8f 5f       	subi	r24, 0xFF	; 255
-     71c:	80 93 18 01 	sts	0x0118, r24	; 0x800118 <defrost_counter>
+     71c:	80 93 2e 01 	sts	0x012E, r24	; 0x80012e <defrost_counter>
      720:	17 cf       	rjmp	.-466    	; 0x550 <__stack+0xf1>
-     722:	10 92 18 01 	sts	0x0118, r1	; 0x800118 <defrost_counter>
+     722:	10 92 2e 01 	sts	0x012E, r1	; 0x80012e <defrost_counter>
      726:	14 cf       	rjmp	.-472    	; 0x550 <__stack+0xf1>
-     728:	80 91 d6 00 	lds	r24, 0x00D6	; 0x8000d6 <door_close_cnt3>
+     728:	80 91 ec 00 	lds	r24, 0x00EC	; 0x8000ec <door_close_cnt3>
      72c:	81 11       	cpse	r24, r1
      72e:	27 cf       	rjmp	.-434    	; 0x57e <__stack+0x11f>
-     730:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     730:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      734:	87 ff       	sbrs	r24, 7
      736:	23 cf       	rjmp	.-442    	; 0x57e <__stack+0x11f>
-     738:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
+     738:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
      73c:	8f 77       	andi	r24, 0x7F	; 127
-     73e:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-     742:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
+     73e:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+     742:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
      746:	80 61       	ori	r24, 0x10	; 16
-     748:	80 93 2c 01 	sts	0x012C, r24	; 0x80012c <task_flags>
+     748:	80 93 42 01 	sts	0x0142, r24	; 0x800142 <task_flags>
      74c:	18 cf       	rjmp	.-464    	; 0x57e <__stack+0x11f>
-     74e:	80 91 d7 00 	lds	r24, 0x00D7	; 0x8000d7 <door_close_cnt2>
+     74e:	80 91 ed 00 	lds	r24, 0x00ED	; 0x8000ed <door_close_cnt2>
      752:	88 23       	and	r24, r24
      754:	09 f4       	brne	.+2      	; 0x758 <__stack+0x2f9>
      756:	2d cf       	rjmp	.-422    	; 0x5b2 <__stack+0x153>
-     758:	80 91 d7 00 	lds	r24, 0x00D7	; 0x8000d7 <door_close_cnt2>
+     758:	80 91 ed 00 	lds	r24, 0x00ED	; 0x8000ed <door_close_cnt2>
      75c:	81 50       	subi	r24, 0x01	; 1
-     75e:	80 93 d7 00 	sts	0x00D7, r24	; 0x8000d7 <door_close_cnt2>
+     75e:	80 93 ed 00 	sts	0x00ED, r24	; 0x8000ed <door_close_cnt2>
      762:	27 cf       	rjmp	.-434    	; 0x5b2 <__stack+0x153>
      764:	8c e3       	ldi	r24, 0x3C	; 60
      766:	53 cf       	rjmp	.-346    	; 0x60e <__stack+0x1af>
      768:	85 e0       	ldi	r24, 0x05	; 5
      76a:	67 cf       	rjmp	.-306    	; 0x63a <__stack+0x1db>
-     76c:	80 91 fd 00 	lds	r24, 0x00FD	; 0x8000fd <alarm_blink_phase>
+     76c:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <alarm_blink_phase>
      770:	81 30       	cpi	r24, 0x01	; 1
      772:	09 f4       	brne	.+2      	; 0x776 <__stack+0x317>
      774:	8c cf       	rjmp	.-232    	; 0x68e <__stack+0x22f>
-     776:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <work_minutes>
+     776:	80 91 32 01 	lds	r24, 0x0132	; 0x800132 <work_minutes>
      77a:	88 30       	cpi	r24, 0x08	; 8
      77c:	98 f1       	brcs	.+102    	; 0x7e4 <__stack+0x385>
-     77e:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     77e:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      782:	81 fd       	sbrc	r24, 1
      784:	98 c0       	rjmp	.+304    	; 0x8b6 <__stack+0x457>
-     786:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
+     786:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
      78a:	80 fd       	sbrc	r24, 0
      78c:	94 c0       	rjmp	.+296    	; 0x8b6 <__stack+0x457>
-     78e:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
+     78e:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
      792:	81 fd       	sbrc	r24, 1
      794:	90 c0       	rjmp	.+288    	; 0x8b6 <__stack+0x457>
-     796:	80 91 cf 00 	lds	r24, 0x00CF	; 0x8000cf <timer_16_b>
-     79a:	90 91 d0 00 	lds	r25, 0x00D0	; 0x8000d0 <timer_16_b+0x1>
+     796:	80 91 e5 00 	lds	r24, 0x00E5	; 0x8000e5 <timer_16_b>
+     79a:	90 91 e6 00 	lds	r25, 0x00E6	; 0x8000e6 <timer_16_b+0x1>
      79e:	01 96       	adiw	r24, 0x01	; 1
-     7a0:	90 93 d0 00 	sts	0x00D0, r25	; 0x8000d0 <timer_16_b+0x1>
-     7a4:	80 93 cf 00 	sts	0x00CF, r24	; 0x8000cf <timer_16_b>
-     7a8:	80 91 b5 00 	lds	r24, 0x00B5	; 0x8000b5 <comp_timer_lo>
+     7a0:	90 93 e6 00 	sts	0x00E6, r25	; 0x8000e6 <timer_16_b+0x1>
+     7a4:	80 93 e5 00 	sts	0x00E5, r24	; 0x8000e5 <timer_16_b>
+     7a8:	80 91 cb 00 	lds	r24, 0x00CB	; 0x8000cb <comp_timer_lo>
      7ac:	88 23       	and	r24, r24
      7ae:	49 f0       	breq	.+18     	; 0x7c2 <__stack+0x363>
-     7b0:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
+     7b0:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
      7b4:	81 ff       	sbrs	r24, 1
      7b6:	05 c0       	rjmp	.+10     	; 0x7c2 <__stack+0x363>
-     7b8:	80 91 b5 00 	lds	r24, 0x00B5	; 0x8000b5 <comp_timer_lo>
+     7b8:	80 91 cb 00 	lds	r24, 0x00CB	; 0x8000cb <comp_timer_lo>
      7bc:	81 50       	subi	r24, 0x01	; 1
-     7be:	80 93 b5 00 	sts	0x00B5, r24	; 0x8000b5 <comp_timer_lo>
-     7c2:	80 91 9f 00 	lds	r24, 0x009F	; 0x80009f <comp_flags>
+     7be:	80 93 cb 00 	sts	0x00CB, r24	; 0x8000cb <comp_timer_lo>
+     7c2:	80 91 b5 00 	lds	r24, 0x00B5	; 0x8000b5 <comp_flags>
      7c6:	87 ff       	sbrs	r24, 7
      7c8:	0d c0       	rjmp	.+26     	; 0x7e4 <__stack+0x385>
-     7ca:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
+     7ca:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
      7ce:	81 fd       	sbrc	r24, 1
      7d0:	77 c0       	rjmp	.+238    	; 0x8c0 <__stack+0x461>
-     7d2:	80 91 c5 00 	lds	r24, 0x00C5	; 0x8000c5 <timer_16_comp>
-     7d6:	90 91 c6 00 	lds	r25, 0x00C6	; 0x8000c6 <timer_16_comp+0x1>
+     7d2:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <timer_16_comp>
+     7d6:	90 91 dc 00 	lds	r25, 0x00DC	; 0x8000dc <timer_16_comp+0x1>
      7da:	01 96       	adiw	r24, 0x01	; 1
-     7dc:	90 93 c6 00 	sts	0x00C6, r25	; 0x8000c6 <timer_16_comp+0x1>
-     7e0:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <timer_16_comp>
-     7e4:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     7dc:	90 93 dc 00 	sts	0x00DC, r25	; 0x8000dc <timer_16_comp+0x1>
+     7e0:	80 93 db 00 	sts	0x00DB, r24	; 0x8000db <timer_16_comp>
+     7e4:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      7e8:	85 ff       	sbrs	r24, 5
      7ea:	09 c0       	rjmp	.+18     	; 0x7fe <__stack+0x39f>
-     7ec:	80 91 b6 00 	lds	r24, 0x00B6	; 0x8000b6 <comp_off_timer>
+     7ec:	80 91 cc 00 	lds	r24, 0x00CC	; 0x8000cc <comp_off_timer>
      7f0:	8f 3f       	cpi	r24, 0xFF	; 255
      7f2:	29 f0       	breq	.+10     	; 0x7fe <__stack+0x39f>
-     7f4:	80 91 b6 00 	lds	r24, 0x00B6	; 0x8000b6 <comp_off_timer>
+     7f4:	80 91 cc 00 	lds	r24, 0x00CC	; 0x8000cc <comp_off_timer>
      7f8:	8f 5f       	subi	r24, 0xFF	; 255
-     7fa:	80 93 b6 00 	sts	0x00B6, r24	; 0x8000b6 <comp_off_timer>
-     7fe:	80 91 bc 00 	lds	r24, 0x00BC	; 0x8000bc <defrost_delay_cnt>
+     7fa:	80 93 cc 00 	sts	0x00CC, r24	; 0x8000cc <comp_off_timer>
+     7fe:	80 91 d2 00 	lds	r24, 0x00D2	; 0x8000d2 <defrost_delay_cnt>
      802:	88 23       	and	r24, r24
      804:	29 f0       	breq	.+10     	; 0x810 <__stack+0x3b1>
-     806:	80 91 bc 00 	lds	r24, 0x00BC	; 0x8000bc <defrost_delay_cnt>
+     806:	80 91 d2 00 	lds	r24, 0x00D2	; 0x8000d2 <defrost_delay_cnt>
      80a:	81 50       	subi	r24, 0x01	; 1
-     80c:	80 93 bc 00 	sts	0x00BC, r24	; 0x8000bc <defrost_delay_cnt>
-     810:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <high_temp_mute>
+     80c:	80 93 d2 00 	sts	0x00D2, r24	; 0x8000d2 <defrost_delay_cnt>
+     810:	80 91 f7 00 	lds	r24, 0x00F7	; 0x8000f7 <high_temp_mute>
      814:	88 23       	and	r24, r24
      816:	29 f0       	breq	.+10     	; 0x822 <__stack+0x3c3>
-     818:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <high_temp_mute>
+     818:	80 91 f7 00 	lds	r24, 0x00F7	; 0x8000f7 <high_temp_mute>
      81c:	81 50       	subi	r24, 0x01	; 1
-     81e:	80 93 e1 00 	sts	0x00E1, r24	; 0x8000e1 <high_temp_mute>
-     822:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <sensor1_raw>
+     81e:	80 93 f7 00 	sts	0x00F7, r24	; 0x8000f7 <high_temp_mute>
+     822:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <sensor1_raw>
      826:	8f 36       	cpi	r24, 0x6F	; 111
      828:	08 f0       	brcs	.+2      	; 0x82c <__stack+0x3cd>
      82a:	4f c0       	rjmp	.+158    	; 0x8ca <__stack+0x46b>
-     82c:	10 92 e0 00 	sts	0x00E0, r1	; 0x8000e0 <temp_alarm_delay>
-     830:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
+     82c:	10 92 f6 00 	sts	0x00F6, r1	; 0x8000f6 <temp_alarm_delay>
+     830:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
      834:	80 ff       	sbrs	r24, 0
      836:	09 c0       	rjmp	.+18     	; 0x84a <__stack+0x3eb>
-     838:	80 91 16 01 	lds	r24, 0x0116	; 0x800116 <test_timer>
+     838:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <test_timer>
      83c:	81 11       	cpse	r24, r1
      83e:	50 c0       	rjmp	.+160    	; 0x8e0 <__stack+0x481>
-     840:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
+     840:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
      844:	88 60       	ori	r24, 0x08	; 8
-     846:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <service_flags>
-     84a:	80 91 e3 00 	lds	r24, 0x00E3	; 0x8000e3 <min_cnt>
+     846:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <service_flags>
+     84a:	80 91 f9 00 	lds	r24, 0x00F9	; 0x8000f9 <min_cnt>
      84e:	8c 33       	cpi	r24, 0x3C	; 60
      850:	88 f1       	brcs	.+98     	; 0x8b4 <__stack+0x455>
-     852:	10 92 e3 00 	sts	0x00E3, r1	; 0x8000e3 <min_cnt>
-     856:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
+     852:	10 92 f9 00 	sts	0x00F9, r1	; 0x8000f9 <min_cnt>
+     856:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
      85a:	80 68       	ori	r24, 0x80	; 128
-     85c:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <cmd_flags>
-     860:	80 91 b7 00 	lds	r24, 0x00B7	; 0x8000b7 <comp_run_min>
+     85c:	80 93 41 01 	sts	0x0141, r24	; 0x800141 <cmd_flags>
+     860:	80 91 cd 00 	lds	r24, 0x00CD	; 0x8000cd <comp_run_min>
      864:	8f 3f       	cpi	r24, 0xFF	; 255
      866:	41 f0       	breq	.+16     	; 0x878 <__stack+0x419>
-     868:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
+     868:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
      86c:	82 fd       	sbrc	r24, 2
      86e:	04 c0       	rjmp	.+8      	; 0x878 <__stack+0x419>
-     870:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     870:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      874:	81 72       	andi	r24, 0x21	; 33
      876:	d1 f1       	breq	.+116    	; 0x8ec <__stack+0x48d>
-     878:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
+     878:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
      87c:	82 ff       	sbrs	r24, 2
      87e:	08 c0       	rjmp	.+16     	; 0x890 <__stack+0x431>
-     880:	80 91 10 01 	lds	r24, 0x0110	; 0x800110 <timing_param_1>
-     884:	80 93 bb 00 	sts	0x00BB, r24	; 0x8000bb <precool_time_val>
-     888:	80 91 0f 01 	lds	r24, 0x010F	; 0x80010f <timing_param_2>
-     88c:	80 93 b7 00 	sts	0x00B7, r24	; 0x8000b7 <comp_run_min>
-     890:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <work_minutes>
+     880:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <timing_param_1>
+     884:	80 93 d1 00 	sts	0x00D1, r24	; 0x8000d1 <precool_time_val>
+     888:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <timing_param_2>
+     88c:	80 93 cd 00 	sts	0x00CD, r24	; 0x8000cd <comp_run_min>
+     890:	80 91 32 01 	lds	r24, 0x0132	; 0x800132 <work_minutes>
      894:	8f 3f       	cpi	r24, 0xFF	; 255
      896:	29 f0       	breq	.+10     	; 0x8a2 <__stack+0x443>
-     898:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <work_minutes>
+     898:	80 91 32 01 	lds	r24, 0x0132	; 0x800132 <work_minutes>
      89c:	8f 5f       	subi	r24, 0xFF	; 255
-     89e:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <work_minutes>
-     8a2:	80 91 e2 00 	lds	r24, 0x00E2	; 0x8000e2 <high_temp_cnt>
+     89e:	80 93 32 01 	sts	0x0132, r24	; 0x800132 <work_minutes>
+     8a2:	80 91 f8 00 	lds	r24, 0x00F8	; 0x8000f8 <high_temp_cnt>
      8a6:	8f 3f       	cpi	r24, 0xFF	; 255
      8a8:	29 f0       	breq	.+10     	; 0x8b4 <__stack+0x455>
-     8aa:	80 91 e2 00 	lds	r24, 0x00E2	; 0x8000e2 <high_temp_cnt>
+     8aa:	80 91 f8 00 	lds	r24, 0x00F8	; 0x8000f8 <high_temp_cnt>
      8ae:	8f 5f       	subi	r24, 0xFF	; 255
-     8b0:	80 93 e2 00 	sts	0x00E2, r24	; 0x8000e2 <high_temp_cnt>
+     8b0:	80 93 f8 00 	sts	0x00F8, r24	; 0x8000f8 <high_temp_cnt>
      8b4:	08 95       	ret
-     8b6:	10 92 d0 00 	sts	0x00D0, r1	; 0x8000d0 <timer_16_b+0x1>
-     8ba:	10 92 cf 00 	sts	0x00CF, r1	; 0x8000cf <timer_16_b>
+     8b6:	10 92 e6 00 	sts	0x00E6, r1	; 0x8000e6 <timer_16_b+0x1>
+     8ba:	10 92 e5 00 	sts	0x00E5, r1	; 0x8000e5 <timer_16_b>
      8be:	74 cf       	rjmp	.-280    	; 0x7a8 <__stack+0x349>
-     8c0:	10 92 c6 00 	sts	0x00C6, r1	; 0x8000c6 <timer_16_comp+0x1>
-     8c4:	10 92 c5 00 	sts	0x00C5, r1	; 0x8000c5 <timer_16_comp>
+     8c0:	10 92 dc 00 	sts	0x00DC, r1	; 0x8000dc <timer_16_comp+0x1>
+     8c4:	10 92 db 00 	sts	0x00DB, r1	; 0x8000db <timer_16_comp>
      8c8:	8d cf       	rjmp	.-230    	; 0x7e4 <__stack+0x385>
-     8ca:	80 91 e0 00 	lds	r24, 0x00E0	; 0x8000e0 <temp_alarm_delay>
+     8ca:	80 91 f6 00 	lds	r24, 0x00F6	; 0x8000f6 <temp_alarm_delay>
      8ce:	8f 3f       	cpi	r24, 0xFF	; 255
      8d0:	09 f4       	brne	.+2      	; 0x8d4 <__stack+0x475>
      8d2:	ae cf       	rjmp	.-164    	; 0x830 <__stack+0x3d1>
-     8d4:	80 91 e0 00 	lds	r24, 0x00E0	; 0x8000e0 <temp_alarm_delay>
+     8d4:	80 91 f6 00 	lds	r24, 0x00F6	; 0x8000f6 <temp_alarm_delay>
      8d8:	8f 5f       	subi	r24, 0xFF	; 255
-     8da:	80 93 e0 00 	sts	0x00E0, r24	; 0x8000e0 <temp_alarm_delay>
+     8da:	80 93 f6 00 	sts	0x00F6, r24	; 0x8000f6 <temp_alarm_delay>
      8de:	a8 cf       	rjmp	.-176    	; 0x830 <__stack+0x3d1>
-     8e0:	80 91 16 01 	lds	r24, 0x0116	; 0x800116 <test_timer>
+     8e0:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <test_timer>
      8e4:	81 50       	subi	r24, 0x01	; 1
-     8e6:	80 93 16 01 	sts	0x0116, r24	; 0x800116 <test_timer>
+     8e6:	80 93 2c 01 	sts	0x012C, r24	; 0x80012c <test_timer>
      8ea:	af cf       	rjmp	.-162    	; 0x84a <__stack+0x3eb>
-     8ec:	80 91 b7 00 	lds	r24, 0x00B7	; 0x8000b7 <comp_run_min>
+     8ec:	80 91 cd 00 	lds	r24, 0x00CD	; 0x8000cd <comp_run_min>
      8f0:	8f 5f       	subi	r24, 0xFF	; 255
      8f2:	cc cf       	rjmp	.-104    	; 0x88c <__stack+0x42d>
 
 000008f4 <check_door_switches>:
-     8f4:	80 91 de 00 	lds	r24, 0x00DE	; 0x8000de <door1_debounce>
+     8f4:	80 91 f4 00 	lds	r24, 0x00F4	; 0x8000f4 <door1_debounce>
      8f8:	82 33       	cpi	r24, 0x32	; 50
      8fa:	30 f5       	brcc	.+76     	; 0x948 <check_door_switches+0x54>
-     8fc:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     8fc:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      900:	88 60       	ori	r24, 0x08	; 8
-     902:	80 93 dc 00 	sts	0x00DC, r24	; 0x8000dc <mode_state>
-     906:	80 91 dd 00 	lds	r24, 0x00DD	; 0x8000dd <door2_debounce>
+     902:	80 93 f2 00 	sts	0x00F2, r24	; 0x8000f2 <mode_state>
+     906:	80 91 f3 00 	lds	r24, 0x00F3	; 0x8000f3 <door2_debounce>
      90a:	82 33       	cpi	r24, 0x32	; 50
      90c:	08 f5       	brcc	.+66     	; 0x950 <check_door_switches+0x5c>
-     90e:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     90e:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      912:	80 61       	ori	r24, 0x10	; 16
-     914:	80 93 dc 00 	sts	0x00DC, r24	; 0x8000dc <mode_state>
-     918:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     914:	80 93 f2 00 	sts	0x00F2, r24	; 0x8000f2 <mode_state>
+     918:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      91c:	88 71       	andi	r24, 0x18	; 24
      91e:	e1 f4       	brne	.+56     	; 0x958 <check_door_switches+0x64>
-     920:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     920:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      924:	8d 7f       	andi	r24, 0xFD	; 253
-     926:	80 93 dc 00 	sts	0x00DC, r24	; 0x8000dc <mode_state>
-     92a:	10 92 da 00 	sts	0x00DA, r1	; 0x8000da <door_open_timer>
-     92e:	10 92 d9 00 	sts	0x00D9, r1	; 0x8000d9 <door_closed_flag>
-     932:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
+     926:	80 93 f2 00 	sts	0x00F2, r24	; 0x8000f2 <mode_state>
+     92a:	10 92 f0 00 	sts	0x00F0, r1	; 0x8000f0 <door_open_timer>
+     92e:	10 92 ef 00 	sts	0x00EF, r1	; 0x8000ef <door_closed_flag>
+     932:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
      936:	8f 7b       	andi	r24, 0xBF	; 191
-     938:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <cmd_flags>
-     93c:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
+     938:	80 93 41 01 	sts	0x0141, r24	; 0x800141 <cmd_flags>
+     93c:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
      940:	8f 7b       	andi	r24, 0xBF	; 191
-     942:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <btn_latch_flags>
+     942:	80 93 c9 00 	sts	0x00C9, r24	; 0x8000c9 <btn_latch_flags>
      946:	08 95       	ret
-     948:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     948:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      94c:	87 7f       	andi	r24, 0xF7	; 247
      94e:	d9 cf       	rjmp	.-78     	; 0x902 <check_door_switches+0xe>
-     950:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     950:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      954:	8f 7e       	andi	r24, 0xEF	; 239
      956:	de cf       	rjmp	.-68     	; 0x914 <check_door_switches+0x20>
-     958:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
+     958:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
      95c:	82 60       	ori	r24, 0x02	; 2
-     95e:	80 93 dc 00 	sts	0x00DC, r24	; 0x8000dc <mode_state>
-     962:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <work_minutes>
+     95e:	80 93 f2 00 	sts	0x00F2, r24	; 0x8000f2 <mode_state>
+     962:	80 91 32 01 	lds	r24, 0x0132	; 0x800132 <work_minutes>
      966:	88 30       	cpi	r24, 0x08	; 8
      968:	28 f0       	brcs	.+10     	; 0x974 <check_door_switches+0x80>
-     96a:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
+     96a:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
      96e:	81 60       	ori	r24, 0x01	; 1
-     970:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <cmd_flags>
-     974:	80 91 da 00 	lds	r24, 0x00DA	; 0x8000da <door_open_timer>
+     970:	80 93 41 01 	sts	0x0141, r24	; 0x800141 <cmd_flags>
+     974:	80 91 f0 00 	lds	r24, 0x00F0	; 0x8000f0 <door_open_timer>
      978:	8c 33       	cpi	r24, 0x3C	; 60
      97a:	80 f0       	brcs	.+32     	; 0x99c <check_door_switches+0xa8>
-     97c:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
+     97c:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
      980:	86 fd       	sbrc	r24, 6
      982:	0c c0       	rjmp	.+24     	; 0x99c <check_door_switches+0xa8>
      984:	4c e3       	ldi	r20, 0x3C	; 60
      986:	62 e3       	ldi	r22, 0x32	; 50
      988:	82 e3       	ldi	r24, 0x32	; 50
      98a:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
-     98e:	10 92 da 00 	sts	0x00DA, r1	; 0x8000da <door_open_timer>
-     992:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
+     98e:	10 92 f0 00 	sts	0x00F0, r1	; 0x8000f0 <door_open_timer>
+     992:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
      996:	80 64       	ori	r24, 0x40	; 64
-     998:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <cmd_flags>
+     998:	80 93 41 01 	sts	0x0141, r24	; 0x800141 <cmd_flags>
      99c:	08 95       	ret
 
 0000099e <__vector_4>:
@@ -943,75 +943,75 @@ Disassembly of section .text:
      9c0:	84 b5       	in	r24, 0x24	; 36
      9c2:	81 54       	subi	r24, 0x41	; 65
      9c4:	84 bd       	out	0x24, r24	; 36
-     9c6:	80 91 11 01 	lds	r24, 0x0111	; 0x800111 <wdt_clear_flag>
+     9c6:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <wdt_clear_flag>
      9ca:	8f 5f       	subi	r24, 0xFF	; 255
-     9cc:	80 93 11 01 	sts	0x0111, r24	; 0x800111 <wdt_clear_flag>
-     9d0:	80 91 12 01 	lds	r24, 0x0112	; 0x800112 <wdt_timeout_cnt>
+     9cc:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <wdt_clear_flag>
+     9d0:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <wdt_timeout_cnt>
      9d4:	88 23       	and	r24, r24
      9d6:	19 f0       	breq	.+6      	; 0x9de <__vector_4+0x40>
      9d8:	a8 95       	wdr
-     9da:	10 92 12 01 	sts	0x0112, r1	; 0x800112 <wdt_timeout_cnt>
-     9de:	80 91 d3 00 	lds	r24, 0x00D3	; 0x8000d3 <delay_cnt16>
-     9e2:	90 91 d4 00 	lds	r25, 0x00D4	; 0x8000d4 <delay_cnt16+0x1>
+     9da:	10 92 28 01 	sts	0x0128, r1	; 0x800128 <wdt_timeout_cnt>
+     9de:	80 91 e9 00 	lds	r24, 0x00E9	; 0x8000e9 <delay_cnt16>
+     9e2:	90 91 ea 00 	lds	r25, 0x00EA	; 0x8000ea <delay_cnt16+0x1>
      9e6:	89 2b       	or	r24, r25
      9e8:	49 f0       	breq	.+18     	; 0x9fc <__vector_4+0x5e>
-     9ea:	80 91 d3 00 	lds	r24, 0x00D3	; 0x8000d3 <delay_cnt16>
-     9ee:	90 91 d4 00 	lds	r25, 0x00D4	; 0x8000d4 <delay_cnt16+0x1>
+     9ea:	80 91 e9 00 	lds	r24, 0x00E9	; 0x8000e9 <delay_cnt16>
+     9ee:	90 91 ea 00 	lds	r25, 0x00EA	; 0x8000ea <delay_cnt16+0x1>
      9f2:	01 97       	sbiw	r24, 0x01	; 1
-     9f4:	90 93 d4 00 	sts	0x00D4, r25	; 0x8000d4 <delay_cnt16+0x1>
-     9f8:	80 93 d3 00 	sts	0x00D3, r24	; 0x8000d3 <delay_cnt16>
-     9fc:	80 91 9a 00 	lds	r24, 0x009A	; 0x80009a <periodic_flags>
+     9f4:	90 93 ea 00 	sts	0x00EA, r25	; 0x8000ea <delay_cnt16+0x1>
+     9f8:	80 93 e9 00 	sts	0x00E9, r24	; 0x8000e9 <delay_cnt16>
+     9fc:	80 91 b0 00 	lds	r24, 0x00B0	; 0x8000b0 <periodic_flags>
      a00:	81 60       	ori	r24, 0x01	; 1
-     a02:	80 93 9a 00 	sts	0x009A, r24	; 0x80009a <periodic_flags>
-     a06:	80 91 b0 00 	lds	r24, 0x00B0	; 0x8000b0 <btn_sm_state>
+     a02:	80 93 b0 00 	sts	0x00B0, r24	; 0x8000b0 <periodic_flags>
+     a06:	80 91 c6 00 	lds	r24, 0x00C6	; 0x8000c6 <btn_sm_state>
      a0a:	8f 3e       	cpi	r24, 0xEF	; 239
      a0c:	09 f4       	brne	.+2      	; 0xa10 <__vector_4+0x72>
-     a0e:	2a c1       	rjmp	.+596    	; 0xc64 <__vector_4+0x2c6>
+     a0e:	2c c1       	rjmp	.+600    	; 0xc68 <__vector_4+0x2ca>
      a10:	80 f4       	brcc	.+32     	; 0xa32 <__vector_4+0x94>
      a12:	8f 3b       	cpi	r24, 0xBF	; 191
      a14:	59 f1       	breq	.+86     	; 0xa6c <__vector_4+0xce>
      a16:	8f 3d       	cpi	r24, 0xDF	; 223
      a18:	09 f4       	brne	.+2      	; 0xa1c <__vector_4+0x7e>
-     a1a:	1b c1       	rjmp	.+566    	; 0xc52 <__vector_4+0x2b4>
+     a1a:	1d c1       	rjmp	.+570    	; 0xc56 <__vector_4+0x2b8>
      a1c:	8f 37       	cpi	r24, 0x7F	; 127
      a1e:	81 f4       	brne	.+32     	; 0xa40 <__vector_4+0xa2>
      a20:	87 e0       	ldi	r24, 0x07	; 7
      a22:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
-     a26:	80 91 ad 00 	lds	r24, 0x00AD	; 0x8000ad <btn_scan_hi>
-     a2a:	80 93 af 00 	sts	0x00AF, r24	; 0x8000af <btn_adc_mux>
+     a26:	80 91 c3 00 	lds	r24, 0x00C3	; 0x8000c3 <btn_scan_hi>
+     a2a:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <btn_adc_mux>
      a2e:	8f eb       	ldi	r24, 0xBF	; 191
      a30:	25 c0       	rjmp	.+74     	; 0xa7c <__vector_4+0xde>
      a32:	8b 3f       	cpi	r24, 0xFB	; 251
      a34:	09 f4       	brne	.+2      	; 0xa38 <__vector_4+0x9a>
-     a36:	28 c1       	rjmp	.+592    	; 0xc88 <__vector_4+0x2ea>
+     a36:	2a c1       	rjmp	.+596    	; 0xc8c <__vector_4+0x2ee>
      a38:	58 f4       	brcc	.+22     	; 0xa50 <__vector_4+0xb2>
      a3a:	87 3f       	cpi	r24, 0xF7	; 247
      a3c:	09 f4       	brne	.+2      	; 0xa40 <__vector_4+0xa2>
-     a3e:	1b c1       	rjmp	.+566    	; 0xc76 <__vector_4+0x2d8>
+     a3e:	1d c1       	rjmp	.+570    	; 0xc7a <__vector_4+0x2dc>
      a40:	8f eb       	ldi	r24, 0xBF	; 191
-     a42:	80 93 b0 00 	sts	0x00B0, r24	; 0x8000b0 <btn_sm_state>
-     a46:	80 91 a7 00 	lds	r24, 0x00A7	; 0x8000a7 <btn_state>
-     a4a:	80 93 af 00 	sts	0x00AF, r24	; 0x8000af <btn_adc_mux>
+     a42:	80 93 c6 00 	sts	0x00C6, r24	; 0x8000c6 <btn_sm_state>
+     a46:	80 91 bd 00 	lds	r24, 0x00BD	; 0x8000bd <btn_state>
+     a4a:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <btn_adc_mux>
      a4e:	18 c0       	rjmp	.+48     	; 0xa80 <__vector_4+0xe2>
      a50:	8d 3f       	cpi	r24, 0xFD	; 253
      a52:	09 f4       	brne	.+2      	; 0xa56 <__vector_4+0xb8>
-     a54:	22 c1       	rjmp	.+580    	; 0xc9a <__vector_4+0x2fc>
+     a54:	24 c1       	rjmp	.+584    	; 0xc9e <__vector_4+0x300>
      a56:	8e 3f       	cpi	r24, 0xFE	; 254
      a58:	99 f7       	brne	.-26     	; 0xa40 <__vector_4+0xa2>
      a5a:	86 e0       	ldi	r24, 0x06	; 6
      a5c:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
-     a60:	80 91 ae 00 	lds	r24, 0x00AE	; 0x8000ae <btn_scan_lo>
-     a64:	80 93 af 00 	sts	0x00AF, r24	; 0x8000af <btn_adc_mux>
+     a60:	80 91 c4 00 	lds	r24, 0x00C4	; 0x8000c4 <btn_scan_lo>
+     a64:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <btn_adc_mux>
      a68:	8f e7       	ldi	r24, 0x7F	; 127
      a6a:	08 c0       	rjmp	.+16     	; 0xa7c <__vector_4+0xde>
      a6c:	80 e0       	ldi	r24, 0x00	; 0
      a6e:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
-     a72:	80 91 a7 00 	lds	r24, 0x00A7	; 0x8000a7 <btn_state>
-     a76:	80 93 af 00 	sts	0x00AF, r24	; 0x8000af <btn_adc_mux>
+     a72:	80 91 bd 00 	lds	r24, 0x00BD	; 0x8000bd <btn_state>
+     a76:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <btn_adc_mux>
      a7a:	8f ed       	ldi	r24, 0xDF	; 223
-     a7c:	80 93 b0 00 	sts	0x00B0, r24	; 0x8000b0 <btn_sm_state>
-     a80:	20 91 b0 00 	lds	r18, 0x00B0	; 0x8000b0 <btn_sm_state>
-     a84:	40 91 af 00 	lds	r20, 0x00AF	; 0x8000af <btn_adc_mux>
+     a7c:	80 93 c6 00 	sts	0x00C6, r24	; 0x8000c6 <btn_sm_state>
+     a80:	20 91 c6 00 	lds	r18, 0x00C6	; 0x8000c6 <btn_sm_state>
+     a84:	40 91 c5 00 	lds	r20, 0x00C5	; 0x8000c5 <btn_adc_mux>
      a88:	ae 98       	cbi	0x15, 6	; 21
      a8a:	90 e0       	ldi	r25, 0x00	; 0
      a8c:	80 e0       	ldi	r24, 0x00	; 0
@@ -1024,7 +1024,7 @@ Disassembly of section .text:
      a9a:	0a 94       	dec	r0
      a9c:	e2 f7       	brpl	.-8      	; 0xa96 <__vector_4+0xf8>
      a9e:	60 ff       	sbrs	r22, 0
-     aa0:	05 c1       	rjmp	.+522    	; 0xcac <__vector_4+0x30e>
+     aa0:	07 c1       	rjmp	.+526    	; 0xcb0 <__vector_4+0x312>
      aa2:	a9 9a       	sbi	0x15, 1	; 21
      aa4:	a8 9a       	sbi	0x15, 0	; 21
      aa6:	a8 98       	cbi	0x15, 0	; 21
@@ -1043,7 +1043,7 @@ Disassembly of section .text:
      ac0:	0a 94       	dec	r0
      ac2:	e2 f7       	brpl	.-8      	; 0xabc <__vector_4+0x11e>
      ac4:	40 ff       	sbrs	r20, 0
-     ac6:	f4 c0       	rjmp	.+488    	; 0xcb0 <__vector_4+0x312>
+     ac6:	f6 c0       	rjmp	.+492    	; 0xcb4 <__vector_4+0x316>
      ac8:	a9 9a       	sbi	0x15, 1	; 21
      aca:	a8 9a       	sbi	0x15, 0	; 21
      acc:	a8 98       	cbi	0x15, 0	; 21
@@ -1052,3102 +1052,3203 @@ Disassembly of section .text:
      ad2:	91 05       	cpc	r25, r1
      ad4:	81 f7       	brne	.-32     	; 0xab6 <__vector_4+0x118>
      ad6:	ae 9a       	sbi	0x15, 6	; 21
-     ad8:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-     adc:	80 ff       	sbrs	r24, 0
-     ade:	ea c0       	rjmp	.+468    	; 0xcb4 <__vector_4+0x316>
-     ae0:	95 98       	cbi	0x12, 5	; 18
-     ae2:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-     ae6:	83 ff       	sbrs	r24, 3
-     ae8:	e7 c0       	rjmp	.+462    	; 0xcb8 <__vector_4+0x31a>
-     aea:	96 98       	cbi	0x12, 6	; 18
-     aec:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-     af0:	84 ff       	sbrs	r24, 4
-     af2:	e4 c0       	rjmp	.+456    	; 0xcbc <__vector_4+0x31e>
-     af4:	c2 98       	cbi	0x18, 2	; 24
-     af6:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-     afa:	81 ff       	sbrs	r24, 1
-     afc:	e1 c0       	rjmp	.+450    	; 0xcc0 <__vector_4+0x322>
-     afe:	c4 98       	cbi	0x18, 4	; 24
-     b00:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-     b04:	82 ff       	sbrs	r24, 2
-     b06:	de c0       	rjmp	.+444    	; 0xcc4 <__vector_4+0x326>
-     b08:	c1 98       	cbi	0x18, 1	; 24
-     b0a:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-     b0e:	85 ff       	sbrs	r24, 5
-     b10:	db c0       	rjmp	.+438    	; 0xcc8 <__vector_4+0x32a>
-     b12:	c0 98       	cbi	0x18, 0	; 24
-     b14:	36 99       	sbic	0x06, 6	; 6
-     b16:	39 c0       	rjmp	.+114    	; 0xb8a <__vector_4+0x1ec>
-     b18:	80 91 fb 00 	lds	r24, 0x00FB	; 0x8000fb <adc_ch_idx>
-     b1c:	84 30       	cpi	r24, 0x04	; 4
-     b1e:	08 f0       	brcs	.+2      	; 0xb22 <__vector_4+0x184>
-     b20:	d5 c0       	rjmp	.+426    	; 0xccc <__vector_4+0x32e>
-     b22:	85 b1       	in	r24, 0x05	; 5
-     b24:	80 93 fa 00 	sts	0x00FA, r24	; 0x8000fa <adc_ch_prev>
-     b28:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-     b2c:	86 fd       	sbrc	r24, 6
-     b2e:	2d c0       	rjmp	.+90     	; 0xb8a <__vector_4+0x1ec>
-     b30:	80 91 fa 00 	lds	r24, 0x00FA	; 0x8000fa <adc_ch_prev>
-     b34:	e0 91 fb 00 	lds	r30, 0x00FB	; 0x8000fb <adc_ch_idx>
-     b38:	f0 e0       	ldi	r31, 0x00	; 0
-     b3a:	ee 0f       	add	r30, r30
-     b3c:	ff 1f       	adc	r31, r31
-     b3e:	e1 51       	subi	r30, 0x11	; 17
-     b40:	ff 4f       	sbci	r31, 0xFF	; 255
-     b42:	20 81       	ld	r18, Z
-     b44:	31 81       	ldd	r19, Z+1	; 0x01
-     b46:	82 0f       	add	r24, r18
-     b48:	93 2f       	mov	r25, r19
-     b4a:	91 1d       	adc	r25, r1
-     b4c:	91 83       	std	Z+1, r25	; 0x01
-     b4e:	80 83       	st	Z, r24
-     b50:	80 91 fb 00 	lds	r24, 0x00FB	; 0x8000fb <adc_ch_idx>
-     b54:	8f 5f       	subi	r24, 0xFF	; 255
-     b56:	80 93 fb 00 	sts	0x00FB, r24	; 0x8000fb <adc_ch_idx>
-     b5a:	80 91 fb 00 	lds	r24, 0x00FB	; 0x8000fb <adc_ch_idx>
-     b5e:	84 30       	cpi	r24, 0x04	; 4
-     b60:	60 f0       	brcs	.+24     	; 0xb7a <__vector_4+0x1dc>
-     b62:	10 92 fb 00 	sts	0x00FB, r1	; 0x8000fb <adc_ch_idx>
-     b66:	80 91 f9 00 	lds	r24, 0x00F9	; 0x8000f9 <adc_scan_state>
-     b6a:	8f 5f       	subi	r24, 0xFF	; 255
-     b6c:	80 93 f9 00 	sts	0x00F9, r24	; 0x8000f9 <adc_scan_state>
-     b70:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-     b74:	80 64       	ori	r24, 0x40	; 64
-     b76:	80 93 2c 01 	sts	0x012C, r24	; 0x80012c <task_flags>
-     b7a:	e0 91 fb 00 	lds	r30, 0x00FB	; 0x8000fb <adc_ch_idx>
-     b7e:	f0 e0       	ldi	r31, 0x00	; 0
-     b80:	e0 5a       	subi	r30, 0xA0	; 160
-     b82:	ff 4f       	sbci	r31, 0xFF	; 255
-     b84:	80 81       	ld	r24, Z
-     b86:	87 b9       	out	0x07, r24	; 7
-     b88:	36 9a       	sbi	0x06, 6	; 6
-     b8a:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     b8e:	81 ff       	sbrs	r24, 1
-     b90:	0b c0       	rjmp	.+22     	; 0xba8 <__vector_4+0x20a>
-     b92:	80 91 98 00 	lds	r24, 0x0098	; 0x800098 <countdown_flag>
-     b96:	81 11       	cpse	r24, r1
-     b98:	9c c0       	rjmp	.+312    	; 0xcd2 <__vector_4+0x334>
-     b9a:	10 92 97 00 	sts	0x0097, r1	; 0x800097 <countdown_val>
-     b9e:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     ba2:	8d 7f       	andi	r24, 0xFD	; 253
-     ba4:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-     ba8:	80 91 99 00 	lds	r24, 0x0099	; 0x800099 <scan_enable_flag>
-     bac:	80 fd       	sbrc	r24, 0
-     bae:	9a c0       	rjmp	.+308    	; 0xce4 <__vector_4+0x346>
-     bb0:	84 99       	sbic	0x10, 4	; 16
-     bb2:	95 c0       	rjmp	.+298    	; 0xcde <__vector_4+0x340>
-     bb4:	80 91 de 00 	lds	r24, 0x00DE	; 0x8000de <door1_debounce>
-     bb8:	8f 3f       	cpi	r24, 0xFF	; 255
-     bba:	29 f0       	breq	.+10     	; 0xbc6 <__vector_4+0x228>
-     bbc:	80 91 de 00 	lds	r24, 0x00DE	; 0x8000de <door1_debounce>
-     bc0:	8f 5f       	subi	r24, 0xFF	; 255
-     bc2:	80 93 de 00 	sts	0x00DE, r24	; 0x8000de <door1_debounce>
-     bc6:	83 99       	sbic	0x10, 3	; 16
-     bc8:	8f c0       	rjmp	.+286    	; 0xce8 <__vector_4+0x34a>
-     bca:	80 91 dd 00 	lds	r24, 0x00DD	; 0x8000dd <door2_debounce>
-     bce:	8f 3f       	cpi	r24, 0xFF	; 255
-     bd0:	29 f0       	breq	.+10     	; 0xbdc <__vector_4+0x23e>
-     bd2:	80 91 dd 00 	lds	r24, 0x00DD	; 0x8000dd <door2_debounce>
-     bd6:	8f 5f       	subi	r24, 0xFF	; 255
-     bd8:	80 93 dd 00 	sts	0x00DD, r24	; 0x8000dd <door2_debounce>
-     bdc:	80 91 e6 00 	lds	r24, 0x00E6	; 0x8000e6 <tick_10>
-     be0:	8f 5f       	subi	r24, 0xFF	; 255
-     be2:	80 93 e6 00 	sts	0x00E6, r24	; 0x8000e6 <tick_10>
-     be6:	8a 30       	cpi	r24, 0x0A	; 10
-     be8:	18 f1       	brcs	.+70     	; 0xc30 <__vector_4+0x292>
-     bea:	10 92 e6 00 	sts	0x00E6, r1	; 0x8000e6 <tick_10>
-     bee:	80 91 96 00 	lds	r24, 0x0096	; 0x800096 <beep_on_cnt>
-     bf2:	88 23       	and	r24, r24
-     bf4:	29 f0       	breq	.+10     	; 0xc00 <__vector_4+0x262>
-     bf6:	80 91 96 00 	lds	r24, 0x0096	; 0x800096 <beep_on_cnt>
-     bfa:	81 50       	subi	r24, 0x01	; 1
-     bfc:	80 93 96 00 	sts	0x0096, r24	; 0x800096 <beep_on_cnt>
-     c00:	80 91 95 00 	lds	r24, 0x0095	; 0x800095 <beep_off_cnt>
-     c04:	88 23       	and	r24, r24
-     c06:	29 f0       	breq	.+10     	; 0xc12 <__vector_4+0x274>
-     c08:	80 91 95 00 	lds	r24, 0x0095	; 0x800095 <beep_off_cnt>
-     c0c:	81 50       	subi	r24, 0x01	; 1
-     c0e:	80 93 95 00 	sts	0x0095, r24	; 0x800095 <beep_off_cnt>
-     c12:	80 91 e5 00 	lds	r24, 0x00E5	; 0x8000e5 <tick_100>
-     c16:	8f 5f       	subi	r24, 0xFF	; 255
-     c18:	80 93 e5 00 	sts	0x00E5, r24	; 0x8000e5 <tick_100>
-     c1c:	80 91 e5 00 	lds	r24, 0x00E5	; 0x8000e5 <tick_100>
-     c20:	82 33       	cpi	r24, 0x32	; 50
-     c22:	09 f0       	breq	.+2      	; 0xc26 <__vector_4+0x288>
-     c24:	64 c0       	rjmp	.+200    	; 0xcee <__vector_4+0x350>
-     c26:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-     c2a:	82 60       	ori	r24, 0x02	; 2
-     c2c:	80 93 db 00 	sts	0x00DB, r24	; 0x8000db <status_flags_2>
-     c30:	ff 91       	pop	r31
-     c32:	ef 91       	pop	r30
-     c34:	bf 91       	pop	r27
-     c36:	af 91       	pop	r26
-     c38:	9f 91       	pop	r25
-     c3a:	8f 91       	pop	r24
-     c3c:	7f 91       	pop	r23
-     c3e:	6f 91       	pop	r22
-     c40:	5f 91       	pop	r21
-     c42:	4f 91       	pop	r20
-     c44:	3f 91       	pop	r19
-     c46:	2f 91       	pop	r18
-     c48:	0f 90       	pop	r0
-     c4a:	0f be       	out	0x3f, r0	; 63
+     ad8:	a9 98       	cbi	0x15, 1	; 21
+     ada:	a8 98       	cbi	0x15, 0	; 21
+     adc:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+     ae0:	80 ff       	sbrs	r24, 0
+     ae2:	ea c0       	rjmp	.+468    	; 0xcb8 <__vector_4+0x31a>
+     ae4:	95 98       	cbi	0x12, 5	; 18
+     ae6:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+     aea:	83 ff       	sbrs	r24, 3
+     aec:	e7 c0       	rjmp	.+462    	; 0xcbc <__vector_4+0x31e>
+     aee:	96 98       	cbi	0x12, 6	; 18
+     af0:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+     af4:	84 ff       	sbrs	r24, 4
+     af6:	e4 c0       	rjmp	.+456    	; 0xcc0 <__vector_4+0x322>
+     af8:	c2 98       	cbi	0x18, 2	; 24
+     afa:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+     afe:	81 ff       	sbrs	r24, 1
+     b00:	e1 c0       	rjmp	.+450    	; 0xcc4 <__vector_4+0x326>
+     b02:	c4 98       	cbi	0x18, 4	; 24
+     b04:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+     b08:	82 ff       	sbrs	r24, 2
+     b0a:	de c0       	rjmp	.+444    	; 0xcc8 <__vector_4+0x32a>
+     b0c:	c1 98       	cbi	0x18, 1	; 24
+     b0e:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+     b12:	85 ff       	sbrs	r24, 5
+     b14:	db c0       	rjmp	.+438    	; 0xccc <__vector_4+0x32e>
+     b16:	c0 98       	cbi	0x18, 0	; 24
+     b18:	36 99       	sbic	0x06, 6	; 6
+     b1a:	39 c0       	rjmp	.+114    	; 0xb8e <__vector_4+0x1f0>
+     b1c:	80 91 11 01 	lds	r24, 0x0111	; 0x800111 <adc_ch_idx>
+     b20:	84 30       	cpi	r24, 0x04	; 4
+     b22:	08 f0       	brcs	.+2      	; 0xb26 <__vector_4+0x188>
+     b24:	d5 c0       	rjmp	.+426    	; 0xcd0 <__vector_4+0x332>
+     b26:	85 b1       	in	r24, 0x05	; 5
+     b28:	80 93 10 01 	sts	0x0110, r24	; 0x800110 <adc_ch_prev>
+     b2c:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+     b30:	86 fd       	sbrc	r24, 6
+     b32:	2d c0       	rjmp	.+90     	; 0xb8e <__vector_4+0x1f0>
+     b34:	80 91 10 01 	lds	r24, 0x0110	; 0x800110 <adc_ch_prev>
+     b38:	e0 91 11 01 	lds	r30, 0x0111	; 0x800111 <adc_ch_idx>
+     b3c:	f0 e0       	ldi	r31, 0x00	; 0
+     b3e:	ee 0f       	add	r30, r30
+     b40:	ff 1f       	adc	r31, r31
+     b42:	eb 5f       	subi	r30, 0xFB	; 251
+     b44:	fe 4f       	sbci	r31, 0xFE	; 254
+     b46:	20 81       	ld	r18, Z
+     b48:	31 81       	ldd	r19, Z+1	; 0x01
+     b4a:	82 0f       	add	r24, r18
+     b4c:	93 2f       	mov	r25, r19
+     b4e:	91 1d       	adc	r25, r1
+     b50:	91 83       	std	Z+1, r25	; 0x01
+     b52:	80 83       	st	Z, r24
+     b54:	80 91 11 01 	lds	r24, 0x0111	; 0x800111 <adc_ch_idx>
+     b58:	8f 5f       	subi	r24, 0xFF	; 255
+     b5a:	80 93 11 01 	sts	0x0111, r24	; 0x800111 <adc_ch_idx>
+     b5e:	80 91 11 01 	lds	r24, 0x0111	; 0x800111 <adc_ch_idx>
+     b62:	84 30       	cpi	r24, 0x04	; 4
+     b64:	60 f0       	brcs	.+24     	; 0xb7e <__vector_4+0x1e0>
+     b66:	10 92 11 01 	sts	0x0111, r1	; 0x800111 <adc_ch_idx>
+     b6a:	80 91 0f 01 	lds	r24, 0x010F	; 0x80010f <adc_scan_state>
+     b6e:	8f 5f       	subi	r24, 0xFF	; 255
+     b70:	80 93 0f 01 	sts	0x010F, r24	; 0x80010f <adc_scan_state>
+     b74:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+     b78:	80 64       	ori	r24, 0x40	; 64
+     b7a:	80 93 42 01 	sts	0x0142, r24	; 0x800142 <task_flags>
+     b7e:	e0 91 11 01 	lds	r30, 0x0111	; 0x800111 <adc_ch_idx>
+     b82:	f0 e0       	ldi	r31, 0x00	; 0
+     b84:	e0 5a       	subi	r30, 0xA0	; 160
+     b86:	ff 4f       	sbci	r31, 0xFF	; 255
+     b88:	80 81       	ld	r24, Z
+     b8a:	87 b9       	out	0x07, r24	; 7
+     b8c:	36 9a       	sbi	0x06, 6	; 6
+     b8e:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     b92:	81 ff       	sbrs	r24, 1
+     b94:	0b c0       	rjmp	.+22     	; 0xbac <__vector_4+0x20e>
+     b96:	80 91 ae 00 	lds	r24, 0x00AE	; 0x8000ae <countdown_flag>
+     b9a:	81 11       	cpse	r24, r1
+     b9c:	9c c0       	rjmp	.+312    	; 0xcd6 <__vector_4+0x338>
+     b9e:	10 92 ad 00 	sts	0x00AD, r1	; 0x8000ad <countdown_val>
+     ba2:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     ba6:	8d 7f       	andi	r24, 0xFD	; 253
+     ba8:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+     bac:	80 91 af 00 	lds	r24, 0x00AF	; 0x8000af <scan_enable_flag>
+     bb0:	80 fd       	sbrc	r24, 0
+     bb2:	9a c0       	rjmp	.+308    	; 0xce8 <__vector_4+0x34a>
+     bb4:	84 99       	sbic	0x10, 4	; 16
+     bb6:	95 c0       	rjmp	.+298    	; 0xce2 <__vector_4+0x344>
+     bb8:	80 91 f4 00 	lds	r24, 0x00F4	; 0x8000f4 <door1_debounce>
+     bbc:	8f 3f       	cpi	r24, 0xFF	; 255
+     bbe:	29 f0       	breq	.+10     	; 0xbca <__vector_4+0x22c>
+     bc0:	80 91 f4 00 	lds	r24, 0x00F4	; 0x8000f4 <door1_debounce>
+     bc4:	8f 5f       	subi	r24, 0xFF	; 255
+     bc6:	80 93 f4 00 	sts	0x00F4, r24	; 0x8000f4 <door1_debounce>
+     bca:	83 99       	sbic	0x10, 3	; 16
+     bcc:	8f c0       	rjmp	.+286    	; 0xcec <__vector_4+0x34e>
+     bce:	80 91 f3 00 	lds	r24, 0x00F3	; 0x8000f3 <door2_debounce>
+     bd2:	8f 3f       	cpi	r24, 0xFF	; 255
+     bd4:	29 f0       	breq	.+10     	; 0xbe0 <__vector_4+0x242>
+     bd6:	80 91 f3 00 	lds	r24, 0x00F3	; 0x8000f3 <door2_debounce>
+     bda:	8f 5f       	subi	r24, 0xFF	; 255
+     bdc:	80 93 f3 00 	sts	0x00F3, r24	; 0x8000f3 <door2_debounce>
+     be0:	80 91 fc 00 	lds	r24, 0x00FC	; 0x8000fc <tick_10>
+     be4:	8f 5f       	subi	r24, 0xFF	; 255
+     be6:	80 93 fc 00 	sts	0x00FC, r24	; 0x8000fc <tick_10>
+     bea:	8a 30       	cpi	r24, 0x0A	; 10
+     bec:	18 f1       	brcs	.+70     	; 0xc34 <__vector_4+0x296>
+     bee:	10 92 fc 00 	sts	0x00FC, r1	; 0x8000fc <tick_10>
+     bf2:	80 91 ac 00 	lds	r24, 0x00AC	; 0x8000ac <beep_on_cnt>
+     bf6:	88 23       	and	r24, r24
+     bf8:	29 f0       	breq	.+10     	; 0xc04 <__vector_4+0x266>
+     bfa:	80 91 ac 00 	lds	r24, 0x00AC	; 0x8000ac <beep_on_cnt>
+     bfe:	81 50       	subi	r24, 0x01	; 1
+     c00:	80 93 ac 00 	sts	0x00AC, r24	; 0x8000ac <beep_on_cnt>
+     c04:	80 91 ab 00 	lds	r24, 0x00AB	; 0x8000ab <beep_off_cnt>
+     c08:	88 23       	and	r24, r24
+     c0a:	29 f0       	breq	.+10     	; 0xc16 <__vector_4+0x278>
+     c0c:	80 91 ab 00 	lds	r24, 0x00AB	; 0x8000ab <beep_off_cnt>
+     c10:	81 50       	subi	r24, 0x01	; 1
+     c12:	80 93 ab 00 	sts	0x00AB, r24	; 0x8000ab <beep_off_cnt>
+     c16:	80 91 fb 00 	lds	r24, 0x00FB	; 0x8000fb <tick_100>
+     c1a:	8f 5f       	subi	r24, 0xFF	; 255
+     c1c:	80 93 fb 00 	sts	0x00FB, r24	; 0x8000fb <tick_100>
+     c20:	80 91 fb 00 	lds	r24, 0x00FB	; 0x8000fb <tick_100>
+     c24:	82 33       	cpi	r24, 0x32	; 50
+     c26:	09 f0       	breq	.+2      	; 0xc2a <__vector_4+0x28c>
+     c28:	64 c0       	rjmp	.+200    	; 0xcf2 <__vector_4+0x354>
+     c2a:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+     c2e:	82 60       	ori	r24, 0x02	; 2
+     c30:	80 93 f1 00 	sts	0x00F1, r24	; 0x8000f1 <status_flags_2>
+     c34:	ff 91       	pop	r31
+     c36:	ef 91       	pop	r30
+     c38:	bf 91       	pop	r27
+     c3a:	af 91       	pop	r26
+     c3c:	9f 91       	pop	r25
+     c3e:	8f 91       	pop	r24
+     c40:	7f 91       	pop	r23
+     c42:	6f 91       	pop	r22
+     c44:	5f 91       	pop	r21
+     c46:	4f 91       	pop	r20
+     c48:	3f 91       	pop	r19
+     c4a:	2f 91       	pop	r18
      c4c:	0f 90       	pop	r0
-     c4e:	1f 90       	pop	r1
-     c50:	18 95       	reti
-     c52:	81 e0       	ldi	r24, 0x01	; 1
-     c54:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
-     c58:	80 91 a8 00 	lds	r24, 0x00A8	; 0x8000a8 <btn_state+0x1>
-     c5c:	80 93 af 00 	sts	0x00AF, r24	; 0x8000af <btn_adc_mux>
-     c60:	8f ee       	ldi	r24, 0xEF	; 239
-     c62:	0c cf       	rjmp	.-488    	; 0xa7c <__vector_4+0xde>
-     c64:	82 e0       	ldi	r24, 0x02	; 2
-     c66:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
-     c6a:	80 91 a9 00 	lds	r24, 0x00A9	; 0x8000a9 <btn_state+0x2>
-     c6e:	80 93 af 00 	sts	0x00AF, r24	; 0x8000af <btn_adc_mux>
-     c72:	87 ef       	ldi	r24, 0xF7	; 247
-     c74:	03 cf       	rjmp	.-506    	; 0xa7c <__vector_4+0xde>
-     c76:	83 e0       	ldi	r24, 0x03	; 3
-     c78:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
-     c7c:	80 91 aa 00 	lds	r24, 0x00AA	; 0x8000aa <btn_state+0x3>
-     c80:	80 93 af 00 	sts	0x00AF, r24	; 0x8000af <btn_adc_mux>
-     c84:	8b ef       	ldi	r24, 0xFB	; 251
-     c86:	fa ce       	rjmp	.-524    	; 0xa7c <__vector_4+0xde>
-     c88:	84 e0       	ldi	r24, 0x04	; 4
-     c8a:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
-     c8e:	80 91 ab 00 	lds	r24, 0x00AB	; 0x8000ab <btn_state+0x4>
-     c92:	80 93 af 00 	sts	0x00AF, r24	; 0x8000af <btn_adc_mux>
-     c96:	8d ef       	ldi	r24, 0xFD	; 253
-     c98:	f1 ce       	rjmp	.-542    	; 0xa7c <__vector_4+0xde>
-     c9a:	85 e0       	ldi	r24, 0x05	; 5
-     c9c:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
-     ca0:	80 91 ac 00 	lds	r24, 0x00AC	; 0x8000ac <btn_state+0x5>
-     ca4:	80 93 af 00 	sts	0x00AF, r24	; 0x8000af <btn_adc_mux>
-     ca8:	8e ef       	ldi	r24, 0xFE	; 254
-     caa:	e8 ce       	rjmp	.-560    	; 0xa7c <__vector_4+0xde>
-     cac:	a9 98       	cbi	0x15, 1	; 21
-     cae:	fa ce       	rjmp	.-524    	; 0xaa4 <__vector_4+0x106>
+     c4e:	0f be       	out	0x3f, r0	; 63
+     c50:	0f 90       	pop	r0
+     c52:	1f 90       	pop	r1
+     c54:	18 95       	reti
+     c56:	81 e0       	ldi	r24, 0x01	; 1
+     c58:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
+     c5c:	80 91 be 00 	lds	r24, 0x00BE	; 0x8000be <btn_state+0x1>
+     c60:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <btn_adc_mux>
+     c64:	8f ee       	ldi	r24, 0xEF	; 239
+     c66:	0a cf       	rjmp	.-492    	; 0xa7c <__vector_4+0xde>
+     c68:	82 e0       	ldi	r24, 0x02	; 2
+     c6a:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
+     c6e:	80 91 bf 00 	lds	r24, 0x00BF	; 0x8000bf <btn_state+0x2>
+     c72:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <btn_adc_mux>
+     c76:	87 ef       	ldi	r24, 0xF7	; 247
+     c78:	01 cf       	rjmp	.-510    	; 0xa7c <__vector_4+0xde>
+     c7a:	83 e0       	ldi	r24, 0x03	; 3
+     c7c:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
+     c80:	80 91 c0 00 	lds	r24, 0x00C0	; 0x8000c0 <btn_state+0x3>
+     c84:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <btn_adc_mux>
+     c88:	8b ef       	ldi	r24, 0xFB	; 251
+     c8a:	f8 ce       	rjmp	.-528    	; 0xa7c <__vector_4+0xde>
+     c8c:	84 e0       	ldi	r24, 0x04	; 4
+     c8e:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
+     c92:	80 91 c1 00 	lds	r24, 0x00C1	; 0x8000c1 <btn_state+0x4>
+     c96:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <btn_adc_mux>
+     c9a:	8d ef       	ldi	r24, 0xFD	; 253
+     c9c:	ef ce       	rjmp	.-546    	; 0xa7c <__vector_4+0xde>
+     c9e:	85 e0       	ldi	r24, 0x05	; 5
+     ca0:	0e 94 ed 00 	call	0x1da	; 0x1da <button_scan_poll>
+     ca4:	80 91 c2 00 	lds	r24, 0x00C2	; 0x8000c2 <btn_state+0x5>
+     ca8:	80 93 c5 00 	sts	0x00C5, r24	; 0x8000c5 <btn_adc_mux>
+     cac:	8e ef       	ldi	r24, 0xFE	; 254
+     cae:	e6 ce       	rjmp	.-564    	; 0xa7c <__vector_4+0xde>
      cb0:	a9 98       	cbi	0x15, 1	; 21
-     cb2:	0b cf       	rjmp	.-490    	; 0xaca <__vector_4+0x12c>
-     cb4:	95 9a       	sbi	0x12, 5	; 18
-     cb6:	15 cf       	rjmp	.-470    	; 0xae2 <__vector_4+0x144>
-     cb8:	96 9a       	sbi	0x12, 6	; 18
-     cba:	18 cf       	rjmp	.-464    	; 0xaec <__vector_4+0x14e>
-     cbc:	c2 9a       	sbi	0x18, 2	; 24
-     cbe:	1b cf       	rjmp	.-458    	; 0xaf6 <__vector_4+0x158>
-     cc0:	c4 9a       	sbi	0x18, 4	; 24
-     cc2:	1e cf       	rjmp	.-452    	; 0xb00 <__vector_4+0x162>
-     cc4:	c1 9a       	sbi	0x18, 1	; 24
-     cc6:	21 cf       	rjmp	.-446    	; 0xb0a <__vector_4+0x16c>
-     cc8:	c0 9a       	sbi	0x18, 0	; 24
-     cca:	24 cf       	rjmp	.-440    	; 0xb14 <__vector_4+0x176>
-     ccc:	85 b1       	in	r24, 0x05	; 5
-     cce:	80 95       	com	r24
-     cd0:	29 cf       	rjmp	.-430    	; 0xb24 <__vector_4+0x186>
-     cd2:	80 91 98 00 	lds	r24, 0x0098	; 0x800098 <countdown_flag>
-     cd6:	81 50       	subi	r24, 0x01	; 1
-     cd8:	80 93 98 00 	sts	0x0098, r24	; 0x800098 <countdown_flag>
-     cdc:	65 cf       	rjmp	.-310    	; 0xba8 <__vector_4+0x20a>
-     cde:	10 92 de 00 	sts	0x00DE, r1	; 0x8000de <door1_debounce>
-     ce2:	71 cf       	rjmp	.-286    	; 0xbc6 <__vector_4+0x228>
-     ce4:	10 92 de 00 	sts	0x00DE, r1	; 0x8000de <door1_debounce>
-     ce8:	10 92 dd 00 	sts	0x00DD, r1	; 0x8000dd <door2_debounce>
-     cec:	77 cf       	rjmp	.-274    	; 0xbdc <__vector_4+0x23e>
-     cee:	80 91 e5 00 	lds	r24, 0x00E5	; 0x8000e5 <tick_100>
-     cf2:	84 36       	cpi	r24, 0x64	; 100
-     cf4:	08 f4       	brcc	.+2      	; 0xcf8 <__vector_4+0x35a>
-     cf6:	9c cf       	rjmp	.-200    	; 0xc30 <__vector_4+0x292>
-     cf8:	10 92 e5 00 	sts	0x00E5, r1	; 0x8000e5 <tick_100>
-     cfc:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <event_flags>
-     d00:	81 60       	ori	r24, 0x01	; 1
-     d02:	80 93 2d 01 	sts	0x012D, r24	; 0x80012d <event_flags>
-     d06:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-     d0a:	8d 7f       	andi	r24, 0xFD	; 253
-     d0c:	8f cf       	rjmp	.-226    	; 0xc2c <__vector_4+0x28e>
+     cb2:	f8 ce       	rjmp	.-528    	; 0xaa4 <__vector_4+0x106>
+     cb4:	a9 98       	cbi	0x15, 1	; 21
+     cb6:	09 cf       	rjmp	.-494    	; 0xaca <__vector_4+0x12c>
+     cb8:	95 9a       	sbi	0x12, 5	; 18
+     cba:	15 cf       	rjmp	.-470    	; 0xae6 <__vector_4+0x148>
+     cbc:	96 9a       	sbi	0x12, 6	; 18
+     cbe:	18 cf       	rjmp	.-464    	; 0xaf0 <__vector_4+0x152>
+     cc0:	c2 9a       	sbi	0x18, 2	; 24
+     cc2:	1b cf       	rjmp	.-458    	; 0xafa <__vector_4+0x15c>
+     cc4:	c4 9a       	sbi	0x18, 4	; 24
+     cc6:	1e cf       	rjmp	.-452    	; 0xb04 <__vector_4+0x166>
+     cc8:	c1 9a       	sbi	0x18, 1	; 24
+     cca:	21 cf       	rjmp	.-446    	; 0xb0e <__vector_4+0x170>
+     ccc:	c0 9a       	sbi	0x18, 0	; 24
+     cce:	24 cf       	rjmp	.-440    	; 0xb18 <__vector_4+0x17a>
+     cd0:	85 b1       	in	r24, 0x05	; 5
+     cd2:	80 95       	com	r24
+     cd4:	29 cf       	rjmp	.-430    	; 0xb28 <__vector_4+0x18a>
+     cd6:	80 91 ae 00 	lds	r24, 0x00AE	; 0x8000ae <countdown_flag>
+     cda:	81 50       	subi	r24, 0x01	; 1
+     cdc:	80 93 ae 00 	sts	0x00AE, r24	; 0x8000ae <countdown_flag>
+     ce0:	65 cf       	rjmp	.-310    	; 0xbac <__vector_4+0x20e>
+     ce2:	10 92 f4 00 	sts	0x00F4, r1	; 0x8000f4 <door1_debounce>
+     ce6:	71 cf       	rjmp	.-286    	; 0xbca <__vector_4+0x22c>
+     ce8:	10 92 f4 00 	sts	0x00F4, r1	; 0x8000f4 <door1_debounce>
+     cec:	10 92 f3 00 	sts	0x00F3, r1	; 0x8000f3 <door2_debounce>
+     cf0:	77 cf       	rjmp	.-274    	; 0xbe0 <__vector_4+0x242>
+     cf2:	80 91 fb 00 	lds	r24, 0x00FB	; 0x8000fb <tick_100>
+     cf6:	84 36       	cpi	r24, 0x64	; 100
+     cf8:	08 f4       	brcc	.+2      	; 0xcfc <__vector_4+0x35e>
+     cfa:	9c cf       	rjmp	.-200    	; 0xc34 <__vector_4+0x296>
+     cfc:	10 92 fb 00 	sts	0x00FB, r1	; 0x8000fb <tick_100>
+     d00:	80 91 43 01 	lds	r24, 0x0143	; 0x800143 <event_flags>
+     d04:	81 60       	ori	r24, 0x01	; 1
+     d06:	80 93 43 01 	sts	0x0143, r24	; 0x800143 <event_flags>
+     d0a:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+     d0e:	8d 7f       	andi	r24, 0xFD	; 253
+     d10:	8f cf       	rjmp	.-226    	; 0xc30 <__vector_4+0x292>
 
-00000d0e <__vector_11>:
-     d0e:	1f 92       	push	r1
-     d10:	0f 92       	push	r0
-     d12:	0f b6       	in	r0, 0x3f	; 63
+00000d12 <__vector_11>:
+     d12:	1f 92       	push	r1
      d14:	0f 92       	push	r0
-     d16:	11 24       	eor	r1, r1
-     d18:	2f 93       	push	r18
-     d1a:	3f 93       	push	r19
-     d1c:	8f 93       	push	r24
-     d1e:	9f 93       	push	r25
-     d20:	ef 93       	push	r30
-     d22:	ff 93       	push	r31
-     d24:	9c b1       	in	r25, 0x0c	; 12
-     d26:	90 93 91 00 	sts	0x0091, r25	; 0x800091 <uart_rx_byte>
-     d2a:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     d2e:	80 fd       	sbrc	r24, 0
-     d30:	4e c0       	rjmp	.+156    	; 0xdce <__vector_11+0xc0>
-     d32:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     d36:	81 fd       	sbrc	r24, 1
-     d38:	08 c0       	rjmp	.+16     	; 0xd4a <__vector_11+0x3c>
-     d3a:	80 ef       	ldi	r24, 0xF0	; 240
-     d3c:	80 93 98 00 	sts	0x0098, r24	; 0x800098 <countdown_flag>
-     d40:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     d44:	82 60       	ori	r24, 0x02	; 2
-     d46:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-     d4a:	80 91 97 00 	lds	r24, 0x0097	; 0x800097 <countdown_val>
-     d4e:	80 31       	cpi	r24, 0x10	; 16
-     d50:	30 f4       	brcc	.+12     	; 0xd5e <__vector_11+0x50>
-     d52:	e0 91 97 00 	lds	r30, 0x0097	; 0x800097 <countdown_val>
-     d56:	f0 e0       	ldi	r31, 0x00	; 0
-     d58:	e8 58       	subi	r30, 0x88	; 136
-     d5a:	ff 4f       	sbci	r31, 0xFF	; 255
-     d5c:	90 83       	st	Z, r25
-     d5e:	80 91 8c 00 	lds	r24, 0x008C	; 0x80008c <proto_cnt_c>
-     d62:	8f 5f       	subi	r24, 0xFF	; 255
-     d64:	80 93 8c 00 	sts	0x008C, r24	; 0x80008c <proto_cnt_c>
-     d68:	80 91 8c 00 	lds	r24, 0x008C	; 0x80008c <proto_cnt_c>
-     d6c:	85 30       	cpi	r24, 0x05	; 5
-     d6e:	48 f0       	brcs	.+18     	; 0xd82 <__vector_11+0x74>
-     d70:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     d74:	83 ff       	sbrs	r24, 3
-     d76:	36 c0       	rjmp	.+108    	; 0xde4 <__vector_11+0xd6>
-     d78:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     d7c:	87 7f       	andi	r24, 0xF7	; 247
-     d7e:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-     d82:	80 91 8e 00 	lds	r24, 0x008E	; 0x80008e <proto_cnt_a>
-     d86:	30 91 8d 00 	lds	r19, 0x008D	; 0x80008d <proto_cnt_b>
-     d8a:	20 91 8c 00 	lds	r18, 0x008C	; 0x80008c <proto_cnt_c>
-     d8e:	90 91 8b 00 	lds	r25, 0x008B	; 0x80008b <proto_cnt_d>
-     d92:	83 0f       	add	r24, r19
-     d94:	82 0f       	add	r24, r18
-     d96:	89 0f       	add	r24, r25
-     d98:	8f 3f       	cpi	r24, 0xFF	; 255
-     d9a:	91 f4       	brne	.+36     	; 0xdc0 <__vector_11+0xb2>
-     d9c:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     da0:	8d 7c       	andi	r24, 0xCD	; 205
-     da2:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-     da6:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     daa:	81 60       	ori	r24, 0x01	; 1
-     dac:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-     db0:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     db4:	83 fd       	sbrc	r24, 3
-     db6:	09 c0       	rjmp	.+18     	; 0xdca <__vector_11+0xbc>
-     db8:	80 91 8f 00 	lds	r24, 0x008F	; 0x80008f <proto_state>
-     dbc:	87 ff       	sbrs	r24, 7
-     dbe:	05 c0       	rjmp	.+10     	; 0xdca <__vector_11+0xbc>
-     dc0:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     dc4:	8e 7f       	andi	r24, 0xFE	; 254
-     dc6:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-     dca:	10 92 97 00 	sts	0x0097, r1	; 0x800097 <countdown_val>
-     dce:	ff 91       	pop	r31
-     dd0:	ef 91       	pop	r30
-     dd2:	9f 91       	pop	r25
-     dd4:	8f 91       	pop	r24
-     dd6:	3f 91       	pop	r19
-     dd8:	2f 91       	pop	r18
-     dda:	0f 90       	pop	r0
-     ddc:	0f be       	out	0x3f, r0	; 63
+     d16:	0f b6       	in	r0, 0x3f	; 63
+     d18:	0f 92       	push	r0
+     d1a:	11 24       	eor	r1, r1
+     d1c:	2f 93       	push	r18
+     d1e:	3f 93       	push	r19
+     d20:	8f 93       	push	r24
+     d22:	9f 93       	push	r25
+     d24:	ef 93       	push	r30
+     d26:	ff 93       	push	r31
+     d28:	9c b1       	in	r25, 0x0c	; 12
+     d2a:	90 93 a7 00 	sts	0x00A7, r25	; 0x8000a7 <uart_rx_byte>
+     d2e:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     d32:	80 fd       	sbrc	r24, 0
+     d34:	4e c0       	rjmp	.+156    	; 0xdd2 <__vector_11+0xc0>
+     d36:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     d3a:	81 fd       	sbrc	r24, 1
+     d3c:	08 c0       	rjmp	.+16     	; 0xd4e <__vector_11+0x3c>
+     d3e:	80 ef       	ldi	r24, 0xF0	; 240
+     d40:	80 93 ae 00 	sts	0x00AE, r24	; 0x8000ae <countdown_flag>
+     d44:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     d48:	82 60       	ori	r24, 0x02	; 2
+     d4a:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+     d4e:	80 91 ad 00 	lds	r24, 0x00AD	; 0x8000ad <countdown_val>
+     d52:	80 31       	cpi	r24, 0x10	; 16
+     d54:	30 f4       	brcc	.+12     	; 0xd62 <__vector_11+0x50>
+     d56:	e0 91 ad 00 	lds	r30, 0x00AD	; 0x8000ad <countdown_val>
+     d5a:	f0 e0       	ldi	r31, 0x00	; 0
+     d5c:	e2 57       	subi	r30, 0x72	; 114
+     d5e:	ff 4f       	sbci	r31, 0xFF	; 255
+     d60:	90 83       	st	Z, r25
+     d62:	80 91 a2 00 	lds	r24, 0x00A2	; 0x8000a2 <proto_cnt_c>
+     d66:	8f 5f       	subi	r24, 0xFF	; 255
+     d68:	80 93 a2 00 	sts	0x00A2, r24	; 0x8000a2 <proto_cnt_c>
+     d6c:	80 91 a2 00 	lds	r24, 0x00A2	; 0x8000a2 <proto_cnt_c>
+     d70:	85 30       	cpi	r24, 0x05	; 5
+     d72:	48 f0       	brcs	.+18     	; 0xd86 <__vector_11+0x74>
+     d74:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     d78:	83 ff       	sbrs	r24, 3
+     d7a:	36 c0       	rjmp	.+108    	; 0xde8 <__vector_11+0xd6>
+     d7c:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     d80:	87 7f       	andi	r24, 0xF7	; 247
+     d82:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+     d86:	80 91 a4 00 	lds	r24, 0x00A4	; 0x8000a4 <proto_cnt_a>
+     d8a:	30 91 a3 00 	lds	r19, 0x00A3	; 0x8000a3 <proto_cnt_b>
+     d8e:	20 91 a2 00 	lds	r18, 0x00A2	; 0x8000a2 <proto_cnt_c>
+     d92:	90 91 a1 00 	lds	r25, 0x00A1	; 0x8000a1 <proto_cnt_d>
+     d96:	83 0f       	add	r24, r19
+     d98:	82 0f       	add	r24, r18
+     d9a:	89 0f       	add	r24, r25
+     d9c:	8f 3f       	cpi	r24, 0xFF	; 255
+     d9e:	91 f4       	brne	.+36     	; 0xdc4 <__vector_11+0xb2>
+     da0:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     da4:	8d 7c       	andi	r24, 0xCD	; 205
+     da6:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+     daa:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     dae:	81 60       	ori	r24, 0x01	; 1
+     db0:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+     db4:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     db8:	83 fd       	sbrc	r24, 3
+     dba:	09 c0       	rjmp	.+18     	; 0xdce <__vector_11+0xbc>
+     dbc:	80 91 a5 00 	lds	r24, 0x00A5	; 0x8000a5 <proto_state>
+     dc0:	87 ff       	sbrs	r24, 7
+     dc2:	05 c0       	rjmp	.+10     	; 0xdce <__vector_11+0xbc>
+     dc4:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     dc8:	8e 7f       	andi	r24, 0xFE	; 254
+     dca:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+     dce:	10 92 ad 00 	sts	0x00AD, r1	; 0x8000ad <countdown_val>
+     dd2:	ff 91       	pop	r31
+     dd4:	ef 91       	pop	r30
+     dd6:	9f 91       	pop	r25
+     dd8:	8f 91       	pop	r24
+     dda:	3f 91       	pop	r19
+     ddc:	2f 91       	pop	r18
      dde:	0f 90       	pop	r0
-     de0:	1f 90       	pop	r1
-     de2:	18 95       	reti
-     de4:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     de8:	88 60       	ori	r24, 0x08	; 8
-     dea:	c9 cf       	rjmp	.-110    	; 0xd7e <__vector_11+0x70>
+     de0:	0f be       	out	0x3f, r0	; 63
+     de2:	0f 90       	pop	r0
+     de4:	1f 90       	pop	r1
+     de6:	18 95       	reti
+     de8:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     dec:	88 60       	ori	r24, 0x08	; 8
+     dee:	c9 cf       	rjmp	.-110    	; 0xd82 <__vector_11+0x70>
 
-00000dec <__vector_12>:
-     dec:	1f 92       	push	r1
-     dee:	0f 92       	push	r0
-     df0:	0f b6       	in	r0, 0x3f	; 63
+00000df0 <__vector_12>:
+     df0:	1f 92       	push	r1
      df2:	0f 92       	push	r0
-     df4:	11 24       	eor	r1, r1
-     df6:	8f 93       	push	r24
-     df8:	9f 93       	push	r25
-     dfa:	ef 93       	push	r30
-     dfc:	ff 93       	push	r31
-     dfe:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     e02:	86 ff       	sbrs	r24, 6
-     e04:	11 c0       	rjmp	.+34     	; 0xe28 <__vector_12+0x3c>
-     e06:	80 91 90 00 	lds	r24, 0x0090	; 0x800090 <proto_rx_byte>
-     e0a:	8c b9       	out	0x0c, r24	; 12
-     e0c:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     e10:	8f 7b       	andi	r24, 0xBF	; 191
-     e12:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-     e16:	ff 91       	pop	r31
-     e18:	ef 91       	pop	r30
-     e1a:	9f 91       	pop	r25
-     e1c:	8f 91       	pop	r24
-     e1e:	0f 90       	pop	r0
-     e20:	0f be       	out	0x3f, r0	; 63
+     df4:	0f b6       	in	r0, 0x3f	; 63
+     df6:	0f 92       	push	r0
+     df8:	11 24       	eor	r1, r1
+     dfa:	8f 93       	push	r24
+     dfc:	9f 93       	push	r25
+     dfe:	ef 93       	push	r30
+     e00:	ff 93       	push	r31
+     e02:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     e06:	86 ff       	sbrs	r24, 6
+     e08:	11 c0       	rjmp	.+34     	; 0xe2c <__vector_12+0x3c>
+     e0a:	80 91 a6 00 	lds	r24, 0x00A6	; 0x8000a6 <proto_rx_byte>
+     e0e:	8c b9       	out	0x0c, r24	; 12
+     e10:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     e14:	8f 7b       	andi	r24, 0xBF	; 191
+     e16:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+     e1a:	ff 91       	pop	r31
+     e1c:	ef 91       	pop	r30
+     e1e:	9f 91       	pop	r25
+     e20:	8f 91       	pop	r24
      e22:	0f 90       	pop	r0
-     e24:	1f 90       	pop	r1
-     e26:	18 95       	reti
-     e28:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     e2c:	82 ff       	sbrs	r24, 2
-     e2e:	0a c0       	rjmp	.+20     	; 0xe44 <__vector_12+0x58>
-     e30:	80 91 89 00 	lds	r24, 0x0089	; 0x800089 <proto_last_byte>
-     e34:	80 93 90 00 	sts	0x0090, r24	; 0x800090 <proto_rx_byte>
-     e38:	8c b9       	out	0x0c, r24	; 12
-     e3a:	55 98       	cbi	0x0a, 5	; 10
-     e3c:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-     e40:	8b 7f       	andi	r24, 0xFB	; 251
-     e42:	e7 cf       	rjmp	.-50     	; 0xe12 <__vector_12+0x26>
-     e44:	80 91 8a 00 	lds	r24, 0x008A	; 0x80008a <spi_byte_cnt>
-     e48:	88 30       	cpi	r24, 0x08	; 8
-     e4a:	10 f0       	brcs	.+4      	; 0xe50 <__vector_12+0x64>
-     e4c:	55 98       	cbi	0x0a, 5	; 10
-     e4e:	e3 cf       	rjmp	.-58     	; 0xe16 <__vector_12+0x2a>
-     e50:	e0 91 8a 00 	lds	r30, 0x008A	; 0x80008a <spi_byte_cnt>
-     e54:	f0 e0       	ldi	r31, 0x00	; 0
-     e56:	e0 59       	subi	r30, 0x90	; 144
-     e58:	ff 4f       	sbci	r31, 0xFF	; 255
-     e5a:	90 81       	ld	r25, Z
-     e5c:	90 93 90 00 	sts	0x0090, r25	; 0x800090 <proto_rx_byte>
-     e60:	9c b9       	out	0x0c, r25	; 12
-     e62:	80 91 8a 00 	lds	r24, 0x008A	; 0x80008a <spi_byte_cnt>
-     e66:	8f 5f       	subi	r24, 0xFF	; 255
-     e68:	80 93 8a 00 	sts	0x008A, r24	; 0x80008a <spi_byte_cnt>
-     e6c:	80 91 89 00 	lds	r24, 0x0089	; 0x800089 <proto_last_byte>
-     e70:	89 1b       	sub	r24, r25
-     e72:	80 93 89 00 	sts	0x0089, r24	; 0x800089 <proto_last_byte>
-     e76:	cf cf       	rjmp	.-98     	; 0xe16 <__vector_12+0x2a>
+     e24:	0f be       	out	0x3f, r0	; 63
+     e26:	0f 90       	pop	r0
+     e28:	1f 90       	pop	r1
+     e2a:	18 95       	reti
+     e2c:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     e30:	82 ff       	sbrs	r24, 2
+     e32:	0a c0       	rjmp	.+20     	; 0xe48 <__vector_12+0x58>
+     e34:	80 91 9f 00 	lds	r24, 0x009F	; 0x80009f <proto_last_byte>
+     e38:	80 93 a6 00 	sts	0x00A6, r24	; 0x8000a6 <proto_rx_byte>
+     e3c:	8c b9       	out	0x0c, r24	; 12
+     e3e:	55 98       	cbi	0x0a, 5	; 10
+     e40:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+     e44:	8b 7f       	andi	r24, 0xFB	; 251
+     e46:	e7 cf       	rjmp	.-50     	; 0xe16 <__vector_12+0x26>
+     e48:	80 91 a0 00 	lds	r24, 0x00A0	; 0x8000a0 <spi_byte_cnt>
+     e4c:	88 30       	cpi	r24, 0x08	; 8
+     e4e:	10 f0       	brcs	.+4      	; 0xe54 <__vector_12+0x64>
+     e50:	55 98       	cbi	0x0a, 5	; 10
+     e52:	e3 cf       	rjmp	.-58     	; 0xe1a <__vector_12+0x2a>
+     e54:	e0 91 a0 00 	lds	r30, 0x00A0	; 0x8000a0 <spi_byte_cnt>
+     e58:	f0 e0       	ldi	r31, 0x00	; 0
+     e5a:	ea 57       	subi	r30, 0x7A	; 122
+     e5c:	ff 4f       	sbci	r31, 0xFF	; 255
+     e5e:	90 81       	ld	r25, Z
+     e60:	90 93 a6 00 	sts	0x00A6, r25	; 0x8000a6 <proto_rx_byte>
+     e64:	9c b9       	out	0x0c, r25	; 12
+     e66:	80 91 a0 00 	lds	r24, 0x00A0	; 0x8000a0 <spi_byte_cnt>
+     e6a:	8f 5f       	subi	r24, 0xFF	; 255
+     e6c:	80 93 a0 00 	sts	0x00A0, r24	; 0x8000a0 <spi_byte_cnt>
+     e70:	80 91 9f 00 	lds	r24, 0x009F	; 0x80009f <proto_last_byte>
+     e74:	89 1b       	sub	r24, r25
+     e76:	80 93 9f 00 	sts	0x009F, r24	; 0x80009f <proto_last_byte>
+     e7a:	cf cf       	rjmp	.-98     	; 0xe1a <__vector_12+0x2a>
 
-00000e78 <main>:
-     e78:	e0 ef       	ldi	r30, 0xF0	; 240
-     e7a:	ff e3       	ldi	r31, 0x3F	; 63
-     e7c:	e4 91       	lpm	r30, Z
-     e7e:	e1 bf       	out	0x31, r30	; 49
-     e80:	80 e5       	ldi	r24, 0x50	; 80
-     e82:	9f ef       	ldi	r25, 0xFF	; 255
-     e84:	01 97       	sbiw	r24, 0x01	; 1
-     e86:	09 f0       	breq	.+2      	; 0xe8a <main+0x12>
-     e88:	29 c1       	rjmp	.+594    	; 0x10dc <main+0x264>
-     e8a:	8f e0       	ldi	r24, 0x0F	; 15
-     e8c:	81 bd       	out	0x21, r24	; 33
-     e8e:	84 e0       	ldi	r24, 0x04	; 4
-     e90:	85 bd       	out	0x25, r24	; 37
-     e92:	8f eb       	ldi	r24, 0xBF	; 191
-     e94:	84 bd       	out	0x24, r24	; 36
-     e96:	89 b7       	in	r24, 0x39	; 57
-     e98:	80 64       	ori	r24, 0x40	; 64
-     e9a:	89 bf       	out	0x39, r24	; 57
-     e9c:	81 e6       	ldi	r24, 0x61	; 97
-     e9e:	87 b9       	out	0x07, r24	; 7
+00000e7c <main>:
+     e7c:	e0 ef       	ldi	r30, 0xF0	; 240
+     e7e:	ff e3       	ldi	r31, 0x3F	; 63
+     e80:	e4 91       	lpm	r30, Z
+     e82:	e1 bf       	out	0x31, r30	; 49
+     e84:	80 e5       	ldi	r24, 0x50	; 80
+     e86:	9f ef       	ldi	r25, 0xFF	; 255
+     e88:	01 97       	sbiw	r24, 0x01	; 1
+     e8a:	09 f0       	breq	.+2      	; 0xe8e <main+0x12>
+     e8c:	37 c1       	rjmp	.+622    	; 0x10fc <main+0x280>
+     e8e:	8f e0       	ldi	r24, 0x0F	; 15
+     e90:	81 bd       	out	0x21, r24	; 33
+     e92:	84 e0       	ldi	r24, 0x04	; 4
+     e94:	85 bd       	out	0x25, r24	; 37
+     e96:	8f eb       	ldi	r24, 0xBF	; 191
+     e98:	84 bd       	out	0x24, r24	; 36
+     e9a:	89 b7       	in	r24, 0x39	; 57
+     e9c:	80 64       	ori	r24, 0x40	; 64
+     e9e:	89 bf       	out	0x39, r24	; 57
      ea0:	86 e8       	ldi	r24, 0x86	; 134
      ea2:	86 b9       	out	0x06, r24	; 6
-     ea4:	1a ba       	out	0x1a, r1	; 26
-     ea6:	1b ba       	out	0x1b, r1	; 27
-     ea8:	9f e3       	ldi	r25, 0x3F	; 63
-     eaa:	97 bb       	out	0x17, r25	; 23
-     eac:	97 ef       	ldi	r25, 0xF7	; 247
-     eae:	98 bb       	out	0x18, r25	; 24
-     eb0:	c3 9a       	sbi	0x18, 3	; 24
-     eb2:	c1 9a       	sbi	0x18, 1	; 24
-     eb4:	93 ec       	ldi	r25, 0xC3	; 195
-     eb6:	94 bb       	out	0x14, r25	; 20
-     eb8:	9c eb       	ldi	r25, 0xBC	; 188
-     eba:	95 bb       	out	0x15, r25	; 21
-     ebc:	af 98       	cbi	0x15, 7	; 21
-     ebe:	92 e6       	ldi	r25, 0x62	; 98
-     ec0:	91 bb       	out	0x11, r25	; 17
-     ec2:	93 e6       	ldi	r25, 0x63	; 99
-     ec4:	92 bb       	out	0x12, r25	; 18
-     ec6:	93 e3       	ldi	r25, 0x33	; 51
-     ec8:	99 b9       	out	0x09, r25	; 9
-     eca:	92 e0       	ldi	r25, 0x02	; 2
-     ecc:	9b b9       	out	0x0b, r25	; 11
-     ece:	98 e9       	ldi	r25, 0x98	; 152
-     ed0:	9a b9       	out	0x0a, r25	; 10
-     ed2:	80 bd       	out	0x20, r24	; 32
-     ed4:	10 92 17 01 	sts	0x0117, r1	; 0x800117 <reset_state_flag>
-     ed8:	10 92 29 01 	sts	0x0129, r1	; 0x800129 <alarm_flags>
-     edc:	10 92 27 01 	sts	0x0127, r1	; 0x800127 <defrost_flags>
-     ee0:	8f e7       	ldi	r24, 0x7F	; 127
-     ee2:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-     ee6:	8a 3a       	cpi	r24, 0xAA	; 170
-     ee8:	01 f1       	breq	.+64     	; 0xf2a <main+0xb2>
-     eea:	60 e0       	ldi	r22, 0x00	; 0
-     eec:	8b e4       	ldi	r24, 0x4B	; 75
-     eee:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-     ef2:	60 e0       	ldi	r22, 0x00	; 0
-     ef4:	89 e1       	ldi	r24, 0x19	; 25
-     ef6:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-     efa:	6a ea       	ldi	r22, 0xAA	; 170
-     efc:	8f e7       	ldi	r24, 0x7F	; 127
-     efe:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-     f02:	60 e0       	ldi	r22, 0x00	; 0
-     f04:	85 e0       	ldi	r24, 0x05	; 5
-     f06:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-     f0a:	62 e0       	ldi	r22, 0x02	; 2
-     f0c:	81 e4       	ldi	r24, 0x41	; 65
-     f0e:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-     f12:	6d e0       	ldi	r22, 0x0D	; 13
-     f14:	8f e0       	ldi	r24, 0x0F	; 15
-     f16:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-     f1a:	60 e0       	ldi	r22, 0x00	; 0
-     f1c:	8d e2       	ldi	r24, 0x2D	; 45
-     f1e:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-     f22:	60 e0       	ldi	r22, 0x00	; 0
-     f24:	87 e3       	ldi	r24, 0x37	; 55
-     f26:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-     f2a:	8b e4       	ldi	r24, 0x4B	; 75
-     f2c:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-     f30:	80 ff       	sbrs	r24, 0
-     f32:	d6 c0       	rjmp	.+428    	; 0x10e0 <main+0x268>
-     f34:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
-     f38:	86 60       	ori	r24, 0x06	; 6
-     f3a:	80 93 25 01 	sts	0x0125, r24	; 0x800125 <sensor_status>
-     f3e:	89 e1       	ldi	r24, 0x19	; 25
-     f40:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-     f44:	81 30       	cpi	r24, 0x01	; 1
-     f46:	09 f0       	breq	.+2      	; 0xf4a <main+0xd2>
-     f48:	cf c0       	rjmp	.+414    	; 0x10e8 <main+0x270>
-     f4a:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-     f4e:	81 60       	ori	r24, 0x01	; 1
-     f50:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <state_flags>
-     f54:	85 e0       	ldi	r24, 0x05	; 5
-     f56:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-     f5a:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <ff_temp_val>
-     f5e:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <ff_temp_val>
-     f62:	80 93 24 01 	sts	0x0124, r24	; 0x800124 <ff_temp_set>
-     f66:	81 e4       	ldi	r24, 0x41	; 65
-     f68:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-     f6c:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <frz_temp_val>
-     f70:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <frz_temp_val>
-     f74:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <frz_temp_set>
-     f78:	8f e0       	ldi	r24, 0x0F	; 15
-     f7a:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-     f7e:	80 93 18 01 	sts	0x0118, r24	; 0x800118 <defrost_counter>
-     f82:	8d e2       	ldi	r24, 0x2D	; 45
-     f84:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-     f88:	80 93 1a 01 	sts	0x011A, r24	; 0x80011a <defrost_retry_cnt>
-     f8c:	87 e3       	ldi	r24, 0x37	; 55
-     f8e:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-     f92:	80 ff       	sbrs	r24, 0
-     f94:	ad c0       	rjmp	.+346    	; 0x10f0 <main+0x278>
-     f96:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-     f9a:	82 60       	ori	r24, 0x02	; 2
-     f9c:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <state_flags>
-     fa0:	10 92 1c 01 	sts	0x011C, r1	; 0x80011c <work_minutes>
-     fa4:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-     fa8:	80 ff       	sbrs	r24, 0
-     faa:	a6 c0       	rjmp	.+332    	; 0x10f8 <main+0x280>
-     fac:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-     fb0:	82 fd       	sbrc	r24, 2
-     fb2:	a2 c0       	rjmp	.+324    	; 0x10f8 <main+0x280>
-     fb4:	85 e0       	ldi	r24, 0x05	; 5
-     fb6:	80 93 10 01 	sts	0x0110, r24	; 0x800110 <timing_param_1>
-     fba:	80 93 0f 01 	sts	0x010F, r24	; 0x80010f <timing_param_2>
-     fbe:	80 91 10 01 	lds	r24, 0x0110	; 0x800110 <timing_param_1>
-     fc2:	80 93 bb 00 	sts	0x00BB, r24	; 0x8000bb <precool_time_val>
-     fc6:	80 91 0f 01 	lds	r24, 0x010F	; 0x80010f <timing_param_2>
-     fca:	80 93 b7 00 	sts	0x00B7, r24	; 0x8000b7 <comp_run_min>
-     fce:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-     fd2:	87 7f       	andi	r24, 0xF7	; 247
-     fd4:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <state_flags>
-     fd8:	90 e0       	ldi	r25, 0x00	; 0
-     fda:	80 e0       	ldi	r24, 0x00	; 0
-     fdc:	fc 01       	movw	r30, r24
-     fde:	e5 57       	subi	r30, 0x75	; 117
-     fe0:	ff 4f       	sbci	r31, 0xFF	; 255
-     fe2:	e4 91       	lpm	r30, Z
-     fe4:	dc 01       	movw	r26, r24
-     fe6:	aa 5f       	subi	r26, 0xFA	; 250
-     fe8:	be 4f       	sbci	r27, 0xFE	; 254
-     fea:	ec 93       	st	X, r30
-     fec:	01 96       	adiw	r24, 0x01	; 1
-     fee:	88 30       	cpi	r24, 0x08	; 8
-     ff0:	91 05       	cpc	r25, r1
-     ff2:	a1 f7       	brne	.-24     	; 0xfdc <main+0x164>
-     ff4:	e3 e9       	ldi	r30, 0x93	; 147
-     ff6:	f0 e0       	ldi	r31, 0x00	; 0
-     ff8:	e4 91       	lpm	r30, Z
-     ffa:	e0 93 fd 00 	sts	0x00FD, r30	; 0x8000fd <alarm_blink_phase>
-     ffe:	10 92 fc 00 	sts	0x00FC, r1	; 0x8000fc <alarm_blink_toggle>
-    1002:	78 94       	sei
-    1004:	e4 e0       	ldi	r30, 0x04	; 4
-    1006:	de 2e       	mov	r13, r30
-    1008:	f4 e0       	ldi	r31, 0x04	; 4
-    100a:	cf 2e       	mov	r12, r31
-    100c:	dc e3       	ldi	r29, 0x3C	; 60
-    100e:	a6 e0       	ldi	r26, 0x06	; 6
-    1010:	ba 2e       	mov	r11, r26
-    1012:	0c e3       	ldi	r16, 0x3C	; 60
-    1014:	10 e0       	ldi	r17, 0x00	; 0
-    1016:	b0 ee       	ldi	r27, 0xE0	; 224
-    1018:	eb 2e       	mov	r14, r27
-    101a:	ff 24       	eor	r15, r15
-    101c:	f3 94       	inc	r15
-    101e:	c4 e1       	ldi	r28, 0x14	; 20
-    1020:	ac 2e       	mov	r10, r28
-    1022:	60 ee       	ldi	r22, 0xE0	; 224
-    1024:	96 2e       	mov	r9, r22
-    1026:	7c ed       	ldi	r23, 0xDC	; 220
-    1028:	87 2e       	mov	r8, r23
-    102a:	cf e1       	ldi	r28, 0x1F	; 31
-    102c:	80 91 17 01 	lds	r24, 0x0117	; 0x800117 <reset_state_flag>
-    1030:	88 23       	and	r24, r24
-    1032:	31 f1       	breq	.+76     	; 0x1080 <main+0x208>
-    1034:	90 e0       	ldi	r25, 0x00	; 0
-    1036:	80 e0       	ldi	r24, 0x00	; 0
-    1038:	fc 01       	movw	r30, r24
-    103a:	ee 0f       	add	r30, r30
-    103c:	ff 1f       	adc	r31, r31
-    103e:	ee 0f       	add	r30, r30
-    1040:	ff 1f       	adc	r31, r31
-    1042:	ea 5c       	subi	r30, 0xCA	; 202
-    1044:	fe 4f       	sbci	r31, 0xFE	; 254
-    1046:	10 82       	st	Z, r1
-    1048:	11 82       	std	Z+1, r1	; 0x01
-    104a:	12 82       	std	Z+2, r1	; 0x02
-    104c:	13 82       	std	Z+3, r1	; 0x03
-    104e:	01 96       	adiw	r24, 0x01	; 1
-    1050:	86 30       	cpi	r24, 0x06	; 6
-    1052:	91 05       	cpc	r25, r1
-    1054:	89 f7       	brne	.-30     	; 0x1038 <main+0x1c0>
-    1056:	10 92 32 01 	sts	0x0132, r1	; 0x800132 <btn_aux_cnt>
-    105a:	10 92 33 01 	sts	0x0133, r1	; 0x800133 <btn_aux_cnt+0x1>
-    105e:	10 92 34 01 	sts	0x0134, r1	; 0x800134 <btn_aux_cnt+0x2>
-    1062:	10 92 35 01 	sts	0x0135, r1	; 0x800135 <btn_aux_cnt+0x3>
-    1066:	10 92 2e 01 	sts	0x012E, r1	; 0x80012e <btn_aux2_cnt>
-    106a:	10 92 2f 01 	sts	0x012F, r1	; 0x80012f <btn_aux2_cnt+0x1>
-    106e:	10 92 30 01 	sts	0x0130, r1	; 0x800130 <btn_aux2_cnt+0x2>
-    1072:	10 92 31 01 	sts	0x0131, r1	; 0x800131 <btn_aux2_cnt+0x3>
-    1076:	80 91 17 01 	lds	r24, 0x0117	; 0x800117 <reset_state_flag>
-    107a:	81 50       	subi	r24, 0x01	; 1
-    107c:	80 93 17 01 	sts	0x0117, r24	; 0x800117 <reset_state_flag>
-    1080:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    1084:	80 fd       	sbrc	r24, 0
-    1086:	8f c1       	rjmp	.+798    	; 0x13a6 <main+0x52e>
-    1088:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    108c:	86 fd       	sbrc	r24, 6
-    108e:	87 c0       	rjmp	.+270    	; 0x119e <main+0x326>
-    1090:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    1094:	84 fd       	sbrc	r24, 4
-    1096:	c5 c4       	rjmp	.+2442   	; 0x1a22 <main+0xbaa>
-    1098:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    109c:	81 11       	cpse	r24, r1
-    109e:	a5 c4       	rjmp	.+2378   	; 0x19ea <main+0xb72>
-    10a0:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    10a4:	87 fd       	sbrc	r24, 7
-    10a6:	a1 c4       	rjmp	.+2370   	; 0x19ea <main+0xb72>
-    10a8:	e0 91 e4 00 	lds	r30, 0x00E4	; 0x8000e4 <sec_cnt>
-    10ac:	e0 31       	cpi	r30, 0x10	; 16
-    10ae:	08 f0       	brcs	.+2      	; 0x10b2 <main+0x23a>
-    10b0:	5a c0       	rjmp	.+180    	; 0x1166 <main+0x2ee>
-    10b2:	f0 e0       	ldi	r31, 0x00	; 0
-    10b4:	e2 5a       	subi	r30, 0xA2	; 162
-    10b6:	f7 4f       	sbci	r31, 0xF7	; 247
-    10b8:	0c 94 c6 16 	jmp	0x2d8c	; 0x2d8c <__tablejump2__>
-    10bc:	a8 08       	sbc	r10, r8
-    10be:	b3 08       	sbc	r11, r3
-    10c0:	81 08       	sbc	r8, r1
-    10c2:	b3 08       	sbc	r11, r3
-    10c4:	a8 08       	sbc	r10, r8
-    10c6:	87 08       	sbc	r8, r7
-    10c8:	98 08       	sbc	r9, r8
-    10ca:	a8 08       	sbc	r10, r8
-    10cc:	98 08       	sbc	r9, r8
-    10ce:	a8 08       	sbc	r10, r8
-    10d0:	9c 08       	sbc	r9, r12
-    10d2:	a8 08       	sbc	r10, r8
-    10d4:	a0 08       	sbc	r10, r0
-    10d6:	a8 08       	sbc	r10, r8
-    10d8:	a8 08       	sbc	r10, r8
-    10da:	f1 0c       	add	r15, r1
-    10dc:	a8 95       	wdr
-    10de:	d2 ce       	rjmp	.-604    	; 0xe84 <main+0xc>
-    10e0:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
-    10e4:	89 7f       	andi	r24, 0xF9	; 249
-    10e6:	29 cf       	rjmp	.-430    	; 0xf3a <main+0xc2>
-    10e8:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    10ec:	8e 7f       	andi	r24, 0xFE	; 254
-    10ee:	30 cf       	rjmp	.-416    	; 0xf50 <main+0xd8>
-    10f0:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    10f4:	8d 7f       	andi	r24, 0xFD	; 253
-    10f6:	52 cf       	rjmp	.-348    	; 0xf9c <main+0x124>
-    10f8:	83 e0       	ldi	r24, 0x03	; 3
-    10fa:	80 93 10 01 	sts	0x0110, r24	; 0x800110 <timing_param_1>
-    10fe:	82 e0       	ldi	r24, 0x02	; 2
-    1100:	5c cf       	rjmp	.-328    	; 0xfba <main+0x142>
-    1102:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1106:	80 62       	ori	r24, 0x20	; 32
-    1108:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    110c:	23 c0       	rjmp	.+70     	; 0x1154 <main+0x2dc>
-    110e:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1112:	83 fd       	sbrc	r24, 3
-    1114:	09 c0       	rjmp	.+18     	; 0x1128 <main+0x2b0>
-    1116:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    111a:	80 61       	ori	r24, 0x10	; 16
-    111c:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1120:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1124:	82 60       	ori	r24, 0x02	; 2
-    1126:	f0 cf       	rjmp	.-32     	; 0x1108 <main+0x290>
-    1128:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    112c:	8f 7e       	andi	r24, 0xEF	; 239
-    112e:	f6 cf       	rjmp	.-20     	; 0x111c <main+0x2a4>
-    1130:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1134:	88 60       	ori	r24, 0x08	; 8
-    1136:	e8 cf       	rjmp	.-48     	; 0x1108 <main+0x290>
-    1138:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    113c:	84 fd       	sbrc	r24, 4
-    113e:	04 c0       	rjmp	.+8      	; 0x1148 <main+0x2d0>
-    1140:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1144:	84 60       	ori	r24, 0x04	; 4
-    1146:	e0 cf       	rjmp	.-64     	; 0x1108 <main+0x290>
-    1148:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    114c:	8b 7f       	andi	r24, 0xFB	; 251
-    114e:	dc cf       	rjmp	.-72     	; 0x1108 <main+0x290>
-    1150:	10 92 13 01 	sts	0x0113, r1	; 0x800113 <output_state>
-    1154:	80 91 e4 00 	lds	r24, 0x00E4	; 0x8000e4 <sec_cnt>
-    1158:	8f 30       	cpi	r24, 0x0F	; 15
-    115a:	28 f0       	brcs	.+10     	; 0x1166 <main+0x2ee>
-    115c:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    1160:	80 61       	ori	r24, 0x10	; 16
-    1162:	80 93 2c 01 	sts	0x012C, r24	; 0x80012c <task_flags>
-    1166:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
-    116a:	87 ff       	sbrs	r24, 7
-    116c:	18 c0       	rjmp	.+48     	; 0x119e <main+0x326>
-    116e:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
-    1172:	8f 77       	andi	r24, 0x7F	; 127
-    1174:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <cmd_flags>
-    1178:	60 91 18 01 	lds	r22, 0x0118	; 0x800118 <defrost_counter>
-    117c:	8f e0       	ldi	r24, 0x0F	; 15
-    117e:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    1182:	60 91 1a 01 	lds	r22, 0x011A	; 0x80011a <defrost_retry_cnt>
-    1186:	8d e2       	ldi	r24, 0x2D	; 45
-    1188:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    118c:	80 91 1b 01 	lds	r24, 0x011B	; 0x80011b <save_cycle_cnt>
-    1190:	88 31       	cpi	r24, 0x18	; 24
-    1192:	28 f4       	brcc	.+10     	; 0x119e <main+0x326>
-    1194:	80 91 1b 01 	lds	r24, 0x011B	; 0x80011b <save_cycle_cnt>
-    1198:	8f 5f       	subi	r24, 0xFF	; 255
-    119a:	80 93 1b 01 	sts	0x011B, r24	; 0x80011b <save_cycle_cnt>
-    119e:	0e 94 7a 04 	call	0x8f4	; 0x8f4 <check_door_switches>
-    11a2:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    11a6:	83 ff       	sbrs	r24, 3
-    11a8:	44 c0       	rjmp	.+136    	; 0x1232 <main+0x3ba>
-    11aa:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <sensor1_raw>
-    11ae:	8b 3f       	cpi	r24, 0xFB	; 251
-    11b0:	10 f0       	brcs	.+4      	; 0x11b6 <main+0x33e>
-    11b2:	0c 94 29 11 	jmp	0x2252	; 0x2252 <main+0x13da>
-    11b6:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <sensor1_raw>
-    11ba:	85 30       	cpi	r24, 0x05	; 5
-    11bc:	10 f4       	brcc	.+4      	; 0x11c2 <main+0x34a>
-    11be:	0c 94 29 11 	jmp	0x2252	; 0x2252 <main+0x13da>
-    11c2:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    11c6:	8e 7f       	andi	r24, 0xFE	; 254
-    11c8:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <alarm_flags>
-    11cc:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <sensor2_raw>
-    11d0:	8b 3f       	cpi	r24, 0xFB	; 251
-    11d2:	10 f0       	brcs	.+4      	; 0x11d8 <main+0x360>
-    11d4:	0c 94 2e 11 	jmp	0x225c	; 0x225c <main+0x13e4>
-    11d8:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <sensor2_raw>
-    11dc:	85 30       	cpi	r24, 0x05	; 5
-    11de:	10 f4       	brcc	.+4      	; 0x11e4 <main+0x36c>
-    11e0:	0c 94 2e 11 	jmp	0x225c	; 0x225c <main+0x13e4>
-    11e4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    11e8:	8b 7f       	andi	r24, 0xFB	; 251
-    11ea:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <alarm_flags>
-    11ee:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <sensor3_raw>
-    11f2:	8b 3f       	cpi	r24, 0xFB	; 251
-    11f4:	10 f0       	brcs	.+4      	; 0x11fa <main+0x382>
-    11f6:	0c 94 33 11 	jmp	0x2266	; 0x2266 <main+0x13ee>
-    11fa:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <sensor3_raw>
-    11fe:	85 30       	cpi	r24, 0x05	; 5
-    1200:	10 f4       	brcc	.+4      	; 0x1206 <main+0x38e>
-    1202:	0c 94 33 11 	jmp	0x2266	; 0x2266 <main+0x13ee>
-    1206:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    120a:	87 7f       	andi	r24, 0xF7	; 247
-    120c:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <alarm_flags>
-    1210:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <sensor4_raw>
-    1214:	8b 3f       	cpi	r24, 0xFB	; 251
-    1216:	10 f0       	brcs	.+4      	; 0x121c <main+0x3a4>
-    1218:	0c 94 38 11 	jmp	0x2270	; 0x2270 <main+0x13f8>
-    121c:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <sensor4_raw>
-    1220:	85 30       	cpi	r24, 0x05	; 5
-    1222:	10 f4       	brcc	.+4      	; 0x1228 <main+0x3b0>
-    1224:	0c 94 38 11 	jmp	0x2270	; 0x2270 <main+0x13f8>
-    1228:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    122c:	8f 7e       	andi	r24, 0xEF	; 239
-    122e:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <alarm_flags>
-    1232:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <sensor1_raw>
-    1236:	8f 36       	cpi	r24, 0x6F	; 111
-    1238:	10 f4       	brcc	.+4      	; 0x123e <main+0x3c6>
-    123a:	0c 94 3d 11 	jmp	0x227a	; 0x227a <main+0x1402>
-    123e:	80 91 e2 00 	lds	r24, 0x00E2	; 0x8000e2 <high_temp_cnt>
-    1242:	88 31       	cpi	r24, 0x18	; 24
-    1244:	68 f0       	brcs	.+26     	; 0x1260 <main+0x3e8>
-    1246:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <high_temp_mute>
-    124a:	81 11       	cpse	r24, r1
-    124c:	09 c0       	rjmp	.+18     	; 0x1260 <main+0x3e8>
-    124e:	80 91 e0 00 	lds	r24, 0x00E0	; 0x8000e0 <temp_alarm_delay>
-    1252:	8c 33       	cpi	r24, 0x3C	; 60
-    1254:	28 f0       	brcs	.+10     	; 0x1260 <main+0x3e8>
-    1256:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    125a:	80 64       	ori	r24, 0x40	; 64
-    125c:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <alarm_flags>
-    1260:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1264:	80 93 f7 00 	sts	0x00F7, r24	; 0x8000f7 <alarm_mask_copy>
-    1268:	80 91 f7 00 	lds	r24, 0x00F7	; 0x8000f7 <alarm_mask_copy>
-    126c:	88 23       	and	r24, r24
-    126e:	49 f1       	breq	.+82     	; 0x12c2 <main+0x44a>
-    1270:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <event_flags>
-    1274:	84 ff       	sbrs	r24, 4
-    1276:	25 c0       	rjmp	.+74     	; 0x12c2 <main+0x44a>
-    1278:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-    127c:	82 ff       	sbrs	r24, 2
-    127e:	02 c0       	rjmp	.+4      	; 0x1284 <main+0x40c>
-    1280:	0c 94 4c 11 	jmp	0x2298	; 0x2298 <main+0x1420>
-    1284:	80 91 df 00 	lds	r24, 0x00DF	; 0x8000df <alarm_blink_idx>
-    1288:	8f 5f       	subi	r24, 0xFF	; 255
-    128a:	80 93 df 00 	sts	0x00DF, r24	; 0x8000df <alarm_blink_idx>
-    128e:	80 91 df 00 	lds	r24, 0x00DF	; 0x8000df <alarm_blink_idx>
-    1292:	88 30       	cpi	r24, 0x08	; 8
-    1294:	10 f0       	brcs	.+4      	; 0x129a <main+0x422>
-    1296:	10 92 df 00 	sts	0x00DF, r1	; 0x8000df <alarm_blink_idx>
-    129a:	e0 91 df 00 	lds	r30, 0x00DF	; 0x8000df <alarm_blink_idx>
-    129e:	80 91 f7 00 	lds	r24, 0x00F7	; 0x8000f7 <alarm_mask_copy>
-    12a2:	f0 e0       	ldi	r31, 0x00	; 0
-    12a4:	ec 59       	subi	r30, 0x9C	; 156
-    12a6:	ff 4f       	sbci	r31, 0xFF	; 255
-    12a8:	90 81       	ld	r25, Z
-    12aa:	89 23       	and	r24, r25
-    12ac:	29 f0       	breq	.+10     	; 0x12b8 <main+0x440>
-    12ae:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-    12b2:	84 60       	ori	r24, 0x04	; 4
-    12b4:	80 93 db 00 	sts	0x00DB, r24	; 0x8000db <status_flags_2>
-    12b8:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <event_flags>
-    12bc:	8f 7e       	andi	r24, 0xEF	; 239
-    12be:	80 93 2d 01 	sts	0x012D, r24	; 0x80012d <event_flags>
-    12c2:	80 91 1a 01 	lds	r24, 0x011A	; 0x80011a <defrost_retry_cnt>
-    12c6:	84 30       	cpi	r24, 0x04	; 4
-    12c8:	08 f0       	brcs	.+2      	; 0x12cc <main+0x454>
-    12ca:	ec c7       	rjmp	.+4056   	; 0x22a4 <main+0x142c>
-    12cc:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    12d0:	8f 77       	andi	r24, 0x7F	; 127
-    12d2:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <alarm_flags>
-    12d6:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    12da:	83 ff       	sbrs	r24, 3
-    12dc:	64 c0       	rjmp	.+200    	; 0x13a6 <main+0x52e>
-    12de:	80 91 2a 01 	lds	r24, 0x012A	; 0x80012a <mode_flags>
-    12e2:	81 fd       	sbrc	r24, 1
-    12e4:	60 c0       	rjmp	.+192    	; 0x13a6 <main+0x52e>
-    12e6:	80 91 2a 01 	lds	r24, 0x012A	; 0x80012a <mode_flags>
-    12ea:	82 60       	ori	r24, 0x02	; 2
-    12ec:	80 93 2a 01 	sts	0x012A, r24	; 0x80012a <mode_flags>
-    12f0:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <sensor4_raw>
-    12f4:	8f 39       	cpi	r24, 0x9F	; 159
-    12f6:	c0 f0       	brcs	.+48     	; 0x1328 <main+0x4b0>
-    12f8:	60 e0       	ldi	r22, 0x00	; 0
-    12fa:	89 e1       	ldi	r24, 0x19	; 25
-    12fc:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+     ea4:	91 e6       	ldi	r25, 0x61	; 97
+     ea6:	97 b9       	out	0x07, r25	; 7
+     ea8:	36 9a       	sbi	0x06, 6	; 6
+     eaa:	1a ba       	out	0x1a, r1	; 26
+     eac:	1b ba       	out	0x1b, r1	; 27
+     eae:	9f e3       	ldi	r25, 0x3F	; 63
+     eb0:	97 bb       	out	0x17, r25	; 23
+     eb2:	97 ef       	ldi	r25, 0xF7	; 247
+     eb4:	98 bb       	out	0x18, r25	; 24
+     eb6:	c3 9a       	sbi	0x18, 3	; 24
+     eb8:	c1 9a       	sbi	0x18, 1	; 24
+     eba:	93 ec       	ldi	r25, 0xC3	; 195
+     ebc:	94 bb       	out	0x14, r25	; 20
+     ebe:	9c eb       	ldi	r25, 0xBC	; 188
+     ec0:	95 bb       	out	0x15, r25	; 21
+     ec2:	af 98       	cbi	0x15, 7	; 21
+     ec4:	92 e6       	ldi	r25, 0x62	; 98
+     ec6:	91 bb       	out	0x11, r25	; 17
+     ec8:	93 e6       	ldi	r25, 0x63	; 99
+     eca:	92 bb       	out	0x12, r25	; 18
+     ecc:	93 e3       	ldi	r25, 0x33	; 51
+     ece:	99 b9       	out	0x09, r25	; 9
+     ed0:	92 e0       	ldi	r25, 0x02	; 2
+     ed2:	9b b9       	out	0x0b, r25	; 11
+     ed4:	98 e9       	ldi	r25, 0x98	; 152
+     ed6:	9a b9       	out	0x0a, r25	; 10
+     ed8:	80 bd       	out	0x20, r24	; 32
+     eda:	10 92 2d 01 	sts	0x012D, r1	; 0x80012d <reset_state_flag>
+     ede:	10 92 3f 01 	sts	0x013F, r1	; 0x80013f <alarm_flags>
+     ee2:	10 92 3d 01 	sts	0x013D, r1	; 0x80013d <defrost_flags>
+     ee6:	8f e7       	ldi	r24, 0x7F	; 127
+     ee8:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+     eec:	8a 3a       	cpi	r24, 0xAA	; 170
+     eee:	01 f1       	breq	.+64     	; 0xf30 <main+0xb4>
+     ef0:	60 e0       	ldi	r22, 0x00	; 0
+     ef2:	8b e4       	ldi	r24, 0x4B	; 75
+     ef4:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+     ef8:	60 e0       	ldi	r22, 0x00	; 0
+     efa:	89 e1       	ldi	r24, 0x19	; 25
+     efc:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+     f00:	6a ea       	ldi	r22, 0xAA	; 170
+     f02:	8f e7       	ldi	r24, 0x7F	; 127
+     f04:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+     f08:	60 e0       	ldi	r22, 0x00	; 0
+     f0a:	85 e0       	ldi	r24, 0x05	; 5
+     f0c:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+     f10:	62 e0       	ldi	r22, 0x02	; 2
+     f12:	81 e4       	ldi	r24, 0x41	; 65
+     f14:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+     f18:	6d e0       	ldi	r22, 0x0D	; 13
+     f1a:	8f e0       	ldi	r24, 0x0F	; 15
+     f1c:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+     f20:	60 e0       	ldi	r22, 0x00	; 0
+     f22:	8d e2       	ldi	r24, 0x2D	; 45
+     f24:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+     f28:	60 e0       	ldi	r22, 0x00	; 0
+     f2a:	87 e3       	ldi	r24, 0x37	; 55
+     f2c:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+     f30:	8b e4       	ldi	r24, 0x4B	; 75
+     f32:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+     f36:	80 ff       	sbrs	r24, 0
+     f38:	e3 c0       	rjmp	.+454    	; 0x1100 <main+0x284>
+     f3a:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
+     f3e:	86 60       	ori	r24, 0x06	; 6
+     f40:	80 93 3b 01 	sts	0x013B, r24	; 0x80013b <sensor_status>
+     f44:	89 e1       	ldi	r24, 0x19	; 25
+     f46:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+     f4a:	81 30       	cpi	r24, 0x01	; 1
+     f4c:	09 f0       	breq	.+2      	; 0xf50 <main+0xd4>
+     f4e:	dc c0       	rjmp	.+440    	; 0x1108 <main+0x28c>
+     f50:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+     f54:	81 60       	ori	r24, 0x01	; 1
+     f56:	80 93 3e 01 	sts	0x013E, r24	; 0x80013e <state_flags>
+     f5a:	85 e0       	ldi	r24, 0x05	; 5
+     f5c:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+     f60:	80 93 39 01 	sts	0x0139, r24	; 0x800139 <ff_temp_val>
+     f64:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <ff_temp_val>
+     f68:	80 93 3a 01 	sts	0x013A, r24	; 0x80013a <ff_temp_set>
+     f6c:	81 e4       	ldi	r24, 0x41	; 65
+     f6e:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+     f72:	80 93 37 01 	sts	0x0137, r24	; 0x800137 <frz_temp_val>
+     f76:	80 91 37 01 	lds	r24, 0x0137	; 0x800137 <frz_temp_val>
+     f7a:	80 93 38 01 	sts	0x0138, r24	; 0x800138 <frz_temp_set>
+     f7e:	8f e0       	ldi	r24, 0x0F	; 15
+     f80:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+     f84:	80 93 2e 01 	sts	0x012E, r24	; 0x80012e <defrost_counter>
+     f88:	8d e2       	ldi	r24, 0x2D	; 45
+     f8a:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+     f8e:	80 93 30 01 	sts	0x0130, r24	; 0x800130 <defrost_retry_cnt>
+     f92:	87 e3       	ldi	r24, 0x37	; 55
+     f94:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+     f98:	80 ff       	sbrs	r24, 0
+     f9a:	ba c0       	rjmp	.+372    	; 0x1110 <main+0x294>
+     f9c:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+     fa0:	82 60       	ori	r24, 0x02	; 2
+     fa2:	80 93 3e 01 	sts	0x013E, r24	; 0x80013e <state_flags>
+     fa6:	10 92 32 01 	sts	0x0132, r1	; 0x800132 <work_minutes>
+     faa:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+     fae:	80 ff       	sbrs	r24, 0
+     fb0:	b3 c0       	rjmp	.+358    	; 0x1118 <main+0x29c>
+     fb2:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+     fb6:	82 fd       	sbrc	r24, 2
+     fb8:	af c0       	rjmp	.+350    	; 0x1118 <main+0x29c>
+     fba:	85 e0       	ldi	r24, 0x05	; 5
+     fbc:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <timing_param_1>
+     fc0:	80 93 25 01 	sts	0x0125, r24	; 0x800125 <timing_param_2>
+     fc4:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <timing_param_1>
+     fc8:	80 93 d1 00 	sts	0x00D1, r24	; 0x8000d1 <precool_time_val>
+     fcc:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <timing_param_2>
+     fd0:	80 93 cd 00 	sts	0x00CD, r24	; 0x8000cd <comp_run_min>
+     fd4:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+     fd8:	87 7f       	andi	r24, 0xF7	; 247
+     fda:	80 93 3e 01 	sts	0x013E, r24	; 0x80013e <state_flags>
+     fde:	90 e0       	ldi	r25, 0x00	; 0
+     fe0:	80 e0       	ldi	r24, 0x00	; 0
+     fe2:	fc 01       	movw	r30, r24
+     fe4:	e5 57       	subi	r30, 0x75	; 117
+     fe6:	ff 4f       	sbci	r31, 0xFF	; 255
+     fe8:	e4 91       	lpm	r30, Z
+     fea:	dc 01       	movw	r26, r24
+     fec:	a4 5e       	subi	r26, 0xE4	; 228
+     fee:	be 4f       	sbci	r27, 0xFE	; 254
+     ff0:	ec 93       	st	X, r30
+     ff2:	01 96       	adiw	r24, 0x01	; 1
+     ff4:	88 30       	cpi	r24, 0x08	; 8
+     ff6:	91 05       	cpc	r25, r1
+     ff8:	a1 f7       	brne	.-24     	; 0xfe2 <main+0x166>
+     ffa:	e3 e9       	ldi	r30, 0x93	; 147
+     ffc:	f0 e0       	ldi	r31, 0x00	; 0
+     ffe:	e4 91       	lpm	r30, Z
+    1000:	e0 93 13 01 	sts	0x0113, r30	; 0x800113 <alarm_blink_phase>
+    1004:	10 92 12 01 	sts	0x0112, r1	; 0x800112 <alarm_blink_toggle>
+    1008:	78 94       	sei
+    100a:	f4 e0       	ldi	r31, 0x04	; 4
+    100c:	3f 2e       	mov	r3, r31
+    100e:	a4 e0       	ldi	r26, 0x04	; 4
+    1010:	4a 2e       	mov	r4, r26
+    1012:	bc e3       	ldi	r27, 0x3C	; 60
+    1014:	5b 2e       	mov	r5, r27
+    1016:	c6 e0       	ldi	r28, 0x06	; 6
+    1018:	ac 2e       	mov	r10, r28
+    101a:	dc e3       	ldi	r29, 0x3C	; 60
+    101c:	ed 2e       	mov	r14, r29
+    101e:	f1 2c       	mov	r15, r1
+    1020:	00 ee       	ldi	r16, 0xE0	; 224
+    1022:	11 e0       	ldi	r17, 0x01	; 1
+    1024:	8c ed       	ldi	r24, 0xDC	; 220
+    1026:	c8 2e       	mov	r12, r24
+    1028:	85 e0       	ldi	r24, 0x05	; 5
+    102a:	d8 2e       	mov	r13, r24
+    102c:	e4 e1       	ldi	r30, 0x14	; 20
+    102e:	6e 2e       	mov	r6, r30
+    1030:	cf e1       	ldi	r28, 0x1F	; 31
+    1032:	4e e1       	ldi	r20, 0x1E	; 30
+    1034:	b4 2e       	mov	r11, r20
+    1036:	5d e1       	ldi	r21, 0x1D	; 29
+    1038:	95 2e       	mov	r9, r21
+    103a:	6c e1       	ldi	r22, 0x1C	; 28
+    103c:	76 2e       	mov	r7, r22
+    103e:	7e ef       	ldi	r23, 0xFE	; 254
+    1040:	87 2e       	mov	r8, r23
+    1042:	df ef       	ldi	r29, 0xFF	; 255
+    1044:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <reset_state_flag>
+    1048:	88 23       	and	r24, r24
+    104a:	31 f1       	breq	.+76     	; 0x1098 <main+0x21c>
+    104c:	90 e0       	ldi	r25, 0x00	; 0
+    104e:	80 e0       	ldi	r24, 0x00	; 0
+    1050:	fc 01       	movw	r30, r24
+    1052:	ee 0f       	add	r30, r30
+    1054:	ff 1f       	adc	r31, r31
+    1056:	ee 0f       	add	r30, r30
+    1058:	ff 1f       	adc	r31, r31
+    105a:	e4 5b       	subi	r30, 0xB4	; 180
+    105c:	fe 4f       	sbci	r31, 0xFE	; 254
+    105e:	10 82       	st	Z, r1
+    1060:	11 82       	std	Z+1, r1	; 0x01
+    1062:	12 82       	std	Z+2, r1	; 0x02
+    1064:	13 82       	std	Z+3, r1	; 0x03
+    1066:	01 96       	adiw	r24, 0x01	; 1
+    1068:	86 30       	cpi	r24, 0x06	; 6
+    106a:	91 05       	cpc	r25, r1
+    106c:	89 f7       	brne	.-30     	; 0x1050 <main+0x1d4>
+    106e:	10 92 48 01 	sts	0x0148, r1	; 0x800148 <btn_aux_cnt>
+    1072:	10 92 49 01 	sts	0x0149, r1	; 0x800149 <btn_aux_cnt+0x1>
+    1076:	10 92 4a 01 	sts	0x014A, r1	; 0x80014a <btn_aux_cnt+0x2>
+    107a:	10 92 4b 01 	sts	0x014B, r1	; 0x80014b <btn_aux_cnt+0x3>
+    107e:	10 92 44 01 	sts	0x0144, r1	; 0x800144 <btn_aux2_cnt>
+    1082:	10 92 45 01 	sts	0x0145, r1	; 0x800145 <btn_aux2_cnt+0x1>
+    1086:	10 92 46 01 	sts	0x0146, r1	; 0x800146 <btn_aux2_cnt+0x2>
+    108a:	10 92 47 01 	sts	0x0147, r1	; 0x800147 <btn_aux2_cnt+0x3>
+    108e:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <reset_state_flag>
+    1092:	81 50       	subi	r24, 0x01	; 1
+    1094:	80 93 2d 01 	sts	0x012D, r24	; 0x80012d <reset_state_flag>
+    1098:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    109c:	80 fd       	sbrc	r24, 0
+    109e:	8c c1       	rjmp	.+792    	; 0x13b8 <main+0x53c>
+    10a0:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    10a4:	86 fd       	sbrc	r24, 6
+    10a6:	7e c0       	rjmp	.+252    	; 0x11a4 <main+0x328>
+    10a8:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    10ac:	84 fd       	sbrc	r24, 4
+    10ae:	f0 c4       	rjmp	.+2528   	; 0x1a90 <main+0xc14>
+    10b0:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    10b4:	81 11       	cpse	r24, r1
+    10b6:	cd c4       	rjmp	.+2458   	; 0x1a52 <main+0xbd6>
+    10b8:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    10bc:	87 fd       	sbrc	r24, 7
+    10be:	c9 c4       	rjmp	.+2450   	; 0x1a52 <main+0xbd6>
+    10c0:	e0 91 fa 00 	lds	r30, 0x00FA	; 0x8000fa <sec_cnt>
+    10c4:	e4 31       	cpi	r30, 0x14	; 20
+    10c6:	08 f0       	brcs	.+2      	; 0x10ca <main+0x24e>
+    10c8:	51 c0       	rjmp	.+162    	; 0x116c <main+0x2f0>
+    10ca:	f0 e0       	ldi	r31, 0x00	; 0
+    10cc:	e6 59       	subi	r30, 0x96	; 150
+    10ce:	f7 4f       	sbci	r31, 0xF7	; 247
+    10d0:	0c 94 57 17 	jmp	0x2eae	; 0x2eae <__tablejump2__>
+    10d4:	b4 08       	sbc	r11, r4
+    10d6:	b6 08       	sbc	r11, r6
+    10d8:	91 08       	sbc	r9, r1
+    10da:	b6 08       	sbc	r11, r6
+    10dc:	b4 08       	sbc	r11, r4
+    10de:	97 08       	sbc	r9, r7
+    10e0:	b6 08       	sbc	r11, r6
+    10e2:	b4 08       	sbc	r11, r4
+    10e4:	a8 08       	sbc	r10, r8
+    10e6:	b6 08       	sbc	r11, r6
+    10e8:	b4 08       	sbc	r11, r4
+    10ea:	ac 08       	sbc	r10, r12
+    10ec:	b6 08       	sbc	r11, r6
+    10ee:	b4 08       	sbc	r11, r4
+    10f0:	f6 0c       	add	r15, r6
+    10f2:	b6 08       	sbc	r11, r6
+    10f4:	b6 08       	sbc	r11, r6
+    10f6:	b6 08       	sbc	r11, r6
+    10f8:	b6 08       	sbc	r11, r6
+    10fa:	fa 0c       	add	r15, r10
+    10fc:	a8 95       	wdr
+    10fe:	c4 ce       	rjmp	.-632    	; 0xe88 <main+0xc>
+    1100:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
+    1104:	89 7f       	andi	r24, 0xF9	; 249
+    1106:	1c cf       	rjmp	.-456    	; 0xf40 <main+0xc4>
+    1108:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    110c:	8e 7f       	andi	r24, 0xFE	; 254
+    110e:	23 cf       	rjmp	.-442    	; 0xf56 <main+0xda>
+    1110:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    1114:	8d 7f       	andi	r24, 0xFD	; 253
+    1116:	45 cf       	rjmp	.-374    	; 0xfa2 <main+0x126>
+    1118:	83 e0       	ldi	r24, 0x03	; 3
+    111a:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <timing_param_1>
+    111e:	82 e0       	ldi	r24, 0x02	; 2
+    1120:	4f cf       	rjmp	.-354    	; 0xfc0 <main+0x144>
+    1122:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1126:	80 62       	ori	r24, 0x20	; 32
+    1128:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    112c:	1f c0       	rjmp	.+62     	; 0x116c <main+0x2f0>
+    112e:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1132:	83 ff       	sbrs	r24, 3
+    1134:	09 c0       	rjmp	.+18     	; 0x1148 <main+0x2cc>
+    1136:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    113a:	8f 7e       	andi	r24, 0xEF	; 239
+    113c:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1140:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1144:	82 60       	ori	r24, 0x02	; 2
+    1146:	f0 cf       	rjmp	.-32     	; 0x1128 <main+0x2ac>
+    1148:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    114c:	80 61       	ori	r24, 0x10	; 16
+    114e:	f6 cf       	rjmp	.-20     	; 0x113c <main+0x2c0>
+    1150:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1154:	88 60       	ori	r24, 0x08	; 8
+    1156:	e8 cf       	rjmp	.-48     	; 0x1128 <main+0x2ac>
+    1158:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    115c:	84 ff       	sbrs	r24, 4
+    115e:	dd c7       	rjmp	.+4026   	; 0x211a <main+0x129e>
+    1160:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1164:	8b 7f       	andi	r24, 0xFB	; 251
+    1166:	e0 cf       	rjmp	.-64     	; 0x1128 <main+0x2ac>
+    1168:	10 92 29 01 	sts	0x0129, r1	; 0x800129 <output_state>
+    116c:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
+    1170:	87 ff       	sbrs	r24, 7
+    1172:	18 c0       	rjmp	.+48     	; 0x11a4 <main+0x328>
+    1174:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
+    1178:	8f 77       	andi	r24, 0x7F	; 127
+    117a:	80 93 41 01 	sts	0x0141, r24	; 0x800141 <cmd_flags>
+    117e:	60 91 2e 01 	lds	r22, 0x012E	; 0x80012e <defrost_counter>
+    1182:	8f e0       	ldi	r24, 0x0F	; 15
+    1184:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+    1188:	60 91 30 01 	lds	r22, 0x0130	; 0x800130 <defrost_retry_cnt>
+    118c:	8d e2       	ldi	r24, 0x2D	; 45
+    118e:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+    1192:	80 91 31 01 	lds	r24, 0x0131	; 0x800131 <save_cycle_cnt>
+    1196:	88 31       	cpi	r24, 0x18	; 24
+    1198:	28 f4       	brcc	.+10     	; 0x11a4 <main+0x328>
+    119a:	80 91 31 01 	lds	r24, 0x0131	; 0x800131 <save_cycle_cnt>
+    119e:	8f 5f       	subi	r24, 0xFF	; 255
+    11a0:	80 93 31 01 	sts	0x0131, r24	; 0x800131 <save_cycle_cnt>
+    11a4:	0e 94 7a 04 	call	0x8f4	; 0x8f4 <check_door_switches>
+    11a8:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    11ac:	83 ff       	sbrs	r24, 3
+    11ae:	44 c0       	rjmp	.+136    	; 0x1238 <main+0x3bc>
+    11b0:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <sensor1_raw>
+    11b4:	8b 3f       	cpi	r24, 0xFB	; 251
+    11b6:	10 f0       	brcs	.+4      	; 0x11bc <main+0x340>
+    11b8:	0c 94 bd 11 	jmp	0x237a	; 0x237a <main+0x14fe>
+    11bc:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <sensor1_raw>
+    11c0:	85 30       	cpi	r24, 0x05	; 5
+    11c2:	10 f4       	brcc	.+4      	; 0x11c8 <main+0x34c>
+    11c4:	0c 94 bd 11 	jmp	0x237a	; 0x237a <main+0x14fe>
+    11c8:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    11cc:	8e 7f       	andi	r24, 0xFE	; 254
+    11ce:	80 93 3f 01 	sts	0x013F, r24	; 0x80013f <alarm_flags>
+    11d2:	80 91 35 01 	lds	r24, 0x0135	; 0x800135 <sensor2_raw>
+    11d6:	8b 3f       	cpi	r24, 0xFB	; 251
+    11d8:	10 f0       	brcs	.+4      	; 0x11de <main+0x362>
+    11da:	0c 94 c2 11 	jmp	0x2384	; 0x2384 <main+0x1508>
+    11de:	80 91 35 01 	lds	r24, 0x0135	; 0x800135 <sensor2_raw>
+    11e2:	85 30       	cpi	r24, 0x05	; 5
+    11e4:	10 f4       	brcc	.+4      	; 0x11ea <main+0x36e>
+    11e6:	0c 94 c2 11 	jmp	0x2384	; 0x2384 <main+0x1508>
+    11ea:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    11ee:	8b 7f       	andi	r24, 0xFB	; 251
+    11f0:	80 93 3f 01 	sts	0x013F, r24	; 0x80013f <alarm_flags>
+    11f4:	80 91 34 01 	lds	r24, 0x0134	; 0x800134 <sensor3_raw>
+    11f8:	8b 3f       	cpi	r24, 0xFB	; 251
+    11fa:	10 f0       	brcs	.+4      	; 0x1200 <main+0x384>
+    11fc:	0c 94 c7 11 	jmp	0x238e	; 0x238e <main+0x1512>
+    1200:	80 91 34 01 	lds	r24, 0x0134	; 0x800134 <sensor3_raw>
+    1204:	85 30       	cpi	r24, 0x05	; 5
+    1206:	10 f4       	brcc	.+4      	; 0x120c <main+0x390>
+    1208:	0c 94 c7 11 	jmp	0x238e	; 0x238e <main+0x1512>
+    120c:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1210:	87 7f       	andi	r24, 0xF7	; 247
+    1212:	80 93 3f 01 	sts	0x013F, r24	; 0x80013f <alarm_flags>
+    1216:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <sensor4_raw>
+    121a:	8b 3f       	cpi	r24, 0xFB	; 251
+    121c:	10 f0       	brcs	.+4      	; 0x1222 <main+0x3a6>
+    121e:	0c 94 cc 11 	jmp	0x2398	; 0x2398 <main+0x151c>
+    1222:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <sensor4_raw>
+    1226:	85 30       	cpi	r24, 0x05	; 5
+    1228:	10 f4       	brcc	.+4      	; 0x122e <main+0x3b2>
+    122a:	0c 94 cc 11 	jmp	0x2398	; 0x2398 <main+0x151c>
+    122e:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1232:	8f 7e       	andi	r24, 0xEF	; 239
+    1234:	80 93 3f 01 	sts	0x013F, r24	; 0x80013f <alarm_flags>
+    1238:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <sensor1_raw>
+    123c:	8f 36       	cpi	r24, 0x6F	; 111
+    123e:	10 f4       	brcc	.+4      	; 0x1244 <main+0x3c8>
+    1240:	0c 94 d1 11 	jmp	0x23a2	; 0x23a2 <main+0x1526>
+    1244:	80 91 f8 00 	lds	r24, 0x00F8	; 0x8000f8 <high_temp_cnt>
+    1248:	88 31       	cpi	r24, 0x18	; 24
+    124a:	68 f0       	brcs	.+26     	; 0x1266 <main+0x3ea>
+    124c:	80 91 f7 00 	lds	r24, 0x00F7	; 0x8000f7 <high_temp_mute>
+    1250:	81 11       	cpse	r24, r1
+    1252:	09 c0       	rjmp	.+18     	; 0x1266 <main+0x3ea>
+    1254:	80 91 f6 00 	lds	r24, 0x00F6	; 0x8000f6 <temp_alarm_delay>
+    1258:	8c 33       	cpi	r24, 0x3C	; 60
+    125a:	28 f0       	brcs	.+10     	; 0x1266 <main+0x3ea>
+    125c:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1260:	80 64       	ori	r24, 0x40	; 64
+    1262:	80 93 3f 01 	sts	0x013F, r24	; 0x80013f <alarm_flags>
+    1266:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    126a:	80 93 0d 01 	sts	0x010D, r24	; 0x80010d <alarm_mask_copy>
+    126e:	80 91 0d 01 	lds	r24, 0x010D	; 0x80010d <alarm_mask_copy>
+    1272:	88 23       	and	r24, r24
+    1274:	49 f1       	breq	.+82     	; 0x12c8 <main+0x44c>
+    1276:	80 91 43 01 	lds	r24, 0x0143	; 0x800143 <event_flags>
+    127a:	84 ff       	sbrs	r24, 4
+    127c:	25 c0       	rjmp	.+74     	; 0x12c8 <main+0x44c>
+    127e:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+    1282:	82 ff       	sbrs	r24, 2
+    1284:	02 c0       	rjmp	.+4      	; 0x128a <main+0x40e>
+    1286:	0c 94 e0 11 	jmp	0x23c0	; 0x23c0 <main+0x1544>
+    128a:	80 91 f5 00 	lds	r24, 0x00F5	; 0x8000f5 <alarm_blink_idx>
+    128e:	8f 5f       	subi	r24, 0xFF	; 255
+    1290:	80 93 f5 00 	sts	0x00F5, r24	; 0x8000f5 <alarm_blink_idx>
+    1294:	80 91 f5 00 	lds	r24, 0x00F5	; 0x8000f5 <alarm_blink_idx>
+    1298:	88 30       	cpi	r24, 0x08	; 8
+    129a:	10 f0       	brcs	.+4      	; 0x12a0 <main+0x424>
+    129c:	10 92 f5 00 	sts	0x00F5, r1	; 0x8000f5 <alarm_blink_idx>
+    12a0:	e0 91 f5 00 	lds	r30, 0x00F5	; 0x8000f5 <alarm_blink_idx>
+    12a4:	80 91 0d 01 	lds	r24, 0x010D	; 0x80010d <alarm_mask_copy>
+    12a8:	f0 e0       	ldi	r31, 0x00	; 0
+    12aa:	ec 59       	subi	r30, 0x9C	; 156
+    12ac:	ff 4f       	sbci	r31, 0xFF	; 255
+    12ae:	90 81       	ld	r25, Z
+    12b0:	89 23       	and	r24, r25
+    12b2:	29 f0       	breq	.+10     	; 0x12be <main+0x442>
+    12b4:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+    12b8:	84 60       	ori	r24, 0x04	; 4
+    12ba:	80 93 f1 00 	sts	0x00F1, r24	; 0x8000f1 <status_flags_2>
+    12be:	80 91 43 01 	lds	r24, 0x0143	; 0x800143 <event_flags>
+    12c2:	8f 7e       	andi	r24, 0xEF	; 239
+    12c4:	80 93 43 01 	sts	0x0143, r24	; 0x800143 <event_flags>
+    12c8:	80 91 30 01 	lds	r24, 0x0130	; 0x800130 <defrost_retry_cnt>
+    12cc:	84 30       	cpi	r24, 0x04	; 4
+    12ce:	10 f0       	brcs	.+4      	; 0x12d4 <main+0x458>
+    12d0:	0c 94 e7 11 	jmp	0x23ce	; 0x23ce <main+0x1552>
+    12d4:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    12d8:	8f 77       	andi	r24, 0x7F	; 127
+    12da:	80 93 3f 01 	sts	0x013F, r24	; 0x80013f <alarm_flags>
+    12de:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    12e2:	83 ff       	sbrs	r24, 3
+    12e4:	69 c0       	rjmp	.+210    	; 0x13b8 <main+0x53c>
+    12e6:	80 91 40 01 	lds	r24, 0x0140	; 0x800140 <mode_flags>
+    12ea:	81 fd       	sbrc	r24, 1
+    12ec:	65 c0       	rjmp	.+202    	; 0x13b8 <main+0x53c>
+    12ee:	80 91 40 01 	lds	r24, 0x0140	; 0x800140 <mode_flags>
+    12f2:	82 60       	ori	r24, 0x02	; 2
+    12f4:	80 93 40 01 	sts	0x0140, r24	; 0x800140 <mode_flags>
+    12f8:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <sensor4_raw>
+    12fc:	8f 39       	cpi	r24, 0x9F	; 159
+    12fe:	c0 f0       	brcs	.+48     	; 0x1330 <main+0x4b4>
     1300:	60 e0       	ldi	r22, 0x00	; 0
-    1302:	8b e4       	ldi	r24, 0x4B	; 75
+    1302:	89 e1       	ldi	r24, 0x19	; 25
     1304:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
     1308:	60 e0       	ldi	r22, 0x00	; 0
-    130a:	85 e0       	ldi	r24, 0x05	; 5
+    130a:	8b e4       	ldi	r24, 0x4B	; 75
     130c:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    1310:	62 e0       	ldi	r22, 0x02	; 2
-    1312:	81 e4       	ldi	r24, 0x41	; 65
+    1310:	60 e0       	ldi	r22, 0x00	; 0
+    1312:	85 e0       	ldi	r24, 0x05	; 5
     1314:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    1318:	6d e0       	ldi	r22, 0x0D	; 13
-    131a:	8f e0       	ldi	r24, 0x0F	; 15
+    1318:	62 e0       	ldi	r22, 0x02	; 2
+    131a:	81 e4       	ldi	r24, 0x41	; 65
     131c:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    1320:	60 e0       	ldi	r22, 0x00	; 0
-    1322:	87 e3       	ldi	r24, 0x37	; 55
+    1320:	6d e0       	ldi	r22, 0x0D	; 13
+    1322:	8f e0       	ldi	r24, 0x0F	; 15
     1324:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    1328:	8b e4       	ldi	r24, 0x4B	; 75
-    132a:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-    132e:	80 ff       	sbrs	r24, 0
-    1330:	c1 c7       	rjmp	.+3970   	; 0x22b4 <main+0x143c>
-    1332:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
-    1336:	86 60       	ori	r24, 0x06	; 6
-    1338:	80 93 25 01 	sts	0x0125, r24	; 0x800125 <sensor_status>
-    133c:	89 e1       	ldi	r24, 0x19	; 25
-    133e:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-    1342:	80 93 19 01 	sts	0x0119, r24	; 0x800119 <cfg_val_19>
-    1346:	80 91 19 01 	lds	r24, 0x0119	; 0x800119 <cfg_val_19>
-    134a:	81 30       	cpi	r24, 0x01	; 1
-    134c:	09 f0       	breq	.+2      	; 0x1350 <main+0x4d8>
-    134e:	b6 c7       	rjmp	.+3948   	; 0x22bc <main+0x1444>
-    1350:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    1354:	81 60       	ori	r24, 0x01	; 1
-    1356:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <state_flags>
-    135a:	85 e0       	ldi	r24, 0x05	; 5
-    135c:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-    1360:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <ff_temp_val>
-    1364:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <ff_temp_val>
-    1368:	80 93 24 01 	sts	0x0124, r24	; 0x800124 <ff_temp_set>
-    136c:	81 e4       	ldi	r24, 0x41	; 65
-    136e:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-    1372:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <frz_temp_val>
-    1376:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <frz_temp_val>
-    137a:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <frz_temp_set>
-    137e:	8f e0       	ldi	r24, 0x0F	; 15
-    1380:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-    1384:	80 93 18 01 	sts	0x0118, r24	; 0x800118 <defrost_counter>
-    1388:	8d e2       	ldi	r24, 0x2D	; 45
-    138a:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-    138e:	80 93 1a 01 	sts	0x011A, r24	; 0x80011a <defrost_retry_cnt>
-    1392:	87 e3       	ldi	r24, 0x37	; 55
-    1394:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
-    1398:	80 ff       	sbrs	r24, 0
-    139a:	94 c7       	rjmp	.+3880   	; 0x22c4 <main+0x144c>
-    139c:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    13a0:	82 60       	ori	r24, 0x02	; 2
-    13a2:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <state_flags>
-    13a6:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    13aa:	80 fd       	sbrc	r24, 0
-    13ac:	4c c0       	rjmp	.+152    	; 0x1446 <main+0x5ce>
-    13ae:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
-    13b2:	83 ff       	sbrs	r24, 3
-    13b4:	93 c7       	rjmp	.+3878   	; 0x22dc <main+0x1464>
-    13b6:	8e ef       	ldi	r24, 0xFE	; 254
-    13b8:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    13bc:	8f ef       	ldi	r24, 0xFF	; 255
-    13be:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    13c2:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    13c6:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    13ca:	80 93 0a 01 	sts	0x010A, r24	; 0x80010a <disp_seg+0x4>
-    13ce:	80 93 0b 01 	sts	0x010B, r24	; 0x80010b <disp_seg+0x5>
-    13d2:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    13d6:	80 93 0d 01 	sts	0x010D, r24	; 0x80010d <disp_seg+0x7>
-    13da:	80 91 9b 00 	lds	r24, 0x009B	; 0x80009b <buzzer_timer>
-    13de:	81 30       	cpi	r24, 0x01	; 1
-    13e0:	91 f5       	brne	.+100    	; 0x1446 <main+0x5ce>
-    13e2:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    13e6:	83 ff       	sbrs	r24, 3
-    13e8:	03 c0       	rjmp	.+6      	; 0x13f0 <main+0x578>
-    13ea:	8e e1       	ldi	r24, 0x1E	; 30
-    13ec:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    13f0:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    13f4:	82 fd       	sbrc	r24, 2
-    13f6:	c0 93 07 01 	sts	0x0107, r28	; 0x800107 <disp_seg+0x1>
-    13fa:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    13fe:	80 fd       	sbrc	r24, 0
-    1400:	c0 93 0d 01 	sts	0x010D, r28	; 0x80010d <disp_seg+0x7>
-    1404:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1408:	84 fd       	sbrc	r24, 4
-    140a:	c0 93 0c 01 	sts	0x010C, r28	; 0x80010c <disp_seg+0x6>
-    140e:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1412:	87 fd       	sbrc	r24, 7
-    1414:	c0 93 0b 01 	sts	0x010B, r28	; 0x80010b <disp_seg+0x5>
-    1418:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    141c:	86 fd       	sbrc	r24, 6
-    141e:	04 c0       	rjmp	.+8      	; 0x1428 <main+0x5b0>
-    1420:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    1424:	86 ff       	sbrs	r24, 6
-    1426:	52 c7       	rjmp	.+3748   	; 0x22cc <main+0x1454>
-    1428:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    142c:	8d 7f       	andi	r24, 0xFD	; 253
-    142e:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    1432:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1436:	88 23       	and	r24, r24
-    1438:	09 f4       	brne	.+2      	; 0x143c <main+0x5c4>
-    143a:	4c c7       	rjmp	.+3736   	; 0x22d4 <main+0x145c>
-    143c:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    1440:	8d 7f       	andi	r24, 0xFD	; 253
-    1442:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    1446:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    144a:	80 93 ae 00 	sts	0x00AE, r24	; 0x8000ae <btn_scan_lo>
-    144e:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    1452:	80 93 ad 00 	sts	0x00AD, r24	; 0x8000ad <btn_scan_hi>
-    1456:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    145a:	80 93 a7 00 	sts	0x00A7, r24	; 0x8000a7 <btn_state>
-    145e:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    1462:	80 93 a8 00 	sts	0x00A8, r24	; 0x8000a8 <btn_state+0x1>
-    1466:	80 91 0a 01 	lds	r24, 0x010A	; 0x80010a <disp_seg+0x4>
-    146a:	80 93 a9 00 	sts	0x00A9, r24	; 0x8000a9 <btn_state+0x2>
-    146e:	80 91 0b 01 	lds	r24, 0x010B	; 0x80010b <disp_seg+0x5>
-    1472:	80 93 aa 00 	sts	0x00AA, r24	; 0x8000aa <btn_state+0x3>
-    1476:	80 91 0c 01 	lds	r24, 0x010C	; 0x80010c <disp_seg+0x6>
-    147a:	80 93 ab 00 	sts	0x00AB, r24	; 0x8000ab <btn_state+0x4>
-    147e:	80 91 0d 01 	lds	r24, 0x010D	; 0x80010d <disp_seg+0x7>
-    1482:	80 93 ac 00 	sts	0x00AC, r24	; 0x8000ac <btn_state+0x5>
-    1486:	88 e0       	ldi	r24, 0x08	; 8
-    1488:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <mode_code>
-    148c:	80 91 3a 01 	lds	r24, 0x013A	; 0x80013a <btn_hold_cnt+0x4>
-    1490:	90 91 3b 01 	lds	r25, 0x013B	; 0x80013b <btn_hold_cnt+0x5>
-    1494:	a0 91 3c 01 	lds	r26, 0x013C	; 0x80013c <btn_hold_cnt+0x6>
-    1498:	b0 91 3d 01 	lds	r27, 0x013D	; 0x80013d <btn_hold_cnt+0x7>
-    149c:	89 2b       	or	r24, r25
-    149e:	8a 2b       	or	r24, r26
-    14a0:	8b 2b       	or	r24, r27
-    14a2:	c9 f4       	brne	.+50     	; 0x14d6 <main+0x65e>
-    14a4:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <btn_hold_cnt+0x8>
-    14a8:	90 91 3f 01 	lds	r25, 0x013F	; 0x80013f <btn_hold_cnt+0x9>
-    14ac:	a0 91 40 01 	lds	r26, 0x0140	; 0x800140 <btn_hold_cnt+0xa>
-    14b0:	b0 91 41 01 	lds	r27, 0x0141	; 0x800141 <btn_hold_cnt+0xb>
-    14b4:	89 2b       	or	r24, r25
-    14b6:	8a 2b       	or	r24, r26
-    14b8:	8b 2b       	or	r24, r27
-    14ba:	69 f4       	brne	.+26     	; 0x14d6 <main+0x65e>
-    14bc:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    14c0:	80 fd       	sbrc	r24, 0
-    14c2:	09 c0       	rjmp	.+18     	; 0x14d6 <main+0x65e>
-    14c4:	80 91 9a 00 	lds	r24, 0x009A	; 0x80009a <periodic_flags>
-    14c8:	82 ff       	sbrs	r24, 2
-    14ca:	05 c0       	rjmp	.+10     	; 0x14d6 <main+0x65e>
-    14cc:	80 91 9a 00 	lds	r24, 0x009A	; 0x80009a <periodic_flags>
-    14d0:	8b 7f       	andi	r24, 0xFB	; 251
-    14d2:	80 93 9a 00 	sts	0x009A, r24	; 0x80009a <periodic_flags>
-    14d6:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <btn_hold_cnt>
-    14da:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <btn_hold_cnt+0x1>
-    14de:	a0 91 38 01 	lds	r26, 0x0138	; 0x800138 <btn_hold_cnt+0x2>
-    14e2:	b0 91 39 01 	lds	r27, 0x0139	; 0x800139 <btn_hold_cnt+0x3>
-    14e6:	8b 3f       	cpi	r24, 0xFB	; 251
-    14e8:	91 05       	cpc	r25, r1
-    14ea:	a1 05       	cpc	r26, r1
-    14ec:	b1 05       	cpc	r27, r1
-    14ee:	10 f4       	brcc	.+4      	; 0x14f4 <main+0x67c>
-    14f0:	0c 94 9e 13 	jmp	0x273c	; 0x273c <main+0x18c4>
-    14f4:	80 91 3a 01 	lds	r24, 0x013A	; 0x80013a <btn_hold_cnt+0x4>
-    14f8:	90 91 3b 01 	lds	r25, 0x013B	; 0x80013b <btn_hold_cnt+0x5>
-    14fc:	a0 91 3c 01 	lds	r26, 0x013C	; 0x80013c <btn_hold_cnt+0x6>
-    1500:	b0 91 3d 01 	lds	r27, 0x013D	; 0x80013d <btn_hold_cnt+0x7>
-    1504:	89 2b       	or	r24, r25
-    1506:	8a 2b       	or	r24, r26
-    1508:	8b 2b       	or	r24, r27
-    150a:	11 f0       	breq	.+4      	; 0x1510 <main+0x698>
-    150c:	0c 94 9e 13 	jmp	0x273c	; 0x273c <main+0x18c4>
-    1510:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <btn_hold_cnt+0x8>
-    1514:	90 91 3f 01 	lds	r25, 0x013F	; 0x80013f <btn_hold_cnt+0x9>
-    1518:	a0 91 40 01 	lds	r26, 0x0140	; 0x800140 <btn_hold_cnt+0xa>
-    151c:	b0 91 41 01 	lds	r27, 0x0141	; 0x800141 <btn_hold_cnt+0xb>
-    1520:	89 2b       	or	r24, r25
-    1522:	8a 2b       	or	r24, r26
-    1524:	8b 2b       	or	r24, r27
-    1526:	11 f0       	breq	.+4      	; 0x152c <main+0x6b4>
-    1528:	0c 94 9e 13 	jmp	0x273c	; 0x273c <main+0x18c4>
-    152c:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <btn_hold_cnt+0xc>
-    1530:	90 91 43 01 	lds	r25, 0x0143	; 0x800143 <btn_hold_cnt+0xd>
-    1534:	a0 91 44 01 	lds	r26, 0x0144	; 0x800144 <btn_hold_cnt+0xe>
-    1538:	b0 91 45 01 	lds	r27, 0x0145	; 0x800145 <btn_hold_cnt+0xf>
-    153c:	89 2b       	or	r24, r25
-    153e:	8a 2b       	or	r24, r26
-    1540:	8b 2b       	or	r24, r27
-    1542:	11 f0       	breq	.+4      	; 0x1548 <main+0x6d0>
-    1544:	0c 94 9e 13 	jmp	0x273c	; 0x273c <main+0x18c4>
-    1548:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
-    154c:	90 91 26 01 	lds	r25, 0x0126	; 0x800126 <service_flags>
-    1550:	89 2b       	or	r24, r25
-    1552:	80 fd       	sbrc	r24, 0
-    1554:	03 c0       	rjmp	.+6      	; 0x155c <main+0x6e4>
-    1556:	89 e0       	ldi	r24, 0x09	; 9
-    1558:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <mode_code>
-    155c:	80 91 46 01 	lds	r24, 0x0146	; 0x800146 <btn_hold_cnt+0x10>
-    1560:	90 91 47 01 	lds	r25, 0x0147	; 0x800147 <btn_hold_cnt+0x11>
-    1564:	a0 91 48 01 	lds	r26, 0x0148	; 0x800148 <btn_hold_cnt+0x12>
-    1568:	b0 91 49 01 	lds	r27, 0x0149	; 0x800149 <btn_hold_cnt+0x13>
-    156c:	8b 3f       	cpi	r24, 0xFB	; 251
-    156e:	91 05       	cpc	r25, r1
-    1570:	a1 05       	cpc	r26, r1
-    1572:	b1 05       	cpc	r27, r1
-    1574:	80 f1       	brcs	.+96     	; 0x15d6 <main+0x75e>
-    1576:	80 91 4a 01 	lds	r24, 0x014A	; 0x80014a <btn_hold_cnt+0x14>
-    157a:	90 91 4b 01 	lds	r25, 0x014B	; 0x80014b <btn_hold_cnt+0x15>
-    157e:	a0 91 4c 01 	lds	r26, 0x014C	; 0x80014c <btn_hold_cnt+0x16>
-    1582:	b0 91 4d 01 	lds	r27, 0x014D	; 0x80014d <btn_hold_cnt+0x17>
-    1586:	8b 3f       	cpi	r24, 0xFB	; 251
-    1588:	91 05       	cpc	r25, r1
-    158a:	a1 05       	cpc	r26, r1
-    158c:	b1 05       	cpc	r27, r1
-    158e:	18 f1       	brcs	.+70     	; 0x15d6 <main+0x75e>
-    1590:	80 91 32 01 	lds	r24, 0x0132	; 0x800132 <btn_aux_cnt>
-    1594:	90 91 33 01 	lds	r25, 0x0133	; 0x800133 <btn_aux_cnt+0x1>
-    1598:	a0 91 34 01 	lds	r26, 0x0134	; 0x800134 <btn_aux_cnt+0x2>
-    159c:	b0 91 35 01 	lds	r27, 0x0135	; 0x800135 <btn_aux_cnt+0x3>
-    15a0:	89 2b       	or	r24, r25
-    15a2:	8a 2b       	or	r24, r26
-    15a4:	8b 2b       	or	r24, r27
-    15a6:	b9 f4       	brne	.+46     	; 0x15d6 <main+0x75e>
-    15a8:	80 91 2e 01 	lds	r24, 0x012E	; 0x80012e <btn_aux2_cnt>
-    15ac:	90 91 2f 01 	lds	r25, 0x012F	; 0x80012f <btn_aux2_cnt+0x1>
-    15b0:	a0 91 30 01 	lds	r26, 0x0130	; 0x800130 <btn_aux2_cnt+0x2>
-    15b4:	b0 91 31 01 	lds	r27, 0x0131	; 0x800131 <btn_aux2_cnt+0x3>
-    15b8:	89 2b       	or	r24, r25
-    15ba:	8a 2b       	or	r24, r26
-    15bc:	8b 2b       	or	r24, r27
-    15be:	59 f4       	brne	.+22     	; 0x15d6 <main+0x75e>
-    15c0:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    15c4:	80 fd       	sbrc	r24, 0
-    15c6:	07 c0       	rjmp	.+14     	; 0x15d6 <main+0x75e>
-    15c8:	80 91 9a 00 	lds	r24, 0x009A	; 0x80009a <periodic_flags>
-    15cc:	82 fd       	sbrc	r24, 2
-    15ce:	03 c0       	rjmp	.+6      	; 0x15d6 <main+0x75e>
-    15d0:	81 e0       	ldi	r24, 0x01	; 1
-    15d2:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <mode_code>
-    15d6:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <btn_hold_cnt>
-    15da:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <btn_hold_cnt+0x1>
-    15de:	a0 91 38 01 	lds	r26, 0x0138	; 0x800138 <btn_hold_cnt+0x2>
-    15e2:	b0 91 39 01 	lds	r27, 0x0139	; 0x800139 <btn_hold_cnt+0x3>
-    15e6:	8d 32       	cpi	r24, 0x2D	; 45
-    15e8:	91 40       	sbci	r25, 0x01	; 1
-    15ea:	a1 05       	cpc	r26, r1
-    15ec:	b1 05       	cpc	r27, r1
-    15ee:	60 f1       	brcs	.+88     	; 0x1648 <main+0x7d0>
-    15f0:	80 91 3a 01 	lds	r24, 0x013A	; 0x80013a <btn_hold_cnt+0x4>
-    15f4:	90 91 3b 01 	lds	r25, 0x013B	; 0x80013b <btn_hold_cnt+0x5>
-    15f8:	a0 91 3c 01 	lds	r26, 0x013C	; 0x80013c <btn_hold_cnt+0x6>
-    15fc:	b0 91 3d 01 	lds	r27, 0x013D	; 0x80013d <btn_hold_cnt+0x7>
-    1600:	8d 32       	cpi	r24, 0x2D	; 45
-    1602:	91 40       	sbci	r25, 0x01	; 1
-    1604:	a1 05       	cpc	r26, r1
-    1606:	b1 05       	cpc	r27, r1
-    1608:	f8 f0       	brcs	.+62     	; 0x1648 <main+0x7d0>
-    160a:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <btn_hold_cnt+0x8>
-    160e:	90 91 3f 01 	lds	r25, 0x013F	; 0x80013f <btn_hold_cnt+0x9>
-    1612:	a0 91 40 01 	lds	r26, 0x0140	; 0x800140 <btn_hold_cnt+0xa>
-    1616:	b0 91 41 01 	lds	r27, 0x0141	; 0x800141 <btn_hold_cnt+0xb>
-    161a:	89 2b       	or	r24, r25
-    161c:	8a 2b       	or	r24, r26
-    161e:	8b 2b       	or	r24, r27
-    1620:	99 f4       	brne	.+38     	; 0x1648 <main+0x7d0>
-    1622:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <btn_hold_cnt+0xc>
-    1626:	90 91 43 01 	lds	r25, 0x0143	; 0x800143 <btn_hold_cnt+0xd>
-    162a:	a0 91 44 01 	lds	r26, 0x0144	; 0x800144 <btn_hold_cnt+0xe>
-    162e:	b0 91 45 01 	lds	r27, 0x0145	; 0x800145 <btn_hold_cnt+0xf>
-    1632:	89 2b       	or	r24, r25
-    1634:	8a 2b       	or	r24, r26
-    1636:	8b 2b       	or	r24, r27
-    1638:	39 f4       	brne	.+14     	; 0x1648 <main+0x7d0>
-    163a:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    163e:	83 70       	andi	r24, 0x03	; 3
-    1640:	19 f4       	brne	.+6      	; 0x1648 <main+0x7d0>
-    1642:	85 e0       	ldi	r24, 0x05	; 5
-    1644:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <mode_code>
-    1648:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <event_flags>
-    164c:	80 ff       	sbrs	r24, 0
-    164e:	07 c0       	rjmp	.+14     	; 0x165e <main+0x7e6>
-    1650:	0e 94 4f 01 	call	0x29e	; 0x29e <update_timers_1sec>
-    1654:	80 91 2d 01 	lds	r24, 0x012D	; 0x80012d <event_flags>
-    1658:	8e 7f       	andi	r24, 0xFE	; 254
-    165a:	80 93 2d 01 	sts	0x012D, r24	; 0x80012d <event_flags>
-    165e:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    1662:	86 ff       	sbrs	r24, 6
-    1664:	46 c0       	rjmp	.+140    	; 0x16f2 <main+0x87a>
-    1666:	80 91 f9 00 	lds	r24, 0x00F9	; 0x8000f9 <adc_scan_state>
-    166a:	8f 3f       	cpi	r24, 0xFF	; 255
-    166c:	c1 f5       	brne	.+112    	; 0x16de <main+0x866>
-    166e:	10 92 f9 00 	sts	0x00F9, r1	; 0x8000f9 <adc_scan_state>
-    1672:	10 92 f7 00 	sts	0x00F7, r1	; 0x8000f7 <alarm_mask_copy>
-    1676:	90 e0       	ldi	r25, 0x00	; 0
-    1678:	80 e0       	ldi	r24, 0x00	; 0
-    167a:	fc 01       	movw	r30, r24
-    167c:	ee 0f       	add	r30, r30
-    167e:	ff 1f       	adc	r31, r31
-    1680:	e1 51       	subi	r30, 0x11	; 17
-    1682:	ff 4f       	sbci	r31, 0xFF	; 255
-    1684:	20 81       	ld	r18, Z
-    1686:	31 81       	ldd	r19, Z+1	; 0x01
-    1688:	36 95       	lsr	r19
-    168a:	27 95       	ror	r18
-    168c:	20 93 f8 00 	sts	0x00F8, r18	; 0x8000f8 <adc_temp_val>
-    1690:	11 82       	std	Z+1, r1	; 0x01
-    1692:	10 82       	st	Z, r1
-    1694:	20 91 2c 01 	lds	r18, 0x012C	; 0x80012c <task_flags>
-    1698:	23 ff       	sbrs	r18, 3
-    169a:	02 c0       	rjmp	.+4      	; 0x16a0 <main+0x828>
-    169c:	0c 94 27 14 	jmp	0x284e	; 0x284e <main+0x19d6>
-    16a0:	20 91 f8 00 	lds	r18, 0x00F8	; 0x8000f8 <adc_temp_val>
-    16a4:	fc 01       	movw	r30, r24
-    16a6:	e5 51       	subi	r30, 0x15	; 21
-    16a8:	ff 4f       	sbci	r31, 0xFF	; 255
-    16aa:	20 83       	st	Z, r18
-    16ac:	01 96       	adiw	r24, 0x01	; 1
-    16ae:	84 30       	cpi	r24, 0x04	; 4
-    16b0:	91 05       	cpc	r25, r1
-    16b2:	19 f7       	brne	.-58     	; 0x167a <main+0x802>
-    16b4:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    16b8:	88 60       	ori	r24, 0x08	; 8
-    16ba:	80 93 2c 01 	sts	0x012C, r24	; 0x80012c <task_flags>
-    16be:	80 91 eb 00 	lds	r24, 0x00EB	; 0x8000eb <sensor_filtered>
-    16c2:	80 93 20 01 	sts	0x0120, r24	; 0x800120 <sensor1_raw>
-    16c6:	80 91 ec 00 	lds	r24, 0x00EC	; 0x8000ec <sensor_filtered+0x1>
-    16ca:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <sensor2_raw>
-    16ce:	80 91 ed 00 	lds	r24, 0x00ED	; 0x8000ed <sensor_filtered+0x2>
-    16d2:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <sensor3_raw>
-    16d6:	80 91 ee 00 	lds	r24, 0x00EE	; 0x8000ee <sensor_filtered+0x3>
-    16da:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <sensor4_raw>
-    16de:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    16e2:	80 62       	ori	r24, 0x20	; 32
-    16e4:	80 93 2c 01 	sts	0x012C, r24	; 0x80012c <task_flags>
-    16e8:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    16ec:	8f 7b       	andi	r24, 0xBF	; 191
-    16ee:	80 93 2c 01 	sts	0x012C, r24	; 0x80012c <task_flags>
-    16f2:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    16f6:	85 ff       	sbrs	r24, 5
-    16f8:	1f c1       	rjmp	.+574    	; 0x1938 <main+0xac0>
-    16fa:	90 91 b1 00 	lds	r25, 0x00B1	; 0x8000b1 <mode_code_prev>
-    16fe:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <mode_code>
-    1702:	98 13       	cpse	r25, r24
-    1704:	0c 94 52 14 	jmp	0x28a4	; 0x28a4 <main+0x1a2c>
-    1708:	80 91 14 01 	lds	r24, 0x0114	; 0x800114 <btn_hold_tick>
-    170c:	8f 3f       	cpi	r24, 0xFF	; 255
-    170e:	29 f0       	breq	.+10     	; 0x171a <main+0x8a2>
-    1710:	80 91 14 01 	lds	r24, 0x0114	; 0x800114 <btn_hold_tick>
-    1714:	8f 5f       	subi	r24, 0xFF	; 255
-    1716:	80 93 14 01 	sts	0x0114, r24	; 0x800114 <btn_hold_tick>
-    171a:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <mode_code>
-    171e:	80 93 b1 00 	sts	0x00B1, r24	; 0x8000b1 <mode_code_prev>
-    1722:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <mode_code>
-    1726:	82 30       	cpi	r24, 0x02	; 2
-    1728:	21 f1       	breq	.+72     	; 0x1772 <main+0x8fa>
-    172a:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <mode_code>
-    172e:	84 30       	cpi	r24, 0x04	; 4
-    1730:	01 f1       	breq	.+64     	; 0x1772 <main+0x8fa>
-    1732:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <mode_code>
-    1736:	86 30       	cpi	r24, 0x06	; 6
-    1738:	e1 f0       	breq	.+56     	; 0x1772 <main+0x8fa>
-    173a:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <mode_code>
-    173e:	88 30       	cpi	r24, 0x08	; 8
-    1740:	c1 f0       	breq	.+48     	; 0x1772 <main+0x8fa>
-    1742:	80 91 14 01 	lds	r24, 0x0114	; 0x800114 <btn_hold_tick>
-    1746:	81 32       	cpi	r24, 0x21	; 33
-    1748:	a0 f0       	brcs	.+40     	; 0x1772 <main+0x8fa>
-    174a:	10 92 14 01 	sts	0x0114, r1	; 0x800114 <btn_hold_tick>
-    174e:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
-    1752:	87 fd       	sbrc	r24, 7
-    1754:	0e c0       	rjmp	.+28     	; 0x1772 <main+0x8fa>
-    1756:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
-    175a:	80 68       	ori	r24, 0x80	; 128
-    175c:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <btn_latch_flags>
-    1760:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    1764:	80 fd       	sbrc	r24, 0
-    1766:	05 c0       	rjmp	.+10     	; 0x1772 <main+0x8fa>
-    1768:	40 e0       	ldi	r20, 0x00	; 0
-    176a:	60 e0       	ldi	r22, 0x00	; 0
-    176c:	8f e0       	ldi	r24, 0x0F	; 15
-    176e:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
-    1772:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <mode_code>
-    1776:	83 30       	cpi	r24, 0x03	; 3
-    1778:	11 f4       	brne	.+4      	; 0x177e <main+0x906>
-    177a:	0c 94 aa 14 	jmp	0x2954	; 0x2954 <main+0x1adc>
-    177e:	10 f0       	brcs	.+4      	; 0x1784 <main+0x90c>
-    1780:	0c 94 6a 14 	jmp	0x28d4	; 0x28d4 <main+0x1a5c>
-    1784:	88 23       	and	r24, r24
-    1786:	11 f4       	brne	.+4      	; 0x178c <main+0x914>
-    1788:	0c 94 83 14 	jmp	0x2906	; 0x2906 <main+0x1a8e>
-    178c:	81 30       	cpi	r24, 0x01	; 1
-    178e:	11 f4       	brne	.+4      	; 0x1794 <main+0x91c>
-    1790:	0c 94 90 14 	jmp	0x2920	; 0x2920 <main+0x1aa8>
-    1794:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    1798:	80 ff       	sbrs	r24, 0
-    179a:	2d c0       	rjmp	.+90     	; 0x17f6 <main+0x97e>
-    179c:	82 e0       	ldi	r24, 0x02	; 2
-    179e:	80 93 17 01 	sts	0x0117, r24	; 0x800117 <reset_state_flag>
-    17a2:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    17a6:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    17aa:	8e 7f       	andi	r24, 0xFE	; 254
-    17ac:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <btn_edge_flags>
-    17b0:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-    17b4:	84 60       	ori	r24, 0x04	; 4
-    17b6:	80 93 db 00 	sts	0x00DB, r24	; 0x8000db <status_flags_2>
-    17ba:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    17be:	80 fd       	sbrc	r24, 0
-    17c0:	13 c0       	rjmp	.+38     	; 0x17e8 <main+0x970>
-    17c2:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    17c6:	80 ff       	sbrs	r24, 0
-    17c8:	02 c0       	rjmp	.+4      	; 0x17ce <main+0x956>
-    17ca:	0c 94 ea 14 	jmp	0x29d4	; 0x29d4 <main+0x1b5c>
-    17ce:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    17d2:	82 60       	ori	r24, 0x02	; 2
-    17d4:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <state_flags>
-    17d8:	10 92 3a 01 	sts	0x013A, r1	; 0x80013a <btn_hold_cnt+0x4>
-    17dc:	10 92 3b 01 	sts	0x013B, r1	; 0x80013b <btn_hold_cnt+0x5>
-    17e0:	10 92 3c 01 	sts	0x013C, r1	; 0x80013c <btn_hold_cnt+0x6>
-    17e4:	10 92 3d 01 	sts	0x013D, r1	; 0x80013d <btn_hold_cnt+0x7>
-    17e8:	60 91 28 01 	lds	r22, 0x0128	; 0x800128 <state_flags>
-    17ec:	66 95       	lsr	r22
-    17ee:	61 70       	andi	r22, 0x01	; 1
-    17f0:	87 e3       	ldi	r24, 0x37	; 55
-    17f2:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    17f6:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    17fa:	81 ff       	sbrs	r24, 1
-    17fc:	2b c0       	rjmp	.+86     	; 0x1854 <main+0x9dc>
-    17fe:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    1802:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    1806:	8d 7f       	andi	r24, 0xFD	; 253
-    1808:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <btn_edge_flags>
-    180c:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-    1810:	84 60       	ori	r24, 0x04	; 4
-    1812:	80 93 db 00 	sts	0x00DB, r24	; 0x8000db <status_flags_2>
-    1816:	40 e0       	ldi	r20, 0x00	; 0
-    1818:	60 e0       	ldi	r22, 0x00	; 0
-    181a:	8f e0       	ldi	r24, 0x0F	; 15
-    181c:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
-    1820:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    1824:	80 ff       	sbrs	r24, 0
-    1826:	02 c0       	rjmp	.+4      	; 0x182c <main+0x9b4>
-    1828:	0c 94 f5 14 	jmp	0x29ea	; 0x29ea <main+0x1b72>
-    182c:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <ff_temp_val>
-    1830:	83 30       	cpi	r24, 0x03	; 3
-    1832:	10 f0       	brcs	.+4      	; 0x1838 <main+0x9c0>
-    1834:	0c 94 f1 14 	jmp	0x29e2	; 0x29e2 <main+0x1b6a>
-    1838:	80 91 24 01 	lds	r24, 0x0124	; 0x800124 <ff_temp_set>
-    183c:	8f 5f       	subi	r24, 0xFF	; 255
-    183e:	80 93 24 01 	sts	0x0124, r24	; 0x800124 <ff_temp_set>
-    1842:	80 91 24 01 	lds	r24, 0x0124	; 0x800124 <ff_temp_set>
-    1846:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <ff_temp_val>
-    184a:	60 91 23 01 	lds	r22, 0x0123	; 0x800123 <ff_temp_val>
-    184e:	85 e0       	ldi	r24, 0x05	; 5
-    1850:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    1854:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    1858:	82 ff       	sbrs	r24, 2
-    185a:	2b c0       	rjmp	.+86     	; 0x18b2 <main+0xa3a>
-    185c:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    1860:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    1864:	8b 7f       	andi	r24, 0xFB	; 251
-    1866:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <btn_edge_flags>
-    186a:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-    186e:	84 60       	ori	r24, 0x04	; 4
-    1870:	80 93 db 00 	sts	0x00DB, r24	; 0x8000db <status_flags_2>
-    1874:	40 e0       	ldi	r20, 0x00	; 0
-    1876:	60 e0       	ldi	r22, 0x00	; 0
-    1878:	8f e0       	ldi	r24, 0x0F	; 15
-    187a:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
-    187e:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    1882:	80 ff       	sbrs	r24, 0
-    1884:	02 c0       	rjmp	.+4      	; 0x188a <main+0xa12>
-    1886:	0c 94 0c 15 	jmp	0x2a18	; 0x2a18 <main+0x1ba0>
-    188a:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <frz_temp_val>
-    188e:	83 30       	cpi	r24, 0x03	; 3
-    1890:	10 f0       	brcs	.+4      	; 0x1896 <main+0xa1e>
-    1892:	0c 94 08 15 	jmp	0x2a10	; 0x2a10 <main+0x1b98>
-    1896:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    189a:	8f 5f       	subi	r24, 0xFF	; 255
-    189c:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <frz_temp_set>
-    18a0:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    18a4:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <frz_temp_val>
-    18a8:	60 91 21 01 	lds	r22, 0x0121	; 0x800121 <frz_temp_val>
-    18ac:	81 e4       	ldi	r24, 0x41	; 65
-    18ae:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    18b2:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    18b6:	83 ff       	sbrs	r24, 3
-    18b8:	1c c0       	rjmp	.+56     	; 0x18f2 <main+0xa7a>
-    18ba:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    18be:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    18c2:	80 fd       	sbrc	r24, 0
-    18c4:	16 c0       	rjmp	.+44     	; 0x18f2 <main+0xa7a>
-    18c6:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    18ca:	87 7f       	andi	r24, 0xF7	; 247
-    18cc:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <btn_edge_flags>
-    18d0:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-    18d4:	80 61       	ori	r24, 0x10	; 16
-    18d6:	80 93 db 00 	sts	0x00DB, r24	; 0x8000db <status_flags_2>
-    18da:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    18de:	82 60       	ori	r24, 0x02	; 2
-    18e0:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <service_flags>
-    18e4:	80 91 16 01 	lds	r24, 0x0116	; 0x800116 <test_timer>
-    18e8:	8e 31       	cpi	r24, 0x1E	; 30
-    18ea:	19 f4       	brne	.+6      	; 0x18f2 <main+0xa7a>
-    18ec:	81 e0       	ldi	r24, 0x01	; 1
-    18ee:	80 93 15 01 	sts	0x0115, r24	; 0x800115 <test_step>
-    18f2:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    18f6:	87 ff       	sbrs	r24, 7
-    18f8:	1a c0       	rjmp	.+52     	; 0x192e <main+0xab6>
-    18fa:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    18fe:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    1902:	80 fd       	sbrc	r24, 0
-    1904:	14 c0       	rjmp	.+40     	; 0x192e <main+0xab6>
-    1906:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <ff_temp_val>
-    190a:	83 30       	cpi	r24, 0x03	; 3
-    190c:	10 f0       	brcs	.+4      	; 0x1912 <main+0xa9a>
-    190e:	0c 94 1f 15 	jmp	0x2a3e	; 0x2a3e <main+0x1bc6>
-    1912:	80 91 24 01 	lds	r24, 0x0124	; 0x800124 <ff_temp_set>
-    1916:	8f 5f       	subi	r24, 0xFF	; 255
-    1918:	80 93 24 01 	sts	0x0124, r24	; 0x800124 <ff_temp_set>
-    191c:	80 91 24 01 	lds	r24, 0x0124	; 0x800124 <ff_temp_set>
-    1920:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <ff_temp_val>
-    1924:	60 91 23 01 	lds	r22, 0x0123	; 0x800123 <ff_temp_val>
-    1928:	85 e0       	ldi	r24, 0x05	; 5
-    192a:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    192e:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <task_flags>
-    1932:	8f 7d       	andi	r24, 0xDF	; 223
-    1934:	80 93 2c 01 	sts	0x012C, r24	; 0x80012c <task_flags>
-    1938:	83 b7       	in	r24, 0x33	; 51
-    193a:	8a 36       	cpi	r24, 0x6A	; 106
-    193c:	79 f4       	brne	.+30     	; 0x195c <main+0xae4>
-    193e:	80 91 96 00 	lds	r24, 0x0096	; 0x800096 <beep_on_cnt>
-    1942:	81 11       	cpse	r24, r1
-    1944:	0b c0       	rjmp	.+22     	; 0x195c <main+0xae4>
-    1946:	88 e6       	ldi	r24, 0x68	; 104
-    1948:	83 bf       	out	0x33, r24	; 51
-    194a:	80 91 92 00 	lds	r24, 0x0092	; 0x800092 <beep_repeats>
-    194e:	88 23       	and	r24, r24
-    1950:	29 f0       	breq	.+10     	; 0x195c <main+0xae4>
-    1952:	80 91 92 00 	lds	r24, 0x0092	; 0x800092 <beep_repeats>
-    1956:	81 50       	subi	r24, 0x01	; 1
-    1958:	80 93 92 00 	sts	0x0092, r24	; 0x800092 <beep_repeats>
-    195c:	83 b7       	in	r24, 0x33	; 51
-    195e:	88 36       	cpi	r24, 0x68	; 104
-    1960:	81 f4       	brne	.+32     	; 0x1982 <main+0xb0a>
-    1962:	80 91 95 00 	lds	r24, 0x0095	; 0x800095 <beep_off_cnt>
-    1966:	81 11       	cpse	r24, r1
-    1968:	0c c0       	rjmp	.+24     	; 0x1982 <main+0xb0a>
-    196a:	80 91 92 00 	lds	r24, 0x0092	; 0x800092 <beep_repeats>
-    196e:	88 23       	and	r24, r24
-    1970:	41 f0       	breq	.+16     	; 0x1982 <main+0xb0a>
-    1972:	40 91 92 00 	lds	r20, 0x0092	; 0x800092 <beep_repeats>
-    1976:	60 91 93 00 	lds	r22, 0x0093	; 0x800093 <beep_off_saved>
-    197a:	80 91 94 00 	lds	r24, 0x0094	; 0x800094 <beep_on_saved>
-    197e:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
-    1982:	80 91 12 01 	lds	r24, 0x0112	; 0x800112 <wdt_timeout_cnt>
-    1986:	8f 5f       	subi	r24, 0xFF	; 255
-    1988:	80 93 12 01 	sts	0x0112, r24	; 0x800112 <wdt_timeout_cnt>
-    198c:	80 91 11 01 	lds	r24, 0x0111	; 0x800111 <wdt_clear_flag>
-    1990:	88 23       	and	r24, r24
-    1992:	19 f0       	breq	.+6      	; 0x199a <main+0xb22>
-    1994:	a8 95       	wdr
-    1996:	10 92 11 01 	sts	0x0111, r1	; 0x800111 <wdt_clear_flag>
-    199a:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-    199e:	80 ff       	sbrs	r24, 0
-    19a0:	02 c0       	rjmp	.+4      	; 0x19a6 <main+0xb2e>
-    19a2:	0c 94 23 15 	jmp	0x2a46	; 0x2a46 <main+0x1bce>
-    19a6:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-    19aa:	8e 7f       	andi	r24, 0xFE	; 254
-    19ac:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-    19b0:	8f e3       	ldi	r24, 0x3F	; 63
-    19b2:	87 bb       	out	0x17, r24	; 23
-    19b4:	82 e6       	ldi	r24, 0x62	; 98
-    19b6:	81 bb       	out	0x11, r24	; 17
-    19b8:	8f e0       	ldi	r24, 0x0F	; 15
-    19ba:	81 bd       	out	0x21, r24	; 33
-    19bc:	d5 bc       	out	0x25, r13	; 37
-    19be:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    19c2:	83 fd       	sbrc	r24, 3
-    19c4:	02 c0       	rjmp	.+4      	; 0x19ca <main+0xb52>
-    19c6:	0c 94 a8 15 	jmp	0x2b50	; 0x2b50 <main+0x1cd8>
-    19ca:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    19ce:	87 7f       	andi	r24, 0xF7	; 247
-    19d0:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <service_flags>
-    19d4:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    19d8:	80 fd       	sbrc	r24, 0
-    19da:	02 c0       	rjmp	.+4      	; 0x19e0 <main+0xb68>
-    19dc:	0c 94 9b 15 	jmp	0x2b36	; 0x2b36 <main+0x1cbe>
-    19e0:	ff cf       	rjmp	.-2      	; 0x19e0 <main+0xb68>
-    19e2:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    19e6:	81 60       	ori	r24, 0x01	; 1
-    19e8:	8f cb       	rjmp	.-2274   	; 0x1108 <main+0x290>
-    19ea:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    19ee:	87 fd       	sbrc	r24, 7
-    19f0:	ba cb       	rjmp	.-2188   	; 0x1166 <main+0x2ee>
-    19f2:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    19f6:	8e 7f       	andi	r24, 0xFE	; 254
-    19f8:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    19fc:	8f e0       	ldi	r24, 0x0F	; 15
-    19fe:	80 93 d6 00 	sts	0x00D6, r24	; 0x8000d6 <door_close_cnt3>
-    1a02:	80 92 d8 00 	sts	0x00D8, r8	; 0x8000d8 <door_close_cnt1>
-    1a06:	85 e0       	ldi	r24, 0x05	; 5
-    1a08:	80 93 d7 00 	sts	0x00D7, r24	; 0x8000d7 <door_close_cnt2>
-    1a0c:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1a10:	8f 7e       	andi	r24, 0xEF	; 239
-    1a12:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    1a16:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1a1a:	80 68       	ori	r24, 0x80	; 128
-    1a1c:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1a20:	a2 cb       	rjmp	.-2236   	; 0x1166 <main+0x2ee>
-    1a22:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1a26:	82 fd       	sbrc	r24, 2
-    1a28:	af c1       	rjmp	.+862    	; 0x1d88 <main+0xf10>
-    1a2a:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1a2e:	89 70       	andi	r24, 0x09	; 9
-    1a30:	09 f0       	breq	.+2      	; 0x1a34 <main+0xbbc>
-    1a32:	1d c3       	rjmp	.+1594   	; 0x206e <main+0x11f6>
-    1a34:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1a38:	80 fd       	sbrc	r24, 0
-    1a3a:	fe c0       	rjmp	.+508    	; 0x1c38 <main+0xdc0>
-    1a3c:	90 91 21 01 	lds	r25, 0x0121	; 0x800121 <frz_temp_val>
-    1a40:	96 51       	subi	r25, 0x16	; 22
-    1a42:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <frz_temp_val>
-    1a46:	81 51       	subi	r24, 0x11	; 17
-    1a48:	20 91 1e 01 	lds	r18, 0x011E	; 0x80011e <sensor3_raw>
-    1a4c:	29 17       	cp	r18, r25
-    1a4e:	50 f4       	brcc	.+20     	; 0x1a64 <main+0xbec>
-    1a50:	90 91 28 01 	lds	r25, 0x0128	; 0x800128 <state_flags>
-    1a54:	98 60       	ori	r25, 0x08	; 8
-    1a56:	90 93 28 01 	sts	0x0128, r25	; 0x800128 <state_flags>
-    1a5a:	90 91 13 01 	lds	r25, 0x0113	; 0x800113 <output_state>
-    1a5e:	90 62       	ori	r25, 0x20	; 32
-    1a60:	90 93 13 01 	sts	0x0113, r25	; 0x800113 <output_state>
-    1a64:	90 91 1e 01 	lds	r25, 0x011E	; 0x80011e <sensor3_raw>
-    1a68:	89 17       	cp	r24, r25
-    1a6a:	70 f4       	brcc	.+28     	; 0x1a88 <main+0xc10>
-    1a6c:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    1a70:	83 ff       	sbrs	r24, 3
-    1a72:	0a c0       	rjmp	.+20     	; 0x1a88 <main+0xc10>
-    1a74:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    1a78:	87 7f       	andi	r24, 0xF7	; 247
-    1a7a:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <state_flags>
-    1a7e:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1a82:	8f 7d       	andi	r24, 0xDF	; 223
-    1a84:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1a88:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1a8c:	80 fd       	sbrc	r24, 0
-    1a8e:	d7 c0       	rjmp	.+430    	; 0x1c3e <main+0xdc6>
-    1a90:	90 91 21 01 	lds	r25, 0x0121	; 0x800121 <frz_temp_val>
-    1a94:	9c 50       	subi	r25, 0x0C	; 12
-    1a96:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <frz_temp_val>
-    1a9a:	87 50       	subi	r24, 0x07	; 7
-    1a9c:	20 91 dc 00 	lds	r18, 0x00DC	; 0x8000dc <mode_state>
-    1aa0:	22 fd       	sbrc	r18, 2
-    1aa2:	19 c0       	rjmp	.+50     	; 0x1ad6 <main+0xc5e>
-    1aa4:	20 91 9c 00 	lds	r18, 0x009C	; 0x80009c <sensor_valid_flags>
-    1aa8:	20 ff       	sbrs	r18, 0
-    1aaa:	15 c0       	rjmp	.+42     	; 0x1ad6 <main+0xc5e>
-    1aac:	20 91 27 01 	lds	r18, 0x0127	; 0x800127 <defrost_flags>
-    1ab0:	25 fd       	sbrc	r18, 5
-    1ab2:	11 c0       	rjmp	.+34     	; 0x1ad6 <main+0xc5e>
-    1ab4:	20 91 13 01 	lds	r18, 0x0113	; 0x800113 <output_state>
-    1ab8:	20 ff       	sbrs	r18, 0
-    1aba:	0d c0       	rjmp	.+26     	; 0x1ad6 <main+0xc5e>
-    1abc:	20 91 1e 01 	lds	r18, 0x011E	; 0x80011e <sensor3_raw>
-    1ac0:	29 17       	cp	r18, r25
-    1ac2:	48 f0       	brcs	.+18     	; 0x1ad6 <main+0xc5e>
-    1ac4:	90 91 29 01 	lds	r25, 0x0129	; 0x800129 <alarm_flags>
-    1ac8:	91 11       	cpse	r25, r1
-    1aca:	05 c0       	rjmp	.+10     	; 0x1ad6 <main+0xc5e>
-    1acc:	90 91 27 01 	lds	r25, 0x0127	; 0x800127 <defrost_flags>
-    1ad0:	92 60       	ori	r25, 0x02	; 2
-    1ad2:	90 93 27 01 	sts	0x0127, r25	; 0x800127 <defrost_flags>
-    1ad6:	90 91 13 01 	lds	r25, 0x0113	; 0x800113 <output_state>
-    1ada:	90 ff       	sbrs	r25, 0
-    1adc:	b3 c0       	rjmp	.+358    	; 0x1c44 <main+0xdcc>
-    1ade:	90 91 1e 01 	lds	r25, 0x011E	; 0x80011e <sensor3_raw>
-    1ae2:	89 17       	cp	r24, r25
-    1ae4:	08 f0       	brcs	.+2      	; 0x1ae8 <main+0xc70>
-    1ae6:	ae c0       	rjmp	.+348    	; 0x1c44 <main+0xdcc>
-    1ae8:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1aec:	8d 7f       	andi	r24, 0xFD	; 253
-    1aee:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1af2:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1af6:	8f 7e       	andi	r24, 0xEF	; 239
-    1af8:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1afc:	10 93 c8 00 	sts	0x00C8, r17	; 0x8000c8 <comp_timer_16+0x1>
-    1b00:	00 93 c7 00 	sts	0x00C7, r16	; 0x8000c7 <comp_timer_16>
-    1b04:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
-    1b08:	80 ff       	sbrs	r24, 0
-    1b0a:	37 c0       	rjmp	.+110    	; 0x1b7a <main+0xd02>
-    1b0c:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1b10:	81 fd       	sbrc	r24, 1
-    1b12:	33 c0       	rjmp	.+102    	; 0x1b7a <main+0xd02>
-    1b14:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1b18:	83 71       	andi	r24, 0x13	; 19
-    1b1a:	80 31       	cpi	r24, 0x10	; 16
-    1b1c:	a9 f4       	brne	.+42     	; 0x1b48 <main+0xcd0>
-    1b1e:	80 91 9f 00 	lds	r24, 0x009F	; 0x80009f <comp_flags>
-    1b22:	87 fd       	sbrc	r24, 7
-    1b24:	bb c0       	rjmp	.+374    	; 0x1c9c <main+0xe24>
-    1b26:	80 91 9f 00 	lds	r24, 0x009F	; 0x80009f <comp_flags>
-    1b2a:	80 68       	ori	r24, 0x80	; 128
-    1b2c:	80 93 9f 00 	sts	0x009F, r24	; 0x80009f <comp_flags>
-    1b30:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1b34:	82 60       	ori	r24, 0x02	; 2
-    1b36:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1b3a:	8f e0       	ldi	r24, 0x0F	; 15
-    1b3c:	80 93 b5 00 	sts	0x00B5, r24	; 0x8000b5 <comp_timer_lo>
-    1b40:	10 92 c8 00 	sts	0x00C8, r1	; 0x8000c8 <comp_timer_16+0x1>
-    1b44:	10 92 c7 00 	sts	0x00C7, r1	; 0x8000c7 <comp_timer_16>
-    1b48:	80 91 9f 00 	lds	r24, 0x009F	; 0x80009f <comp_flags>
-    1b4c:	87 fd       	sbrc	r24, 7
-    1b4e:	15 c0       	rjmp	.+42     	; 0x1b7a <main+0xd02>
-    1b50:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1b54:	81 fd       	sbrc	r24, 1
-    1b56:	11 c0       	rjmp	.+34     	; 0x1b7a <main+0xd02>
-    1b58:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
-    1b5c:	80 fd       	sbrc	r24, 0
-    1b5e:	0d c0       	rjmp	.+26     	; 0x1b7a <main+0xd02>
-    1b60:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1b64:	81 fd       	sbrc	r24, 1
-    1b66:	09 c0       	rjmp	.+18     	; 0x1b7a <main+0xd02>
-    1b68:	80 91 c7 00 	lds	r24, 0x00C7	; 0x8000c7 <comp_timer_16>
-    1b6c:	90 91 c8 00 	lds	r25, 0x00C8	; 0x8000c8 <comp_timer_16+0x1>
-    1b70:	01 96       	adiw	r24, 0x01	; 1
-    1b72:	90 93 c8 00 	sts	0x00C8, r25	; 0x8000c8 <comp_timer_16+0x1>
-    1b76:	80 93 c7 00 	sts	0x00C7, r24	; 0x8000c7 <comp_timer_16>
-    1b7a:	80 91 b5 00 	lds	r24, 0x00B5	; 0x8000b5 <comp_timer_lo>
-    1b7e:	88 23       	and	r24, r24
-    1b80:	b9 f0       	breq	.+46     	; 0x1bb0 <main+0xd38>
-    1b82:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1b86:	82 71       	andi	r24, 0x12	; 18
-    1b88:	80 31       	cpi	r24, 0x10	; 16
-    1b8a:	91 f4       	brne	.+36     	; 0x1bb0 <main+0xd38>
-    1b8c:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1b90:	81 fd       	sbrc	r24, 1
-    1b92:	0e c0       	rjmp	.+28     	; 0x1bb0 <main+0xd38>
-    1b94:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1b98:	80 fd       	sbrc	r24, 0
-    1b9a:	0a c0       	rjmp	.+20     	; 0x1bb0 <main+0xd38>
-    1b9c:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
+    1328:	60 e0       	ldi	r22, 0x00	; 0
+    132a:	87 e3       	ldi	r24, 0x37	; 55
+    132c:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+    1330:	8b e4       	ldi	r24, 0x4B	; 75
+    1332:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+    1336:	80 fd       	sbrc	r24, 0
+    1338:	02 c0       	rjmp	.+4      	; 0x133e <main+0x4c2>
+    133a:	0c 94 f0 11 	jmp	0x23e0	; 0x23e0 <main+0x1564>
+    133e:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
+    1342:	86 60       	ori	r24, 0x06	; 6
+    1344:	80 93 3b 01 	sts	0x013B, r24	; 0x80013b <sensor_status>
+    1348:	89 e1       	ldi	r24, 0x19	; 25
+    134a:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+    134e:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <cfg_val_19>
+    1352:	80 91 2f 01 	lds	r24, 0x012F	; 0x80012f <cfg_val_19>
+    1356:	81 30       	cpi	r24, 0x01	; 1
+    1358:	11 f0       	breq	.+4      	; 0x135e <main+0x4e2>
+    135a:	0c 94 f5 11 	jmp	0x23ea	; 0x23ea <main+0x156e>
+    135e:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    1362:	81 60       	ori	r24, 0x01	; 1
+    1364:	80 93 3e 01 	sts	0x013E, r24	; 0x80013e <state_flags>
+    1368:	85 e0       	ldi	r24, 0x05	; 5
+    136a:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+    136e:	80 93 39 01 	sts	0x0139, r24	; 0x800139 <ff_temp_val>
+    1372:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <ff_temp_val>
+    1376:	80 93 3a 01 	sts	0x013A, r24	; 0x80013a <ff_temp_set>
+    137a:	81 e4       	ldi	r24, 0x41	; 65
+    137c:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+    1380:	80 93 37 01 	sts	0x0137, r24	; 0x800137 <frz_temp_val>
+    1384:	80 91 37 01 	lds	r24, 0x0137	; 0x800137 <frz_temp_val>
+    1388:	80 93 38 01 	sts	0x0138, r24	; 0x800138 <frz_temp_set>
+    138c:	8f e0       	ldi	r24, 0x0F	; 15
+    138e:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+    1392:	80 93 2e 01 	sts	0x012E, r24	; 0x80012e <defrost_counter>
+    1396:	8d e2       	ldi	r24, 0x2D	; 45
+    1398:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+    139c:	80 93 30 01 	sts	0x0130, r24	; 0x800130 <defrost_retry_cnt>
+    13a0:	87 e3       	ldi	r24, 0x37	; 55
+    13a2:	0e 94 ca 00 	call	0x194	; 0x194 <eeprom_read>
+    13a6:	80 fd       	sbrc	r24, 0
+    13a8:	02 c0       	rjmp	.+4      	; 0x13ae <main+0x532>
+    13aa:	0c 94 fa 11 	jmp	0x23f4	; 0x23f4 <main+0x1578>
+    13ae:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    13b2:	82 60       	ori	r24, 0x02	; 2
+    13b4:	80 93 3e 01 	sts	0x013E, r24	; 0x80013e <state_flags>
+    13b8:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    13bc:	80 fd       	sbrc	r24, 0
+    13be:	4a c0       	rjmp	.+148    	; 0x1454 <main+0x5d8>
+    13c0:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
+    13c4:	83 fd       	sbrc	r24, 3
+    13c6:	02 c0       	rjmp	.+4      	; 0x13cc <main+0x550>
+    13c8:	0c 94 07 12 	jmp	0x240e	; 0x240e <main+0x1592>
+    13cc:	80 92 1c 01 	sts	0x011C, r8	; 0x80011c <disp_seg>
+    13d0:	d0 93 1d 01 	sts	0x011D, r29	; 0x80011d <disp_seg+0x1>
+    13d4:	d0 93 1e 01 	sts	0x011E, r29	; 0x80011e <disp_seg+0x2>
+    13d8:	d0 93 1f 01 	sts	0x011F, r29	; 0x80011f <disp_seg+0x3>
+    13dc:	d0 93 20 01 	sts	0x0120, r29	; 0x800120 <disp_seg+0x4>
+    13e0:	d0 93 21 01 	sts	0x0121, r29	; 0x800121 <disp_seg+0x5>
+    13e4:	d0 93 22 01 	sts	0x0122, r29	; 0x800122 <disp_seg+0x6>
+    13e8:	d0 93 23 01 	sts	0x0123, r29	; 0x800123 <disp_seg+0x7>
+    13ec:	80 91 b1 00 	lds	r24, 0x00B1	; 0x8000b1 <buzzer_timer>
+    13f0:	81 30       	cpi	r24, 0x01	; 1
+    13f2:	81 f5       	brne	.+96     	; 0x1454 <main+0x5d8>
+    13f4:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    13f8:	83 fd       	sbrc	r24, 3
+    13fa:	b0 92 1c 01 	sts	0x011C, r11	; 0x80011c <disp_seg>
+    13fe:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1402:	82 fd       	sbrc	r24, 2
+    1404:	c0 93 1d 01 	sts	0x011D, r28	; 0x80011d <disp_seg+0x1>
+    1408:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    140c:	80 fd       	sbrc	r24, 0
+    140e:	c0 93 23 01 	sts	0x0123, r28	; 0x800123 <disp_seg+0x7>
+    1412:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1416:	84 fd       	sbrc	r24, 4
+    1418:	c0 93 22 01 	sts	0x0122, r28	; 0x800122 <disp_seg+0x6>
+    141c:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1420:	87 fd       	sbrc	r24, 7
+    1422:	c0 93 21 01 	sts	0x0121, r28	; 0x800121 <disp_seg+0x5>
+    1426:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    142a:	86 fd       	sbrc	r24, 6
+    142c:	04 c0       	rjmp	.+8      	; 0x1436 <main+0x5ba>
+    142e:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    1432:	86 ff       	sbrs	r24, 6
+    1434:	e4 c7       	rjmp	.+4040   	; 0x23fe <main+0x1582>
+    1436:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    143a:	8d 7f       	andi	r24, 0xFD	; 253
+    143c:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    1440:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1444:	88 23       	and	r24, r24
+    1446:	09 f4       	brne	.+2      	; 0x144a <main+0x5ce>
+    1448:	de c7       	rjmp	.+4028   	; 0x2406 <main+0x158a>
+    144a:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    144e:	8d 7f       	andi	r24, 0xFD	; 253
+    1450:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    1454:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    1458:	80 93 c4 00 	sts	0x00C4, r24	; 0x8000c4 <btn_scan_lo>
+    145c:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    1460:	80 93 c3 00 	sts	0x00C3, r24	; 0x8000c3 <btn_scan_hi>
+    1464:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    1468:	80 93 bd 00 	sts	0x00BD, r24	; 0x8000bd <btn_state>
+    146c:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    1470:	80 93 be 00 	sts	0x00BE, r24	; 0x8000be <btn_state+0x1>
+    1474:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <disp_seg+0x4>
+    1478:	80 93 bf 00 	sts	0x00BF, r24	; 0x8000bf <btn_state+0x2>
+    147c:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <disp_seg+0x5>
+    1480:	80 93 c0 00 	sts	0x00C0, r24	; 0x8000c0 <btn_state+0x3>
+    1484:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <disp_seg+0x6>
+    1488:	80 93 c1 00 	sts	0x00C1, r24	; 0x8000c1 <btn_state+0x4>
+    148c:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <disp_seg+0x7>
+    1490:	80 93 c2 00 	sts	0x00C2, r24	; 0x8000c2 <btn_state+0x5>
+    1494:	88 e0       	ldi	r24, 0x08	; 8
+    1496:	80 93 c8 00 	sts	0x00C8, r24	; 0x8000c8 <mode_code>
+    149a:	80 91 50 01 	lds	r24, 0x0150	; 0x800150 <btn_hold_cnt+0x4>
+    149e:	90 91 51 01 	lds	r25, 0x0151	; 0x800151 <btn_hold_cnt+0x5>
+    14a2:	a0 91 52 01 	lds	r26, 0x0152	; 0x800152 <btn_hold_cnt+0x6>
+    14a6:	b0 91 53 01 	lds	r27, 0x0153	; 0x800153 <btn_hold_cnt+0x7>
+    14aa:	89 2b       	or	r24, r25
+    14ac:	8a 2b       	or	r24, r26
+    14ae:	8b 2b       	or	r24, r27
+    14b0:	c9 f4       	brne	.+50     	; 0x14e4 <main+0x668>
+    14b2:	80 91 54 01 	lds	r24, 0x0154	; 0x800154 <btn_hold_cnt+0x8>
+    14b6:	90 91 55 01 	lds	r25, 0x0155	; 0x800155 <btn_hold_cnt+0x9>
+    14ba:	a0 91 56 01 	lds	r26, 0x0156	; 0x800156 <btn_hold_cnt+0xa>
+    14be:	b0 91 57 01 	lds	r27, 0x0157	; 0x800157 <btn_hold_cnt+0xb>
+    14c2:	89 2b       	or	r24, r25
+    14c4:	8a 2b       	or	r24, r26
+    14c6:	8b 2b       	or	r24, r27
+    14c8:	69 f4       	brne	.+26     	; 0x14e4 <main+0x668>
+    14ca:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    14ce:	80 fd       	sbrc	r24, 0
+    14d0:	09 c0       	rjmp	.+18     	; 0x14e4 <main+0x668>
+    14d2:	80 91 b0 00 	lds	r24, 0x00B0	; 0x8000b0 <periodic_flags>
+    14d6:	82 ff       	sbrs	r24, 2
+    14d8:	05 c0       	rjmp	.+10     	; 0x14e4 <main+0x668>
+    14da:	80 91 b0 00 	lds	r24, 0x00B0	; 0x8000b0 <periodic_flags>
+    14de:	8b 7f       	andi	r24, 0xFB	; 251
+    14e0:	80 93 b0 00 	sts	0x00B0, r24	; 0x8000b0 <periodic_flags>
+    14e4:	80 91 4c 01 	lds	r24, 0x014C	; 0x80014c <btn_hold_cnt>
+    14e8:	90 91 4d 01 	lds	r25, 0x014D	; 0x80014d <btn_hold_cnt+0x1>
+    14ec:	a0 91 4e 01 	lds	r26, 0x014E	; 0x80014e <btn_hold_cnt+0x2>
+    14f0:	b0 91 4f 01 	lds	r27, 0x014F	; 0x80014f <btn_hold_cnt+0x3>
+    14f4:	8b 3f       	cpi	r24, 0xFB	; 251
+    14f6:	91 05       	cpc	r25, r1
+    14f8:	a1 05       	cpc	r26, r1
+    14fa:	b1 05       	cpc	r27, r1
+    14fc:	10 f4       	brcc	.+4      	; 0x1502 <main+0x686>
+    14fe:	0c 94 30 14 	jmp	0x2860	; 0x2860 <main+0x19e4>
+    1502:	80 91 50 01 	lds	r24, 0x0150	; 0x800150 <btn_hold_cnt+0x4>
+    1506:	90 91 51 01 	lds	r25, 0x0151	; 0x800151 <btn_hold_cnt+0x5>
+    150a:	a0 91 52 01 	lds	r26, 0x0152	; 0x800152 <btn_hold_cnt+0x6>
+    150e:	b0 91 53 01 	lds	r27, 0x0153	; 0x800153 <btn_hold_cnt+0x7>
+    1512:	89 2b       	or	r24, r25
+    1514:	8a 2b       	or	r24, r26
+    1516:	8b 2b       	or	r24, r27
+    1518:	11 f0       	breq	.+4      	; 0x151e <main+0x6a2>
+    151a:	0c 94 30 14 	jmp	0x2860	; 0x2860 <main+0x19e4>
+    151e:	80 91 54 01 	lds	r24, 0x0154	; 0x800154 <btn_hold_cnt+0x8>
+    1522:	90 91 55 01 	lds	r25, 0x0155	; 0x800155 <btn_hold_cnt+0x9>
+    1526:	a0 91 56 01 	lds	r26, 0x0156	; 0x800156 <btn_hold_cnt+0xa>
+    152a:	b0 91 57 01 	lds	r27, 0x0157	; 0x800157 <btn_hold_cnt+0xb>
+    152e:	89 2b       	or	r24, r25
+    1530:	8a 2b       	or	r24, r26
+    1532:	8b 2b       	or	r24, r27
+    1534:	11 f0       	breq	.+4      	; 0x153a <main+0x6be>
+    1536:	0c 94 30 14 	jmp	0x2860	; 0x2860 <main+0x19e4>
+    153a:	80 91 58 01 	lds	r24, 0x0158	; 0x800158 <btn_hold_cnt+0xc>
+    153e:	90 91 59 01 	lds	r25, 0x0159	; 0x800159 <btn_hold_cnt+0xd>
+    1542:	a0 91 5a 01 	lds	r26, 0x015A	; 0x80015a <btn_hold_cnt+0xe>
+    1546:	b0 91 5b 01 	lds	r27, 0x015B	; 0x80015b <btn_hold_cnt+0xf>
+    154a:	89 2b       	or	r24, r25
+    154c:	8a 2b       	or	r24, r26
+    154e:	8b 2b       	or	r24, r27
+    1550:	11 f0       	breq	.+4      	; 0x1556 <main+0x6da>
+    1552:	0c 94 30 14 	jmp	0x2860	; 0x2860 <main+0x19e4>
+    1556:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
+    155a:	90 91 3c 01 	lds	r25, 0x013C	; 0x80013c <service_flags>
+    155e:	89 2b       	or	r24, r25
+    1560:	80 fd       	sbrc	r24, 0
+    1562:	03 c0       	rjmp	.+6      	; 0x156a <main+0x6ee>
+    1564:	89 e0       	ldi	r24, 0x09	; 9
+    1566:	80 93 c8 00 	sts	0x00C8, r24	; 0x8000c8 <mode_code>
+    156a:	80 91 5c 01 	lds	r24, 0x015C	; 0x80015c <btn_hold_cnt+0x10>
+    156e:	90 91 5d 01 	lds	r25, 0x015D	; 0x80015d <btn_hold_cnt+0x11>
+    1572:	a0 91 5e 01 	lds	r26, 0x015E	; 0x80015e <btn_hold_cnt+0x12>
+    1576:	b0 91 5f 01 	lds	r27, 0x015F	; 0x80015f <btn_hold_cnt+0x13>
+    157a:	8b 3f       	cpi	r24, 0xFB	; 251
+    157c:	91 05       	cpc	r25, r1
+    157e:	a1 05       	cpc	r26, r1
+    1580:	b1 05       	cpc	r27, r1
+    1582:	80 f1       	brcs	.+96     	; 0x15e4 <main+0x768>
+    1584:	80 91 60 01 	lds	r24, 0x0160	; 0x800160 <btn_hold_cnt+0x14>
+    1588:	90 91 61 01 	lds	r25, 0x0161	; 0x800161 <btn_hold_cnt+0x15>
+    158c:	a0 91 62 01 	lds	r26, 0x0162	; 0x800162 <btn_hold_cnt+0x16>
+    1590:	b0 91 63 01 	lds	r27, 0x0163	; 0x800163 <btn_hold_cnt+0x17>
+    1594:	8b 3f       	cpi	r24, 0xFB	; 251
+    1596:	91 05       	cpc	r25, r1
+    1598:	a1 05       	cpc	r26, r1
+    159a:	b1 05       	cpc	r27, r1
+    159c:	18 f1       	brcs	.+70     	; 0x15e4 <main+0x768>
+    159e:	80 91 48 01 	lds	r24, 0x0148	; 0x800148 <btn_aux_cnt>
+    15a2:	90 91 49 01 	lds	r25, 0x0149	; 0x800149 <btn_aux_cnt+0x1>
+    15a6:	a0 91 4a 01 	lds	r26, 0x014A	; 0x80014a <btn_aux_cnt+0x2>
+    15aa:	b0 91 4b 01 	lds	r27, 0x014B	; 0x80014b <btn_aux_cnt+0x3>
+    15ae:	89 2b       	or	r24, r25
+    15b0:	8a 2b       	or	r24, r26
+    15b2:	8b 2b       	or	r24, r27
+    15b4:	b9 f4       	brne	.+46     	; 0x15e4 <main+0x768>
+    15b6:	80 91 44 01 	lds	r24, 0x0144	; 0x800144 <btn_aux2_cnt>
+    15ba:	90 91 45 01 	lds	r25, 0x0145	; 0x800145 <btn_aux2_cnt+0x1>
+    15be:	a0 91 46 01 	lds	r26, 0x0146	; 0x800146 <btn_aux2_cnt+0x2>
+    15c2:	b0 91 47 01 	lds	r27, 0x0147	; 0x800147 <btn_aux2_cnt+0x3>
+    15c6:	89 2b       	or	r24, r25
+    15c8:	8a 2b       	or	r24, r26
+    15ca:	8b 2b       	or	r24, r27
+    15cc:	59 f4       	brne	.+22     	; 0x15e4 <main+0x768>
+    15ce:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    15d2:	80 fd       	sbrc	r24, 0
+    15d4:	07 c0       	rjmp	.+14     	; 0x15e4 <main+0x768>
+    15d6:	80 91 b0 00 	lds	r24, 0x00B0	; 0x8000b0 <periodic_flags>
+    15da:	82 fd       	sbrc	r24, 2
+    15dc:	03 c0       	rjmp	.+6      	; 0x15e4 <main+0x768>
+    15de:	81 e0       	ldi	r24, 0x01	; 1
+    15e0:	80 93 c8 00 	sts	0x00C8, r24	; 0x8000c8 <mode_code>
+    15e4:	80 91 4c 01 	lds	r24, 0x014C	; 0x80014c <btn_hold_cnt>
+    15e8:	90 91 4d 01 	lds	r25, 0x014D	; 0x80014d <btn_hold_cnt+0x1>
+    15ec:	a0 91 4e 01 	lds	r26, 0x014E	; 0x80014e <btn_hold_cnt+0x2>
+    15f0:	b0 91 4f 01 	lds	r27, 0x014F	; 0x80014f <btn_hold_cnt+0x3>
+    15f4:	8d 32       	cpi	r24, 0x2D	; 45
+    15f6:	91 40       	sbci	r25, 0x01	; 1
+    15f8:	a1 05       	cpc	r26, r1
+    15fa:	b1 05       	cpc	r27, r1
+    15fc:	60 f1       	brcs	.+88     	; 0x1656 <main+0x7da>
+    15fe:	80 91 50 01 	lds	r24, 0x0150	; 0x800150 <btn_hold_cnt+0x4>
+    1602:	90 91 51 01 	lds	r25, 0x0151	; 0x800151 <btn_hold_cnt+0x5>
+    1606:	a0 91 52 01 	lds	r26, 0x0152	; 0x800152 <btn_hold_cnt+0x6>
+    160a:	b0 91 53 01 	lds	r27, 0x0153	; 0x800153 <btn_hold_cnt+0x7>
+    160e:	8d 32       	cpi	r24, 0x2D	; 45
+    1610:	91 40       	sbci	r25, 0x01	; 1
+    1612:	a1 05       	cpc	r26, r1
+    1614:	b1 05       	cpc	r27, r1
+    1616:	f8 f0       	brcs	.+62     	; 0x1656 <main+0x7da>
+    1618:	80 91 54 01 	lds	r24, 0x0154	; 0x800154 <btn_hold_cnt+0x8>
+    161c:	90 91 55 01 	lds	r25, 0x0155	; 0x800155 <btn_hold_cnt+0x9>
+    1620:	a0 91 56 01 	lds	r26, 0x0156	; 0x800156 <btn_hold_cnt+0xa>
+    1624:	b0 91 57 01 	lds	r27, 0x0157	; 0x800157 <btn_hold_cnt+0xb>
+    1628:	89 2b       	or	r24, r25
+    162a:	8a 2b       	or	r24, r26
+    162c:	8b 2b       	or	r24, r27
+    162e:	99 f4       	brne	.+38     	; 0x1656 <main+0x7da>
+    1630:	80 91 58 01 	lds	r24, 0x0158	; 0x800158 <btn_hold_cnt+0xc>
+    1634:	90 91 59 01 	lds	r25, 0x0159	; 0x800159 <btn_hold_cnt+0xd>
+    1638:	a0 91 5a 01 	lds	r26, 0x015A	; 0x80015a <btn_hold_cnt+0xe>
+    163c:	b0 91 5b 01 	lds	r27, 0x015B	; 0x80015b <btn_hold_cnt+0xf>
+    1640:	89 2b       	or	r24, r25
+    1642:	8a 2b       	or	r24, r26
+    1644:	8b 2b       	or	r24, r27
+    1646:	39 f4       	brne	.+14     	; 0x1656 <main+0x7da>
+    1648:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    164c:	83 70       	andi	r24, 0x03	; 3
+    164e:	19 f4       	brne	.+6      	; 0x1656 <main+0x7da>
+    1650:	85 e0       	ldi	r24, 0x05	; 5
+    1652:	80 93 c8 00 	sts	0x00C8, r24	; 0x8000c8 <mode_code>
+    1656:	80 91 43 01 	lds	r24, 0x0143	; 0x800143 <event_flags>
+    165a:	80 ff       	sbrs	r24, 0
+    165c:	07 c0       	rjmp	.+14     	; 0x166c <main+0x7f0>
+    165e:	0e 94 4f 01 	call	0x29e	; 0x29e <update_timers_1sec>
+    1662:	80 91 43 01 	lds	r24, 0x0143	; 0x800143 <event_flags>
+    1666:	8e 7f       	andi	r24, 0xFE	; 254
+    1668:	80 93 43 01 	sts	0x0143, r24	; 0x800143 <event_flags>
+    166c:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    1670:	86 ff       	sbrs	r24, 6
+    1672:	44 c0       	rjmp	.+136    	; 0x16fc <main+0x880>
+    1674:	80 91 0f 01 	lds	r24, 0x010F	; 0x80010f <adc_scan_state>
+    1678:	8f 3f       	cpi	r24, 0xFF	; 255
+    167a:	b1 f5       	brne	.+108    	; 0x16e8 <main+0x86c>
+    167c:	10 92 0f 01 	sts	0x010F, r1	; 0x80010f <adc_scan_state>
+    1680:	10 92 0d 01 	sts	0x010D, r1	; 0x80010d <alarm_mask_copy>
+    1684:	90 e0       	ldi	r25, 0x00	; 0
+    1686:	80 e0       	ldi	r24, 0x00	; 0
+    1688:	fc 01       	movw	r30, r24
+    168a:	ee 0f       	add	r30, r30
+    168c:	ff 1f       	adc	r31, r31
+    168e:	eb 5f       	subi	r30, 0xFB	; 251
+    1690:	fe 4f       	sbci	r31, 0xFE	; 254
+    1692:	20 81       	ld	r18, Z
+    1694:	31 81       	ldd	r19, Z+1	; 0x01
+    1696:	30 93 0e 01 	sts	0x010E, r19	; 0x80010e <adc_temp_val>
+    169a:	11 82       	std	Z+1, r1	; 0x01
+    169c:	10 82       	st	Z, r1
+    169e:	20 91 42 01 	lds	r18, 0x0142	; 0x800142 <task_flags>
+    16a2:	23 ff       	sbrs	r18, 3
+    16a4:	02 c0       	rjmp	.+4      	; 0x16aa <main+0x82e>
+    16a6:	0c 94 b9 14 	jmp	0x2972	; 0x2972 <main+0x1af6>
+    16aa:	20 91 0e 01 	lds	r18, 0x010E	; 0x80010e <adc_temp_val>
+    16ae:	fc 01       	movw	r30, r24
+    16b0:	ef 5f       	subi	r30, 0xFF	; 255
+    16b2:	fe 4f       	sbci	r31, 0xFE	; 254
+    16b4:	20 83       	st	Z, r18
+    16b6:	01 96       	adiw	r24, 0x01	; 1
+    16b8:	84 30       	cpi	r24, 0x04	; 4
+    16ba:	91 05       	cpc	r25, r1
+    16bc:	29 f7       	brne	.-54     	; 0x1688 <main+0x80c>
+    16be:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    16c2:	88 60       	ori	r24, 0x08	; 8
+    16c4:	80 93 42 01 	sts	0x0142, r24	; 0x800142 <task_flags>
+    16c8:	80 91 01 01 	lds	r24, 0x0101	; 0x800101 <sensor_filtered>
+    16cc:	80 93 33 01 	sts	0x0133, r24	; 0x800133 <sensor4_raw>
+    16d0:	80 91 02 01 	lds	r24, 0x0102	; 0x800102 <sensor_filtered+0x1>
+    16d4:	80 93 36 01 	sts	0x0136, r24	; 0x800136 <sensor1_raw>
+    16d8:	80 91 03 01 	lds	r24, 0x0103	; 0x800103 <sensor_filtered+0x2>
+    16dc:	80 93 34 01 	sts	0x0134, r24	; 0x800134 <sensor3_raw>
+    16e0:	80 91 04 01 	lds	r24, 0x0104	; 0x800104 <sensor_filtered+0x3>
+    16e4:	80 93 35 01 	sts	0x0135, r24	; 0x800135 <sensor2_raw>
+    16e8:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    16ec:	80 62       	ori	r24, 0x20	; 32
+    16ee:	80 93 42 01 	sts	0x0142, r24	; 0x800142 <task_flags>
+    16f2:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    16f6:	8f 7b       	andi	r24, 0xBF	; 191
+    16f8:	80 93 42 01 	sts	0x0142, r24	; 0x800142 <task_flags>
+    16fc:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    1700:	85 ff       	sbrs	r24, 5
+    1702:	1f c1       	rjmp	.+574    	; 0x1942 <main+0xac6>
+    1704:	90 91 c7 00 	lds	r25, 0x00C7	; 0x8000c7 <mode_code_prev>
+    1708:	80 91 c8 00 	lds	r24, 0x00C8	; 0x8000c8 <mode_code>
+    170c:	98 13       	cpse	r25, r24
+    170e:	0c 94 e4 14 	jmp	0x29c8	; 0x29c8 <main+0x1b4c>
+    1712:	80 91 2a 01 	lds	r24, 0x012A	; 0x80012a <btn_hold_tick>
+    1716:	8f 3f       	cpi	r24, 0xFF	; 255
+    1718:	29 f0       	breq	.+10     	; 0x1724 <main+0x8a8>
+    171a:	80 91 2a 01 	lds	r24, 0x012A	; 0x80012a <btn_hold_tick>
+    171e:	8f 5f       	subi	r24, 0xFF	; 255
+    1720:	80 93 2a 01 	sts	0x012A, r24	; 0x80012a <btn_hold_tick>
+    1724:	80 91 c8 00 	lds	r24, 0x00C8	; 0x8000c8 <mode_code>
+    1728:	80 93 c7 00 	sts	0x00C7, r24	; 0x8000c7 <mode_code_prev>
+    172c:	80 91 c8 00 	lds	r24, 0x00C8	; 0x8000c8 <mode_code>
+    1730:	82 30       	cpi	r24, 0x02	; 2
+    1732:	21 f1       	breq	.+72     	; 0x177c <main+0x900>
+    1734:	80 91 c8 00 	lds	r24, 0x00C8	; 0x8000c8 <mode_code>
+    1738:	84 30       	cpi	r24, 0x04	; 4
+    173a:	01 f1       	breq	.+64     	; 0x177c <main+0x900>
+    173c:	80 91 c8 00 	lds	r24, 0x00C8	; 0x8000c8 <mode_code>
+    1740:	86 30       	cpi	r24, 0x06	; 6
+    1742:	e1 f0       	breq	.+56     	; 0x177c <main+0x900>
+    1744:	80 91 c8 00 	lds	r24, 0x00C8	; 0x8000c8 <mode_code>
+    1748:	88 30       	cpi	r24, 0x08	; 8
+    174a:	c1 f0       	breq	.+48     	; 0x177c <main+0x900>
+    174c:	80 91 2a 01 	lds	r24, 0x012A	; 0x80012a <btn_hold_tick>
+    1750:	81 32       	cpi	r24, 0x21	; 33
+    1752:	a0 f0       	brcs	.+40     	; 0x177c <main+0x900>
+    1754:	10 92 2a 01 	sts	0x012A, r1	; 0x80012a <btn_hold_tick>
+    1758:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
+    175c:	87 fd       	sbrc	r24, 7
+    175e:	0e c0       	rjmp	.+28     	; 0x177c <main+0x900>
+    1760:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
+    1764:	80 68       	ori	r24, 0x80	; 128
+    1766:	80 93 c9 00 	sts	0x00C9, r24	; 0x8000c9 <btn_latch_flags>
+    176a:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    176e:	80 fd       	sbrc	r24, 0
+    1770:	05 c0       	rjmp	.+10     	; 0x177c <main+0x900>
+    1772:	40 e0       	ldi	r20, 0x00	; 0
+    1774:	60 e0       	ldi	r22, 0x00	; 0
+    1776:	8f e0       	ldi	r24, 0x0F	; 15
+    1778:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
+    177c:	80 91 c8 00 	lds	r24, 0x00C8	; 0x8000c8 <mode_code>
+    1780:	83 30       	cpi	r24, 0x03	; 3
+    1782:	11 f4       	brne	.+4      	; 0x1788 <main+0x90c>
+    1784:	0c 94 3c 15 	jmp	0x2a78	; 0x2a78 <main+0x1bfc>
+    1788:	10 f0       	brcs	.+4      	; 0x178e <main+0x912>
+    178a:	0c 94 fc 14 	jmp	0x29f8	; 0x29f8 <main+0x1b7c>
+    178e:	88 23       	and	r24, r24
+    1790:	11 f4       	brne	.+4      	; 0x1796 <main+0x91a>
+    1792:	0c 94 15 15 	jmp	0x2a2a	; 0x2a2a <main+0x1bae>
+    1796:	81 30       	cpi	r24, 0x01	; 1
+    1798:	11 f4       	brne	.+4      	; 0x179e <main+0x922>
+    179a:	0c 94 22 15 	jmp	0x2a44	; 0x2a44 <main+0x1bc8>
+    179e:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    17a2:	80 ff       	sbrs	r24, 0
+    17a4:	2d c0       	rjmp	.+90     	; 0x1800 <main+0x984>
+    17a6:	82 e0       	ldi	r24, 0x02	; 2
+    17a8:	80 93 2d 01 	sts	0x012D, r24	; 0x80012d <reset_state_flag>
+    17ac:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    17b0:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    17b4:	8e 7f       	andi	r24, 0xFE	; 254
+    17b6:	80 93 ca 00 	sts	0x00CA, r24	; 0x8000ca <btn_edge_flags>
+    17ba:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+    17be:	84 60       	ori	r24, 0x04	; 4
+    17c0:	80 93 f1 00 	sts	0x00F1, r24	; 0x8000f1 <status_flags_2>
+    17c4:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    17c8:	80 fd       	sbrc	r24, 0
+    17ca:	13 c0       	rjmp	.+38     	; 0x17f2 <main+0x976>
+    17cc:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    17d0:	80 ff       	sbrs	r24, 0
+    17d2:	02 c0       	rjmp	.+4      	; 0x17d8 <main+0x95c>
+    17d4:	0c 94 7c 15 	jmp	0x2af8	; 0x2af8 <main+0x1c7c>
+    17d8:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    17dc:	82 60       	ori	r24, 0x02	; 2
+    17de:	80 93 3e 01 	sts	0x013E, r24	; 0x80013e <state_flags>
+    17e2:	10 92 50 01 	sts	0x0150, r1	; 0x800150 <btn_hold_cnt+0x4>
+    17e6:	10 92 51 01 	sts	0x0151, r1	; 0x800151 <btn_hold_cnt+0x5>
+    17ea:	10 92 52 01 	sts	0x0152, r1	; 0x800152 <btn_hold_cnt+0x6>
+    17ee:	10 92 53 01 	sts	0x0153, r1	; 0x800153 <btn_hold_cnt+0x7>
+    17f2:	60 91 3e 01 	lds	r22, 0x013E	; 0x80013e <state_flags>
+    17f6:	66 95       	lsr	r22
+    17f8:	61 70       	andi	r22, 0x01	; 1
+    17fa:	87 e3       	ldi	r24, 0x37	; 55
+    17fc:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+    1800:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    1804:	81 ff       	sbrs	r24, 1
+    1806:	2b c0       	rjmp	.+86     	; 0x185e <main+0x9e2>
+    1808:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    180c:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    1810:	8d 7f       	andi	r24, 0xFD	; 253
+    1812:	80 93 ca 00 	sts	0x00CA, r24	; 0x8000ca <btn_edge_flags>
+    1816:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+    181a:	84 60       	ori	r24, 0x04	; 4
+    181c:	80 93 f1 00 	sts	0x00F1, r24	; 0x8000f1 <status_flags_2>
+    1820:	40 e0       	ldi	r20, 0x00	; 0
+    1822:	60 e0       	ldi	r22, 0x00	; 0
+    1824:	8f e0       	ldi	r24, 0x0F	; 15
+    1826:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
+    182a:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    182e:	80 ff       	sbrs	r24, 0
+    1830:	02 c0       	rjmp	.+4      	; 0x1836 <main+0x9ba>
+    1832:	0c 94 87 15 	jmp	0x2b0e	; 0x2b0e <main+0x1c92>
+    1836:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <ff_temp_val>
+    183a:	83 30       	cpi	r24, 0x03	; 3
+    183c:	10 f0       	brcs	.+4      	; 0x1842 <main+0x9c6>
+    183e:	0c 94 83 15 	jmp	0x2b06	; 0x2b06 <main+0x1c8a>
+    1842:	80 91 3a 01 	lds	r24, 0x013A	; 0x80013a <ff_temp_set>
+    1846:	8f 5f       	subi	r24, 0xFF	; 255
+    1848:	80 93 3a 01 	sts	0x013A, r24	; 0x80013a <ff_temp_set>
+    184c:	80 91 3a 01 	lds	r24, 0x013A	; 0x80013a <ff_temp_set>
+    1850:	80 93 39 01 	sts	0x0139, r24	; 0x800139 <ff_temp_val>
+    1854:	60 91 39 01 	lds	r22, 0x0139	; 0x800139 <ff_temp_val>
+    1858:	85 e0       	ldi	r24, 0x05	; 5
+    185a:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+    185e:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    1862:	82 ff       	sbrs	r24, 2
+    1864:	2b c0       	rjmp	.+86     	; 0x18bc <main+0xa40>
+    1866:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    186a:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    186e:	8b 7f       	andi	r24, 0xFB	; 251
+    1870:	80 93 ca 00 	sts	0x00CA, r24	; 0x8000ca <btn_edge_flags>
+    1874:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+    1878:	84 60       	ori	r24, 0x04	; 4
+    187a:	80 93 f1 00 	sts	0x00F1, r24	; 0x8000f1 <status_flags_2>
+    187e:	40 e0       	ldi	r20, 0x00	; 0
+    1880:	60 e0       	ldi	r22, 0x00	; 0
+    1882:	8f e0       	ldi	r24, 0x0F	; 15
+    1884:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
+    1888:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    188c:	80 ff       	sbrs	r24, 0
+    188e:	02 c0       	rjmp	.+4      	; 0x1894 <main+0xa18>
+    1890:	0c 94 9e 15 	jmp	0x2b3c	; 0x2b3c <main+0x1cc0>
+    1894:	80 91 37 01 	lds	r24, 0x0137	; 0x800137 <frz_temp_val>
+    1898:	83 30       	cpi	r24, 0x03	; 3
+    189a:	10 f0       	brcs	.+4      	; 0x18a0 <main+0xa24>
+    189c:	0c 94 9a 15 	jmp	0x2b34	; 0x2b34 <main+0x1cb8>
+    18a0:	80 91 38 01 	lds	r24, 0x0138	; 0x800138 <frz_temp_set>
+    18a4:	8f 5f       	subi	r24, 0xFF	; 255
+    18a6:	80 93 38 01 	sts	0x0138, r24	; 0x800138 <frz_temp_set>
+    18aa:	80 91 38 01 	lds	r24, 0x0138	; 0x800138 <frz_temp_set>
+    18ae:	80 93 37 01 	sts	0x0137, r24	; 0x800137 <frz_temp_val>
+    18b2:	60 91 37 01 	lds	r22, 0x0137	; 0x800137 <frz_temp_val>
+    18b6:	81 e4       	ldi	r24, 0x41	; 65
+    18b8:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+    18bc:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    18c0:	83 ff       	sbrs	r24, 3
+    18c2:	1c c0       	rjmp	.+56     	; 0x18fc <main+0xa80>
+    18c4:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    18c8:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    18cc:	80 fd       	sbrc	r24, 0
+    18ce:	16 c0       	rjmp	.+44     	; 0x18fc <main+0xa80>
+    18d0:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    18d4:	87 7f       	andi	r24, 0xF7	; 247
+    18d6:	80 93 ca 00 	sts	0x00CA, r24	; 0x8000ca <btn_edge_flags>
+    18da:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+    18de:	80 61       	ori	r24, 0x10	; 16
+    18e0:	80 93 f1 00 	sts	0x00F1, r24	; 0x8000f1 <status_flags_2>
+    18e4:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    18e8:	82 60       	ori	r24, 0x02	; 2
+    18ea:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <service_flags>
+    18ee:	80 91 2c 01 	lds	r24, 0x012C	; 0x80012c <test_timer>
+    18f2:	8e 31       	cpi	r24, 0x1E	; 30
+    18f4:	19 f4       	brne	.+6      	; 0x18fc <main+0xa80>
+    18f6:	81 e0       	ldi	r24, 0x01	; 1
+    18f8:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <test_step>
+    18fc:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    1900:	87 ff       	sbrs	r24, 7
+    1902:	1a c0       	rjmp	.+52     	; 0x1938 <main+0xabc>
+    1904:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    1908:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    190c:	80 fd       	sbrc	r24, 0
+    190e:	14 c0       	rjmp	.+40     	; 0x1938 <main+0xabc>
+    1910:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <ff_temp_val>
+    1914:	83 30       	cpi	r24, 0x03	; 3
+    1916:	10 f0       	brcs	.+4      	; 0x191c <main+0xaa0>
+    1918:	0c 94 b1 15 	jmp	0x2b62	; 0x2b62 <main+0x1ce6>
+    191c:	80 91 3a 01 	lds	r24, 0x013A	; 0x80013a <ff_temp_set>
+    1920:	8f 5f       	subi	r24, 0xFF	; 255
+    1922:	80 93 3a 01 	sts	0x013A, r24	; 0x80013a <ff_temp_set>
+    1926:	80 91 3a 01 	lds	r24, 0x013A	; 0x80013a <ff_temp_set>
+    192a:	80 93 39 01 	sts	0x0139, r24	; 0x800139 <ff_temp_val>
+    192e:	60 91 39 01 	lds	r22, 0x0139	; 0x800139 <ff_temp_val>
+    1932:	85 e0       	ldi	r24, 0x05	; 5
+    1934:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+    1938:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    193c:	8f 7d       	andi	r24, 0xDF	; 223
+    193e:	80 93 42 01 	sts	0x0142, r24	; 0x800142 <task_flags>
+    1942:	83 b7       	in	r24, 0x33	; 51
+    1944:	8a 36       	cpi	r24, 0x6A	; 106
+    1946:	79 f4       	brne	.+30     	; 0x1966 <main+0xaea>
+    1948:	80 91 ac 00 	lds	r24, 0x00AC	; 0x8000ac <beep_on_cnt>
+    194c:	81 11       	cpse	r24, r1
+    194e:	0b c0       	rjmp	.+22     	; 0x1966 <main+0xaea>
+    1950:	88 e6       	ldi	r24, 0x68	; 104
+    1952:	83 bf       	out	0x33, r24	; 51
+    1954:	80 91 a8 00 	lds	r24, 0x00A8	; 0x8000a8 <beep_repeats>
+    1958:	88 23       	and	r24, r24
+    195a:	29 f0       	breq	.+10     	; 0x1966 <main+0xaea>
+    195c:	80 91 a8 00 	lds	r24, 0x00A8	; 0x8000a8 <beep_repeats>
+    1960:	81 50       	subi	r24, 0x01	; 1
+    1962:	80 93 a8 00 	sts	0x00A8, r24	; 0x8000a8 <beep_repeats>
+    1966:	83 b7       	in	r24, 0x33	; 51
+    1968:	88 36       	cpi	r24, 0x68	; 104
+    196a:	81 f4       	brne	.+32     	; 0x198c <main+0xb10>
+    196c:	80 91 ab 00 	lds	r24, 0x00AB	; 0x8000ab <beep_off_cnt>
+    1970:	81 11       	cpse	r24, r1
+    1972:	0c c0       	rjmp	.+24     	; 0x198c <main+0xb10>
+    1974:	80 91 a8 00 	lds	r24, 0x00A8	; 0x8000a8 <beep_repeats>
+    1978:	88 23       	and	r24, r24
+    197a:	41 f0       	breq	.+16     	; 0x198c <main+0xb10>
+    197c:	40 91 a8 00 	lds	r20, 0x00A8	; 0x8000a8 <beep_repeats>
+    1980:	60 91 a9 00 	lds	r22, 0x00A9	; 0x8000a9 <beep_off_saved>
+    1984:	80 91 aa 00 	lds	r24, 0x00AA	; 0x8000aa <beep_on_saved>
+    1988:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
+    198c:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <wdt_timeout_cnt>
+    1990:	8f 5f       	subi	r24, 0xFF	; 255
+    1992:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <wdt_timeout_cnt>
+    1996:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <wdt_clear_flag>
+    199a:	88 23       	and	r24, r24
+    199c:	19 f0       	breq	.+6      	; 0x19a4 <main+0xb28>
+    199e:	a8 95       	wdr
+    19a0:	10 92 27 01 	sts	0x0127, r1	; 0x800127 <wdt_clear_flag>
+    19a4:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+    19a8:	80 ff       	sbrs	r24, 0
+    19aa:	02 c0       	rjmp	.+4      	; 0x19b0 <main+0xb34>
+    19ac:	0c 94 b5 15 	jmp	0x2b6a	; 0x2b6a <main+0x1cee>
+    19b0:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+    19b4:	8e 7f       	andi	r24, 0xFE	; 254
+    19b6:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+    19ba:	8f e3       	ldi	r24, 0x3F	; 63
+    19bc:	87 bb       	out	0x17, r24	; 23
+    19be:	82 e6       	ldi	r24, 0x62	; 98
+    19c0:	81 bb       	out	0x11, r24	; 17
+    19c2:	8f e0       	ldi	r24, 0x0F	; 15
+    19c4:	81 bd       	out	0x21, r24	; 33
+    19c6:	35 bc       	out	0x25, r3	; 37
+    19c8:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    19cc:	83 fd       	sbrc	r24, 3
+    19ce:	02 c0       	rjmp	.+4      	; 0x19d4 <main+0xb58>
+    19d0:	0c 94 39 16 	jmp	0x2c72	; 0x2c72 <main+0x1df6>
+    19d4:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    19d8:	87 7f       	andi	r24, 0xF7	; 247
+    19da:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <service_flags>
+    19de:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    19e2:	80 fd       	sbrc	r24, 0
+    19e4:	02 c0       	rjmp	.+4      	; 0x19ea <main+0xb6e>
+    19e6:	0c 94 2d 16 	jmp	0x2c5a	; 0x2c5a <main+0x1dde>
+    19ea:	ff cf       	rjmp	.-2      	; 0x19ea <main+0xb6e>
+    19ec:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    19f0:	81 60       	ori	r24, 0x01	; 1
+    19f2:	9a cb       	rjmp	.-2252   	; 0x1128 <main+0x2ac>
+    19f4:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <sensor4_raw>
+    19f8:	8f 39       	cpi	r24, 0x9F	; 159
+    19fa:	c0 f0       	brcs	.+48     	; 0x1a2c <main+0xbb0>
+    19fc:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1a00:	81 60       	ori	r24, 0x01	; 1
+    1a02:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1a06:	10 93 e4 00 	sts	0x00E4, r17	; 0x8000e4 <timer_16_c+0x1>
+    1a0a:	00 93 e3 00 	sts	0x00E3, r16	; 0x8000e3 <timer_16_c>
+    1a0e:	10 93 e2 00 	sts	0x00E2, r17	; 0x8000e2 <timer_16_d+0x1>
+    1a12:	00 93 e1 00 	sts	0x00E1, r16	; 0x8000e1 <timer_16_d>
+    1a16:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1a1a:	80 61       	ori	r24, 0x10	; 16
+    1a1c:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    1a20:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <task_flags>
+    1a24:	80 61       	ori	r24, 0x10	; 16
+    1a26:	80 93 42 01 	sts	0x0142, r24	; 0x800142 <task_flags>
+    1a2a:	a0 cb       	rjmp	.-2240   	; 0x116c <main+0x2f0>
+    1a2c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1a30:	8e 7f       	andi	r24, 0xFE	; 254
+    1a32:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1a36:	a0 92 ec 00 	sts	0x00EC, r10	; 0x8000ec <door_close_cnt3>
+    1a3a:	10 93 e4 00 	sts	0x00E4, r17	; 0x8000e4 <timer_16_c+0x1>
+    1a3e:	00 93 e3 00 	sts	0x00E3, r16	; 0x8000e3 <timer_16_c>
+    1a42:	10 93 e2 00 	sts	0x00E2, r17	; 0x8000e2 <timer_16_d+0x1>
+    1a46:	00 93 e1 00 	sts	0x00E1, r16	; 0x8000e1 <timer_16_d>
+    1a4a:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1a4e:	8f 7e       	andi	r24, 0xEF	; 239
+    1a50:	e5 cf       	rjmp	.-54     	; 0x1a1c <main+0xba0>
+    1a52:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1a56:	87 fd       	sbrc	r24, 7
+    1a58:	89 cb       	rjmp	.-2286   	; 0x116c <main+0x2f0>
+    1a5a:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1a5e:	8e 7f       	andi	r24, 0xFE	; 254
+    1a60:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1a64:	8f e0       	ldi	r24, 0x0F	; 15
+    1a66:	80 93 ec 00 	sts	0x00EC, r24	; 0x8000ec <door_close_cnt3>
+    1a6a:	d0 92 e4 00 	sts	0x00E4, r13	; 0x8000e4 <timer_16_c+0x1>
+    1a6e:	c0 92 e3 00 	sts	0x00E3, r12	; 0x8000e3 <timer_16_c>
+    1a72:	d0 92 e2 00 	sts	0x00E2, r13	; 0x8000e2 <timer_16_d+0x1>
+    1a76:	c0 92 e1 00 	sts	0x00E1, r12	; 0x8000e1 <timer_16_d>
+    1a7a:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1a7e:	8f 7e       	andi	r24, 0xEF	; 239
+    1a80:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    1a84:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1a88:	80 68       	ori	r24, 0x80	; 128
+    1a8a:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    1a8e:	6e cb       	rjmp	.-2340   	; 0x116c <main+0x2f0>
+    1a90:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1a94:	82 fd       	sbrc	r24, 2
+    1a96:	ee c1       	rjmp	.+988    	; 0x1e74 <main+0xff8>
+    1a98:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1a9c:	89 70       	andi	r24, 0x09	; 9
+    1a9e:	09 f0       	breq	.+2      	; 0x1aa2 <main+0xc26>
+    1aa0:	69 c3       	rjmp	.+1746   	; 0x2174 <main+0x12f8>
+    1aa2:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1aa6:	80 fd       	sbrc	r24, 0
+    1aa8:	3d c1       	rjmp	.+634    	; 0x1d24 <main+0xea8>
+    1aaa:	80 91 37 01 	lds	r24, 0x0137	; 0x800137 <frz_temp_val>
+    1aae:	85 30       	cpi	r24, 0x05	; 5
+    1ab0:	08 f0       	brcs	.+2      	; 0x1ab4 <main+0xc38>
+    1ab2:	84 e0       	ldi	r24, 0x04	; 4
+    1ab4:	90 e0       	ldi	r25, 0x00	; 0
+    1ab6:	fc 01       	movw	r30, r24
+    1ab8:	e5 58       	subi	r30, 0x85	; 133
+    1aba:	ff 4f       	sbci	r31, 0xFF	; 255
+    1abc:	20 81       	ld	r18, Z
+    1abe:	20 93 19 01 	sts	0x0119, r18	; 0x800119 <frz_damper_lo>
+    1ac2:	8a 58       	subi	r24, 0x8A	; 138
+    1ac4:	9f 4f       	sbci	r25, 0xFF	; 255
+    1ac6:	fc 01       	movw	r30, r24
+    1ac8:	80 81       	ld	r24, Z
+    1aca:	80 93 18 01 	sts	0x0118, r24	; 0x800118 <frz_damper_hi>
+    1ace:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <sensor3_raw>
+    1ad2:	80 91 19 01 	lds	r24, 0x0119	; 0x800119 <frz_damper_lo>
+    1ad6:	98 17       	cp	r25, r24
+    1ad8:	50 f4       	brcc	.+20     	; 0x1aee <main+0xc72>
+    1ada:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    1ade:	88 60       	ori	r24, 0x08	; 8
+    1ae0:	80 93 3e 01 	sts	0x013E, r24	; 0x80013e <state_flags>
+    1ae4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1ae8:	80 62       	ori	r24, 0x20	; 32
+    1aea:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1aee:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <sensor3_raw>
+    1af2:	80 91 18 01 	lds	r24, 0x0118	; 0x800118 <frz_damper_hi>
+    1af6:	89 17       	cp	r24, r25
+    1af8:	70 f4       	brcc	.+28     	; 0x1b16 <main+0xc9a>
+    1afa:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    1afe:	83 ff       	sbrs	r24, 3
+    1b00:	0a c0       	rjmp	.+20     	; 0x1b16 <main+0xc9a>
+    1b02:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    1b06:	87 7f       	andi	r24, 0xF7	; 247
+    1b08:	80 93 3e 01 	sts	0x013E, r24	; 0x80013e <state_flags>
+    1b0c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1b10:	8f 7d       	andi	r24, 0xDF	; 223
+    1b12:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1b16:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    1b1a:	83 fd       	sbrc	r24, 3
+    1b1c:	0d c0       	rjmp	.+26     	; 0x1b38 <main+0xcbc>
+    1b1e:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1b22:	85 ff       	sbrs	r24, 5
+    1b24:	09 c0       	rjmp	.+18     	; 0x1b38 <main+0xcbc>
+    1b26:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1b2a:	80 ff       	sbrs	r24, 0
+    1b2c:	fd c0       	rjmp	.+506    	; 0x1d28 <main+0xeac>
+    1b2e:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1b32:	8f 7d       	andi	r24, 0xDF	; 223
+    1b34:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1b38:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1b3c:	80 fd       	sbrc	r24, 0
+    1b3e:	f8 c0       	rjmp	.+496    	; 0x1d30 <main+0xeb4>
+    1b40:	80 91 37 01 	lds	r24, 0x0137	; 0x800137 <frz_temp_val>
+    1b44:	85 30       	cpi	r24, 0x05	; 5
+    1b46:	08 f0       	brcs	.+2      	; 0x1b4a <main+0xcce>
+    1b48:	84 e0       	ldi	r24, 0x04	; 4
+    1b4a:	90 e0       	ldi	r25, 0x00	; 0
+    1b4c:	fc 01       	movw	r30, r24
+    1b4e:	ef 58       	subi	r30, 0x8F	; 143
+    1b50:	ff 4f       	sbci	r31, 0xFF	; 255
+    1b52:	20 81       	ld	r18, Z
+    1b54:	20 93 17 01 	sts	0x0117, r18	; 0x800117 <frz_fan_lo>
+    1b58:	84 59       	subi	r24, 0x94	; 148
+    1b5a:	9f 4f       	sbci	r25, 0xFF	; 255
+    1b5c:	fc 01       	movw	r30, r24
+    1b5e:	80 81       	ld	r24, Z
+    1b60:	80 93 16 01 	sts	0x0116, r24	; 0x800116 <frz_fan_hi>
+    1b64:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1b68:	82 fd       	sbrc	r24, 2
+    1b6a:	e4 c0       	rjmp	.+456    	; 0x1d34 <main+0xeb8>
+    1b6c:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1b70:	80 ff       	sbrs	r24, 0
+    1b72:	e0 c0       	rjmp	.+448    	; 0x1d34 <main+0xeb8>
+    1b74:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1b78:	85 fd       	sbrc	r24, 5
+    1b7a:	dc c0       	rjmp	.+440    	; 0x1d34 <main+0xeb8>
+    1b7c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1b80:	80 ff       	sbrs	r24, 0
+    1b82:	11 c0       	rjmp	.+34     	; 0x1ba6 <main+0xd2a>
+    1b84:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <sensor3_raw>
+    1b88:	80 91 17 01 	lds	r24, 0x0117	; 0x800117 <frz_fan_lo>
+    1b8c:	98 17       	cp	r25, r24
+    1b8e:	58 f0       	brcs	.+22     	; 0x1ba6 <main+0xd2a>
+    1b90:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <timer_16_d>
+    1b94:	90 91 e2 00 	lds	r25, 0x00E2	; 0x8000e2 <timer_16_d+0x1>
+    1b98:	89 2b       	or	r24, r25
+    1b9a:	29 f4       	brne	.+10     	; 0x1ba6 <main+0xd2a>
+    1b9c:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
     1ba0:	82 60       	ori	r24, 0x02	; 2
-    1ba2:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1ba6:	80 91 b5 00 	lds	r24, 0x00B5	; 0x8000b5 <comp_timer_lo>
-    1baa:	81 50       	subi	r24, 0x01	; 1
-    1bac:	80 93 b5 00 	sts	0x00B5, r24	; 0x8000b5 <comp_timer_lo>
-    1bb0:	80 91 2a 01 	lds	r24, 0x012A	; 0x80012a <mode_flags>
-    1bb4:	80 fd       	sbrc	r24, 0
-    1bb6:	33 c2       	rjmp	.+1126   	; 0x201e <main+0x11a6>
-    1bb8:	80 91 c7 00 	lds	r24, 0x00C7	; 0x8000c7 <comp_timer_16>
-    1bbc:	90 91 c8 00 	lds	r25, 0x00C8	; 0x8000c8 <comp_timer_16+0x1>
-    1bc0:	80 3e       	cpi	r24, 0xE0	; 224
-    1bc2:	91 05       	cpc	r25, r1
-    1bc4:	c8 f0       	brcs	.+50     	; 0x1bf8 <main+0xd80>
-    1bc6:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1bca:	82 71       	andi	r24, 0x12	; 18
-    1bcc:	80 31       	cpi	r24, 0x10	; 16
-    1bce:	a1 f4       	brne	.+40     	; 0x1bf8 <main+0xd80>
-    1bd0:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1bd4:	81 fd       	sbrc	r24, 1
-    1bd6:	10 c0       	rjmp	.+32     	; 0x1bf8 <main+0xd80>
-    1bd8:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1bdc:	80 fd       	sbrc	r24, 0
-    1bde:	0c c0       	rjmp	.+24     	; 0x1bf8 <main+0xd80>
-    1be0:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1be4:	82 60       	ori	r24, 0x02	; 2
-    1be6:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1bea:	8f e0       	ldi	r24, 0x0F	; 15
-    1bec:	80 93 b5 00 	sts	0x00B5, r24	; 0x8000b5 <comp_timer_lo>
-    1bf0:	10 92 c8 00 	sts	0x00C8, r1	; 0x8000c8 <comp_timer_16+0x1>
-    1bf4:	10 92 c7 00 	sts	0x00C7, r1	; 0x8000c7 <comp_timer_16>
-    1bf8:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1bfc:	84 ff       	sbrs	r24, 4
-    1bfe:	12 c0       	rjmp	.+36     	; 0x1c24 <main+0xdac>
-    1c00:	80 91 b5 00 	lds	r24, 0x00B5	; 0x8000b5 <comp_timer_lo>
-    1c04:	88 23       	and	r24, r24
-    1c06:	71 f0       	breq	.+28     	; 0x1c24 <main+0xdac>
-    1c08:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1c0c:	81 fd       	sbrc	r24, 1
-    1c0e:	0a c0       	rjmp	.+20     	; 0x1c24 <main+0xdac>
-    1c10:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1c14:	83 70       	andi	r24, 0x03	; 3
-    1c16:	83 30       	cpi	r24, 0x03	; 3
-    1c18:	29 f4       	brne	.+10     	; 0x1c24 <main+0xdac>
-    1c1a:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1c1e:	8d 7f       	andi	r24, 0xFD	; 253
-    1c20:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1c24:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1c28:	81 ff       	sbrs	r24, 1
-    1c2a:	40 c0       	rjmp	.+128    	; 0x1cac <main+0xe34>
-    1c2c:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1c30:	8e 7f       	andi	r24, 0xFE	; 254
-    1c32:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1c36:	3a c0       	rjmp	.+116    	; 0x1cac <main+0xe34>
-    1c38:	83 ef       	ldi	r24, 0xF3	; 243
-    1c3a:	9e ee       	ldi	r25, 0xEE	; 238
-    1c3c:	05 cf       	rjmp	.-502    	; 0x1a48 <main+0xbd0>
-    1c3e:	8d ef       	ldi	r24, 0xFD	; 253
-    1c40:	98 ef       	ldi	r25, 0xF8	; 248
-    1c42:	2c cf       	rjmp	.-424    	; 0x1a9c <main+0xc24>
-    1c44:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1c48:	84 fd       	sbrc	r24, 4
-    1c4a:	18 c0       	rjmp	.+48     	; 0x1c7c <main+0xe04>
-    1c4c:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1c50:	82 60       	ori	r24, 0x02	; 2
-    1c52:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1c56:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1c5a:	8f 7e       	andi	r24, 0xEF	; 239
-    1c5c:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    1c60:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1c64:	81 ff       	sbrs	r24, 1
-    1c66:	4e cf       	rjmp	.-356    	; 0x1b04 <main+0xc8c>
-    1c68:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1c6c:	83 fd       	sbrc	r24, 3
-    1c6e:	12 c0       	rjmp	.+36     	; 0x1c94 <main+0xe1c>
-    1c70:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1c74:	80 61       	ori	r24, 0x10	; 16
-    1c76:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1c7a:	44 cf       	rjmp	.-376    	; 0x1b04 <main+0xc8c>
-    1c7c:	80 91 c7 00 	lds	r24, 0x00C7	; 0x8000c7 <comp_timer_16>
-    1c80:	90 91 c8 00 	lds	r25, 0x00C8	; 0x8000c8 <comp_timer_16+0x1>
-    1c84:	89 2b       	or	r24, r25
-    1c86:	11 f3       	breq	.-60     	; 0x1c4c <main+0xdd4>
-    1c88:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1c8c:	8d 7f       	andi	r24, 0xFD	; 253
-    1c8e:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1c92:	e6 cf       	rjmp	.-52     	; 0x1c60 <main+0xde8>
-    1c94:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1c98:	8f 7e       	andi	r24, 0xEF	; 239
-    1c9a:	ed cf       	rjmp	.-38     	; 0x1c76 <main+0xdfe>
-    1c9c:	80 91 c7 00 	lds	r24, 0x00C7	; 0x8000c7 <comp_timer_16>
-    1ca0:	90 91 c8 00 	lds	r25, 0x00C8	; 0x8000c8 <comp_timer_16+0x1>
-    1ca4:	88 37       	cpi	r24, 0x78	; 120
-    1ca6:	91 05       	cpc	r25, r1
-    1ca8:	08 f0       	brcs	.+2      	; 0x1cac <main+0xe34>
-    1caa:	4e cf       	rjmp	.-356    	; 0x1b48 <main+0xcd0>
-    1cac:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1cb0:	80 ff       	sbrs	r24, 0
-    1cb2:	1d c0       	rjmp	.+58     	; 0x1cee <main+0xe76>
-    1cb4:	10 92 d2 00 	sts	0x00D2, r1	; 0x8000d2 <timer_16_a+0x1>
-    1cb8:	10 92 d1 00 	sts	0x00D1, r1	; 0x8000d1 <timer_16_a>
-    1cbc:	80 91 c2 00 	lds	r24, 0x00C2	; 0x8000c2 <defrost_tmr1>
-    1cc0:	88 23       	and	r24, r24
-    1cc2:	61 f0       	breq	.+24     	; 0x1cdc <main+0xe64>
-    1cc4:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <sensor1_raw>
-    1cc8:	80 33       	cpi	r24, 0x30	; 48
-    1cca:	88 f4       	brcc	.+34     	; 0x1cee <main+0xe76>
-    1ccc:	80 91 c1 00 	lds	r24, 0x00C1	; 0x8000c1 <defrost_tmr2>
-    1cd0:	81 11       	cpse	r24, r1
-    1cd2:	0d c0       	rjmp	.+26     	; 0x1cee <main+0xe76>
-    1cd4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1cd8:	89 70       	andi	r24, 0x09	; 9
-    1cda:	49 f4       	brne	.+18     	; 0x1cee <main+0xe76>
-    1cdc:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1ce0:	8e 7f       	andi	r24, 0xFE	; 254
-    1ce2:	80 93 dc 00 	sts	0x00DC, r24	; 0x8000dc <mode_state>
-    1ce6:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <ff_temp_val>
-    1cea:	80 93 24 01 	sts	0x0124, r24	; 0x800124 <ff_temp_set>
-    1cee:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1cf2:	85 ff       	sbrs	r24, 5
-    1cf4:	1d c0       	rjmp	.+58     	; 0x1d30 <main+0xeb8>
-    1cf6:	10 92 d0 00 	sts	0x00D0, r1	; 0x8000d0 <timer_16_b+0x1>
-    1cfa:	10 92 cf 00 	sts	0x00CF, r1	; 0x8000cf <timer_16_b>
-    1cfe:	80 91 c0 00 	lds	r24, 0x00C0	; 0x8000c0 <defrost_tmr3>
-    1d02:	88 23       	and	r24, r24
-    1d04:	61 f0       	breq	.+24     	; 0x1d1e <main+0xea6>
-    1d06:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <sensor2_raw>
-    1d0a:	80 33       	cpi	r24, 0x30	; 48
-    1d0c:	88 f4       	brcc	.+34     	; 0x1d30 <main+0xeb8>
-    1d0e:	80 91 c1 00 	lds	r24, 0x00C1	; 0x8000c1 <defrost_tmr2>
-    1d12:	81 11       	cpse	r24, r1
-    1d14:	0d c0       	rjmp	.+26     	; 0x1d30 <main+0xeb8>
-    1d16:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1d1a:	89 70       	andi	r24, 0x09	; 9
-    1d1c:	49 f4       	brne	.+18     	; 0x1d30 <main+0xeb8>
-    1d1e:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1d22:	8f 7d       	andi	r24, 0xDF	; 223
-    1d24:	80 93 dc 00 	sts	0x00DC, r24	; 0x8000dc <mode_state>
-    1d28:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <frz_temp_val>
-    1d2c:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <frz_temp_set>
-    1d30:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1d34:	8c 70       	andi	r24, 0x0C	; 12
-    1d36:	41 f5       	brne	.+80     	; 0x1d88 <main+0xf10>
-    1d38:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1d3c:	85 fd       	sbrc	r24, 5
-    1d3e:	24 c0       	rjmp	.+72     	; 0x1d88 <main+0xf10>
-    1d40:	90 91 18 01 	lds	r25, 0x0118	; 0x800118 <defrost_counter>
-    1d44:	80 91 ba 00 	lds	r24, 0x00BA	; 0x8000ba <stage_timeout_val>
-    1d48:	98 17       	cp	r25, r24
-    1d4a:	f0 f0       	brcs	.+60     	; 0x1d88 <main+0xf10>
-    1d4c:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1d50:	80 ff       	sbrs	r24, 0
-    1d52:	1a c0       	rjmp	.+52     	; 0x1d88 <main+0xf10>
-    1d54:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1d58:	81 72       	andi	r24, 0x21	; 33
-    1d5a:	b1 f4       	brne	.+44     	; 0x1d88 <main+0xf10>
-    1d5c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1d60:	86 fd       	sbrc	r24, 6
-    1d62:	12 c0       	rjmp	.+36     	; 0x1d88 <main+0xf10>
-    1d64:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1d68:	84 60       	ori	r24, 0x04	; 4
-    1d6a:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1d6e:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1d72:	81 7f       	andi	r24, 0xF1	; 241
-    1d74:	82 60       	ori	r24, 0x02	; 2
-    1d76:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    1d7a:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1d7e:	82 ff       	sbrs	r24, 2
-    1d80:	e0 c1       	rjmp	.+960    	; 0x2142 <main+0x12ca>
-    1d82:	85 e0       	ldi	r24, 0x05	; 5
-    1d84:	80 93 fe 00 	sts	0x00FE, r24	; 0x8000fe <defrost_work_state>
-    1d88:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1d8c:	82 ff       	sbrs	r24, 2
-    1d8e:	0e c1       	rjmp	.+540    	; 0x1fac <main+0x1134>
-    1d90:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1d94:	8c 7f       	andi	r24, 0xFC	; 252
-    1d96:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1d9a:	e0 91 23 01 	lds	r30, 0x0123	; 0x800123 <ff_temp_val>
-    1d9e:	e3 70       	andi	r30, 0x03	; 3
-    1da0:	f0 e0       	ldi	r31, 0x00	; 0
-    1da2:	e4 59       	subi	r30, 0x94	; 148
-    1da4:	ff 4f       	sbci	r31, 0xFF	; 255
-    1da6:	80 81       	ld	r24, Z
-    1da8:	80 93 05 01 	sts	0x0105, r24	; 0x800105 <ff_thr_lo>
-    1dac:	e0 91 23 01 	lds	r30, 0x0123	; 0x800123 <ff_temp_val>
-    1db0:	e3 70       	andi	r30, 0x03	; 3
-    1db2:	f0 e0       	ldi	r31, 0x00	; 0
-    1db4:	e4 59       	subi	r30, 0x94	; 148
-    1db6:	ff 4f       	sbci	r31, 0xFF	; 255
-    1db8:	80 81       	ld	r24, Z
-    1dba:	80 93 04 01 	sts	0x0104, r24	; 0x800104 <ff_thr_hi>
-    1dbe:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    1dc2:	8c 50       	subi	r24, 0x0C	; 12
-    1dc4:	80 93 01 01 	sts	0x0101, r24	; 0x800101 <frz_fan_lo>
-    1dc8:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    1dcc:	87 50       	subi	r24, 0x07	; 7
-    1dce:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <frz_fan_hi>
-    1dd2:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    1dd6:	86 51       	subi	r24, 0x16	; 22
-    1dd8:	80 93 03 01 	sts	0x0103, r24	; 0x800103 <frz_damper_lo>
-    1ddc:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    1de0:	81 51       	subi	r24, 0x11	; 17
-    1de2:	80 93 02 01 	sts	0x0102, r24	; 0x800102 <frz_damper_hi>
-    1de6:	90 91 20 01 	lds	r25, 0x0120	; 0x800120 <sensor1_raw>
-    1dea:	80 91 05 01 	lds	r24, 0x0105	; 0x800105 <ff_thr_lo>
-    1dee:	89 17       	cp	r24, r25
-    1df0:	08 f0       	brcs	.+2      	; 0x1df4 <main+0xf7c>
-    1df2:	aa c1       	rjmp	.+852    	; 0x2148 <main+0x12d0>
-    1df4:	10 92 fe 00 	sts	0x00FE, r1	; 0x8000fe <defrost_work_state>
-    1df8:	10 92 cc 00 	sts	0x00CC, r1	; 0x8000cc <timer_16_d+0x1>
-    1dfc:	10 92 cb 00 	sts	0x00CB, r1	; 0x8000cb <timer_16_d>
-    1e00:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1e04:	81 7f       	andi	r24, 0xF1	; 241
-    1e06:	82 60       	ori	r24, 0x02	; 2
-    1e08:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    1e0c:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1e10:	86 70       	andi	r24, 0x06	; 6
-    1e12:	82 30       	cpi	r24, 0x02	; 2
-    1e14:	21 f5       	brne	.+72     	; 0x1e5e <main+0xfe6>
-    1e16:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1e1a:	83 fd       	sbrc	r24, 3
-    1e1c:	a7 c1       	rjmp	.+846    	; 0x216c <main+0x12f4>
-    1e1e:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1e22:	85 60       	ori	r24, 0x05	; 5
-    1e24:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1e28:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1e2c:	8f 7e       	andi	r24, 0xEF	; 239
-    1e2e:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1e32:	90 91 1e 01 	lds	r25, 0x011E	; 0x80011e <sensor3_raw>
-    1e36:	80 91 03 01 	lds	r24, 0x0103	; 0x800103 <frz_damper_lo>
-    1e3a:	98 17       	cp	r25, r24
-    1e3c:	28 f4       	brcc	.+10     	; 0x1e48 <main+0xfd0>
-    1e3e:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1e42:	80 62       	ori	r24, 0x20	; 32
-    1e44:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1e48:	90 91 1e 01 	lds	r25, 0x011E	; 0x80011e <sensor3_raw>
-    1e4c:	80 91 02 01 	lds	r24, 0x0102	; 0x800102 <frz_damper_hi>
-    1e50:	89 17       	cp	r24, r25
-    1e52:	28 f4       	brcc	.+10     	; 0x1e5e <main+0xfe6>
-    1e54:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1e58:	8f 7d       	andi	r24, 0xDF	; 223
-    1e5a:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1e5e:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1e62:	8c 7f       	andi	r24, 0xFC	; 252
-    1e64:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1e68:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <sensor4_raw>
-    1e6c:	8f 39       	cpi	r24, 0x9F	; 159
-    1e6e:	20 f0       	brcs	.+8      	; 0x1e78 <main+0x1000>
-    1e70:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1e74:	84 ff       	sbrs	r24, 4
-    1e76:	18 c0       	rjmp	.+48     	; 0x1ea8 <main+0x1030>
-    1e78:	80 91 fe 00 	lds	r24, 0x00FE	; 0x8000fe <defrost_work_state>
-    1e7c:	88 23       	and	r24, r24
-    1e7e:	a1 f0       	breq	.+40     	; 0x1ea8 <main+0x1030>
-    1e80:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1e84:	82 ff       	sbrs	r24, 2
-    1e86:	10 c0       	rjmp	.+32     	; 0x1ea8 <main+0x1030>
-    1e88:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1e8c:	81 7f       	andi	r24, 0xF1	; 241
-    1e8e:	84 60       	ori	r24, 0x04	; 4
-    1e90:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    1e94:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1e98:	8a 7f       	andi	r24, 0xFA	; 250
-    1e9a:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1e9e:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1ea2:	88 60       	ori	r24, 0x08	; 8
-    1ea4:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1ea8:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1eac:	82 ff       	sbrs	r24, 2
-    1eae:	1e c0       	rjmp	.+60     	; 0x1eec <main+0x1074>
-    1eb0:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1eb4:	84 fd       	sbrc	r24, 4
-    1eb6:	1a c0       	rjmp	.+52     	; 0x1eec <main+0x1074>
-    1eb8:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1ebc:	82 fd       	sbrc	r24, 2
-    1ebe:	04 c0       	rjmp	.+8      	; 0x1ec8 <main+0x1050>
-    1ec0:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1ec4:	80 fd       	sbrc	r24, 0
-    1ec6:	12 c0       	rjmp	.+36     	; 0x1eec <main+0x1074>
-    1ec8:	80 91 1a 01 	lds	r24, 0x011A	; 0x80011a <defrost_retry_cnt>
-    1ecc:	84 30       	cpi	r24, 0x04	; 4
-    1ece:	08 f0       	brcs	.+2      	; 0x1ed2 <main+0x105a>
-    1ed0:	56 c1       	rjmp	.+684    	; 0x217e <main+0x1306>
-    1ed2:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <sensor4_raw>
-    1ed6:	8f 39       	cpi	r24, 0x9F	; 159
-    1ed8:	48 f4       	brcc	.+18     	; 0x1eec <main+0x1074>
-    1eda:	80 91 fe 00 	lds	r24, 0x00FE	; 0x8000fe <defrost_work_state>
-    1ede:	81 11       	cpse	r24, r1
-    1ee0:	05 c0       	rjmp	.+10     	; 0x1eec <main+0x1074>
-    1ee2:	80 91 1a 01 	lds	r24, 0x011A	; 0x80011a <defrost_retry_cnt>
-    1ee6:	8f 5f       	subi	r24, 0xFF	; 255
-    1ee8:	80 93 1a 01 	sts	0x011A, r24	; 0x80011a <defrost_retry_cnt>
-    1eec:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1ef0:	81 7f       	andi	r24, 0xF1	; 241
-    1ef2:	88 60       	ori	r24, 0x08	; 8
-    1ef4:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    1ef8:	b0 92 fe 00 	sts	0x00FE, r11	; 0x8000fe <defrost_work_state>
-    1efc:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1f00:	82 7c       	andi	r24, 0xC2	; 194
-    1f02:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1f06:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1f0a:	82 fd       	sbrc	r24, 2
-    1f0c:	45 c1       	rjmp	.+650    	; 0x2198 <main+0x1320>
-    1f0e:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1f12:	81 60       	ori	r24, 0x01	; 1
-    1f14:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    1f18:	90 91 1e 01 	lds	r25, 0x011E	; 0x80011e <sensor3_raw>
-    1f1c:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <frz_fan_hi>
-    1f20:	98 17       	cp	r25, r24
-    1f22:	c0 f4       	brcc	.+48     	; 0x1f54 <main+0x10dc>
-    1f24:	80 91 cb 00 	lds	r24, 0x00CB	; 0x8000cb <timer_16_d>
-    1f28:	90 91 cc 00 	lds	r25, 0x00CC	; 0x8000cc <timer_16_d+0x1>
-    1f2c:	89 2b       	or	r24, r25
-    1f2e:	91 f4       	brne	.+36     	; 0x1f54 <main+0x10dc>
-    1f30:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1f34:	8c 70       	andi	r24, 0x0C	; 12
-    1f36:	71 f0       	breq	.+28     	; 0x1f54 <main+0x10dc>
-    1f38:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1f3c:	83 fd       	sbrc	r24, 3
-    1f3e:	30 c1       	rjmp	.+608    	; 0x21a0 <main+0x1328>
-    1f40:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1f44:	80 61       	ori	r24, 0x10	; 16
-    1f46:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1f4a:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1f4e:	80 62       	ori	r24, 0x20	; 32
-    1f50:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1f54:	90 91 1e 01 	lds	r25, 0x011E	; 0x80011e <sensor3_raw>
-    1f58:	80 91 01 01 	lds	r24, 0x0101	; 0x800101 <frz_fan_lo>
-    1f5c:	98 17       	cp	r25, r24
-    1f5e:	68 f0       	brcs	.+26     	; 0x1f7a <main+0x1102>
-    1f60:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1f64:	8c 70       	andi	r24, 0x0C	; 12
-    1f66:	49 f0       	breq	.+18     	; 0x1f7a <main+0x1102>
-    1f68:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1f6c:	8f 7c       	andi	r24, 0xCF	; 207
-    1f6e:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1f72:	10 93 cc 00 	sts	0x00CC, r17	; 0x8000cc <timer_16_d+0x1>
-    1f76:	00 93 cb 00 	sts	0x00CB, r16	; 0x8000cb <timer_16_d>
-    1f7a:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1f7e:	8c 7f       	andi	r24, 0xFC	; 252
-    1f80:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1f84:	80 91 fe 00 	lds	r24, 0x00FE	; 0x8000fe <defrost_work_state>
-    1f88:	88 23       	and	r24, r24
-    1f8a:	09 f4       	brne	.+2      	; 0x1f8e <main+0x1116>
-    1f8c:	0d c1       	rjmp	.+538    	; 0x21a8 <main+0x1330>
-    1f8e:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1f92:	83 ff       	sbrs	r24, 3
-    1f94:	0b c0       	rjmp	.+22     	; 0x1fac <main+0x1134>
-    1f96:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    1f9a:	81 7f       	andi	r24, 0xF1	; 241
-    1f9c:	88 60       	ori	r24, 0x08	; 8
-    1f9e:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    1fa2:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1fa6:	82 7f       	andi	r24, 0xF2	; 242
-    1fa8:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    1fac:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <ff_temp_val>
-    1fb0:	83 30       	cpi	r24, 0x03	; 3
-    1fb2:	09 f0       	breq	.+2      	; 0x1fb6 <main+0x113e>
-    1fb4:	42 c1       	rjmp	.+644    	; 0x223a <main+0x13c2>
-    1fb6:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <frz_temp_val>
-    1fba:	83 30       	cpi	r24, 0x03	; 3
-    1fbc:	09 f0       	breq	.+2      	; 0x1fc0 <main+0x1148>
-    1fbe:	3d c1       	rjmp	.+634    	; 0x223a <main+0x13c2>
-    1fc0:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    1fc4:	89 70       	andi	r24, 0x09	; 9
-    1fc6:	09 f0       	breq	.+2      	; 0x1fca <main+0x1152>
-    1fc8:	38 c1       	rjmp	.+624    	; 0x223a <main+0x13c2>
-    1fca:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1fce:	80 62       	ori	r24, 0x20	; 32
-    1fd0:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1fd4:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1fd8:	81 ff       	sbrs	r24, 1
-    1fda:	33 c1       	rjmp	.+614    	; 0x2242 <main+0x13ca>
-    1fdc:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    1fe0:	80 64       	ori	r24, 0x40	; 64
-    1fe2:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    1fe6:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <work_minutes>
-    1fea:	88 30       	cpi	r24, 0x08	; 8
-    1fec:	08 f4       	brcc	.+2      	; 0x1ff0 <main+0x1178>
-    1fee:	bb c8       	rjmp	.-3722   	; 0x1166 <main+0x2ee>
-    1ff0:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    1ff4:	80 ff       	sbrs	r24, 0
-    1ff6:	29 c1       	rjmp	.+594    	; 0x224a <main+0x13d2>
-    1ff8:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    1ffc:	81 fd       	sbrc	r24, 1
-    1ffe:	25 c1       	rjmp	.+586    	; 0x224a <main+0x13d2>
-    2000:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <sensor4_raw>
-    2004:	8b 34       	cpi	r24, 0x4B	; 75
-    2006:	08 f4       	brcc	.+2      	; 0x200a <main+0x1192>
-    2008:	20 c1       	rjmp	.+576    	; 0x224a <main+0x13d2>
-    200a:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    200e:	84 fd       	sbrc	r24, 4
-    2010:	1c c1       	rjmp	.+568    	; 0x224a <main+0x13d2>
-    2012:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    2016:	84 60       	ori	r24, 0x04	; 4
-    2018:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    201c:	a4 c8       	rjmp	.-3768   	; 0x1166 <main+0x2ee>
-    201e:	80 91 c7 00 	lds	r24, 0x00C7	; 0x8000c7 <comp_timer_16>
-    2022:	90 91 c8 00 	lds	r25, 0x00C8	; 0x8000c8 <comp_timer_16+0x1>
-    2026:	88 37       	cpi	r24, 0x78	; 120
-    2028:	91 05       	cpc	r25, r1
-    202a:	08 f4       	brcc	.+2      	; 0x202e <main+0x11b6>
-    202c:	e5 cd       	rjmp	.-1078   	; 0x1bf8 <main+0xd80>
-    202e:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    2032:	82 71       	andi	r24, 0x12	; 18
-    2034:	80 31       	cpi	r24, 0x10	; 16
-    2036:	09 f0       	breq	.+2      	; 0x203a <main+0x11c2>
-    2038:	df cd       	rjmp	.-1090   	; 0x1bf8 <main+0xd80>
-    203a:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    203e:	81 fd       	sbrc	r24, 1
-    2040:	db cd       	rjmp	.-1098   	; 0x1bf8 <main+0xd80>
-    2042:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    2046:	80 fd       	sbrc	r24, 0
-    2048:	d7 cd       	rjmp	.-1106   	; 0x1bf8 <main+0xd80>
-    204a:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    204e:	82 60       	ori	r24, 0x02	; 2
-    2050:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    2054:	8f e0       	ldi	r24, 0x0F	; 15
-    2056:	80 93 b5 00 	sts	0x00B5, r24	; 0x8000b5 <comp_timer_lo>
-    205a:	10 92 c8 00 	sts	0x00C8, r1	; 0x8000c8 <comp_timer_16+0x1>
-    205e:	10 92 c7 00 	sts	0x00C7, r1	; 0x8000c7 <comp_timer_16>
-    2062:	80 91 2a 01 	lds	r24, 0x012A	; 0x80012a <mode_flags>
-    2066:	8e 7f       	andi	r24, 0xFE	; 254
-    2068:	80 93 2a 01 	sts	0x012A, r24	; 0x80012a <mode_flags>
-    206c:	c5 cd       	rjmp	.-1142   	; 0x1bf8 <main+0xd80>
-    206e:	e0 91 23 01 	lds	r30, 0x0123	; 0x800123 <ff_temp_val>
-    2072:	e3 70       	andi	r30, 0x03	; 3
-    2074:	f0 e0       	ldi	r31, 0x00	; 0
-    2076:	e4 59       	subi	r30, 0x94	; 148
-    2078:	ff 4f       	sbci	r31, 0xFF	; 255
-    207a:	80 81       	ld	r24, Z
-    207c:	80 93 05 01 	sts	0x0105, r24	; 0x800105 <ff_thr_lo>
-    2080:	e0 91 23 01 	lds	r30, 0x0123	; 0x800123 <ff_temp_val>
-    2084:	e3 70       	andi	r30, 0x03	; 3
-    2086:	f0 e0       	ldi	r31, 0x00	; 0
-    2088:	e4 59       	subi	r30, 0x94	; 148
-    208a:	ff 4f       	sbci	r31, 0xFF	; 255
-    208c:	80 81       	ld	r24, Z
-    208e:	80 93 04 01 	sts	0x0104, r24	; 0x800104 <ff_thr_hi>
-    2092:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    2096:	8c 50       	subi	r24, 0x0C	; 12
-    2098:	80 93 01 01 	sts	0x0101, r24	; 0x800101 <frz_fan_lo>
-    209c:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    20a0:	87 50       	subi	r24, 0x07	; 7
-    20a2:	80 93 00 01 	sts	0x0100, r24	; 0x800100 <frz_fan_hi>
-    20a6:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    20aa:	86 51       	subi	r24, 0x16	; 22
-    20ac:	80 93 03 01 	sts	0x0103, r24	; 0x800103 <frz_damper_lo>
-    20b0:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    20b4:	81 51       	subi	r24, 0x11	; 17
-    20b6:	80 93 02 01 	sts	0x0102, r24	; 0x800102 <frz_damper_hi>
-    20ba:	80 91 fd 00 	lds	r24, 0x00FD	; 0x8000fd <alarm_blink_phase>
-    20be:	88 23       	and	r24, r24
-    20c0:	51 f0       	breq	.+20     	; 0x20d6 <main+0x125e>
-    20c2:	80 91 d6 00 	lds	r24, 0x00D6	; 0x8000d6 <door_close_cnt3>
-    20c6:	81 11       	cpse	r24, r1
-    20c8:	06 c0       	rjmp	.+12     	; 0x20d6 <main+0x125e>
-    20ca:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    20ce:	86 7d       	andi	r24, 0xD6	; 214
-    20d0:	81 60       	ori	r24, 0x01	; 1
-    20d2:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    20d6:	80 91 fc 00 	lds	r24, 0x00FC	; 0x8000fc <alarm_blink_toggle>
-    20da:	88 23       	and	r24, r24
-    20dc:	69 f0       	breq	.+26     	; 0x20f8 <main+0x1280>
-    20de:	80 91 d8 00 	lds	r24, 0x00D8	; 0x8000d8 <door_close_cnt1>
-    20e2:	81 11       	cpse	r24, r1
-    20e4:	09 c0       	rjmp	.+18     	; 0x20f8 <main+0x1280>
-    20e6:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    20ea:	8a 7e       	andi	r24, 0xEA	; 234
-    20ec:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    20f0:	90 92 d6 00 	sts	0x00D6, r9	; 0x8000d6 <door_close_cnt3>
-    20f4:	d0 93 d8 00 	sts	0x00D8, r29	; 0x8000d8 <door_close_cnt1>
-    20f8:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    20fc:	80 ff       	sbrs	r24, 0
-    20fe:	19 c0       	rjmp	.+50     	; 0x2132 <main+0x12ba>
-    2100:	80 91 fc 00 	lds	r24, 0x00FC	; 0x8000fc <alarm_blink_toggle>
-    2104:	88 23       	and	r24, r24
-    2106:	21 f0       	breq	.+8      	; 0x2110 <main+0x1298>
-    2108:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <sensor4_raw>
-    210c:	8b 34       	cpi	r24, 0x4B	; 75
-    210e:	88 f4       	brcc	.+34     	; 0x2132 <main+0x12ba>
-    2110:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    2114:	84 60       	ori	r24, 0x04	; 4
-    2116:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    211a:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    211e:	80 ff       	sbrs	r24, 0
-    2120:	0c c0       	rjmp	.+24     	; 0x213a <main+0x12c2>
-    2122:	80 91 d8 00 	lds	r24, 0x00D8	; 0x8000d8 <door_close_cnt1>
-    2126:	81 11       	cpse	r24, r1
-    2128:	08 c0       	rjmp	.+16     	; 0x213a <main+0x12c2>
-    212a:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    212e:	80 61       	ori	r24, 0x10	; 16
-    2130:	80 cd       	rjmp	.-1280   	; 0x1c32 <main+0xdba>
-    2132:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    2136:	8b 7f       	andi	r24, 0xFB	; 251
-    2138:	ee cf       	rjmp	.-36     	; 0x2116 <main+0x129e>
-    213a:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    213e:	8f 7e       	andi	r24, 0xEF	; 239
-    2140:	78 cd       	rjmp	.-1296   	; 0x1c32 <main+0xdba>
-    2142:	10 92 fe 00 	sts	0x00FE, r1	; 0x8000fe <defrost_work_state>
-    2146:	20 ce       	rjmp	.-960    	; 0x1d88 <main+0xf10>
-    2148:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    214c:	81 7f       	andi	r24, 0xF1	; 241
-    214e:	84 60       	ori	r24, 0x04	; 4
-    2150:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    2154:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    2158:	8a 7c       	andi	r24, 0xCA	; 202
-    215a:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    215e:	f0 92 ce 00 	sts	0x00CE, r15	; 0x8000ce <timer_16_c+0x1>
-    2162:	e0 92 cd 00 	sts	0x00CD, r14	; 0x8000cd <timer_16_c>
-    2166:	a0 92 fe 00 	sts	0x00FE, r10	; 0x8000fe <defrost_work_state>
-    216a:	50 ce       	rjmp	.-864    	; 0x1e0c <main+0xf94>
-    216c:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    2170:	81 60       	ori	r24, 0x01	; 1
-    2172:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    2176:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    217a:	8b 7e       	andi	r24, 0xEB	; 235
-    217c:	58 ce       	rjmp	.-848    	; 0x1e2e <main+0xfb6>
-    217e:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <sensor4_raw>
-    2182:	8f 39       	cpi	r24, 0x9F	; 159
-    2184:	08 f4       	brcc	.+2      	; 0x2188 <main+0x1310>
-    2186:	b2 ce       	rjmp	.-668    	; 0x1eec <main+0x1074>
-    2188:	80 91 fe 00 	lds	r24, 0x00FE	; 0x8000fe <defrost_work_state>
-    218c:	88 23       	and	r24, r24
-    218e:	09 f4       	brne	.+2      	; 0x2192 <main+0x131a>
-    2190:	ad ce       	rjmp	.-678    	; 0x1eec <main+0x1074>
-    2192:	10 92 1a 01 	sts	0x011A, r1	; 0x80011a <defrost_retry_cnt>
-    2196:	aa ce       	rjmp	.-684    	; 0x1eec <main+0x1074>
-    2198:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    219c:	8e 7f       	andi	r24, 0xFE	; 254
-    219e:	ba ce       	rjmp	.-652    	; 0x1f14 <main+0x109c>
-    21a0:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    21a4:	8f 7e       	andi	r24, 0xEF	; 239
-    21a6:	cf ce       	rjmp	.-610    	; 0x1f46 <main+0x10ce>
-    21a8:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    21ac:	83 ff       	sbrs	r24, 3
-    21ae:	fe ce       	rjmp	.-516    	; 0x1fac <main+0x1134>
-    21b0:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    21b4:	87 7f       	andi	r24, 0xF7	; 247
-    21b6:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    21ba:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    21be:	83 7f       	andi	r24, 0xF3	; 243
-    21c0:	80 93 27 01 	sts	0x0127, r24	; 0x800127 <defrost_flags>
-    21c4:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    21c8:	8f 7d       	andi	r24, 0xDF	; 223
-    21ca:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    21ce:	10 92 18 01 	sts	0x0118, r1	; 0x800118 <defrost_counter>
-    21d2:	10 92 b9 00 	sts	0x00B9, r1	; 0x8000b9 <defrost_accum_min>
-    21d6:	10 92 b8 00 	sts	0x00B8, r1	; 0x8000b8 <heating_time_cnt>
-    21da:	90 91 1e 01 	lds	r25, 0x011E	; 0x80011e <sensor3_raw>
-    21de:	80 91 ff 00 	lds	r24, 0x00FF	; 0x8000ff <frz_exit_thr>
-    21e2:	98 17       	cp	r25, r24
-    21e4:	e0 f0       	brcs	.+56     	; 0x221e <main+0x13a6>
-    21e6:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <sensor2_raw>
-    21ea:	8a 38       	cpi	r24, 0x8A	; 138
-    21ec:	c0 f0       	brcs	.+48     	; 0x221e <main+0x13a6>
-    21ee:	10 92 bb 00 	sts	0x00BB, r1	; 0x8000bb <precool_time_val>
-    21f2:	10 92 b7 00 	sts	0x00B7, r1	; 0x8000b7 <comp_run_min>
-    21f6:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    21fa:	8f 7c       	andi	r24, 0xCF	; 207
-    21fc:	80 93 13 01 	sts	0x0113, r24	; 0x800113 <output_state>
-    2200:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    2204:	82 fd       	sbrc	r24, 2
-    2206:	15 c0       	rjmp	.+42     	; 0x2232 <main+0x13ba>
-    2208:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    220c:	81 60       	ori	r24, 0x01	; 1
-    220e:	80 93 9c 00 	sts	0x009C, r24	; 0x80009c <sensor_valid_flags>
-    2212:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    2216:	8b 7f       	andi	r24, 0xFB	; 251
-    2218:	80 93 dc 00 	sts	0x00DC, r24	; 0x8000dc <mode_state>
-    221c:	c7 ce       	rjmp	.-626    	; 0x1fac <main+0x1134>
-    221e:	80 91 0f 01 	lds	r24, 0x010F	; 0x80010f <timing_param_2>
-    2222:	82 50       	subi	r24, 0x02	; 2
-    2224:	80 93 b7 00 	sts	0x00B7, r24	; 0x8000b7 <comp_run_min>
-    2228:	80 91 10 01 	lds	r24, 0x0110	; 0x800110 <timing_param_1>
-    222c:	80 93 bb 00 	sts	0x00BB, r24	; 0x8000bb <precool_time_val>
-    2230:	e2 cf       	rjmp	.-60     	; 0x21f6 <main+0x137e>
-    2232:	80 91 9c 00 	lds	r24, 0x009C	; 0x80009c <sensor_valid_flags>
-    2236:	8e 7f       	andi	r24, 0xFE	; 254
-    2238:	ea cf       	rjmp	.-44     	; 0x220e <main+0x1396>
-    223a:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    223e:	8f 7d       	andi	r24, 0xDF	; 223
-    2240:	c7 ce       	rjmp	.-626    	; 0x1fd0 <main+0x1158>
-    2242:	80 91 27 01 	lds	r24, 0x0127	; 0x800127 <defrost_flags>
-    2246:	8f 7b       	andi	r24, 0xBF	; 191
-    2248:	cc ce       	rjmp	.-616    	; 0x1fe2 <main+0x116a>
-    224a:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <output_state>
-    224e:	8b 7f       	andi	r24, 0xFB	; 251
-    2250:	e3 ce       	rjmp	.-570    	; 0x2018 <main+0x11a0>
-    2252:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    2256:	81 60       	ori	r24, 0x01	; 1
-    2258:	0c 94 e4 08 	jmp	0x11c8	; 0x11c8 <main+0x350>
-    225c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    2260:	84 60       	ori	r24, 0x04	; 4
-    2262:	0c 94 f5 08 	jmp	0x11ea	; 0x11ea <main+0x372>
-    2266:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    226a:	88 60       	ori	r24, 0x08	; 8
-    226c:	0c 94 06 09 	jmp	0x120c	; 0x120c <main+0x394>
-    2270:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    2274:	80 61       	ori	r24, 0x10	; 16
-    2276:	0c 94 17 09 	jmp	0x122e	; 0x122e <main+0x3b6>
-    227a:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <sensor1_raw>
-    227e:	83 36       	cpi	r24, 0x63	; 99
-    2280:	10 f0       	brcs	.+4      	; 0x2286 <main+0x140e>
-    2282:	0c 94 30 09 	jmp	0x1260	; 0x1260 <main+0x3e8>
-    2286:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    228a:	8f 7b       	andi	r24, 0xBF	; 191
-    228c:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <alarm_flags>
-    2290:	d0 93 e1 00 	sts	0x00E1, r29	; 0x8000e1 <high_temp_mute>
-    2294:	0c 94 30 09 	jmp	0x1260	; 0x1260 <main+0x3e8>
-    2298:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-    229c:	8b 7f       	andi	r24, 0xFB	; 251
-    229e:	80 93 db 00 	sts	0x00DB, r24	; 0x8000db <status_flags_2>
-    22a2:	0f c8       	rjmp	.-4066   	; 0x12c2 <main+0x44a>
-    22a4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    22a8:	80 68       	ori	r24, 0x80	; 128
-    22aa:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <alarm_flags>
-    22ae:	c0 92 1a 01 	sts	0x011A, r12	; 0x80011a <defrost_retry_cnt>
-    22b2:	11 c8       	rjmp	.-4062   	; 0x12d6 <main+0x45e>
-    22b4:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
-    22b8:	89 7f       	andi	r24, 0xF9	; 249
-    22ba:	3e c8       	rjmp	.-3972   	; 0x1338 <main+0x4c0>
-    22bc:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    22c0:	8e 7f       	andi	r24, 0xFE	; 254
-    22c2:	49 c8       	rjmp	.-3950   	; 0x1356 <main+0x4de>
-    22c4:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    22c8:	8d 7f       	andi	r24, 0xFD	; 253
-    22ca:	6b c8       	rjmp	.-3882   	; 0x13a2 <main+0x52a>
-    22cc:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    22d0:	82 60       	ori	r24, 0x02	; 2
-    22d2:	ad c8       	rjmp	.-3750   	; 0x142e <main+0x5b6>
-    22d4:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    22d8:	82 60       	ori	r24, 0x02	; 2
-    22da:	b3 c8       	rjmp	.-3738   	; 0x1442 <main+0x5ca>
-    22dc:	c0 93 06 01 	sts	0x0106, r28	; 0x800106 <disp_seg>
-    22e0:	c0 93 07 01 	sts	0x0107, r28	; 0x800107 <disp_seg+0x1>
-    22e4:	c0 93 08 01 	sts	0x0108, r28	; 0x800108 <disp_seg+0x2>
-    22e8:	c0 93 09 01 	sts	0x0109, r28	; 0x800109 <disp_seg+0x3>
-    22ec:	c0 93 0a 01 	sts	0x010A, r28	; 0x80010a <disp_seg+0x4>
-    22f0:	c0 93 0b 01 	sts	0x010B, r28	; 0x80010b <disp_seg+0x5>
-    22f4:	c0 93 0c 01 	sts	0x010C, r28	; 0x80010c <disp_seg+0x6>
-    22f8:	c0 93 0d 01 	sts	0x010D, r28	; 0x80010d <disp_seg+0x7>
-    22fc:	8e e1       	ldi	r24, 0x1E	; 30
-    22fe:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    2302:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <ff_temp_val>
-    2306:	82 30       	cpi	r24, 0x02	; 2
-    2308:	81 f1       	breq	.+96     	; 0x236a <main+0x14f2>
-    230a:	83 30       	cpi	r24, 0x03	; 3
-    230c:	91 f1       	breq	.+100    	; 0x2372 <main+0x14fa>
-    230e:	81 30       	cpi	r24, 0x01	; 1
-    2310:	a1 f5       	brne	.+104    	; 0x237a <main+0x1502>
-    2312:	8f e0       	ldi	r24, 0x0F	; 15
-    2314:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    2318:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    231c:	81 ff       	sbrs	r24, 1
-    231e:	03 c0       	rjmp	.+6      	; 0x2326 <main+0x14ae>
-    2320:	8d e1       	ldi	r24, 0x1D	; 29
-    2322:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    2326:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
-    232a:	82 ff       	sbrs	r24, 2
-    232c:	03 c0       	rjmp	.+6      	; 0x2334 <main+0x14bc>
-    232e:	8e e1       	ldi	r24, 0x1E	; 30
-    2330:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    2334:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    2338:	80 ff       	sbrs	r24, 0
-    233a:	03 c0       	rjmp	.+6      	; 0x2342 <main+0x14ca>
-    233c:	8c e1       	ldi	r24, 0x1C	; 28
-    233e:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    2342:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <frz_temp_set>
-    2346:	81 30       	cpi	r24, 0x01	; 1
-    2348:	e1 f0       	breq	.+56     	; 0x2382 <main+0x150a>
-    234a:	82 30       	cpi	r24, 0x02	; 2
-    234c:	09 f4       	brne	.+2      	; 0x2350 <main+0x14d8>
-    234e:	e8 c0       	rjmp	.+464    	; 0x2520 <main+0x16a8>
-    2350:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    2354:	81 11       	cpse	r24, r1
-    2356:	f7 c0       	rjmp	.+494    	; 0x2546 <main+0x16ce>
-    2358:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    235c:	8f 7e       	andi	r24, 0xEF	; 239
-    235e:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    2362:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    2366:	80 61       	ori	r24, 0x10	; 16
-    2368:	14 c0       	rjmp	.+40     	; 0x2392 <main+0x151a>
-    236a:	8f e0       	ldi	r24, 0x0F	; 15
-    236c:	80 93 0b 01 	sts	0x010B, r24	; 0x80010b <disp_seg+0x5>
-    2370:	d3 cf       	rjmp	.-90     	; 0x2318 <main+0x14a0>
-    2372:	8f e0       	ldi	r24, 0x0F	; 15
-    2374:	80 93 0a 01 	sts	0x010A, r24	; 0x80010a <disp_seg+0x4>
-    2378:	cf cf       	rjmp	.-98     	; 0x2318 <main+0x14a0>
-    237a:	8f e0       	ldi	r24, 0x0F	; 15
-    237c:	80 93 0d 01 	sts	0x010D, r24	; 0x80010d <disp_seg+0x7>
-    2380:	cb cf       	rjmp	.-106    	; 0x2318 <main+0x14a0>
-    2382:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    2386:	80 61       	ori	r24, 0x10	; 16
-    2388:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    238c:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    2390:	8f 7e       	andi	r24, 0xEF	; 239
-    2392:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    2396:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    239a:	80 61       	ori	r24, 0x10	; 16
-    239c:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    23a0:	80 91 9b 00 	lds	r24, 0x009B	; 0x80009b <buzzer_timer>
-    23a4:	81 30       	cpi	r24, 0x01	; 1
-    23a6:	09 f0       	breq	.+2      	; 0x23aa <main+0x1532>
-    23a8:	df c0       	rjmp	.+446    	; 0x2568 <main+0x16f0>
-    23aa:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    23ae:	83 ff       	sbrs	r24, 3
-    23b0:	05 c0       	rjmp	.+10     	; 0x23bc <main+0x1544>
-    23b2:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    23b6:	80 6e       	ori	r24, 0xE0	; 224
-    23b8:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    23bc:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    23c0:	82 ff       	sbrs	r24, 2
-    23c2:	05 c0       	rjmp	.+10     	; 0x23ce <main+0x1556>
-    23c4:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    23c8:	80 6e       	ori	r24, 0xE0	; 224
-    23ca:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    23ce:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    23d2:	80 ff       	sbrs	r24, 0
-    23d4:	05 c0       	rjmp	.+10     	; 0x23e0 <main+0x1568>
-    23d6:	80 91 0d 01 	lds	r24, 0x010D	; 0x80010d <disp_seg+0x7>
-    23da:	80 6e       	ori	r24, 0xE0	; 224
-    23dc:	80 93 0d 01 	sts	0x010D, r24	; 0x80010d <disp_seg+0x7>
-    23e0:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    23e4:	84 ff       	sbrs	r24, 4
-    23e6:	05 c0       	rjmp	.+10     	; 0x23f2 <main+0x157a>
-    23e8:	80 91 0c 01 	lds	r24, 0x010C	; 0x80010c <disp_seg+0x6>
-    23ec:	80 6e       	ori	r24, 0xE0	; 224
-    23ee:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    23f2:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    23f6:	87 ff       	sbrs	r24, 7
-    23f8:	05 c0       	rjmp	.+10     	; 0x2404 <main+0x158c>
-    23fa:	80 91 0b 01 	lds	r24, 0x010B	; 0x80010b <disp_seg+0x5>
-    23fe:	80 6e       	ori	r24, 0xE0	; 224
-    2400:	80 93 0b 01 	sts	0x010B, r24	; 0x80010b <disp_seg+0x5>
-    2404:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    2408:	86 fd       	sbrc	r24, 6
-    240a:	04 c0       	rjmp	.+8      	; 0x2414 <main+0x159c>
-    240c:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    2410:	86 ff       	sbrs	r24, 6
-    2412:	d0 c0       	rjmp	.+416    	; 0x25b4 <main+0x173c>
-    2414:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    2418:	8d 7f       	andi	r24, 0xFD	; 253
-    241a:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    241e:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <ff_temp_val>
-    2422:	88 23       	and	r24, r24
-    2424:	21 f0       	breq	.+8      	; 0x242e <main+0x15b6>
-    2426:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    242a:	82 ff       	sbrs	r24, 2
-    242c:	05 c0       	rjmp	.+10     	; 0x2438 <main+0x15c0>
-    242e:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    2432:	81 72       	andi	r24, 0x21	; 33
-    2434:	09 f4       	brne	.+2      	; 0x2438 <main+0x15c0>
-    2436:	c2 c0       	rjmp	.+388    	; 0x25bc <main+0x1744>
-    2438:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    243c:	82 60       	ori	r24, 0x02	; 2
-    243e:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2442:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    2446:	85 ff       	sbrs	r24, 5
-    2448:	bd c0       	rjmp	.+378    	; 0x25c4 <main+0x174c>
-    244a:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    244e:	8b 7f       	andi	r24, 0xFB	; 251
-    2450:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    2454:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    2458:	88 60       	ori	r24, 0x08	; 8
-    245a:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    245e:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    2462:	88 60       	ori	r24, 0x08	; 8
-    2464:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2468:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    246c:	88 60       	ori	r24, 0x08	; 8
-    246e:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    2472:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    2476:	88 60       	ori	r24, 0x08	; 8
-    2478:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    247c:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    2480:	80 ff       	sbrs	r24, 0
-    2482:	a4 c0       	rjmp	.+328    	; 0x25cc <main+0x1754>
-    2484:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    2488:	8b 7f       	andi	r24, 0xFB	; 251
-    248a:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    248e:	80 91 0a 01 	lds	r24, 0x010A	; 0x80010a <disp_seg+0x4>
-    2492:	88 60       	ori	r24, 0x08	; 8
-    2494:	80 93 0a 01 	sts	0x010A, r24	; 0x80010a <disp_seg+0x4>
-    2498:	80 91 0b 01 	lds	r24, 0x010B	; 0x80010b <disp_seg+0x5>
-    249c:	88 60       	ori	r24, 0x08	; 8
-    249e:	80 93 0b 01 	sts	0x010B, r24	; 0x80010b <disp_seg+0x5>
-    24a2:	80 91 0c 01 	lds	r24, 0x010C	; 0x80010c <disp_seg+0x6>
-    24a6:	88 60       	ori	r24, 0x08	; 8
-    24a8:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    24ac:	80 91 0d 01 	lds	r24, 0x010D	; 0x80010d <disp_seg+0x7>
-    24b0:	88 60       	ori	r24, 0x08	; 8
-    24b2:	80 93 0d 01 	sts	0x010D, r24	; 0x80010d <disp_seg+0x7>
-    24b6:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    24ba:	81 72       	andi	r24, 0x21	; 33
-    24bc:	81 32       	cpi	r24, 0x21	; 33
-    24be:	09 f0       	breq	.+2      	; 0x24c2 <main+0x164a>
-    24c0:	89 c0       	rjmp	.+274    	; 0x25d4 <main+0x175c>
-    24c2:	80 91 bf 00 	lds	r24, 0x00BF	; 0x8000bf <defrost_tmr4>
-    24c6:	82 30       	cpi	r24, 0x02	; 2
-    24c8:	09 f0       	breq	.+2      	; 0x24cc <main+0x1654>
-    24ca:	84 c0       	rjmp	.+264    	; 0x25d4 <main+0x175c>
-    24cc:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    24d0:	83 7f       	andi	r24, 0xF3	; 243
-    24d2:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    24d6:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    24da:	88 60       	ori	r24, 0x08	; 8
-    24dc:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    24e0:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    24e4:	88 60       	ori	r24, 0x08	; 8
-    24e6:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    24ea:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    24ee:	83 7f       	andi	r24, 0xF3	; 243
-    24f0:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    24f4:	80 91 0a 01 	lds	r24, 0x010A	; 0x80010a <disp_seg+0x4>
-    24f8:	87 7f       	andi	r24, 0xF7	; 247
-    24fa:	80 93 0a 01 	sts	0x010A, r24	; 0x80010a <disp_seg+0x4>
-    24fe:	80 91 0b 01 	lds	r24, 0x010B	; 0x80010b <disp_seg+0x5>
-    2502:	87 7f       	andi	r24, 0xF7	; 247
-    2504:	80 93 0b 01 	sts	0x010B, r24	; 0x80010b <disp_seg+0x5>
-    2508:	80 91 0c 01 	lds	r24, 0x010C	; 0x80010c <disp_seg+0x6>
-    250c:	88 60       	ori	r24, 0x08	; 8
-    250e:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    2512:	80 91 0d 01 	lds	r24, 0x010D	; 0x80010d <disp_seg+0x7>
-    2516:	88 60       	ori	r24, 0x08	; 8
-    2518:	80 93 0d 01 	sts	0x010D, r24	; 0x80010d <disp_seg+0x7>
-    251c:	0c 94 23 0a 	jmp	0x1446	; 0x1446 <main+0x5ce>
-    2520:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    2524:	80 61       	ori	r24, 0x10	; 16
-    2526:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    252a:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    252e:	80 61       	ori	r24, 0x10	; 16
-    2530:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    2534:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    2538:	80 61       	ori	r24, 0x10	; 16
-    253a:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    253e:	8f e0       	ldi	r24, 0x0F	; 15
-    2540:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2544:	2d cf       	rjmp	.-422    	; 0x23a0 <main+0x1528>
-    2546:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    254a:	80 61       	ori	r24, 0x10	; 16
-    254c:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    2550:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    2554:	80 61       	ori	r24, 0x10	; 16
-    2556:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    255a:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    255e:	8f 7e       	andi	r24, 0xEF	; 239
-    2560:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    2564:	8d e1       	ldi	r24, 0x1D	; 29
-    2566:	ec cf       	rjmp	.-40     	; 0x2540 <main+0x16c8>
-    2568:	80 91 9b 00 	lds	r24, 0x009B	; 0x80009b <buzzer_timer>
-    256c:	81 11       	cpse	r24, r1
-    256e:	57 cf       	rjmp	.-338    	; 0x241e <main+0x15a6>
-    2570:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    2574:	8f 71       	andi	r24, 0x1F	; 31
-    2576:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    257a:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    257e:	8f 71       	andi	r24, 0x1F	; 31
-    2580:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2584:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    2588:	8f 71       	andi	r24, 0x1F	; 31
-    258a:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    258e:	80 91 0b 01 	lds	r24, 0x010B	; 0x80010b <disp_seg+0x5>
-    2592:	8f 71       	andi	r24, 0x1F	; 31
-    2594:	80 93 0b 01 	sts	0x010B, r24	; 0x80010b <disp_seg+0x5>
-    2598:	80 91 0c 01 	lds	r24, 0x010C	; 0x80010c <disp_seg+0x6>
-    259c:	8f 71       	andi	r24, 0x1F	; 31
-    259e:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    25a2:	80 91 0d 01 	lds	r24, 0x010D	; 0x80010d <disp_seg+0x7>
-    25a6:	8f 71       	andi	r24, 0x1F	; 31
-    25a8:	80 93 0d 01 	sts	0x010D, r24	; 0x80010d <disp_seg+0x7>
-    25ac:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <alarm_flags>
-    25b0:	81 11       	cpse	r24, r1
-    25b2:	30 cf       	rjmp	.-416    	; 0x2414 <main+0x159c>
-    25b4:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    25b8:	82 60       	ori	r24, 0x02	; 2
-    25ba:	2f cf       	rjmp	.-418    	; 0x241a <main+0x15a2>
-    25bc:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    25c0:	8d 7f       	andi	r24, 0xFD	; 253
-    25c2:	3d cf       	rjmp	.-390    	; 0x243e <main+0x15c6>
-    25c4:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    25c8:	8c 60       	ori	r24, 0x0C	; 12
-    25ca:	47 cf       	rjmp	.-370    	; 0x245a <main+0x15e2>
-    25cc:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    25d0:	84 60       	ori	r24, 0x04	; 4
-    25d2:	5b cf       	rjmp	.-330    	; 0x248a <main+0x1612>
-    25d4:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    25d8:	85 ff       	sbrs	r24, 5
-    25da:	26 c0       	rjmp	.+76     	; 0x2628 <main+0x17b0>
-    25dc:	80 91 bf 00 	lds	r24, 0x00BF	; 0x8000bf <defrost_tmr4>
-    25e0:	82 30       	cpi	r24, 0x02	; 2
-    25e2:	11 f5       	brne	.+68     	; 0x2628 <main+0x17b0>
-    25e4:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    25e8:	83 7f       	andi	r24, 0xF3	; 243
-    25ea:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    25ee:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    25f2:	88 60       	ori	r24, 0x08	; 8
-    25f4:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    25f8:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    25fc:	88 60       	ori	r24, 0x08	; 8
-    25fe:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    2602:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    2606:	87 7f       	andi	r24, 0xF7	; 247
-    2608:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    260c:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    2610:	84 60       	ori	r24, 0x04	; 4
-    2612:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2616:	80 91 0a 01 	lds	r24, 0x010A	; 0x80010a <disp_seg+0x4>
-    261a:	88 60       	ori	r24, 0x08	; 8
-    261c:	80 93 0a 01 	sts	0x010A, r24	; 0x80010a <disp_seg+0x4>
-    2620:	80 91 0b 01 	lds	r24, 0x010B	; 0x80010b <disp_seg+0x5>
-    2624:	88 60       	ori	r24, 0x08	; 8
-    2626:	6e cf       	rjmp	.-292    	; 0x2504 <main+0x168c>
-    2628:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    262c:	80 ff       	sbrs	r24, 0
-    262e:	1c c0       	rjmp	.+56     	; 0x2668 <main+0x17f0>
-    2630:	80 91 bf 00 	lds	r24, 0x00BF	; 0x8000bf <defrost_tmr4>
-    2634:	82 30       	cpi	r24, 0x02	; 2
-    2636:	c1 f4       	brne	.+48     	; 0x2668 <main+0x17f0>
-    2638:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    263c:	8c 60       	ori	r24, 0x0C	; 12
-    263e:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    2642:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    2646:	88 60       	ori	r24, 0x08	; 8
-    2648:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    264c:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    2650:	88 60       	ori	r24, 0x08	; 8
-    2652:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    2656:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    265a:	8b 7f       	andi	r24, 0xFB	; 251
-    265c:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2660:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    2664:	88 60       	ori	r24, 0x08	; 8
-    2666:	44 cf       	rjmp	.-376    	; 0x24f0 <main+0x1678>
-    2668:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    266c:	81 72       	andi	r24, 0x21	; 33
-    266e:	81 32       	cpi	r24, 0x21	; 33
-    2670:	59 f5       	brne	.+86     	; 0x26c8 <main+0x1850>
-    2672:	80 91 bf 00 	lds	r24, 0x00BF	; 0x8000bf <defrost_tmr4>
-    2676:	81 30       	cpi	r24, 0x01	; 1
-    2678:	39 f5       	brne	.+78     	; 0x26c8 <main+0x1850>
-    267a:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    267e:	83 7f       	andi	r24, 0xF3	; 243
-    2680:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    2684:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    2688:	87 7f       	andi	r24, 0xF7	; 247
-    268a:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    268e:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    2692:	87 7f       	andi	r24, 0xF7	; 247
-    2694:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    2698:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    269c:	83 7f       	andi	r24, 0xF3	; 243
-    269e:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    26a2:	80 91 0a 01 	lds	r24, 0x010A	; 0x80010a <disp_seg+0x4>
-    26a6:	87 7f       	andi	r24, 0xF7	; 247
-    26a8:	80 93 0a 01 	sts	0x010A, r24	; 0x80010a <disp_seg+0x4>
-    26ac:	80 91 0b 01 	lds	r24, 0x010B	; 0x80010b <disp_seg+0x5>
-    26b0:	87 7f       	andi	r24, 0xF7	; 247
-    26b2:	80 93 0b 01 	sts	0x010B, r24	; 0x80010b <disp_seg+0x5>
-    26b6:	80 91 0c 01 	lds	r24, 0x010C	; 0x80010c <disp_seg+0x6>
-    26ba:	87 7f       	andi	r24, 0xF7	; 247
-    26bc:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    26c0:	80 91 0d 01 	lds	r24, 0x010D	; 0x80010d <disp_seg+0x7>
-    26c4:	87 7f       	andi	r24, 0xF7	; 247
-    26c6:	28 cf       	rjmp	.-432    	; 0x2518 <main+0x16a0>
-    26c8:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    26cc:	85 ff       	sbrs	r24, 5
-    26ce:	12 c0       	rjmp	.+36     	; 0x26f4 <main+0x187c>
-    26d0:	80 91 bf 00 	lds	r24, 0x00BF	; 0x8000bf <defrost_tmr4>
-    26d4:	81 30       	cpi	r24, 0x01	; 1
-    26d6:	71 f4       	brne	.+28     	; 0x26f4 <main+0x187c>
-    26d8:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    26dc:	83 7f       	andi	r24, 0xF3	; 243
-    26de:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    26e2:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    26e6:	87 7f       	andi	r24, 0xF7	; 247
-    26e8:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    26ec:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    26f0:	87 7f       	andi	r24, 0xF7	; 247
-    26f2:	85 cf       	rjmp	.-246    	; 0x25fe <main+0x1786>
-    26f4:	80 91 dc 00 	lds	r24, 0x00DC	; 0x8000dc <mode_state>
-    26f8:	80 fd       	sbrc	r24, 0
-    26fa:	02 c0       	rjmp	.+4      	; 0x2700 <main+0x1888>
-    26fc:	0c 94 23 0a 	jmp	0x1446	; 0x1446 <main+0x5ce>
-    2700:	80 91 bf 00 	lds	r24, 0x00BF	; 0x8000bf <defrost_tmr4>
-    2704:	81 30       	cpi	r24, 0x01	; 1
-    2706:	11 f0       	breq	.+4      	; 0x270c <main+0x1894>
-    2708:	0c 94 23 0a 	jmp	0x1446	; 0x1446 <main+0x5ce>
-    270c:	80 91 06 01 	lds	r24, 0x0106	; 0x800106 <disp_seg>
-    2710:	8c 60       	ori	r24, 0x0C	; 12
-    2712:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    2716:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    271a:	88 60       	ori	r24, 0x08	; 8
-    271c:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    2720:	80 91 09 01 	lds	r24, 0x0109	; 0x800109 <disp_seg+0x3>
-    2724:	88 60       	ori	r24, 0x08	; 8
-    2726:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    272a:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    272e:	8b 7f       	andi	r24, 0xFB	; 251
-    2730:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2734:	80 91 07 01 	lds	r24, 0x0107	; 0x800107 <disp_seg+0x1>
-    2738:	88 60       	ori	r24, 0x08	; 8
-    273a:	b1 cf       	rjmp	.-158    	; 0x269e <main+0x1826>
-    273c:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <btn_hold_cnt+0xc>
-    2740:	90 91 43 01 	lds	r25, 0x0143	; 0x800143 <btn_hold_cnt+0xd>
-    2744:	a0 91 44 01 	lds	r26, 0x0144	; 0x800144 <btn_hold_cnt+0xe>
-    2748:	b0 91 45 01 	lds	r27, 0x0145	; 0x800145 <btn_hold_cnt+0xf>
-    274c:	8b 3f       	cpi	r24, 0xFB	; 251
-    274e:	91 05       	cpc	r25, r1
-    2750:	a1 05       	cpc	r26, r1
-    2752:	b1 05       	cpc	r27, r1
-    2754:	98 f1       	brcs	.+102    	; 0x27bc <main+0x1944>
-    2756:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <btn_hold_cnt>
-    275a:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <btn_hold_cnt+0x1>
-    275e:	a0 91 38 01 	lds	r26, 0x0138	; 0x800138 <btn_hold_cnt+0x2>
-    2762:	b0 91 39 01 	lds	r27, 0x0139	; 0x800139 <btn_hold_cnt+0x3>
-    2766:	89 2b       	or	r24, r25
-    2768:	8a 2b       	or	r24, r26
-    276a:	8b 2b       	or	r24, r27
-    276c:	39 f5       	brne	.+78     	; 0x27bc <main+0x1944>
-    276e:	80 91 3a 01 	lds	r24, 0x013A	; 0x80013a <btn_hold_cnt+0x4>
-    2772:	90 91 3b 01 	lds	r25, 0x013B	; 0x80013b <btn_hold_cnt+0x5>
-    2776:	a0 91 3c 01 	lds	r26, 0x013C	; 0x80013c <btn_hold_cnt+0x6>
-    277a:	b0 91 3d 01 	lds	r27, 0x013D	; 0x80013d <btn_hold_cnt+0x7>
-    277e:	89 2b       	or	r24, r25
-    2780:	8a 2b       	or	r24, r26
-    2782:	8b 2b       	or	r24, r27
-    2784:	d9 f4       	brne	.+54     	; 0x27bc <main+0x1944>
-    2786:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <btn_hold_cnt+0x8>
-    278a:	90 91 3f 01 	lds	r25, 0x013F	; 0x80013f <btn_hold_cnt+0x9>
-    278e:	a0 91 40 01 	lds	r26, 0x0140	; 0x800140 <btn_hold_cnt+0xa>
-    2792:	b0 91 41 01 	lds	r27, 0x0141	; 0x800141 <btn_hold_cnt+0xb>
-    2796:	89 2b       	or	r24, r25
-    2798:	8a 2b       	or	r24, r26
-    279a:	8b 2b       	or	r24, r27
-    279c:	79 f4       	brne	.+30     	; 0x27bc <main+0x1944>
-    279e:	80 91 9a 00 	lds	r24, 0x009A	; 0x80009a <periodic_flags>
-    27a2:	85 ff       	sbrs	r24, 5
-    27a4:	02 c0       	rjmp	.+4      	; 0x27aa <main+0x1932>
-    27a6:	0c 94 ae 0a 	jmp	0x155c	; 0x155c <main+0x6e4>
-    27aa:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    27ae:	80 ff       	sbrs	r24, 0
-    27b0:	02 c0       	rjmp	.+4      	; 0x27b6 <main+0x193e>
-    27b2:	0c 94 ae 0a 	jmp	0x155c	; 0x155c <main+0x6e4>
-    27b6:	83 e0       	ldi	r24, 0x03	; 3
-    27b8:	0c 94 ac 0a 	jmp	0x1558	; 0x1558 <main+0x6e0>
-    27bc:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <btn_hold_cnt+0x8>
-    27c0:	90 91 3f 01 	lds	r25, 0x013F	; 0x80013f <btn_hold_cnt+0x9>
-    27c4:	a0 91 40 01 	lds	r26, 0x0140	; 0x800140 <btn_hold_cnt+0xa>
-    27c8:	b0 91 41 01 	lds	r27, 0x0141	; 0x800141 <btn_hold_cnt+0xb>
-    27cc:	8b 3f       	cpi	r24, 0xFB	; 251
-    27ce:	91 05       	cpc	r25, r1
-    27d0:	a1 05       	cpc	r26, r1
-    27d2:	b1 05       	cpc	r27, r1
-    27d4:	10 f4       	brcc	.+4      	; 0x27da <main+0x1962>
-    27d6:	0c 94 ae 0a 	jmp	0x155c	; 0x155c <main+0x6e4>
-    27da:	80 91 42 01 	lds	r24, 0x0142	; 0x800142 <btn_hold_cnt+0xc>
-    27de:	90 91 43 01 	lds	r25, 0x0143	; 0x800143 <btn_hold_cnt+0xd>
-    27e2:	a0 91 44 01 	lds	r26, 0x0144	; 0x800144 <btn_hold_cnt+0xe>
-    27e6:	b0 91 45 01 	lds	r27, 0x0145	; 0x800145 <btn_hold_cnt+0xf>
-    27ea:	8b 3f       	cpi	r24, 0xFB	; 251
-    27ec:	91 05       	cpc	r25, r1
-    27ee:	a1 05       	cpc	r26, r1
-    27f0:	b1 05       	cpc	r27, r1
-    27f2:	10 f4       	brcc	.+4      	; 0x27f8 <main+0x1980>
-    27f4:	0c 94 ae 0a 	jmp	0x155c	; 0x155c <main+0x6e4>
-    27f8:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <btn_hold_cnt>
-    27fc:	90 91 37 01 	lds	r25, 0x0137	; 0x800137 <btn_hold_cnt+0x1>
-    2800:	a0 91 38 01 	lds	r26, 0x0138	; 0x800138 <btn_hold_cnt+0x2>
-    2804:	b0 91 39 01 	lds	r27, 0x0139	; 0x800139 <btn_hold_cnt+0x3>
-    2808:	89 2b       	or	r24, r25
-    280a:	8a 2b       	or	r24, r26
-    280c:	8b 2b       	or	r24, r27
-    280e:	11 f0       	breq	.+4      	; 0x2814 <main+0x199c>
-    2810:	0c 94 ae 0a 	jmp	0x155c	; 0x155c <main+0x6e4>
-    2814:	80 91 3a 01 	lds	r24, 0x013A	; 0x80013a <btn_hold_cnt+0x4>
-    2818:	90 91 3b 01 	lds	r25, 0x013B	; 0x80013b <btn_hold_cnt+0x5>
-    281c:	a0 91 3c 01 	lds	r26, 0x013C	; 0x80013c <btn_hold_cnt+0x6>
-    2820:	b0 91 3d 01 	lds	r27, 0x013D	; 0x80013d <btn_hold_cnt+0x7>
-    2824:	89 2b       	or	r24, r25
-    2826:	8a 2b       	or	r24, r26
-    2828:	8b 2b       	or	r24, r27
-    282a:	11 f0       	breq	.+4      	; 0x2830 <main+0x19b8>
-    282c:	0c 94 ae 0a 	jmp	0x155c	; 0x155c <main+0x6e4>
-    2830:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    2834:	80 ff       	sbrs	r24, 0
-    2836:	02 c0       	rjmp	.+4      	; 0x283c <main+0x19c4>
-    2838:	0c 94 ae 0a 	jmp	0x155c	; 0x155c <main+0x6e4>
-    283c:	80 91 9a 00 	lds	r24, 0x009A	; 0x80009a <periodic_flags>
-    2840:	82 ff       	sbrs	r24, 2
-    2842:	02 c0       	rjmp	.+4      	; 0x2848 <main+0x19d0>
-    2844:	0c 94 ae 0a 	jmp	0x155c	; 0x155c <main+0x6e4>
-    2848:	81 e0       	ldi	r24, 0x01	; 1
-    284a:	0c 94 ac 0a 	jmp	0x1558	; 0x1558 <main+0x6e0>
-    284e:	20 91 f8 00 	lds	r18, 0x00F8	; 0x8000f8 <adc_temp_val>
-    2852:	2f 3f       	cpi	r18, 0xFF	; 255
-    2854:	81 f0       	breq	.+32     	; 0x2876 <main+0x19fe>
-    2856:	20 91 f8 00 	lds	r18, 0x00F8	; 0x8000f8 <adc_temp_val>
-    285a:	fc 01       	movw	r30, r24
-    285c:	e5 51       	subi	r30, 0x15	; 21
-    285e:	ff 4f       	sbci	r31, 0xFF	; 255
-    2860:	40 81       	ld	r20, Z
-    2862:	30 e0       	ldi	r19, 0x00	; 0
-    2864:	2f 5f       	subi	r18, 0xFF	; 255
-    2866:	3f 4f       	sbci	r19, 0xFF	; 255
-    2868:	42 17       	cp	r20, r18
-    286a:	13 06       	cpc	r1, r19
-    286c:	21 f0       	breq	.+8      	; 0x2876 <main+0x19fe>
-    286e:	18 f0       	brcs	.+6      	; 0x2876 <main+0x19fe>
-    2870:	20 81       	ld	r18, Z
-    2872:	21 50       	subi	r18, 0x01	; 1
-    2874:	20 83       	st	Z, r18
-    2876:	20 91 f8 00 	lds	r18, 0x00F8	; 0x8000f8 <adc_temp_val>
-    287a:	22 23       	and	r18, r18
-    287c:	11 f4       	brne	.+4      	; 0x2882 <main+0x1a0a>
-    287e:	0c 94 56 0b 	jmp	0x16ac	; 0x16ac <main+0x834>
-    2882:	fc 01       	movw	r30, r24
-    2884:	e5 51       	subi	r30, 0x15	; 21
-    2886:	ff 4f       	sbci	r31, 0xFF	; 255
-    2888:	40 81       	ld	r20, Z
-    288a:	20 91 f8 00 	lds	r18, 0x00F8	; 0x8000f8 <adc_temp_val>
-    288e:	21 50       	subi	r18, 0x01	; 1
-    2890:	33 0b       	sbc	r19, r19
-    2892:	42 17       	cp	r20, r18
-    2894:	13 06       	cpc	r1, r19
-    2896:	10 f0       	brcs	.+4      	; 0x289c <main+0x1a24>
-    2898:	0c 94 56 0b 	jmp	0x16ac	; 0x16ac <main+0x834>
-    289c:	20 81       	ld	r18, Z
-    289e:	2f 5f       	subi	r18, 0xFF	; 255
-    28a0:	0c 94 55 0b 	jmp	0x16aa	; 0x16aa <main+0x832>
-    28a4:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-    28a8:	8f 7d       	andi	r24, 0xDF	; 223
-    28aa:	80 93 db 00 	sts	0x00DB, r24	; 0x8000db <status_flags_2>
-    28ae:	10 92 14 01 	sts	0x0114, r1	; 0x800114 <btn_hold_tick>
-    28b2:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    28b6:	8f 71       	andi	r24, 0x1F	; 31
-    28b8:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <btn_edge_flags>
-    28bc:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
-    28c0:	8c 77       	andi	r24, 0x7C	; 124
-    28c2:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <btn_latch_flags>
-    28c6:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    28ca:	8f 7b       	andi	r24, 0xBF	; 191
-    28cc:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <service_flags>
-    28d0:	0c 94 8d 0b 	jmp	0x171a	; 0x171a <main+0x8a2>
-    28d4:	87 30       	cpi	r24, 0x07	; 7
-    28d6:	09 f4       	brne	.+2      	; 0x28da <main+0x1a62>
-    28d8:	52 c0       	rjmp	.+164    	; 0x297e <main+0x1b06>
-    28da:	89 30       	cpi	r24, 0x09	; 9
-    28dc:	09 f4       	brne	.+2      	; 0x28e0 <main+0x1a68>
-    28de:	63 c0       	rjmp	.+198    	; 0x29a6 <main+0x1b2e>
-    28e0:	85 30       	cpi	r24, 0x05	; 5
-    28e2:	11 f0       	breq	.+4      	; 0x28e8 <main+0x1a70>
-    28e4:	0c 94 ca 0b 	jmp	0x1794	; 0x1794 <main+0x91c>
-    28e8:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    28ec:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    28f0:	86 ff       	sbrs	r24, 6
-    28f2:	02 c0       	rjmp	.+4      	; 0x28f8 <main+0x1a80>
-    28f4:	0c 94 ca 0b 	jmp	0x1794	; 0x1794 <main+0x91c>
-    28f8:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    28fc:	80 66       	ori	r24, 0x60	; 96
-    28fe:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <service_flags>
-    2902:	0c 94 ca 0b 	jmp	0x1794	; 0x1794 <main+0x91c>
-    2906:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    290a:	87 ff       	sbrs	r24, 7
-    290c:	02 c0       	rjmp	.+4      	; 0x2912 <main+0x1a9a>
-    290e:	0c 94 ca 0b 	jmp	0x1794	; 0x1794 <main+0x91c>
-    2912:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    2916:	84 68       	ori	r24, 0x84	; 132
-    2918:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <btn_edge_flags>
-    291c:	0c 94 ca 0b 	jmp	0x1794	; 0x1794 <main+0x91c>
-    2920:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    2924:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
-    2928:	86 ff       	sbrs	r24, 6
-    292a:	0a c0       	rjmp	.+20     	; 0x2940 <main+0x1ac8>
-    292c:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
-    2930:	80 64       	ori	r24, 0x40	; 64
-    2932:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <btn_latch_flags>
-    2936:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <cmd_flags>
-    293a:	8f 7b       	andi	r24, 0xBF	; 191
-    293c:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <cmd_flags>
-    2940:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    2944:	85 ff       	sbrs	r24, 5
-    2946:	02 c0       	rjmp	.+4      	; 0x294c <main+0x1ad4>
-    2948:	0c 94 ca 0b 	jmp	0x1794	; 0x1794 <main+0x91c>
-    294c:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    2950:	81 62       	ori	r24, 0x21	; 33
-    2952:	e2 cf       	rjmp	.-60     	; 0x2918 <main+0x1aa0>
-    2954:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    2958:	90 91 19 01 	lds	r25, 0x0119	; 0x800119 <cfg_val_19>
-    295c:	81 e0       	ldi	r24, 0x01	; 1
-    295e:	91 11       	cpse	r25, r1
-    2960:	80 e0       	ldi	r24, 0x00	; 0
-    2962:	80 93 19 01 	sts	0x0119, r24	; 0x800119 <cfg_val_19>
-    2966:	80 91 9a 00 	lds	r24, 0x009A	; 0x80009a <periodic_flags>
-    296a:	80 62       	ori	r24, 0x20	; 32
-    296c:	80 93 9a 00 	sts	0x009A, r24	; 0x80009a <periodic_flags>
-    2970:	60 91 19 01 	lds	r22, 0x0119	; 0x800119 <cfg_val_19>
-    2974:	89 e1       	ldi	r24, 0x19	; 25
-    2976:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
-    297a:	0c 94 ca 0b 	jmp	0x1794	; 0x1794 <main+0x91c>
-    297e:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    2982:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
-    2986:	80 ff       	sbrs	r24, 0
-    2988:	02 c0       	rjmp	.+4      	; 0x298e <main+0x1b16>
-    298a:	0c 94 ca 0b 	jmp	0x1794	; 0x1794 <main+0x91c>
-    298e:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <btn_edge_flags>
-    2992:	88 60       	ori	r24, 0x08	; 8
-    2994:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <btn_edge_flags>
-    2998:	80 91 b3 00 	lds	r24, 0x00B3	; 0x8000b3 <btn_latch_flags>
-    299c:	81 60       	ori	r24, 0x01	; 1
-    299e:	80 93 b3 00 	sts	0x00B3, r24	; 0x8000b3 <btn_latch_flags>
-    29a2:	0c 94 ca 0b 	jmp	0x1794	; 0x1794 <main+0x91c>
-    29a6:	10 92 9d 00 	sts	0x009D, r1	; 0x80009d <start_delay_15>
-    29aa:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
-    29ae:	61 e0       	ldi	r22, 0x01	; 1
-    29b0:	98 2f       	mov	r25, r24
-    29b2:	92 70       	andi	r25, 0x02	; 2
-    29b4:	81 fd       	sbrc	r24, 1
-    29b6:	60 e0       	ldi	r22, 0x00	; 0
-    29b8:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <sensor_status>
-    29bc:	8d 7f       	andi	r24, 0xFD	; 253
-    29be:	91 11       	cpse	r25, r1
-    29c0:	07 c0       	rjmp	.+14     	; 0x29d0 <main+0x1b58>
-    29c2:	92 e0       	ldi	r25, 0x02	; 2
-    29c4:	89 2b       	or	r24, r25
-    29c6:	81 60       	ori	r24, 0x01	; 1
-    29c8:	80 93 25 01 	sts	0x0125, r24	; 0x800125 <sensor_status>
-    29cc:	8b e4       	ldi	r24, 0x4B	; 75
-    29ce:	d3 cf       	rjmp	.-90     	; 0x2976 <main+0x1afe>
-    29d0:	90 e0       	ldi	r25, 0x00	; 0
-    29d2:	f8 cf       	rjmp	.-16     	; 0x29c4 <main+0x1b4c>
-    29d4:	80 91 28 01 	lds	r24, 0x0128	; 0x800128 <state_flags>
-    29d8:	8d 7f       	andi	r24, 0xFD	; 253
-    29da:	80 93 28 01 	sts	0x0128, r24	; 0x800128 <state_flags>
-    29de:	0c 94 f4 0b 	jmp	0x17e8	; 0x17e8 <main+0x970>
-    29e2:	10 92 24 01 	sts	0x0124, r1	; 0x800124 <ff_temp_set>
-    29e6:	0c 94 21 0c 	jmp	0x1842	; 0x1842 <main+0x9ca>
-    29ea:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    29ee:	84 ff       	sbrs	r24, 4
-    29f0:	02 c0       	rjmp	.+4      	; 0x29f6 <main+0x1b7e>
-    29f2:	0c 94 2a 0c 	jmp	0x1854	; 0x1854 <main+0x9dc>
-    29f6:	80 91 15 01 	lds	r24, 0x0115	; 0x800115 <test_step>
-    29fa:	81 30       	cpi	r24, 0x01	; 1
-    29fc:	11 f4       	brne	.+4      	; 0x2a02 <main+0x1b8a>
-    29fe:	0c 94 2a 0c 	jmp	0x1854	; 0x1854 <main+0x9dc>
-    2a02:	80 91 15 01 	lds	r24, 0x0115	; 0x800115 <test_step>
-    2a06:	8f 5f       	subi	r24, 0xFF	; 255
-    2a08:	80 93 15 01 	sts	0x0115, r24	; 0x800115 <test_step>
-    2a0c:	0c 94 2a 0c 	jmp	0x1854	; 0x1854 <main+0x9dc>
-    2a10:	10 92 22 01 	sts	0x0122, r1	; 0x800122 <frz_temp_set>
-    2a14:	0c 94 50 0c 	jmp	0x18a0	; 0x18a0 <main+0xa28>
-    2a18:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    2a1c:	84 ff       	sbrs	r24, 4
-    2a1e:	02 c0       	rjmp	.+4      	; 0x2a24 <main+0x1bac>
-    2a20:	0c 94 59 0c 	jmp	0x18b2	; 0x18b2 <main+0xa3a>
-    2a24:	80 91 15 01 	lds	r24, 0x0115	; 0x800115 <test_step>
-    2a28:	81 30       	cpi	r24, 0x01	; 1
-    2a2a:	11 f4       	brne	.+4      	; 0x2a30 <main+0x1bb8>
-    2a2c:	0c 94 59 0c 	jmp	0x18b2	; 0x18b2 <main+0xa3a>
-    2a30:	80 91 15 01 	lds	r24, 0x0115	; 0x800115 <test_step>
-    2a34:	8f 5f       	subi	r24, 0xFF	; 255
-    2a36:	80 93 15 01 	sts	0x0115, r24	; 0x800115 <test_step>
-    2a3a:	0c 94 59 0c 	jmp	0x18b2	; 0x18b2 <main+0xa3a>
-    2a3e:	10 92 24 01 	sts	0x0124, r1	; 0x800124 <ff_temp_set>
-    2a42:	0c 94 8e 0c 	jmp	0x191c	; 0x191c <main+0xaa4>
-    2a46:	80 91 8f 00 	lds	r24, 0x008F	; 0x80008f <proto_state>
-    2a4a:	83 30       	cpi	r24, 0x03	; 3
-    2a4c:	09 f4       	brne	.+2      	; 0x2a50 <main+0x1bd8>
-    2a4e:	44 c0       	rjmp	.+136    	; 0x2ad8 <main+0x1c60>
-    2a50:	40 f4       	brcc	.+16     	; 0x2a62 <main+0x1bea>
-    2a52:	81 30       	cpi	r24, 0x01	; 1
-    2a54:	29 f1       	breq	.+74     	; 0x2aa0 <main+0x1c28>
-    2a56:	82 30       	cpi	r24, 0x02	; 2
-    2a58:	e9 f1       	breq	.+122    	; 0x2ad4 <main+0x1c5c>
-    2a5a:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-    2a5e:	8e 7f       	andi	r24, 0xFE	; 254
-    2a60:	34 c0       	rjmp	.+104    	; 0x2aca <main+0x1c52>
-    2a62:	84 30       	cpi	r24, 0x04	; 4
-    2a64:	09 f4       	brne	.+2      	; 0x2a68 <main+0x1bf0>
-    2a66:	48 c0       	rjmp	.+144    	; 0x2af8 <main+0x1c80>
-    2a68:	85 30       	cpi	r24, 0x05	; 5
-    2a6a:	b9 f7       	brne	.-18     	; 0x2a5a <main+0x1be2>
-    2a6c:	80 91 8d 00 	lds	r24, 0x008D	; 0x80008d <proto_cnt_b>
-    2a70:	8a 32       	cpi	r24, 0x2A	; 42
-    2a72:	68 f4       	brcc	.+26     	; 0x2a8e <main+0x1c16>
-    2a74:	80 91 8d 00 	lds	r24, 0x008D	; 0x80008d <proto_cnt_b>
-    2a78:	88 30       	cpi	r24, 0x08	; 8
-    2a7a:	08 f0       	brcs	.+2      	; 0x2a7e <main+0x1c06>
-    2a7c:	49 c0       	rjmp	.+146    	; 0x2b10 <main+0x1c98>
-    2a7e:	e0 91 8d 00 	lds	r30, 0x008D	; 0x80008d <proto_cnt_b>
-    2a82:	f0 e0       	ldi	r31, 0x00	; 0
-    2a84:	e0 59       	subi	r30, 0x90	; 144
-    2a86:	ff 4f       	sbci	r31, 0xFF	; 255
-    2a88:	80 81       	ld	r24, Z
-    2a8a:	80 93 90 00 	sts	0x0090, r24	; 0x800090 <proto_rx_byte>
-    2a8e:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-    2a92:	80 fd       	sbrc	r24, 0
-    2a94:	3f c0       	rjmp	.+126    	; 0x2b14 <main+0x1c9c>
-    2a96:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-    2a9a:	8b 78       	andi	r24, 0x8B	; 139
-    2a9c:	0c 94 d6 0c 	jmp	0x19ac	; 0x19ac <main+0xb34>
-    2aa0:	80 91 8d 00 	lds	r24, 0x008D	; 0x80008d <proto_cnt_b>
-    2aa4:	86 30       	cpi	r24, 0x06	; 6
-    2aa6:	10 f0       	brcs	.+4      	; 0x2aac <main+0x1c34>
-    2aa8:	0c 94 d3 0c 	jmp	0x19a6	; 0x19a6 <main+0xb2e>
-    2aac:	80 91 97 00 	lds	r24, 0x0097	; 0x800097 <countdown_val>
-    2ab0:	80 31       	cpi	r24, 0x10	; 16
-    2ab2:	70 f4       	brcc	.+28     	; 0x2ad0 <main+0x1c58>
-    2ab4:	e0 91 97 00 	lds	r30, 0x0097	; 0x800097 <countdown_val>
-    2ab8:	f0 e0       	ldi	r31, 0x00	; 0
-    2aba:	e8 58       	subi	r30, 0x88	; 136
-    2abc:	ff 4f       	sbci	r31, 0xFF	; 255
-    2abe:	80 81       	ld	r24, Z
-    2ac0:	80 93 90 00 	sts	0x0090, r24	; 0x800090 <proto_rx_byte>
-    2ac4:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-    2ac8:	80 64       	ori	r24, 0x40	; 64
-    2aca:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-    2ace:	df cf       	rjmp	.-66     	; 0x2a8e <main+0x1c16>
-    2ad0:	80 e0       	ldi	r24, 0x00	; 0
-    2ad2:	f6 cf       	rjmp	.-20     	; 0x2ac0 <main+0x1c48>
-    2ad4:	8a ea       	ldi	r24, 0xAA	; 170
-    2ad6:	f4 cf       	rjmp	.-24     	; 0x2ac0 <main+0x1c48>
-    2ad8:	80 91 78 00 	lds	r24, 0x0078	; 0x800078 <proto_buf>
-    2adc:	80 93 90 00 	sts	0x0090, r24	; 0x800090 <proto_rx_byte>
-    2ae0:	80 91 90 00 	lds	r24, 0x0090	; 0x800090 <proto_rx_byte>
-    2ae4:	80 95       	com	r24
-    2ae6:	80 93 89 00 	sts	0x0089, r24	; 0x800089 <proto_last_byte>
-    2aea:	81 e0       	ldi	r24, 0x01	; 1
-    2aec:	80 93 8a 00 	sts	0x008A, r24	; 0x80008a <spi_byte_cnt>
-    2af0:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-    2af4:	80 65       	ori	r24, 0x50	; 80
-    2af6:	e9 cf       	rjmp	.-46     	; 0x2aca <main+0x1c52>
-    2af8:	80 91 e5 00 	lds	r24, 0x00E5	; 0x8000e5 <tick_100>
-    2afc:	8f 77       	andi	r24, 0x7F	; 127
-    2afe:	80 93 88 00 	sts	0x0088, r24	; 0x800088 <proto_tick_snap>
-    2b02:	80 91 88 00 	lds	r24, 0x0088	; 0x800088 <proto_tick_snap>
-    2b06:	88 23       	and	r24, r24
-    2b08:	b9 f3       	breq	.-18     	; 0x2af8 <main+0x1c80>
-    2b0a:	80 91 88 00 	lds	r24, 0x0088	; 0x800088 <proto_tick_snap>
-    2b0e:	d8 cf       	rjmp	.-80     	; 0x2ac0 <main+0x1c48>
-    2b10:	80 e0       	ldi	r24, 0x00	; 0
-    2b12:	bb cf       	rjmp	.-138    	; 0x2a8a <main+0x1c12>
-    2b14:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-    2b18:	80 73       	andi	r24, 0x30	; 48
-    2b1a:	51 f4       	brne	.+20     	; 0x2b30 <main+0x1cb8>
-    2b1c:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <timer_flags>
-    2b20:	84 60       	ori	r24, 0x04	; 4
-    2b22:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <timer_flags>
-    2b26:	80 91 90 00 	lds	r24, 0x0090	; 0x800090 <proto_rx_byte>
-    2b2a:	80 95       	com	r24
-    2b2c:	80 93 89 00 	sts	0x0089, r24	; 0x800089 <proto_last_byte>
-    2b30:	55 9a       	sbi	0x0a, 5	; 10
-    2b32:	0c 94 d8 0c 	jmp	0x19b0	; 0x19b0 <main+0xb38>
-    2b36:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    2b3a:	81 60       	ori	r24, 0x01	; 1
-    2b3c:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <service_flags>
-    2b40:	8e e1       	ldi	r24, 0x1E	; 30
-    2b42:	80 93 16 01 	sts	0x0116, r24	; 0x800116 <test_timer>
-    2b46:	10 92 13 01 	sts	0x0113, r1	; 0x800113 <output_state>
-    2b4a:	81 e0       	ldi	r24, 0x01	; 1
-    2b4c:	80 93 15 01 	sts	0x0115, r24	; 0x800115 <test_step>
-    2b50:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    2b54:	80 fd       	sbrc	r24, 0
-    2b56:	02 c0       	rjmp	.+4      	; 0x2b5c <main+0x1ce4>
-    2b58:	0c 94 16 08 	jmp	0x102c	; 0x102c <main+0x1b4>
-    2b5c:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <service_flags>
-    2b60:	8f 7b       	andi	r24, 0xBF	; 191
-    2b62:	80 93 26 01 	sts	0x0126, r24	; 0x800126 <service_flags>
-    2b66:	80 91 15 01 	lds	r24, 0x0115	; 0x800115 <test_step>
-    2b6a:	82 30       	cpi	r24, 0x02	; 2
-    2b6c:	09 f4       	brne	.+2      	; 0x2b70 <main+0x1cf8>
-    2b6e:	3f c0       	rjmp	.+126    	; 0x2bee <main+0x1d76>
-    2b70:	30 f5       	brcc	.+76     	; 0x2bbe <main+0x1d46>
-    2b72:	30 e0       	ldi	r19, 0x00	; 0
-    2b74:	20 e0       	ldi	r18, 0x00	; 0
+    1ba2:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    1ba6:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1baa:	80 ff       	sbrs	r24, 0
+    1bac:	06 c0       	rjmp	.+12     	; 0x1bba <main+0xd3e>
+    1bae:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <sensor3_raw>
+    1bb2:	80 91 16 01 	lds	r24, 0x0116	; 0x800116 <frz_fan_hi>
+    1bb6:	89 17       	cp	r24, r25
+    1bb8:	70 f0       	brcs	.+28     	; 0x1bd6 <main+0xd5a>
+    1bba:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1bbe:	8d 7f       	andi	r24, 0xFD	; 253
+    1bc0:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    1bc4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1bc8:	8f 7e       	andi	r24, 0xEF	; 239
+    1bca:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1bce:	f0 92 e2 00 	sts	0x00E2, r15	; 0x8000e2 <timer_16_d+0x1>
+    1bd2:	e0 92 e1 00 	sts	0x00E1, r14	; 0x8000e1 <timer_16_d>
+    1bd6:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1bda:	81 ff       	sbrs	r24, 1
+    1bdc:	09 c0       	rjmp	.+18     	; 0x1bf0 <main+0xd74>
+    1bde:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1be2:	83 fd       	sbrc	r24, 3
+    1be4:	cd c0       	rjmp	.+410    	; 0x1d80 <main+0xf04>
+    1be6:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1bea:	80 61       	ori	r24, 0x10	; 16
+    1bec:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1bf0:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
+    1bf4:	80 ff       	sbrs	r24, 0
+    1bf6:	37 c0       	rjmp	.+110    	; 0x1c66 <main+0xdea>
+    1bf8:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1bfc:	81 fd       	sbrc	r24, 1
+    1bfe:	33 c0       	rjmp	.+102    	; 0x1c66 <main+0xdea>
+    1c00:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1c04:	83 71       	andi	r24, 0x13	; 19
+    1c06:	80 31       	cpi	r24, 0x10	; 16
+    1c08:	a9 f4       	brne	.+42     	; 0x1c34 <main+0xdb8>
+    1c0a:	80 91 b5 00 	lds	r24, 0x00B5	; 0x8000b5 <comp_flags>
+    1c0e:	87 fd       	sbrc	r24, 7
+    1c10:	bb c0       	rjmp	.+374    	; 0x1d88 <main+0xf0c>
+    1c12:	80 91 b5 00 	lds	r24, 0x00B5	; 0x8000b5 <comp_flags>
+    1c16:	80 68       	ori	r24, 0x80	; 128
+    1c18:	80 93 b5 00 	sts	0x00B5, r24	; 0x8000b5 <comp_flags>
+    1c1c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1c20:	82 60       	ori	r24, 0x02	; 2
+    1c22:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1c26:	8f e0       	ldi	r24, 0x0F	; 15
+    1c28:	80 93 cb 00 	sts	0x00CB, r24	; 0x8000cb <comp_timer_lo>
+    1c2c:	10 92 de 00 	sts	0x00DE, r1	; 0x8000de <comp_timer_16+0x1>
+    1c30:	10 92 dd 00 	sts	0x00DD, r1	; 0x8000dd <comp_timer_16>
+    1c34:	80 91 b5 00 	lds	r24, 0x00B5	; 0x8000b5 <comp_flags>
+    1c38:	87 fd       	sbrc	r24, 7
+    1c3a:	15 c0       	rjmp	.+42     	; 0x1c66 <main+0xdea>
+    1c3c:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1c40:	81 fd       	sbrc	r24, 1
+    1c42:	11 c0       	rjmp	.+34     	; 0x1c66 <main+0xdea>
+    1c44:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
+    1c48:	80 fd       	sbrc	r24, 0
+    1c4a:	0d c0       	rjmp	.+26     	; 0x1c66 <main+0xdea>
+    1c4c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1c50:	81 fd       	sbrc	r24, 1
+    1c52:	09 c0       	rjmp	.+18     	; 0x1c66 <main+0xdea>
+    1c54:	80 91 dd 00 	lds	r24, 0x00DD	; 0x8000dd <comp_timer_16>
+    1c58:	90 91 de 00 	lds	r25, 0x00DE	; 0x8000de <comp_timer_16+0x1>
+    1c5c:	01 96       	adiw	r24, 0x01	; 1
+    1c5e:	90 93 de 00 	sts	0x00DE, r25	; 0x8000de <comp_timer_16+0x1>
+    1c62:	80 93 dd 00 	sts	0x00DD, r24	; 0x8000dd <comp_timer_16>
+    1c66:	80 91 cb 00 	lds	r24, 0x00CB	; 0x8000cb <comp_timer_lo>
+    1c6a:	88 23       	and	r24, r24
+    1c6c:	b9 f0       	breq	.+46     	; 0x1c9c <main+0xe20>
+    1c6e:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1c72:	82 71       	andi	r24, 0x12	; 18
+    1c74:	80 31       	cpi	r24, 0x10	; 16
+    1c76:	91 f4       	brne	.+36     	; 0x1c9c <main+0xe20>
+    1c78:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1c7c:	81 fd       	sbrc	r24, 1
+    1c7e:	0e c0       	rjmp	.+28     	; 0x1c9c <main+0xe20>
+    1c80:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1c84:	80 fd       	sbrc	r24, 0
+    1c86:	0a c0       	rjmp	.+20     	; 0x1c9c <main+0xe20>
+    1c88:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1c8c:	82 60       	ori	r24, 0x02	; 2
+    1c8e:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1c92:	80 91 cb 00 	lds	r24, 0x00CB	; 0x8000cb <comp_timer_lo>
+    1c96:	81 50       	subi	r24, 0x01	; 1
+    1c98:	80 93 cb 00 	sts	0x00CB, r24	; 0x8000cb <comp_timer_lo>
+    1c9c:	80 91 40 01 	lds	r24, 0x0140	; 0x800140 <mode_flags>
+    1ca0:	80 fd       	sbrc	r24, 0
+    1ca2:	40 c2       	rjmp	.+1152   	; 0x2124 <main+0x12a8>
+    1ca4:	80 91 dd 00 	lds	r24, 0x00DD	; 0x8000dd <comp_timer_16>
+    1ca8:	90 91 de 00 	lds	r25, 0x00DE	; 0x8000de <comp_timer_16+0x1>
+    1cac:	80 3e       	cpi	r24, 0xE0	; 224
+    1cae:	91 05       	cpc	r25, r1
+    1cb0:	c8 f0       	brcs	.+50     	; 0x1ce4 <main+0xe68>
+    1cb2:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1cb6:	82 71       	andi	r24, 0x12	; 18
+    1cb8:	80 31       	cpi	r24, 0x10	; 16
+    1cba:	a1 f4       	brne	.+40     	; 0x1ce4 <main+0xe68>
+    1cbc:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1cc0:	81 fd       	sbrc	r24, 1
+    1cc2:	10 c0       	rjmp	.+32     	; 0x1ce4 <main+0xe68>
+    1cc4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1cc8:	80 fd       	sbrc	r24, 0
+    1cca:	0c c0       	rjmp	.+24     	; 0x1ce4 <main+0xe68>
+    1ccc:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1cd0:	82 60       	ori	r24, 0x02	; 2
+    1cd2:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1cd6:	8f e0       	ldi	r24, 0x0F	; 15
+    1cd8:	80 93 cb 00 	sts	0x00CB, r24	; 0x8000cb <comp_timer_lo>
+    1cdc:	10 92 de 00 	sts	0x00DE, r1	; 0x8000de <comp_timer_16+0x1>
+    1ce0:	10 92 dd 00 	sts	0x00DD, r1	; 0x8000dd <comp_timer_16>
+    1ce4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1ce8:	84 ff       	sbrs	r24, 4
+    1cea:	12 c0       	rjmp	.+36     	; 0x1d10 <main+0xe94>
+    1cec:	80 91 cb 00 	lds	r24, 0x00CB	; 0x8000cb <comp_timer_lo>
+    1cf0:	88 23       	and	r24, r24
+    1cf2:	71 f0       	breq	.+28     	; 0x1d10 <main+0xe94>
+    1cf4:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1cf8:	81 fd       	sbrc	r24, 1
+    1cfa:	0a c0       	rjmp	.+20     	; 0x1d10 <main+0xe94>
+    1cfc:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1d00:	83 70       	andi	r24, 0x03	; 3
+    1d02:	83 30       	cpi	r24, 0x03	; 3
+    1d04:	29 f4       	brne	.+10     	; 0x1d10 <main+0xe94>
+    1d06:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1d0a:	8d 7f       	andi	r24, 0xFD	; 253
+    1d0c:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1d10:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1d14:	81 ff       	sbrs	r24, 1
+    1d16:	40 c0       	rjmp	.+128    	; 0x1d98 <main+0xf1c>
+    1d18:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1d1c:	8e 7f       	andi	r24, 0xFE	; 254
+    1d1e:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1d22:	3a c0       	rjmp	.+116    	; 0x1d98 <main+0xf1c>
+    1d24:	84 e0       	ldi	r24, 0x04	; 4
+    1d26:	c3 ce       	rjmp	.-634    	; 0x1aae <main+0xc32>
+    1d28:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1d2c:	80 62       	ori	r24, 0x20	; 32
+    1d2e:	02 cf       	rjmp	.-508    	; 0x1b34 <main+0xcb8>
+    1d30:	84 e0       	ldi	r24, 0x04	; 4
+    1d32:	08 cf       	rjmp	.-496    	; 0x1b44 <main+0xcc8>
+    1d34:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1d38:	80 ff       	sbrs	r24, 0
+    1d3a:	07 c0       	rjmp	.+14     	; 0x1d4a <main+0xece>
+    1d3c:	90 91 16 01 	lds	r25, 0x0116	; 0x800116 <frz_fan_hi>
+    1d40:	80 91 34 01 	lds	r24, 0x0134	; 0x800134 <sensor3_raw>
+    1d44:	98 17       	cp	r25, r24
+    1d46:	08 f0       	brcs	.+2      	; 0x1d4a <main+0xece>
+    1d48:	38 cf       	rjmp	.-400    	; 0x1bba <main+0xd3e>
+    1d4a:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1d4e:	84 ff       	sbrs	r24, 4
+    1d50:	0c c0       	rjmp	.+24     	; 0x1d6a <main+0xeee>
+    1d52:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <timer_16_d>
+    1d56:	90 91 e2 00 	lds	r25, 0x00E2	; 0x8000e2 <timer_16_d+0x1>
+    1d5a:	89 2b       	or	r24, r25
+    1d5c:	31 f0       	breq	.+12     	; 0x1d6a <main+0xeee>
+    1d5e:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1d62:	8d 7f       	andi	r24, 0xFD	; 253
+    1d64:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    1d68:	36 cf       	rjmp	.-404    	; 0x1bd6 <main+0xd5a>
+    1d6a:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1d6e:	82 60       	ori	r24, 0x02	; 2
+    1d70:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    1d74:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1d78:	8f 7e       	andi	r24, 0xEF	; 239
+    1d7a:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    1d7e:	2b cf       	rjmp	.-426    	; 0x1bd6 <main+0xd5a>
+    1d80:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1d84:	8f 7e       	andi	r24, 0xEF	; 239
+    1d86:	32 cf       	rjmp	.-412    	; 0x1bec <main+0xd70>
+    1d88:	80 91 dd 00 	lds	r24, 0x00DD	; 0x8000dd <comp_timer_16>
+    1d8c:	90 91 de 00 	lds	r25, 0x00DE	; 0x8000de <comp_timer_16+0x1>
+    1d90:	88 37       	cpi	r24, 0x78	; 120
+    1d92:	91 05       	cpc	r25, r1
+    1d94:	08 f0       	brcs	.+2      	; 0x1d98 <main+0xf1c>
+    1d96:	4e cf       	rjmp	.-356    	; 0x1c34 <main+0xdb8>
+    1d98:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1d9c:	80 ff       	sbrs	r24, 0
+    1d9e:	1d c0       	rjmp	.+58     	; 0x1dda <main+0xf5e>
+    1da0:	10 92 e8 00 	sts	0x00E8, r1	; 0x8000e8 <timer_16_a+0x1>
+    1da4:	10 92 e7 00 	sts	0x00E7, r1	; 0x8000e7 <timer_16_a>
+    1da8:	80 91 d8 00 	lds	r24, 0x00D8	; 0x8000d8 <defrost_tmr1>
+    1dac:	88 23       	and	r24, r24
+    1dae:	61 f0       	breq	.+24     	; 0x1dc8 <main+0xf4c>
+    1db0:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <sensor1_raw>
+    1db4:	80 33       	cpi	r24, 0x30	; 48
+    1db6:	88 f4       	brcc	.+34     	; 0x1dda <main+0xf5e>
+    1db8:	80 91 d7 00 	lds	r24, 0x00D7	; 0x8000d7 <defrost_tmr2>
+    1dbc:	81 11       	cpse	r24, r1
+    1dbe:	0d c0       	rjmp	.+26     	; 0x1dda <main+0xf5e>
+    1dc0:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1dc4:	89 70       	andi	r24, 0x09	; 9
+    1dc6:	49 f4       	brne	.+18     	; 0x1dda <main+0xf5e>
+    1dc8:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1dcc:	8e 7f       	andi	r24, 0xFE	; 254
+    1dce:	80 93 f2 00 	sts	0x00F2, r24	; 0x8000f2 <mode_state>
+    1dd2:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <ff_temp_val>
+    1dd6:	80 93 3a 01 	sts	0x013A, r24	; 0x80013a <ff_temp_set>
+    1dda:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1dde:	85 ff       	sbrs	r24, 5
+    1de0:	1d c0       	rjmp	.+58     	; 0x1e1c <main+0xfa0>
+    1de2:	10 92 e6 00 	sts	0x00E6, r1	; 0x8000e6 <timer_16_b+0x1>
+    1de6:	10 92 e5 00 	sts	0x00E5, r1	; 0x8000e5 <timer_16_b>
+    1dea:	80 91 d6 00 	lds	r24, 0x00D6	; 0x8000d6 <defrost_tmr3>
+    1dee:	88 23       	and	r24, r24
+    1df0:	61 f0       	breq	.+24     	; 0x1e0a <main+0xf8e>
+    1df2:	80 91 34 01 	lds	r24, 0x0134	; 0x800134 <sensor3_raw>
+    1df6:	85 38       	cpi	r24, 0x85	; 133
+    1df8:	88 f4       	brcc	.+34     	; 0x1e1c <main+0xfa0>
+    1dfa:	80 91 d4 00 	lds	r24, 0x00D4	; 0x8000d4 <defrost_tmr5>
+    1dfe:	81 11       	cpse	r24, r1
+    1e00:	0d c0       	rjmp	.+26     	; 0x1e1c <main+0xfa0>
+    1e02:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1e06:	89 70       	andi	r24, 0x09	; 9
+    1e08:	49 f4       	brne	.+18     	; 0x1e1c <main+0xfa0>
+    1e0a:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1e0e:	8f 7d       	andi	r24, 0xDF	; 223
+    1e10:	80 93 f2 00 	sts	0x00F2, r24	; 0x8000f2 <mode_state>
+    1e14:	80 91 37 01 	lds	r24, 0x0137	; 0x800137 <frz_temp_val>
+    1e18:	80 93 38 01 	sts	0x0138, r24	; 0x800138 <frz_temp_set>
+    1e1c:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1e20:	8c 70       	andi	r24, 0x0C	; 12
+    1e22:	41 f5       	brne	.+80     	; 0x1e74 <main+0xff8>
+    1e24:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1e28:	85 fd       	sbrc	r24, 5
+    1e2a:	24 c0       	rjmp	.+72     	; 0x1e74 <main+0xff8>
+    1e2c:	90 91 2e 01 	lds	r25, 0x012E	; 0x80012e <defrost_counter>
+    1e30:	80 91 d0 00 	lds	r24, 0x00D0	; 0x8000d0 <stage_timeout_val>
+    1e34:	98 17       	cp	r25, r24
+    1e36:	f0 f0       	brcs	.+60     	; 0x1e74 <main+0xff8>
+    1e38:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1e3c:	80 ff       	sbrs	r24, 0
+    1e3e:	1a c0       	rjmp	.+52     	; 0x1e74 <main+0xff8>
+    1e40:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1e44:	81 72       	andi	r24, 0x21	; 33
+    1e46:	b1 f4       	brne	.+44     	; 0x1e74 <main+0xff8>
+    1e48:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1e4c:	86 fd       	sbrc	r24, 6
+    1e4e:	12 c0       	rjmp	.+36     	; 0x1e74 <main+0xff8>
+    1e50:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1e54:	84 60       	ori	r24, 0x04	; 4
+    1e56:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    1e5a:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1e5e:	81 7f       	andi	r24, 0xF1	; 241
+    1e60:	82 60       	ori	r24, 0x02	; 2
+    1e62:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    1e66:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1e6a:	82 ff       	sbrs	r24, 2
+    1e6c:	02 c2       	rjmp	.+1028   	; 0x2272 <main+0x13f6>
+    1e6e:	85 e0       	ldi	r24, 0x05	; 5
+    1e70:	80 93 14 01 	sts	0x0114, r24	; 0x800114 <defrost_work_state>
+    1e74:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1e78:	82 ff       	sbrs	r24, 2
+    1e7a:	23 c1       	rjmp	.+582    	; 0x20c2 <main+0x1246>
+    1e7c:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1e80:	8c 7f       	andi	r24, 0xFC	; 252
+    1e82:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    1e86:	e0 91 39 01 	lds	r30, 0x0139	; 0x800139 <ff_temp_val>
+    1e8a:	e5 30       	cpi	r30, 0x05	; 5
+    1e8c:	08 f0       	brcs	.+2      	; 0x1e90 <main+0x1014>
+    1e8e:	e4 e0       	ldi	r30, 0x04	; 4
+    1e90:	f0 e0       	ldi	r31, 0x00	; 0
+    1e92:	e0 58       	subi	r30, 0x80	; 128
+    1e94:	ff 4f       	sbci	r31, 0xFF	; 255
+    1e96:	80 81       	ld	r24, Z
+    1e98:	80 93 1b 01 	sts	0x011B, r24	; 0x80011b <ff_thr_lo>
+    1e9c:	80 91 1b 01 	lds	r24, 0x011B	; 0x80011b <ff_thr_lo>
+    1ea0:	80 93 1a 01 	sts	0x011A, r24	; 0x80011a <ff_thr_hi>
+    1ea4:	e0 91 38 01 	lds	r30, 0x0138	; 0x800138 <frz_temp_set>
+    1ea8:	e5 30       	cpi	r30, 0x05	; 5
+    1eaa:	08 f0       	brcs	.+2      	; 0x1eae <main+0x1032>
+    1eac:	e4 e0       	ldi	r30, 0x04	; 4
+    1eae:	f0 e0       	ldi	r31, 0x00	; 0
+    1eb0:	ef 58       	subi	r30, 0x8F	; 143
+    1eb2:	ff 4f       	sbci	r31, 0xFF	; 255
+    1eb4:	80 81       	ld	r24, Z
+    1eb6:	80 93 17 01 	sts	0x0117, r24	; 0x800117 <frz_fan_lo>
+    1eba:	e0 91 38 01 	lds	r30, 0x0138	; 0x800138 <frz_temp_set>
+    1ebe:	e5 30       	cpi	r30, 0x05	; 5
+    1ec0:	08 f0       	brcs	.+2      	; 0x1ec4 <main+0x1048>
+    1ec2:	e4 e0       	ldi	r30, 0x04	; 4
+    1ec4:	f0 e0       	ldi	r31, 0x00	; 0
+    1ec6:	e4 59       	subi	r30, 0x94	; 148
+    1ec8:	ff 4f       	sbci	r31, 0xFF	; 255
+    1eca:	80 81       	ld	r24, Z
+    1ecc:	80 93 16 01 	sts	0x0116, r24	; 0x800116 <frz_fan_hi>
+    1ed0:	e0 91 38 01 	lds	r30, 0x0138	; 0x800138 <frz_temp_set>
+    1ed4:	e5 30       	cpi	r30, 0x05	; 5
+    1ed6:	08 f0       	brcs	.+2      	; 0x1eda <main+0x105e>
+    1ed8:	e4 e0       	ldi	r30, 0x04	; 4
+    1eda:	f0 e0       	ldi	r31, 0x00	; 0
+    1edc:	e5 58       	subi	r30, 0x85	; 133
+    1ede:	ff 4f       	sbci	r31, 0xFF	; 255
+    1ee0:	80 81       	ld	r24, Z
+    1ee2:	80 93 19 01 	sts	0x0119, r24	; 0x800119 <frz_damper_lo>
+    1ee6:	e0 91 38 01 	lds	r30, 0x0138	; 0x800138 <frz_temp_set>
+    1eea:	e5 30       	cpi	r30, 0x05	; 5
+    1eec:	08 f0       	brcs	.+2      	; 0x1ef0 <main+0x1074>
+    1eee:	e4 e0       	ldi	r30, 0x04	; 4
+    1ef0:	f0 e0       	ldi	r31, 0x00	; 0
+    1ef2:	ea 58       	subi	r30, 0x8A	; 138
+    1ef4:	ff 4f       	sbci	r31, 0xFF	; 255
+    1ef6:	80 81       	ld	r24, Z
+    1ef8:	80 93 18 01 	sts	0x0118, r24	; 0x800118 <frz_damper_hi>
+    1efc:	90 91 36 01 	lds	r25, 0x0136	; 0x800136 <sensor1_raw>
+    1f00:	80 91 1b 01 	lds	r24, 0x011B	; 0x80011b <ff_thr_lo>
+    1f04:	89 17       	cp	r24, r25
+    1f06:	08 f0       	brcs	.+2      	; 0x1f0a <main+0x108e>
+    1f08:	b7 c1       	rjmp	.+878    	; 0x2278 <main+0x13fc>
+    1f0a:	10 92 14 01 	sts	0x0114, r1	; 0x800114 <defrost_work_state>
+    1f0e:	10 92 e2 00 	sts	0x00E2, r1	; 0x8000e2 <timer_16_d+0x1>
+    1f12:	10 92 e1 00 	sts	0x00E1, r1	; 0x8000e1 <timer_16_d>
+    1f16:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1f1a:	81 7f       	andi	r24, 0xF1	; 241
+    1f1c:	82 60       	ori	r24, 0x02	; 2
+    1f1e:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    1f22:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1f26:	86 70       	andi	r24, 0x06	; 6
+    1f28:	82 30       	cpi	r24, 0x02	; 2
+    1f2a:	21 f5       	brne	.+72     	; 0x1f74 <main+0x10f8>
+    1f2c:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1f30:	83 fd       	sbrc	r24, 3
+    1f32:	b4 c1       	rjmp	.+872    	; 0x229c <main+0x1420>
+    1f34:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1f38:	85 60       	ori	r24, 0x05	; 5
+    1f3a:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1f3e:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1f42:	8f 7e       	andi	r24, 0xEF	; 239
+    1f44:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1f48:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <sensor3_raw>
+    1f4c:	80 91 19 01 	lds	r24, 0x0119	; 0x800119 <frz_damper_lo>
+    1f50:	98 17       	cp	r25, r24
+    1f52:	28 f4       	brcc	.+10     	; 0x1f5e <main+0x10e2>
+    1f54:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1f58:	80 62       	ori	r24, 0x20	; 32
+    1f5a:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1f5e:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <sensor3_raw>
+    1f62:	80 91 18 01 	lds	r24, 0x0118	; 0x800118 <frz_damper_hi>
+    1f66:	89 17       	cp	r24, r25
+    1f68:	28 f4       	brcc	.+10     	; 0x1f74 <main+0x10f8>
+    1f6a:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1f6e:	8f 7d       	andi	r24, 0xDF	; 223
+    1f70:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1f74:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    1f78:	8c 7f       	andi	r24, 0xFC	; 252
+    1f7a:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    1f7e:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <sensor4_raw>
+    1f82:	8f 39       	cpi	r24, 0x9F	; 159
+    1f84:	20 f0       	brcs	.+8      	; 0x1f8e <main+0x1112>
+    1f86:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1f8a:	84 ff       	sbrs	r24, 4
+    1f8c:	18 c0       	rjmp	.+48     	; 0x1fbe <main+0x1142>
+    1f8e:	80 91 14 01 	lds	r24, 0x0114	; 0x800114 <defrost_work_state>
+    1f92:	88 23       	and	r24, r24
+    1f94:	a1 f0       	breq	.+40     	; 0x1fbe <main+0x1142>
+    1f96:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1f9a:	82 ff       	sbrs	r24, 2
+    1f9c:	10 c0       	rjmp	.+32     	; 0x1fbe <main+0x1142>
+    1f9e:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1fa2:	81 7f       	andi	r24, 0xF1	; 241
+    1fa4:	84 60       	ori	r24, 0x04	; 4
+    1fa6:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    1faa:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1fae:	8a 7f       	andi	r24, 0xFA	; 250
+    1fb0:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1fb4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    1fb8:	88 60       	ori	r24, 0x08	; 8
+    1fba:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    1fbe:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1fc2:	82 ff       	sbrs	r24, 2
+    1fc4:	1e c0       	rjmp	.+60     	; 0x2002 <main+0x1186>
+    1fc6:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    1fca:	84 fd       	sbrc	r24, 4
+    1fcc:	1a c0       	rjmp	.+52     	; 0x2002 <main+0x1186>
+    1fce:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    1fd2:	82 fd       	sbrc	r24, 2
+    1fd4:	04 c0       	rjmp	.+8      	; 0x1fde <main+0x1162>
+    1fd6:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    1fda:	80 fd       	sbrc	r24, 0
+    1fdc:	12 c0       	rjmp	.+36     	; 0x2002 <main+0x1186>
+    1fde:	80 91 30 01 	lds	r24, 0x0130	; 0x800130 <defrost_retry_cnt>
+    1fe2:	84 30       	cpi	r24, 0x04	; 4
+    1fe4:	08 f0       	brcs	.+2      	; 0x1fe8 <main+0x116c>
+    1fe6:	63 c1       	rjmp	.+710    	; 0x22ae <main+0x1432>
+    1fe8:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <sensor4_raw>
+    1fec:	8f 39       	cpi	r24, 0x9F	; 159
+    1fee:	48 f4       	brcc	.+18     	; 0x2002 <main+0x1186>
+    1ff0:	80 91 14 01 	lds	r24, 0x0114	; 0x800114 <defrost_work_state>
+    1ff4:	81 11       	cpse	r24, r1
+    1ff6:	05 c0       	rjmp	.+10     	; 0x2002 <main+0x1186>
+    1ff8:	80 91 30 01 	lds	r24, 0x0130	; 0x800130 <defrost_retry_cnt>
+    1ffc:	8f 5f       	subi	r24, 0xFF	; 255
+    1ffe:	80 93 30 01 	sts	0x0130, r24	; 0x800130 <defrost_retry_cnt>
+    2002:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    2006:	81 7f       	andi	r24, 0xF1	; 241
+    2008:	88 60       	ori	r24, 0x08	; 8
+    200a:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    200e:	a0 92 14 01 	sts	0x0114, r10	; 0x800114 <defrost_work_state>
+    2012:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2016:	82 7c       	andi	r24, 0xC2	; 194
+    2018:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    201c:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    2020:	82 fd       	sbrc	r24, 2
+    2022:	52 c1       	rjmp	.+676    	; 0x22c8 <main+0x144c>
+    2024:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    2028:	81 60       	ori	r24, 0x01	; 1
+    202a:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    202e:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <sensor3_raw>
+    2032:	80 91 17 01 	lds	r24, 0x0117	; 0x800117 <frz_fan_lo>
+    2036:	98 17       	cp	r25, r24
+    2038:	c0 f0       	brcs	.+48     	; 0x206a <main+0x11ee>
+    203a:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <timer_16_d>
+    203e:	90 91 e2 00 	lds	r25, 0x00E2	; 0x8000e2 <timer_16_d+0x1>
+    2042:	89 2b       	or	r24, r25
+    2044:	91 f4       	brne	.+36     	; 0x206a <main+0x11ee>
+    2046:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    204a:	8c 70       	andi	r24, 0x0C	; 12
+    204c:	71 f0       	breq	.+28     	; 0x206a <main+0x11ee>
+    204e:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    2052:	83 fd       	sbrc	r24, 3
+    2054:	3d c1       	rjmp	.+634    	; 0x22d0 <main+0x1454>
+    2056:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    205a:	80 61       	ori	r24, 0x10	; 16
+    205c:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    2060:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2064:	80 62       	ori	r24, 0x20	; 32
+    2066:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    206a:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <sensor3_raw>
+    206e:	80 91 16 01 	lds	r24, 0x0116	; 0x800116 <frz_fan_hi>
+    2072:	89 17       	cp	r24, r25
+    2074:	68 f0       	brcs	.+26     	; 0x2090 <main+0x1214>
+    2076:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    207a:	8c 70       	andi	r24, 0x0C	; 12
+    207c:	49 f0       	breq	.+18     	; 0x2090 <main+0x1214>
+    207e:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2082:	8f 7c       	andi	r24, 0xCF	; 207
+    2084:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    2088:	f0 92 e2 00 	sts	0x00E2, r15	; 0x8000e2 <timer_16_d+0x1>
+    208c:	e0 92 e1 00 	sts	0x00E1, r14	; 0x8000e1 <timer_16_d>
+    2090:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    2094:	8c 7f       	andi	r24, 0xFC	; 252
+    2096:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    209a:	80 91 14 01 	lds	r24, 0x0114	; 0x800114 <defrost_work_state>
+    209e:	88 23       	and	r24, r24
+    20a0:	09 f4       	brne	.+2      	; 0x20a4 <main+0x1228>
+    20a2:	1a c1       	rjmp	.+564    	; 0x22d8 <main+0x145c>
+    20a4:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    20a8:	83 ff       	sbrs	r24, 3
+    20aa:	0b c0       	rjmp	.+22     	; 0x20c2 <main+0x1246>
+    20ac:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    20b0:	81 7f       	andi	r24, 0xF1	; 241
+    20b2:	88 60       	ori	r24, 0x08	; 8
+    20b4:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    20b8:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    20bc:	82 7f       	andi	r24, 0xF2	; 242
+    20be:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    20c2:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <ff_temp_val>
+    20c6:	83 30       	cpi	r24, 0x03	; 3
+    20c8:	09 f0       	breq	.+2      	; 0x20cc <main+0x1250>
+    20ca:	4f c1       	rjmp	.+670    	; 0x236a <main+0x14ee>
+    20cc:	80 91 37 01 	lds	r24, 0x0137	; 0x800137 <frz_temp_val>
+    20d0:	83 30       	cpi	r24, 0x03	; 3
+    20d2:	09 f0       	breq	.+2      	; 0x20d6 <main+0x125a>
+    20d4:	4a c1       	rjmp	.+660    	; 0x236a <main+0x14ee>
+    20d6:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    20da:	89 70       	andi	r24, 0x09	; 9
+    20dc:	09 f0       	breq	.+2      	; 0x20e0 <main+0x1264>
+    20de:	45 c1       	rjmp	.+650    	; 0x236a <main+0x14ee>
+    20e0:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    20e4:	80 62       	ori	r24, 0x20	; 32
+    20e6:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    20ea:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    20ee:	81 ff       	sbrs	r24, 1
+    20f0:	40 c1       	rjmp	.+640    	; 0x2372 <main+0x14f6>
+    20f2:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    20f6:	80 64       	ori	r24, 0x40	; 64
+    20f8:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    20fc:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2100:	80 ff       	sbrs	r24, 0
+    2102:	2e c8       	rjmp	.-4004   	; 0x1160 <main+0x2e4>
+    2104:	80 91 e3 00 	lds	r24, 0x00E3	; 0x8000e3 <timer_16_c>
+    2108:	90 91 e4 00 	lds	r25, 0x00E4	; 0x8000e4 <timer_16_c+0x1>
+    210c:	89 2b       	or	r24, r25
+    210e:	29 f0       	breq	.+10     	; 0x211a <main+0x129e>
+    2110:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <sensor4_raw>
+    2114:	8b 34       	cpi	r24, 0x4B	; 75
+    2116:	08 f0       	brcs	.+2      	; 0x211a <main+0x129e>
+    2118:	23 c8       	rjmp	.-4026   	; 0x1160 <main+0x2e4>
+    211a:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    211e:	84 60       	ori	r24, 0x04	; 4
+    2120:	0c 94 94 08 	jmp	0x1128	; 0x1128 <main+0x2ac>
+    2124:	80 91 dd 00 	lds	r24, 0x00DD	; 0x8000dd <comp_timer_16>
+    2128:	90 91 de 00 	lds	r25, 0x00DE	; 0x8000de <comp_timer_16+0x1>
+    212c:	88 37       	cpi	r24, 0x78	; 120
+    212e:	91 05       	cpc	r25, r1
+    2130:	08 f4       	brcc	.+2      	; 0x2134 <main+0x12b8>
+    2132:	d8 cd       	rjmp	.-1104   	; 0x1ce4 <main+0xe68>
+    2134:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2138:	82 71       	andi	r24, 0x12	; 18
+    213a:	80 31       	cpi	r24, 0x10	; 16
+    213c:	09 f0       	breq	.+2      	; 0x2140 <main+0x12c4>
+    213e:	d2 cd       	rjmp	.-1116   	; 0x1ce4 <main+0xe68>
+    2140:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    2144:	81 fd       	sbrc	r24, 1
+    2146:	ce cd       	rjmp	.-1124   	; 0x1ce4 <main+0xe68>
+    2148:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    214c:	80 fd       	sbrc	r24, 0
+    214e:	ca cd       	rjmp	.-1132   	; 0x1ce4 <main+0xe68>
+    2150:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2154:	82 60       	ori	r24, 0x02	; 2
+    2156:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    215a:	8f e0       	ldi	r24, 0x0F	; 15
+    215c:	80 93 cb 00 	sts	0x00CB, r24	; 0x8000cb <comp_timer_lo>
+    2160:	10 92 de 00 	sts	0x00DE, r1	; 0x8000de <comp_timer_16+0x1>
+    2164:	10 92 dd 00 	sts	0x00DD, r1	; 0x8000dd <comp_timer_16>
+    2168:	80 91 40 01 	lds	r24, 0x0140	; 0x800140 <mode_flags>
+    216c:	8e 7f       	andi	r24, 0xFE	; 254
+    216e:	80 93 40 01 	sts	0x0140, r24	; 0x800140 <mode_flags>
+    2172:	b8 cd       	rjmp	.-1168   	; 0x1ce4 <main+0xe68>
+    2174:	e0 91 39 01 	lds	r30, 0x0139	; 0x800139 <ff_temp_val>
+    2178:	e5 30       	cpi	r30, 0x05	; 5
+    217a:	08 f0       	brcs	.+2      	; 0x217e <main+0x1302>
+    217c:	e4 e0       	ldi	r30, 0x04	; 4
+    217e:	f0 e0       	ldi	r31, 0x00	; 0
+    2180:	e0 58       	subi	r30, 0x80	; 128
+    2182:	ff 4f       	sbci	r31, 0xFF	; 255
+    2184:	80 81       	ld	r24, Z
+    2186:	80 93 1b 01 	sts	0x011B, r24	; 0x80011b <ff_thr_lo>
+    218a:	80 91 1b 01 	lds	r24, 0x011B	; 0x80011b <ff_thr_lo>
+    218e:	80 93 1a 01 	sts	0x011A, r24	; 0x80011a <ff_thr_hi>
+    2192:	e0 91 38 01 	lds	r30, 0x0138	; 0x800138 <frz_temp_set>
+    2196:	e5 30       	cpi	r30, 0x05	; 5
+    2198:	08 f0       	brcs	.+2      	; 0x219c <main+0x1320>
+    219a:	e4 e0       	ldi	r30, 0x04	; 4
+    219c:	f0 e0       	ldi	r31, 0x00	; 0
+    219e:	ef 58       	subi	r30, 0x8F	; 143
+    21a0:	ff 4f       	sbci	r31, 0xFF	; 255
+    21a2:	80 81       	ld	r24, Z
+    21a4:	80 93 17 01 	sts	0x0117, r24	; 0x800117 <frz_fan_lo>
+    21a8:	e0 91 38 01 	lds	r30, 0x0138	; 0x800138 <frz_temp_set>
+    21ac:	e5 30       	cpi	r30, 0x05	; 5
+    21ae:	08 f0       	brcs	.+2      	; 0x21b2 <main+0x1336>
+    21b0:	e4 e0       	ldi	r30, 0x04	; 4
+    21b2:	f0 e0       	ldi	r31, 0x00	; 0
+    21b4:	e4 59       	subi	r30, 0x94	; 148
+    21b6:	ff 4f       	sbci	r31, 0xFF	; 255
+    21b8:	80 81       	ld	r24, Z
+    21ba:	80 93 16 01 	sts	0x0116, r24	; 0x800116 <frz_fan_hi>
+    21be:	e0 91 38 01 	lds	r30, 0x0138	; 0x800138 <frz_temp_set>
+    21c2:	e5 30       	cpi	r30, 0x05	; 5
+    21c4:	08 f0       	brcs	.+2      	; 0x21c8 <main+0x134c>
+    21c6:	e4 e0       	ldi	r30, 0x04	; 4
+    21c8:	f0 e0       	ldi	r31, 0x00	; 0
+    21ca:	e5 58       	subi	r30, 0x85	; 133
+    21cc:	ff 4f       	sbci	r31, 0xFF	; 255
+    21ce:	80 81       	ld	r24, Z
+    21d0:	80 93 19 01 	sts	0x0119, r24	; 0x800119 <frz_damper_lo>
+    21d4:	e0 91 38 01 	lds	r30, 0x0138	; 0x800138 <frz_temp_set>
+    21d8:	e5 30       	cpi	r30, 0x05	; 5
+    21da:	08 f0       	brcs	.+2      	; 0x21de <main+0x1362>
+    21dc:	e4 e0       	ldi	r30, 0x04	; 4
+    21de:	f0 e0       	ldi	r31, 0x00	; 0
+    21e0:	ea 58       	subi	r30, 0x8A	; 138
+    21e2:	ff 4f       	sbci	r31, 0xFF	; 255
+    21e4:	80 81       	ld	r24, Z
+    21e6:	80 93 18 01 	sts	0x0118, r24	; 0x800118 <frz_damper_hi>
+    21ea:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    21ee:	86 7d       	andi	r24, 0xD6	; 214
+    21f0:	81 60       	ori	r24, 0x01	; 1
+    21f2:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    21f6:	80 91 13 01 	lds	r24, 0x0113	; 0x800113 <alarm_blink_phase>
+    21fa:	88 23       	and	r24, r24
+    21fc:	89 f0       	breq	.+34     	; 0x2220 <main+0x13a4>
+    21fe:	80 91 ee 00 	lds	r24, 0x00EE	; 0x8000ee <door_close_cnt1>
+    2202:	81 11       	cpse	r24, r1
+    2204:	0d c0       	rjmp	.+26     	; 0x2220 <main+0x13a4>
+    2206:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    220a:	8a 7e       	andi	r24, 0xEA	; 234
+    220c:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    2210:	10 93 e4 00 	sts	0x00E4, r17	; 0x8000e4 <timer_16_c+0x1>
+    2214:	00 93 e3 00 	sts	0x00E3, r16	; 0x8000e3 <timer_16_c>
+    2218:	f0 92 e2 00 	sts	0x00E2, r15	; 0x8000e2 <timer_16_d+0x1>
+    221c:	e0 92 e1 00 	sts	0x00E1, r14	; 0x8000e1 <timer_16_d>
+    2220:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2224:	80 ff       	sbrs	r24, 0
+    2226:	1d c0       	rjmp	.+58     	; 0x2262 <main+0x13e6>
+    2228:	80 91 e3 00 	lds	r24, 0x00E3	; 0x8000e3 <timer_16_c>
+    222c:	90 91 e4 00 	lds	r25, 0x00E4	; 0x8000e4 <timer_16_c+0x1>
+    2230:	89 2b       	or	r24, r25
+    2232:	21 f0       	breq	.+8      	; 0x223c <main+0x13c0>
+    2234:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <sensor4_raw>
+    2238:	8b 34       	cpi	r24, 0x4B	; 75
+    223a:	98 f4       	brcc	.+38     	; 0x2262 <main+0x13e6>
+    223c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2240:	84 60       	ori	r24, 0x04	; 4
+    2242:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    2246:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    224a:	80 ff       	sbrs	r24, 0
+    224c:	0e c0       	rjmp	.+28     	; 0x226a <main+0x13ee>
+    224e:	80 91 e1 00 	lds	r24, 0x00E1	; 0x8000e1 <timer_16_d>
+    2252:	90 91 e2 00 	lds	r25, 0x00E2	; 0x8000e2 <timer_16_d+0x1>
+    2256:	89 2b       	or	r24, r25
+    2258:	41 f4       	brne	.+16     	; 0x226a <main+0x13ee>
+    225a:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    225e:	80 61       	ori	r24, 0x10	; 16
+    2260:	5e cd       	rjmp	.-1348   	; 0x1d1e <main+0xea2>
+    2262:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2266:	8b 7f       	andi	r24, 0xFB	; 251
+    2268:	ec cf       	rjmp	.-40     	; 0x2242 <main+0x13c6>
+    226a:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    226e:	8f 7e       	andi	r24, 0xEF	; 239
+    2270:	56 cd       	rjmp	.-1364   	; 0x1d1e <main+0xea2>
+    2272:	10 92 14 01 	sts	0x0114, r1	; 0x800114 <defrost_work_state>
+    2276:	fe cd       	rjmp	.-1028   	; 0x1e74 <main+0xff8>
+    2278:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    227c:	81 7f       	andi	r24, 0xF1	; 241
+    227e:	84 60       	ori	r24, 0x04	; 4
+    2280:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    2284:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    2288:	8a 7c       	andi	r24, 0xCA	; 202
+    228a:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    228e:	10 93 e4 00 	sts	0x00E4, r17	; 0x8000e4 <timer_16_c+0x1>
+    2292:	00 93 e3 00 	sts	0x00E3, r16	; 0x8000e3 <timer_16_c>
+    2296:	60 92 14 01 	sts	0x0114, r6	; 0x800114 <defrost_work_state>
+    229a:	43 ce       	rjmp	.-890    	; 0x1f22 <main+0x10a6>
+    229c:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    22a0:	81 60       	ori	r24, 0x01	; 1
+    22a2:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    22a6:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    22aa:	8b 7e       	andi	r24, 0xEB	; 235
+    22ac:	4b ce       	rjmp	.-874    	; 0x1f44 <main+0x10c8>
+    22ae:	80 91 33 01 	lds	r24, 0x0133	; 0x800133 <sensor4_raw>
+    22b2:	8f 39       	cpi	r24, 0x9F	; 159
+    22b4:	08 f4       	brcc	.+2      	; 0x22b8 <main+0x143c>
+    22b6:	a5 ce       	rjmp	.-694    	; 0x2002 <main+0x1186>
+    22b8:	80 91 14 01 	lds	r24, 0x0114	; 0x800114 <defrost_work_state>
+    22bc:	88 23       	and	r24, r24
+    22be:	09 f4       	brne	.+2      	; 0x22c2 <main+0x1446>
+    22c0:	a0 ce       	rjmp	.-704    	; 0x2002 <main+0x1186>
+    22c2:	10 92 30 01 	sts	0x0130, r1	; 0x800130 <defrost_retry_cnt>
+    22c6:	9d ce       	rjmp	.-710    	; 0x2002 <main+0x1186>
+    22c8:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    22cc:	8e 7f       	andi	r24, 0xFE	; 254
+    22ce:	ad ce       	rjmp	.-678    	; 0x202a <main+0x11ae>
+    22d0:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    22d4:	8f 7e       	andi	r24, 0xEF	; 239
+    22d6:	c2 ce       	rjmp	.-636    	; 0x205c <main+0x11e0>
+    22d8:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    22dc:	83 ff       	sbrs	r24, 3
+    22de:	f1 ce       	rjmp	.-542    	; 0x20c2 <main+0x1246>
+    22e0:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    22e4:	87 7f       	andi	r24, 0xF7	; 247
+    22e6:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    22ea:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    22ee:	83 7f       	andi	r24, 0xF3	; 243
+    22f0:	80 93 3d 01 	sts	0x013D, r24	; 0x80013d <defrost_flags>
+    22f4:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    22f8:	8f 7d       	andi	r24, 0xDF	; 223
+    22fa:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    22fe:	10 92 2e 01 	sts	0x012E, r1	; 0x80012e <defrost_counter>
+    2302:	10 92 cf 00 	sts	0x00CF, r1	; 0x8000cf <defrost_accum_min>
+    2306:	10 92 ce 00 	sts	0x00CE, r1	; 0x8000ce <heating_time_cnt>
+    230a:	90 91 34 01 	lds	r25, 0x0134	; 0x800134 <sensor3_raw>
+    230e:	80 91 15 01 	lds	r24, 0x0115	; 0x800115 <frz_exit_thr>
+    2312:	98 17       	cp	r25, r24
+    2314:	e0 f0       	brcs	.+56     	; 0x234e <main+0x14d2>
+    2316:	80 91 35 01 	lds	r24, 0x0135	; 0x800135 <sensor2_raw>
+    231a:	8a 38       	cpi	r24, 0x8A	; 138
+    231c:	c0 f0       	brcs	.+48     	; 0x234e <main+0x14d2>
+    231e:	10 92 d1 00 	sts	0x00D1, r1	; 0x8000d1 <precool_time_val>
+    2322:	10 92 cd 00 	sts	0x00CD, r1	; 0x8000cd <comp_run_min>
+    2326:	80 91 29 01 	lds	r24, 0x0129	; 0x800129 <output_state>
+    232a:	8f 7c       	andi	r24, 0xCF	; 207
+    232c:	80 93 29 01 	sts	0x0129, r24	; 0x800129 <output_state>
+    2330:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    2334:	82 fd       	sbrc	r24, 2
+    2336:	15 c0       	rjmp	.+42     	; 0x2362 <main+0x14e6>
+    2338:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    233c:	81 60       	ori	r24, 0x01	; 1
+    233e:	80 93 b2 00 	sts	0x00B2, r24	; 0x8000b2 <sensor_valid_flags>
+    2342:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    2346:	8b 7f       	andi	r24, 0xFB	; 251
+    2348:	80 93 f2 00 	sts	0x00F2, r24	; 0x8000f2 <mode_state>
+    234c:	ba ce       	rjmp	.-652    	; 0x20c2 <main+0x1246>
+    234e:	80 91 25 01 	lds	r24, 0x0125	; 0x800125 <timing_param_2>
+    2352:	82 50       	subi	r24, 0x02	; 2
+    2354:	80 93 cd 00 	sts	0x00CD, r24	; 0x8000cd <comp_run_min>
+    2358:	80 91 26 01 	lds	r24, 0x0126	; 0x800126 <timing_param_1>
+    235c:	80 93 d1 00 	sts	0x00D1, r24	; 0x8000d1 <precool_time_val>
+    2360:	e2 cf       	rjmp	.-60     	; 0x2326 <main+0x14aa>
+    2362:	80 91 b2 00 	lds	r24, 0x00B2	; 0x8000b2 <sensor_valid_flags>
+    2366:	8e 7f       	andi	r24, 0xFE	; 254
+    2368:	ea cf       	rjmp	.-44     	; 0x233e <main+0x14c2>
+    236a:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    236e:	8f 7d       	andi	r24, 0xDF	; 223
+    2370:	ba ce       	rjmp	.-652    	; 0x20e6 <main+0x126a>
+    2372:	80 91 3d 01 	lds	r24, 0x013D	; 0x80013d <defrost_flags>
+    2376:	8f 7b       	andi	r24, 0xBF	; 191
+    2378:	bf ce       	rjmp	.-642    	; 0x20f8 <main+0x127c>
+    237a:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    237e:	81 60       	ori	r24, 0x01	; 1
+    2380:	0c 94 e7 08 	jmp	0x11ce	; 0x11ce <main+0x352>
+    2384:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    2388:	84 60       	ori	r24, 0x04	; 4
+    238a:	0c 94 f8 08 	jmp	0x11f0	; 0x11f0 <main+0x374>
+    238e:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    2392:	88 60       	ori	r24, 0x08	; 8
+    2394:	0c 94 09 09 	jmp	0x1212	; 0x1212 <main+0x396>
+    2398:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    239c:	80 61       	ori	r24, 0x10	; 16
+    239e:	0c 94 1a 09 	jmp	0x1234	; 0x1234 <main+0x3b8>
+    23a2:	80 91 36 01 	lds	r24, 0x0136	; 0x800136 <sensor1_raw>
+    23a6:	83 36       	cpi	r24, 0x63	; 99
+    23a8:	10 f0       	brcs	.+4      	; 0x23ae <main+0x1532>
+    23aa:	0c 94 33 09 	jmp	0x1266	; 0x1266 <main+0x3ea>
+    23ae:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    23b2:	8f 7b       	andi	r24, 0xBF	; 191
+    23b4:	80 93 3f 01 	sts	0x013F, r24	; 0x80013f <alarm_flags>
+    23b8:	50 92 f7 00 	sts	0x00F7, r5	; 0x8000f7 <high_temp_mute>
+    23bc:	0c 94 33 09 	jmp	0x1266	; 0x1266 <main+0x3ea>
+    23c0:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+    23c4:	8b 7f       	andi	r24, 0xFB	; 251
+    23c6:	80 93 f1 00 	sts	0x00F1, r24	; 0x8000f1 <status_flags_2>
+    23ca:	0c 94 64 09 	jmp	0x12c8	; 0x12c8 <main+0x44c>
+    23ce:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    23d2:	80 68       	ori	r24, 0x80	; 128
+    23d4:	80 93 3f 01 	sts	0x013F, r24	; 0x80013f <alarm_flags>
+    23d8:	40 92 30 01 	sts	0x0130, r4	; 0x800130 <defrost_retry_cnt>
+    23dc:	0c 94 6f 09 	jmp	0x12de	; 0x12de <main+0x462>
+    23e0:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
+    23e4:	89 7f       	andi	r24, 0xF9	; 249
+    23e6:	0c 94 a2 09 	jmp	0x1344	; 0x1344 <main+0x4c8>
+    23ea:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    23ee:	8e 7f       	andi	r24, 0xFE	; 254
+    23f0:	0c 94 b2 09 	jmp	0x1364	; 0x1364 <main+0x4e8>
+    23f4:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    23f8:	8d 7f       	andi	r24, 0xFD	; 253
+    23fa:	0c 94 da 09 	jmp	0x13b4	; 0x13b4 <main+0x538>
+    23fe:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    2402:	82 60       	ori	r24, 0x02	; 2
+    2404:	1b c8       	rjmp	.-4042   	; 0x143c <main+0x5c0>
+    2406:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    240a:	82 60       	ori	r24, 0x02	; 2
+    240c:	21 c8       	rjmp	.-4030   	; 0x1450 <main+0x5d4>
+    240e:	c0 93 1c 01 	sts	0x011C, r28	; 0x80011c <disp_seg>
+    2412:	c0 93 1d 01 	sts	0x011D, r28	; 0x80011d <disp_seg+0x1>
+    2416:	c0 93 1e 01 	sts	0x011E, r28	; 0x80011e <disp_seg+0x2>
+    241a:	c0 93 1f 01 	sts	0x011F, r28	; 0x80011f <disp_seg+0x3>
+    241e:	c0 93 20 01 	sts	0x0120, r28	; 0x800120 <disp_seg+0x4>
+    2422:	c0 93 21 01 	sts	0x0121, r28	; 0x800121 <disp_seg+0x5>
+    2426:	c0 93 22 01 	sts	0x0122, r28	; 0x800122 <disp_seg+0x6>
+    242a:	c0 93 23 01 	sts	0x0123, r28	; 0x800123 <disp_seg+0x7>
+    242e:	b0 92 1e 01 	sts	0x011E, r11	; 0x80011e <disp_seg+0x2>
+    2432:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <ff_temp_val>
+    2436:	82 30       	cpi	r24, 0x02	; 2
+    2438:	49 f1       	breq	.+82     	; 0x248c <main+0x1610>
+    243a:	83 30       	cpi	r24, 0x03	; 3
+    243c:	59 f1       	breq	.+86     	; 0x2494 <main+0x1618>
+    243e:	81 30       	cpi	r24, 0x01	; 1
+    2440:	69 f5       	brne	.+90     	; 0x249c <main+0x1620>
+    2442:	8f e0       	ldi	r24, 0x0F	; 15
+    2444:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <disp_seg+0x6>
+    2448:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    244c:	81 fd       	sbrc	r24, 1
+    244e:	90 92 1f 01 	sts	0x011F, r9	; 0x80011f <disp_seg+0x3>
+    2452:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
+    2456:	82 fd       	sbrc	r24, 2
+    2458:	b0 92 1c 01 	sts	0x011C, r11	; 0x80011c <disp_seg>
+    245c:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    2460:	80 fd       	sbrc	r24, 0
+    2462:	70 92 1e 01 	sts	0x011E, r7	; 0x80011e <disp_seg+0x2>
+    2466:	80 91 38 01 	lds	r24, 0x0138	; 0x800138 <frz_temp_set>
+    246a:	81 30       	cpi	r24, 0x01	; 1
+    246c:	d9 f0       	breq	.+54     	; 0x24a4 <main+0x1628>
+    246e:	82 30       	cpi	r24, 0x02	; 2
+    2470:	49 f1       	breq	.+82     	; 0x24c4 <main+0x1648>
+    2472:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    2476:	81 11       	cpse	r24, r1
+    2478:	f7 c0       	rjmp	.+494    	; 0x2668 <main+0x17ec>
+    247a:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    247e:	8f 7e       	andi	r24, 0xEF	; 239
+    2480:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    2484:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    2488:	80 61       	ori	r24, 0x10	; 16
+    248a:	14 c0       	rjmp	.+40     	; 0x24b4 <main+0x1638>
+    248c:	8f e0       	ldi	r24, 0x0F	; 15
+    248e:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <disp_seg+0x5>
+    2492:	da cf       	rjmp	.-76     	; 0x2448 <main+0x15cc>
+    2494:	8f e0       	ldi	r24, 0x0F	; 15
+    2496:	80 93 20 01 	sts	0x0120, r24	; 0x800120 <disp_seg+0x4>
+    249a:	d6 cf       	rjmp	.-84     	; 0x2448 <main+0x15cc>
+    249c:	8f e0       	ldi	r24, 0x0F	; 15
+    249e:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <disp_seg+0x7>
+    24a2:	d2 cf       	rjmp	.-92     	; 0x2448 <main+0x15cc>
+    24a4:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    24a8:	80 61       	ori	r24, 0x10	; 16
+    24aa:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    24ae:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    24b2:	8f 7e       	andi	r24, 0xEF	; 239
+    24b4:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    24b8:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    24bc:	80 61       	ori	r24, 0x10	; 16
+    24be:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    24c2:	12 c0       	rjmp	.+36     	; 0x24e8 <main+0x166c>
+    24c4:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    24c8:	80 61       	ori	r24, 0x10	; 16
+    24ca:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    24ce:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    24d2:	80 61       	ori	r24, 0x10	; 16
+    24d4:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    24d8:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    24dc:	80 61       	ori	r24, 0x10	; 16
+    24de:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    24e2:	8f e0       	ldi	r24, 0x0F	; 15
+    24e4:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    24e8:	80 91 b1 00 	lds	r24, 0x00B1	; 0x8000b1 <buzzer_timer>
+    24ec:	81 30       	cpi	r24, 0x01	; 1
+    24ee:	09 f0       	breq	.+2      	; 0x24f2 <main+0x1676>
+    24f0:	cd c0       	rjmp	.+410    	; 0x268c <main+0x1810>
+    24f2:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    24f6:	83 ff       	sbrs	r24, 3
+    24f8:	05 c0       	rjmp	.+10     	; 0x2504 <main+0x1688>
+    24fa:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    24fe:	80 6e       	ori	r24, 0xE0	; 224
+    2500:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    2504:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    2508:	82 ff       	sbrs	r24, 2
+    250a:	05 c0       	rjmp	.+10     	; 0x2516 <main+0x169a>
+    250c:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    2510:	80 6e       	ori	r24, 0xE0	; 224
+    2512:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    2516:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    251a:	80 ff       	sbrs	r24, 0
+    251c:	05 c0       	rjmp	.+10     	; 0x2528 <main+0x16ac>
+    251e:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <disp_seg+0x7>
+    2522:	80 6e       	ori	r24, 0xE0	; 224
+    2524:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <disp_seg+0x7>
+    2528:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    252c:	84 ff       	sbrs	r24, 4
+    252e:	05 c0       	rjmp	.+10     	; 0x253a <main+0x16be>
+    2530:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <disp_seg+0x6>
+    2534:	80 6e       	ori	r24, 0xE0	; 224
+    2536:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <disp_seg+0x6>
+    253a:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    253e:	87 ff       	sbrs	r24, 7
+    2540:	05 c0       	rjmp	.+10     	; 0x254c <main+0x16d0>
+    2542:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <disp_seg+0x5>
+    2546:	80 6e       	ori	r24, 0xE0	; 224
+    2548:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <disp_seg+0x5>
+    254c:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    2550:	86 fd       	sbrc	r24, 6
+    2552:	04 c0       	rjmp	.+8      	; 0x255c <main+0x16e0>
+    2554:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    2558:	86 ff       	sbrs	r24, 6
+    255a:	be c0       	rjmp	.+380    	; 0x26d8 <main+0x185c>
+    255c:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    2560:	8d 7f       	andi	r24, 0xFD	; 253
+    2562:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    2566:	80 91 39 01 	lds	r24, 0x0139	; 0x800139 <ff_temp_val>
+    256a:	88 23       	and	r24, r24
+    256c:	21 f0       	breq	.+8      	; 0x2576 <main+0x16fa>
+    256e:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    2572:	82 ff       	sbrs	r24, 2
+    2574:	05 c0       	rjmp	.+10     	; 0x2580 <main+0x1704>
+    2576:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    257a:	81 72       	andi	r24, 0x21	; 33
+    257c:	09 f4       	brne	.+2      	; 0x2580 <main+0x1704>
+    257e:	b0 c0       	rjmp	.+352    	; 0x26e0 <main+0x1864>
+    2580:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    2584:	82 60       	ori	r24, 0x02	; 2
+    2586:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    258a:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    258e:	85 ff       	sbrs	r24, 5
+    2590:	ab c0       	rjmp	.+342    	; 0x26e8 <main+0x186c>
+    2592:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    2596:	8b 7f       	andi	r24, 0xFB	; 251
+    2598:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    259c:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    25a0:	88 60       	ori	r24, 0x08	; 8
+    25a2:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    25a6:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    25aa:	88 60       	ori	r24, 0x08	; 8
+    25ac:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    25b0:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    25b4:	88 60       	ori	r24, 0x08	; 8
+    25b6:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    25ba:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    25be:	88 60       	ori	r24, 0x08	; 8
+    25c0:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    25c4:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    25c8:	80 ff       	sbrs	r24, 0
+    25ca:	92 c0       	rjmp	.+292    	; 0x26f0 <main+0x1874>
+    25cc:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    25d0:	8b 7f       	andi	r24, 0xFB	; 251
+    25d2:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    25d6:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <disp_seg+0x4>
+    25da:	88 60       	ori	r24, 0x08	; 8
+    25dc:	80 93 20 01 	sts	0x0120, r24	; 0x800120 <disp_seg+0x4>
+    25e0:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <disp_seg+0x5>
+    25e4:	88 60       	ori	r24, 0x08	; 8
+    25e6:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <disp_seg+0x5>
+    25ea:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <disp_seg+0x6>
+    25ee:	88 60       	ori	r24, 0x08	; 8
+    25f0:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <disp_seg+0x6>
+    25f4:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <disp_seg+0x7>
+    25f8:	88 60       	ori	r24, 0x08	; 8
+    25fa:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <disp_seg+0x7>
+    25fe:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    2602:	81 72       	andi	r24, 0x21	; 33
+    2604:	81 32       	cpi	r24, 0x21	; 33
+    2606:	09 f0       	breq	.+2      	; 0x260a <main+0x178e>
+    2608:	77 c0       	rjmp	.+238    	; 0x26f8 <main+0x187c>
+    260a:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <defrost_tmr4>
+    260e:	82 30       	cpi	r24, 0x02	; 2
+    2610:	09 f0       	breq	.+2      	; 0x2614 <main+0x1798>
+    2612:	72 c0       	rjmp	.+228    	; 0x26f8 <main+0x187c>
+    2614:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    2618:	83 7f       	andi	r24, 0xF3	; 243
+    261a:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    261e:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    2622:	88 60       	ori	r24, 0x08	; 8
+    2624:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    2628:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    262c:	88 60       	ori	r24, 0x08	; 8
+    262e:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    2632:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    2636:	83 7f       	andi	r24, 0xF3	; 243
+    2638:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    263c:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <disp_seg+0x4>
+    2640:	87 7f       	andi	r24, 0xF7	; 247
+    2642:	80 93 20 01 	sts	0x0120, r24	; 0x800120 <disp_seg+0x4>
+    2646:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <disp_seg+0x5>
+    264a:	87 7f       	andi	r24, 0xF7	; 247
+    264c:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <disp_seg+0x5>
+    2650:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <disp_seg+0x6>
+    2654:	88 60       	ori	r24, 0x08	; 8
+    2656:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <disp_seg+0x6>
+    265a:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <disp_seg+0x7>
+    265e:	88 60       	ori	r24, 0x08	; 8
+    2660:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <disp_seg+0x7>
+    2664:	0c 94 2a 0a 	jmp	0x1454	; 0x1454 <main+0x5d8>
+    2668:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    266c:	80 61       	ori	r24, 0x10	; 16
+    266e:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    2672:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    2676:	80 61       	ori	r24, 0x10	; 16
+    2678:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    267c:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    2680:	8f 7e       	andi	r24, 0xEF	; 239
+    2682:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    2686:	90 92 1d 01 	sts	0x011D, r9	; 0x80011d <disp_seg+0x1>
+    268a:	2e cf       	rjmp	.-420    	; 0x24e8 <main+0x166c>
+    268c:	80 91 b1 00 	lds	r24, 0x00B1	; 0x8000b1 <buzzer_timer>
+    2690:	81 11       	cpse	r24, r1
+    2692:	69 cf       	rjmp	.-302    	; 0x2566 <main+0x16ea>
+    2694:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    2698:	8f 71       	andi	r24, 0x1F	; 31
+    269a:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    269e:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    26a2:	8f 71       	andi	r24, 0x1F	; 31
+    26a4:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    26a8:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    26ac:	8f 71       	andi	r24, 0x1F	; 31
+    26ae:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    26b2:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <disp_seg+0x5>
+    26b6:	8f 71       	andi	r24, 0x1F	; 31
+    26b8:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <disp_seg+0x5>
+    26bc:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <disp_seg+0x6>
+    26c0:	8f 71       	andi	r24, 0x1F	; 31
+    26c2:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <disp_seg+0x6>
+    26c6:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <disp_seg+0x7>
+    26ca:	8f 71       	andi	r24, 0x1F	; 31
+    26cc:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <disp_seg+0x7>
+    26d0:	80 91 3f 01 	lds	r24, 0x013F	; 0x80013f <alarm_flags>
+    26d4:	81 11       	cpse	r24, r1
+    26d6:	42 cf       	rjmp	.-380    	; 0x255c <main+0x16e0>
+    26d8:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    26dc:	82 60       	ori	r24, 0x02	; 2
+    26de:	41 cf       	rjmp	.-382    	; 0x2562 <main+0x16e6>
+    26e0:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    26e4:	8d 7f       	andi	r24, 0xFD	; 253
+    26e6:	4f cf       	rjmp	.-354    	; 0x2586 <main+0x170a>
+    26e8:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    26ec:	8c 60       	ori	r24, 0x0C	; 12
+    26ee:	59 cf       	rjmp	.-334    	; 0x25a2 <main+0x1726>
+    26f0:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    26f4:	84 60       	ori	r24, 0x04	; 4
+    26f6:	6d cf       	rjmp	.-294    	; 0x25d2 <main+0x1756>
+    26f8:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    26fc:	85 ff       	sbrs	r24, 5
+    26fe:	26 c0       	rjmp	.+76     	; 0x274c <main+0x18d0>
+    2700:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <defrost_tmr4>
+    2704:	82 30       	cpi	r24, 0x02	; 2
+    2706:	11 f5       	brne	.+68     	; 0x274c <main+0x18d0>
+    2708:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    270c:	83 7f       	andi	r24, 0xF3	; 243
+    270e:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    2712:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    2716:	88 60       	ori	r24, 0x08	; 8
+    2718:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    271c:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    2720:	88 60       	ori	r24, 0x08	; 8
+    2722:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    2726:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    272a:	87 7f       	andi	r24, 0xF7	; 247
+    272c:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    2730:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    2734:	84 60       	ori	r24, 0x04	; 4
+    2736:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    273a:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <disp_seg+0x4>
+    273e:	88 60       	ori	r24, 0x08	; 8
+    2740:	80 93 20 01 	sts	0x0120, r24	; 0x800120 <disp_seg+0x4>
+    2744:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <disp_seg+0x5>
+    2748:	88 60       	ori	r24, 0x08	; 8
+    274a:	80 cf       	rjmp	.-256    	; 0x264c <main+0x17d0>
+    274c:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    2750:	80 ff       	sbrs	r24, 0
+    2752:	1c c0       	rjmp	.+56     	; 0x278c <main+0x1910>
+    2754:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <defrost_tmr4>
+    2758:	82 30       	cpi	r24, 0x02	; 2
+    275a:	c1 f4       	brne	.+48     	; 0x278c <main+0x1910>
+    275c:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    2760:	8c 60       	ori	r24, 0x0C	; 12
+    2762:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    2766:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    276a:	88 60       	ori	r24, 0x08	; 8
+    276c:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    2770:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    2774:	88 60       	ori	r24, 0x08	; 8
+    2776:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    277a:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    277e:	8b 7f       	andi	r24, 0xFB	; 251
+    2780:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    2784:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    2788:	88 60       	ori	r24, 0x08	; 8
+    278a:	56 cf       	rjmp	.-340    	; 0x2638 <main+0x17bc>
+    278c:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    2790:	81 72       	andi	r24, 0x21	; 33
+    2792:	81 32       	cpi	r24, 0x21	; 33
+    2794:	59 f5       	brne	.+86     	; 0x27ec <main+0x1970>
+    2796:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <defrost_tmr4>
+    279a:	81 30       	cpi	r24, 0x01	; 1
+    279c:	39 f5       	brne	.+78     	; 0x27ec <main+0x1970>
+    279e:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    27a2:	83 7f       	andi	r24, 0xF3	; 243
+    27a4:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    27a8:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    27ac:	87 7f       	andi	r24, 0xF7	; 247
+    27ae:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    27b2:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    27b6:	87 7f       	andi	r24, 0xF7	; 247
+    27b8:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    27bc:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    27c0:	83 7f       	andi	r24, 0xF3	; 243
+    27c2:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    27c6:	80 91 20 01 	lds	r24, 0x0120	; 0x800120 <disp_seg+0x4>
+    27ca:	87 7f       	andi	r24, 0xF7	; 247
+    27cc:	80 93 20 01 	sts	0x0120, r24	; 0x800120 <disp_seg+0x4>
+    27d0:	80 91 21 01 	lds	r24, 0x0121	; 0x800121 <disp_seg+0x5>
+    27d4:	87 7f       	andi	r24, 0xF7	; 247
+    27d6:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <disp_seg+0x5>
+    27da:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <disp_seg+0x6>
+    27de:	87 7f       	andi	r24, 0xF7	; 247
+    27e0:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <disp_seg+0x6>
+    27e4:	80 91 23 01 	lds	r24, 0x0123	; 0x800123 <disp_seg+0x7>
+    27e8:	87 7f       	andi	r24, 0xF7	; 247
+    27ea:	3a cf       	rjmp	.-396    	; 0x2660 <main+0x17e4>
+    27ec:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    27f0:	85 ff       	sbrs	r24, 5
+    27f2:	12 c0       	rjmp	.+36     	; 0x2818 <main+0x199c>
+    27f4:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <defrost_tmr4>
+    27f8:	81 30       	cpi	r24, 0x01	; 1
+    27fa:	71 f4       	brne	.+28     	; 0x2818 <main+0x199c>
+    27fc:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    2800:	83 7f       	andi	r24, 0xF3	; 243
+    2802:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    2806:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    280a:	87 7f       	andi	r24, 0xF7	; 247
+    280c:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    2810:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    2814:	87 7f       	andi	r24, 0xF7	; 247
+    2816:	85 cf       	rjmp	.-246    	; 0x2722 <main+0x18a6>
+    2818:	80 91 f2 00 	lds	r24, 0x00F2	; 0x8000f2 <mode_state>
+    281c:	80 fd       	sbrc	r24, 0
+    281e:	02 c0       	rjmp	.+4      	; 0x2824 <main+0x19a8>
+    2820:	0c 94 2a 0a 	jmp	0x1454	; 0x1454 <main+0x5d8>
+    2824:	80 91 d5 00 	lds	r24, 0x00D5	; 0x8000d5 <defrost_tmr4>
+    2828:	81 30       	cpi	r24, 0x01	; 1
+    282a:	11 f0       	breq	.+4      	; 0x2830 <main+0x19b4>
+    282c:	0c 94 2a 0a 	jmp	0x1454	; 0x1454 <main+0x5d8>
+    2830:	80 91 1c 01 	lds	r24, 0x011C	; 0x80011c <disp_seg>
+    2834:	8c 60       	ori	r24, 0x0C	; 12
+    2836:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    283a:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    283e:	88 60       	ori	r24, 0x08	; 8
+    2840:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    2844:	80 91 1f 01 	lds	r24, 0x011F	; 0x80011f <disp_seg+0x3>
+    2848:	88 60       	ori	r24, 0x08	; 8
+    284a:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    284e:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    2852:	8b 7f       	andi	r24, 0xFB	; 251
+    2854:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    2858:	80 91 1d 01 	lds	r24, 0x011D	; 0x80011d <disp_seg+0x1>
+    285c:	88 60       	ori	r24, 0x08	; 8
+    285e:	b1 cf       	rjmp	.-158    	; 0x27c2 <main+0x1946>
+    2860:	80 91 58 01 	lds	r24, 0x0158	; 0x800158 <btn_hold_cnt+0xc>
+    2864:	90 91 59 01 	lds	r25, 0x0159	; 0x800159 <btn_hold_cnt+0xd>
+    2868:	a0 91 5a 01 	lds	r26, 0x015A	; 0x80015a <btn_hold_cnt+0xe>
+    286c:	b0 91 5b 01 	lds	r27, 0x015B	; 0x80015b <btn_hold_cnt+0xf>
+    2870:	8b 3f       	cpi	r24, 0xFB	; 251
+    2872:	91 05       	cpc	r25, r1
+    2874:	a1 05       	cpc	r26, r1
+    2876:	b1 05       	cpc	r27, r1
+    2878:	98 f1       	brcs	.+102    	; 0x28e0 <main+0x1a64>
+    287a:	80 91 4c 01 	lds	r24, 0x014C	; 0x80014c <btn_hold_cnt>
+    287e:	90 91 4d 01 	lds	r25, 0x014D	; 0x80014d <btn_hold_cnt+0x1>
+    2882:	a0 91 4e 01 	lds	r26, 0x014E	; 0x80014e <btn_hold_cnt+0x2>
+    2886:	b0 91 4f 01 	lds	r27, 0x014F	; 0x80014f <btn_hold_cnt+0x3>
+    288a:	89 2b       	or	r24, r25
+    288c:	8a 2b       	or	r24, r26
+    288e:	8b 2b       	or	r24, r27
+    2890:	39 f5       	brne	.+78     	; 0x28e0 <main+0x1a64>
+    2892:	80 91 50 01 	lds	r24, 0x0150	; 0x800150 <btn_hold_cnt+0x4>
+    2896:	90 91 51 01 	lds	r25, 0x0151	; 0x800151 <btn_hold_cnt+0x5>
+    289a:	a0 91 52 01 	lds	r26, 0x0152	; 0x800152 <btn_hold_cnt+0x6>
+    289e:	b0 91 53 01 	lds	r27, 0x0153	; 0x800153 <btn_hold_cnt+0x7>
+    28a2:	89 2b       	or	r24, r25
+    28a4:	8a 2b       	or	r24, r26
+    28a6:	8b 2b       	or	r24, r27
+    28a8:	d9 f4       	brne	.+54     	; 0x28e0 <main+0x1a64>
+    28aa:	80 91 54 01 	lds	r24, 0x0154	; 0x800154 <btn_hold_cnt+0x8>
+    28ae:	90 91 55 01 	lds	r25, 0x0155	; 0x800155 <btn_hold_cnt+0x9>
+    28b2:	a0 91 56 01 	lds	r26, 0x0156	; 0x800156 <btn_hold_cnt+0xa>
+    28b6:	b0 91 57 01 	lds	r27, 0x0157	; 0x800157 <btn_hold_cnt+0xb>
+    28ba:	89 2b       	or	r24, r25
+    28bc:	8a 2b       	or	r24, r26
+    28be:	8b 2b       	or	r24, r27
+    28c0:	79 f4       	brne	.+30     	; 0x28e0 <main+0x1a64>
+    28c2:	80 91 b0 00 	lds	r24, 0x00B0	; 0x8000b0 <periodic_flags>
+    28c6:	85 ff       	sbrs	r24, 5
+    28c8:	02 c0       	rjmp	.+4      	; 0x28ce <main+0x1a52>
+    28ca:	0c 94 b5 0a 	jmp	0x156a	; 0x156a <main+0x6ee>
+    28ce:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    28d2:	80 ff       	sbrs	r24, 0
+    28d4:	02 c0       	rjmp	.+4      	; 0x28da <main+0x1a5e>
+    28d6:	0c 94 b5 0a 	jmp	0x156a	; 0x156a <main+0x6ee>
+    28da:	83 e0       	ldi	r24, 0x03	; 3
+    28dc:	0c 94 b3 0a 	jmp	0x1566	; 0x1566 <main+0x6ea>
+    28e0:	80 91 54 01 	lds	r24, 0x0154	; 0x800154 <btn_hold_cnt+0x8>
+    28e4:	90 91 55 01 	lds	r25, 0x0155	; 0x800155 <btn_hold_cnt+0x9>
+    28e8:	a0 91 56 01 	lds	r26, 0x0156	; 0x800156 <btn_hold_cnt+0xa>
+    28ec:	b0 91 57 01 	lds	r27, 0x0157	; 0x800157 <btn_hold_cnt+0xb>
+    28f0:	8b 3f       	cpi	r24, 0xFB	; 251
+    28f2:	91 05       	cpc	r25, r1
+    28f4:	a1 05       	cpc	r26, r1
+    28f6:	b1 05       	cpc	r27, r1
+    28f8:	10 f4       	brcc	.+4      	; 0x28fe <main+0x1a82>
+    28fa:	0c 94 b5 0a 	jmp	0x156a	; 0x156a <main+0x6ee>
+    28fe:	80 91 58 01 	lds	r24, 0x0158	; 0x800158 <btn_hold_cnt+0xc>
+    2902:	90 91 59 01 	lds	r25, 0x0159	; 0x800159 <btn_hold_cnt+0xd>
+    2906:	a0 91 5a 01 	lds	r26, 0x015A	; 0x80015a <btn_hold_cnt+0xe>
+    290a:	b0 91 5b 01 	lds	r27, 0x015B	; 0x80015b <btn_hold_cnt+0xf>
+    290e:	8b 3f       	cpi	r24, 0xFB	; 251
+    2910:	91 05       	cpc	r25, r1
+    2912:	a1 05       	cpc	r26, r1
+    2914:	b1 05       	cpc	r27, r1
+    2916:	10 f4       	brcc	.+4      	; 0x291c <main+0x1aa0>
+    2918:	0c 94 b5 0a 	jmp	0x156a	; 0x156a <main+0x6ee>
+    291c:	80 91 4c 01 	lds	r24, 0x014C	; 0x80014c <btn_hold_cnt>
+    2920:	90 91 4d 01 	lds	r25, 0x014D	; 0x80014d <btn_hold_cnt+0x1>
+    2924:	a0 91 4e 01 	lds	r26, 0x014E	; 0x80014e <btn_hold_cnt+0x2>
+    2928:	b0 91 4f 01 	lds	r27, 0x014F	; 0x80014f <btn_hold_cnt+0x3>
+    292c:	89 2b       	or	r24, r25
+    292e:	8a 2b       	or	r24, r26
+    2930:	8b 2b       	or	r24, r27
+    2932:	11 f0       	breq	.+4      	; 0x2938 <main+0x1abc>
+    2934:	0c 94 b5 0a 	jmp	0x156a	; 0x156a <main+0x6ee>
+    2938:	80 91 50 01 	lds	r24, 0x0150	; 0x800150 <btn_hold_cnt+0x4>
+    293c:	90 91 51 01 	lds	r25, 0x0151	; 0x800151 <btn_hold_cnt+0x5>
+    2940:	a0 91 52 01 	lds	r26, 0x0152	; 0x800152 <btn_hold_cnt+0x6>
+    2944:	b0 91 53 01 	lds	r27, 0x0153	; 0x800153 <btn_hold_cnt+0x7>
+    2948:	89 2b       	or	r24, r25
+    294a:	8a 2b       	or	r24, r26
+    294c:	8b 2b       	or	r24, r27
+    294e:	11 f0       	breq	.+4      	; 0x2954 <main+0x1ad8>
+    2950:	0c 94 b5 0a 	jmp	0x156a	; 0x156a <main+0x6ee>
+    2954:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    2958:	80 ff       	sbrs	r24, 0
+    295a:	02 c0       	rjmp	.+4      	; 0x2960 <main+0x1ae4>
+    295c:	0c 94 b5 0a 	jmp	0x156a	; 0x156a <main+0x6ee>
+    2960:	80 91 b0 00 	lds	r24, 0x00B0	; 0x8000b0 <periodic_flags>
+    2964:	82 ff       	sbrs	r24, 2
+    2966:	02 c0       	rjmp	.+4      	; 0x296c <main+0x1af0>
+    2968:	0c 94 b5 0a 	jmp	0x156a	; 0x156a <main+0x6ee>
+    296c:	81 e0       	ldi	r24, 0x01	; 1
+    296e:	0c 94 b3 0a 	jmp	0x1566	; 0x1566 <main+0x6ea>
+    2972:	20 91 0e 01 	lds	r18, 0x010E	; 0x80010e <adc_temp_val>
+    2976:	2f 3f       	cpi	r18, 0xFF	; 255
+    2978:	81 f0       	breq	.+32     	; 0x299a <main+0x1b1e>
+    297a:	20 91 0e 01 	lds	r18, 0x010E	; 0x80010e <adc_temp_val>
+    297e:	fc 01       	movw	r30, r24
+    2980:	ef 5f       	subi	r30, 0xFF	; 255
+    2982:	fe 4f       	sbci	r31, 0xFE	; 254
+    2984:	40 81       	ld	r20, Z
+    2986:	30 e0       	ldi	r19, 0x00	; 0
+    2988:	2f 5f       	subi	r18, 0xFF	; 255
+    298a:	3f 4f       	sbci	r19, 0xFF	; 255
+    298c:	42 17       	cp	r20, r18
+    298e:	13 06       	cpc	r1, r19
+    2990:	21 f0       	breq	.+8      	; 0x299a <main+0x1b1e>
+    2992:	18 f0       	brcs	.+6      	; 0x299a <main+0x1b1e>
+    2994:	20 81       	ld	r18, Z
+    2996:	21 50       	subi	r18, 0x01	; 1
+    2998:	20 83       	st	Z, r18
+    299a:	20 91 0e 01 	lds	r18, 0x010E	; 0x80010e <adc_temp_val>
+    299e:	22 23       	and	r18, r18
+    29a0:	11 f4       	brne	.+4      	; 0x29a6 <main+0x1b2a>
+    29a2:	0c 94 5b 0b 	jmp	0x16b6	; 0x16b6 <main+0x83a>
+    29a6:	fc 01       	movw	r30, r24
+    29a8:	ef 5f       	subi	r30, 0xFF	; 255
+    29aa:	fe 4f       	sbci	r31, 0xFE	; 254
+    29ac:	40 81       	ld	r20, Z
+    29ae:	20 91 0e 01 	lds	r18, 0x010E	; 0x80010e <adc_temp_val>
+    29b2:	21 50       	subi	r18, 0x01	; 1
+    29b4:	33 0b       	sbc	r19, r19
+    29b6:	42 17       	cp	r20, r18
+    29b8:	13 06       	cpc	r1, r19
+    29ba:	10 f0       	brcs	.+4      	; 0x29c0 <main+0x1b44>
+    29bc:	0c 94 5b 0b 	jmp	0x16b6	; 0x16b6 <main+0x83a>
+    29c0:	20 81       	ld	r18, Z
+    29c2:	2f 5f       	subi	r18, 0xFF	; 255
+    29c4:	0c 94 5a 0b 	jmp	0x16b4	; 0x16b4 <main+0x838>
+    29c8:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+    29cc:	8f 7d       	andi	r24, 0xDF	; 223
+    29ce:	80 93 f1 00 	sts	0x00F1, r24	; 0x8000f1 <status_flags_2>
+    29d2:	10 92 2a 01 	sts	0x012A, r1	; 0x80012a <btn_hold_tick>
+    29d6:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    29da:	8f 71       	andi	r24, 0x1F	; 31
+    29dc:	80 93 ca 00 	sts	0x00CA, r24	; 0x8000ca <btn_edge_flags>
+    29e0:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
+    29e4:	8c 77       	andi	r24, 0x7C	; 124
+    29e6:	80 93 c9 00 	sts	0x00C9, r24	; 0x8000c9 <btn_latch_flags>
+    29ea:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    29ee:	8f 7b       	andi	r24, 0xBF	; 191
+    29f0:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <service_flags>
+    29f4:	0c 94 92 0b 	jmp	0x1724	; 0x1724 <main+0x8a8>
+    29f8:	87 30       	cpi	r24, 0x07	; 7
+    29fa:	09 f4       	brne	.+2      	; 0x29fe <main+0x1b82>
+    29fc:	52 c0       	rjmp	.+164    	; 0x2aa2 <main+0x1c26>
+    29fe:	89 30       	cpi	r24, 0x09	; 9
+    2a00:	09 f4       	brne	.+2      	; 0x2a04 <main+0x1b88>
+    2a02:	63 c0       	rjmp	.+198    	; 0x2aca <main+0x1c4e>
+    2a04:	85 30       	cpi	r24, 0x05	; 5
+    2a06:	11 f0       	breq	.+4      	; 0x2a0c <main+0x1b90>
+    2a08:	0c 94 cf 0b 	jmp	0x179e	; 0x179e <main+0x922>
+    2a0c:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    2a10:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    2a14:	86 ff       	sbrs	r24, 6
+    2a16:	02 c0       	rjmp	.+4      	; 0x2a1c <main+0x1ba0>
+    2a18:	0c 94 cf 0b 	jmp	0x179e	; 0x179e <main+0x922>
+    2a1c:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    2a20:	80 66       	ori	r24, 0x60	; 96
+    2a22:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <service_flags>
+    2a26:	0c 94 cf 0b 	jmp	0x179e	; 0x179e <main+0x922>
+    2a2a:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    2a2e:	87 ff       	sbrs	r24, 7
+    2a30:	02 c0       	rjmp	.+4      	; 0x2a36 <main+0x1bba>
+    2a32:	0c 94 cf 0b 	jmp	0x179e	; 0x179e <main+0x922>
+    2a36:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    2a3a:	84 68       	ori	r24, 0x84	; 132
+    2a3c:	80 93 ca 00 	sts	0x00CA, r24	; 0x8000ca <btn_edge_flags>
+    2a40:	0c 94 cf 0b 	jmp	0x179e	; 0x179e <main+0x922>
+    2a44:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    2a48:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
+    2a4c:	86 ff       	sbrs	r24, 6
+    2a4e:	0a c0       	rjmp	.+20     	; 0x2a64 <main+0x1be8>
+    2a50:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
+    2a54:	80 64       	ori	r24, 0x40	; 64
+    2a56:	80 93 c9 00 	sts	0x00C9, r24	; 0x8000c9 <btn_latch_flags>
+    2a5a:	80 91 41 01 	lds	r24, 0x0141	; 0x800141 <cmd_flags>
+    2a5e:	8f 7b       	andi	r24, 0xBF	; 191
+    2a60:	80 93 41 01 	sts	0x0141, r24	; 0x800141 <cmd_flags>
+    2a64:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    2a68:	85 ff       	sbrs	r24, 5
+    2a6a:	02 c0       	rjmp	.+4      	; 0x2a70 <main+0x1bf4>
+    2a6c:	0c 94 cf 0b 	jmp	0x179e	; 0x179e <main+0x922>
+    2a70:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    2a74:	81 62       	ori	r24, 0x21	; 33
+    2a76:	e2 cf       	rjmp	.-60     	; 0x2a3c <main+0x1bc0>
+    2a78:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    2a7c:	90 91 2f 01 	lds	r25, 0x012F	; 0x80012f <cfg_val_19>
+    2a80:	81 e0       	ldi	r24, 0x01	; 1
+    2a82:	91 11       	cpse	r25, r1
+    2a84:	80 e0       	ldi	r24, 0x00	; 0
+    2a86:	80 93 2f 01 	sts	0x012F, r24	; 0x80012f <cfg_val_19>
+    2a8a:	80 91 b0 00 	lds	r24, 0x00B0	; 0x8000b0 <periodic_flags>
+    2a8e:	80 62       	ori	r24, 0x20	; 32
+    2a90:	80 93 b0 00 	sts	0x00B0, r24	; 0x8000b0 <periodic_flags>
+    2a94:	60 91 2f 01 	lds	r22, 0x012F	; 0x80012f <cfg_val_19>
+    2a98:	89 e1       	ldi	r24, 0x19	; 25
+    2a9a:	0e 94 d2 00 	call	0x1a4	; 0x1a4 <eeprom_write>
+    2a9e:	0c 94 cf 0b 	jmp	0x179e	; 0x179e <main+0x922>
+    2aa2:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    2aa6:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
+    2aaa:	80 ff       	sbrs	r24, 0
+    2aac:	02 c0       	rjmp	.+4      	; 0x2ab2 <main+0x1c36>
+    2aae:	0c 94 cf 0b 	jmp	0x179e	; 0x179e <main+0x922>
+    2ab2:	80 91 ca 00 	lds	r24, 0x00CA	; 0x8000ca <btn_edge_flags>
+    2ab6:	88 60       	ori	r24, 0x08	; 8
+    2ab8:	80 93 ca 00 	sts	0x00CA, r24	; 0x8000ca <btn_edge_flags>
+    2abc:	80 91 c9 00 	lds	r24, 0x00C9	; 0x8000c9 <btn_latch_flags>
+    2ac0:	81 60       	ori	r24, 0x01	; 1
+    2ac2:	80 93 c9 00 	sts	0x00C9, r24	; 0x8000c9 <btn_latch_flags>
+    2ac6:	0c 94 cf 0b 	jmp	0x179e	; 0x179e <main+0x922>
+    2aca:	10 92 b3 00 	sts	0x00B3, r1	; 0x8000b3 <start_delay_15>
+    2ace:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
+    2ad2:	61 e0       	ldi	r22, 0x01	; 1
+    2ad4:	98 2f       	mov	r25, r24
+    2ad6:	92 70       	andi	r25, 0x02	; 2
+    2ad8:	81 fd       	sbrc	r24, 1
+    2ada:	60 e0       	ldi	r22, 0x00	; 0
+    2adc:	80 91 3b 01 	lds	r24, 0x013B	; 0x80013b <sensor_status>
+    2ae0:	8d 7f       	andi	r24, 0xFD	; 253
+    2ae2:	91 11       	cpse	r25, r1
+    2ae4:	07 c0       	rjmp	.+14     	; 0x2af4 <main+0x1c78>
+    2ae6:	92 e0       	ldi	r25, 0x02	; 2
+    2ae8:	89 2b       	or	r24, r25
+    2aea:	81 60       	ori	r24, 0x01	; 1
+    2aec:	80 93 3b 01 	sts	0x013B, r24	; 0x80013b <sensor_status>
+    2af0:	8b e4       	ldi	r24, 0x4B	; 75
+    2af2:	d3 cf       	rjmp	.-90     	; 0x2a9a <main+0x1c1e>
+    2af4:	90 e0       	ldi	r25, 0x00	; 0
+    2af6:	f8 cf       	rjmp	.-16     	; 0x2ae8 <main+0x1c6c>
+    2af8:	80 91 3e 01 	lds	r24, 0x013E	; 0x80013e <state_flags>
+    2afc:	8d 7f       	andi	r24, 0xFD	; 253
+    2afe:	80 93 3e 01 	sts	0x013E, r24	; 0x80013e <state_flags>
+    2b02:	0c 94 f9 0b 	jmp	0x17f2	; 0x17f2 <main+0x976>
+    2b06:	10 92 3a 01 	sts	0x013A, r1	; 0x80013a <ff_temp_set>
+    2b0a:	0c 94 26 0c 	jmp	0x184c	; 0x184c <main+0x9d0>
+    2b0e:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    2b12:	84 ff       	sbrs	r24, 4
+    2b14:	02 c0       	rjmp	.+4      	; 0x2b1a <main+0x1c9e>
+    2b16:	0c 94 2f 0c 	jmp	0x185e	; 0x185e <main+0x9e2>
+    2b1a:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <test_step>
+    2b1e:	81 30       	cpi	r24, 0x01	; 1
+    2b20:	11 f4       	brne	.+4      	; 0x2b26 <main+0x1caa>
+    2b22:	0c 94 2f 0c 	jmp	0x185e	; 0x185e <main+0x9e2>
+    2b26:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <test_step>
+    2b2a:	8f 5f       	subi	r24, 0xFF	; 255
+    2b2c:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <test_step>
+    2b30:	0c 94 2f 0c 	jmp	0x185e	; 0x185e <main+0x9e2>
+    2b34:	10 92 38 01 	sts	0x0138, r1	; 0x800138 <frz_temp_set>
+    2b38:	0c 94 55 0c 	jmp	0x18aa	; 0x18aa <main+0xa2e>
+    2b3c:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    2b40:	84 ff       	sbrs	r24, 4
+    2b42:	02 c0       	rjmp	.+4      	; 0x2b48 <main+0x1ccc>
+    2b44:	0c 94 5e 0c 	jmp	0x18bc	; 0x18bc <main+0xa40>
+    2b48:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <test_step>
+    2b4c:	81 30       	cpi	r24, 0x01	; 1
+    2b4e:	11 f4       	brne	.+4      	; 0x2b54 <main+0x1cd8>
+    2b50:	0c 94 5e 0c 	jmp	0x18bc	; 0x18bc <main+0xa40>
+    2b54:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <test_step>
+    2b58:	8f 5f       	subi	r24, 0xFF	; 255
+    2b5a:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <test_step>
+    2b5e:	0c 94 5e 0c 	jmp	0x18bc	; 0x18bc <main+0xa40>
+    2b62:	10 92 3a 01 	sts	0x013A, r1	; 0x80013a <ff_temp_set>
+    2b66:	0c 94 93 0c 	jmp	0x1926	; 0x1926 <main+0xaaa>
+    2b6a:	80 91 a5 00 	lds	r24, 0x00A5	; 0x8000a5 <proto_state>
+    2b6e:	83 30       	cpi	r24, 0x03	; 3
+    2b70:	09 f4       	brne	.+2      	; 0x2b74 <main+0x1cf8>
+    2b72:	44 c0       	rjmp	.+136    	; 0x2bfc <main+0x1d80>
+    2b74:	40 f4       	brcc	.+16     	; 0x2b86 <main+0x1d0a>
     2b76:	81 30       	cpi	r24, 0x01	; 1
-    2b78:	11 f0       	breq	.+4      	; 0x2b7e <main+0x1d06>
-    2b7a:	0c 94 11 08 	jmp	0x1022	; 0x1022 <main+0x1aa>
-    2b7e:	80 91 db 00 	lds	r24, 0x00DB	; 0x8000db <status_flags_2>
-    2b82:	86 95       	lsr	r24
-    2b84:	81 70       	andi	r24, 0x01	; 1
-    2b86:	81 95       	neg	r24
-    2b88:	f9 01       	movw	r30, r18
-    2b8a:	ea 5f       	subi	r30, 0xFA	; 250
-    2b8c:	fe 4f       	sbci	r31, 0xFE	; 254
-    2b8e:	80 83       	st	Z, r24
-    2b90:	2f 5f       	subi	r18, 0xFF	; 255
-    2b92:	3f 4f       	sbci	r19, 0xFF	; 255
-    2b94:	28 30       	cpi	r18, 0x08	; 8
-    2b96:	31 05       	cpc	r19, r1
-    2b98:	91 f7       	brne	.-28     	; 0x2b7e <main+0x1d06>
-    2b9a:	80 91 a1 00 	lds	r24, 0x00A1	; 0x8000a1 <test_init_flags>
-    2b9e:	84 ff       	sbrs	r24, 4
-    2ba0:	02 c0       	rjmp	.+4      	; 0x2ba6 <main+0x1d2e>
-    2ba2:	0c 94 11 08 	jmp	0x1022	; 0x1022 <main+0x1aa>
-    2ba6:	40 e0       	ldi	r20, 0x00	; 0
-    2ba8:	60 e0       	ldi	r22, 0x00	; 0
-    2baa:	8f ef       	ldi	r24, 0xFF	; 255
-    2bac:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
-    2bb0:	80 91 a1 00 	lds	r24, 0x00A1	; 0x8000a1 <test_init_flags>
-    2bb4:	80 61       	ori	r24, 0x10	; 16
-    2bb6:	80 93 a1 00 	sts	0x00A1, r24	; 0x8000a1 <test_init_flags>
-    2bba:	0c 94 11 08 	jmp	0x1022	; 0x1022 <main+0x1aa>
-    2bbe:	83 30       	cpi	r24, 0x03	; 3
-    2bc0:	89 f1       	breq	.+98     	; 0x2c24 <main+0x1dac>
-    2bc2:	84 30       	cpi	r24, 0x04	; 4
-    2bc4:	11 f0       	breq	.+4      	; 0x2bca <main+0x1d52>
-    2bc6:	0c 94 11 08 	jmp	0x1022	; 0x1022 <main+0x1aa>
-    2bca:	8f ef       	ldi	r24, 0xFF	; 255
-    2bcc:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    2bd0:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2bd4:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    2bd8:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    2bdc:	80 93 0a 01 	sts	0x010A, r24	; 0x80010a <disp_seg+0x4>
-    2be0:	80 93 0b 01 	sts	0x010B, r24	; 0x80010b <disp_seg+0x5>
-    2be4:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    2be8:	80 93 0d 01 	sts	0x010D, r24	; 0x80010d <disp_seg+0x7>
-    2bec:	17 c0       	rjmp	.+46     	; 0x2c1c <main+0x1da4>
-    2bee:	8f ef       	ldi	r24, 0xFF	; 255
-    2bf0:	80 93 06 01 	sts	0x0106, r24	; 0x800106 <disp_seg>
-    2bf4:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2bf8:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    2bfc:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    2c00:	80 93 0a 01 	sts	0x010A, r24	; 0x80010a <disp_seg+0x4>
-    2c04:	80 93 0b 01 	sts	0x010B, r24	; 0x80010b <disp_seg+0x5>
-    2c08:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    2c0c:	80 93 0d 01 	sts	0x010D, r24	; 0x80010d <disp_seg+0x7>
-    2c10:	87 ef       	ldi	r24, 0xF7	; 247
-    2c12:	80 93 09 01 	sts	0x0109, r24	; 0x800109 <disp_seg+0x3>
-    2c16:	8b ef       	ldi	r24, 0xFB	; 251
-    2c18:	80 93 07 01 	sts	0x0107, r24	; 0x800107 <disp_seg+0x1>
-    2c1c:	0e 94 7a 04 	call	0x8f4	; 0x8f4 <check_door_switches>
-    2c20:	0c 94 11 08 	jmp	0x1022	; 0x1022 <main+0x1aa>
-    2c24:	0e 94 7a 04 	call	0x8f4	; 0x8f4 <check_door_switches>
-    2c28:	80 91 a4 00 	lds	r24, 0x00A4	; 0x8000a4 <test_submode>
-    2c2c:	85 30       	cpi	r24, 0x05	; 5
-    2c2e:	09 f4       	brne	.+2      	; 0x2c32 <main+0x1dba>
-    2c30:	4b c0       	rjmp	.+150    	; 0x2cc8 <main+0x1e50>
-    2c32:	08 f0       	brcs	.+2      	; 0x2c36 <main+0x1dbe>
-    2c34:	41 c0       	rjmp	.+130    	; 0x2cb8 <main+0x1e40>
-    2c36:	83 30       	cpi	r24, 0x03	; 3
-    2c38:	09 f4       	brne	.+2      	; 0x2c3c <main+0x1dc4>
-    2c3a:	4b c0       	rjmp	.+150    	; 0x2cd2 <main+0x1e5a>
-    2c3c:	80 91 f8 00 	lds	r24, 0x00F8	; 0x8000f8 <adc_temp_val>
-    2c40:	8e 31       	cpi	r24, 0x1E	; 30
-    2c42:	08 f0       	brcs	.+2      	; 0x2c46 <main+0x1dce>
-    2c44:	58 c0       	rjmp	.+176    	; 0x2cf6 <main+0x1e7e>
-    2c46:	90 91 08 01 	lds	r25, 0x0108	; 0x800108 <disp_seg+0x2>
-    2c4a:	98 60       	ori	r25, 0x08	; 8
-    2c4c:	90 93 08 01 	sts	0x0108, r25	; 0x800108 <disp_seg+0x2>
-    2c50:	90 91 06 01 	lds	r25, 0x0106	; 0x800106 <disp_seg>
-    2c54:	9c 60       	ori	r25, 0x0C	; 12
-    2c56:	90 93 06 01 	sts	0x0106, r25	; 0x800106 <disp_seg>
-    2c5a:	90 91 07 01 	lds	r25, 0x0107	; 0x800107 <disp_seg+0x1>
-    2c5e:	98 60       	ori	r25, 0x08	; 8
-    2c60:	90 93 07 01 	sts	0x0107, r25	; 0x800107 <disp_seg+0x1>
-    2c64:	90 91 09 01 	lds	r25, 0x0109	; 0x800109 <disp_seg+0x3>
-    2c68:	98 60       	ori	r25, 0x08	; 8
-    2c6a:	90 93 09 01 	sts	0x0109, r25	; 0x800109 <disp_seg+0x3>
-    2c6e:	90 91 0d 01 	lds	r25, 0x010D	; 0x80010d <disp_seg+0x7>
-    2c72:	80 ff       	sbrs	r24, 0
-    2c74:	34 c0       	rjmp	.+104    	; 0x2cde <main+0x1e66>
-    2c76:	98 60       	ori	r25, 0x08	; 8
-    2c78:	90 93 0d 01 	sts	0x010D, r25	; 0x80010d <disp_seg+0x7>
-    2c7c:	90 91 0b 01 	lds	r25, 0x010B	; 0x80010b <disp_seg+0x5>
-    2c80:	81 ff       	sbrs	r24, 1
-    2c82:	2f c0       	rjmp	.+94     	; 0x2ce2 <main+0x1e6a>
-    2c84:	98 60       	ori	r25, 0x08	; 8
-    2c86:	90 93 0b 01 	sts	0x010B, r25	; 0x80010b <disp_seg+0x5>
-    2c8a:	90 91 07 01 	lds	r25, 0x0107	; 0x800107 <disp_seg+0x1>
-    2c8e:	82 ff       	sbrs	r24, 2
-    2c90:	2a c0       	rjmp	.+84     	; 0x2ce6 <main+0x1e6e>
-    2c92:	94 60       	ori	r25, 0x04	; 4
-    2c94:	90 93 07 01 	sts	0x0107, r25	; 0x800107 <disp_seg+0x1>
-    2c98:	90 91 0a 01 	lds	r25, 0x010A	; 0x80010a <disp_seg+0x4>
-    2c9c:	83 ff       	sbrs	r24, 3
-    2c9e:	25 c0       	rjmp	.+74     	; 0x2cea <main+0x1e72>
-    2ca0:	98 60       	ori	r25, 0x08	; 8
-    2ca2:	90 93 0a 01 	sts	0x010A, r25	; 0x80010a <disp_seg+0x4>
-    2ca6:	84 ff       	sbrs	r24, 4
-    2ca8:	22 c0       	rjmp	.+68     	; 0x2cee <main+0x1e76>
-    2caa:	80 91 0c 01 	lds	r24, 0x010C	; 0x80010c <disp_seg+0x6>
-    2cae:	88 60       	ori	r24, 0x08	; 8
-    2cb0:	80 93 0c 01 	sts	0x010C, r24	; 0x80010c <disp_seg+0x6>
-    2cb4:	0c 94 11 08 	jmp	0x1022	; 0x1022 <main+0x1aa>
-    2cb8:	87 30       	cpi	r24, 0x07	; 7
-    2cba:	71 f0       	breq	.+28     	; 0x2cd8 <main+0x1e60>
-    2cbc:	89 30       	cpi	r24, 0x09	; 9
-    2cbe:	09 f0       	breq	.+2      	; 0x2cc2 <main+0x1e4a>
-    2cc0:	bd cf       	rjmp	.-134    	; 0x2c3c <main+0x1dc4>
-    2cc2:	80 91 e9 00 	lds	r24, 0x00E9	; 0x8000e9 <test_sensor+0x2>
-    2cc6:	02 c0       	rjmp	.+4      	; 0x2ccc <main+0x1e54>
-    2cc8:	80 91 e8 00 	lds	r24, 0x00E8	; 0x8000e8 <test_sensor+0x1>
-    2ccc:	80 93 f8 00 	sts	0x00F8, r24	; 0x8000f8 <adc_temp_val>
-    2cd0:	b5 cf       	rjmp	.-150    	; 0x2c3c <main+0x1dc4>
-    2cd2:	80 91 e7 00 	lds	r24, 0x00E7	; 0x8000e7 <test_sensor>
-    2cd6:	fa cf       	rjmp	.-12     	; 0x2ccc <main+0x1e54>
-    2cd8:	80 91 ea 00 	lds	r24, 0x00EA	; 0x8000ea <test_sensor+0x3>
-    2cdc:	f7 cf       	rjmp	.-18     	; 0x2ccc <main+0x1e54>
-    2cde:	97 7f       	andi	r25, 0xF7	; 247
-    2ce0:	cb cf       	rjmp	.-106    	; 0x2c78 <main+0x1e00>
-    2ce2:	97 7f       	andi	r25, 0xF7	; 247
-    2ce4:	d0 cf       	rjmp	.-96     	; 0x2c86 <main+0x1e0e>
-    2ce6:	9b 7f       	andi	r25, 0xFB	; 251
-    2ce8:	d5 cf       	rjmp	.-86     	; 0x2c94 <main+0x1e1c>
-    2cea:	97 7f       	andi	r25, 0xF7	; 247
-    2cec:	da cf       	rjmp	.-76     	; 0x2ca2 <main+0x1e2a>
-    2cee:	80 91 0c 01 	lds	r24, 0x010C	; 0x80010c <disp_seg+0x6>
-    2cf2:	87 7f       	andi	r24, 0xF7	; 247
-    2cf4:	dd cf       	rjmp	.-70     	; 0x2cb0 <main+0x1e38>
-    2cf6:	8e 51       	subi	r24, 0x1E	; 30
-    2cf8:	90 91 0c 01 	lds	r25, 0x010C	; 0x80010c <disp_seg+0x6>
-    2cfc:	98 60       	ori	r25, 0x08	; 8
-    2cfe:	90 93 0c 01 	sts	0x010C, r25	; 0x80010c <disp_seg+0x6>
-    2d02:	90 91 0a 01 	lds	r25, 0x010A	; 0x80010a <disp_seg+0x4>
-    2d06:	98 60       	ori	r25, 0x08	; 8
-    2d08:	90 93 0a 01 	sts	0x010A, r25	; 0x80010a <disp_seg+0x4>
-    2d0c:	90 91 07 01 	lds	r25, 0x0107	; 0x800107 <disp_seg+0x1>
-    2d10:	94 60       	ori	r25, 0x04	; 4
-    2d12:	90 93 07 01 	sts	0x0107, r25	; 0x800107 <disp_seg+0x1>
-    2d16:	90 91 0b 01 	lds	r25, 0x010B	; 0x80010b <disp_seg+0x5>
-    2d1a:	98 60       	ori	r25, 0x08	; 8
-    2d1c:	90 93 0b 01 	sts	0x010B, r25	; 0x80010b <disp_seg+0x5>
-    2d20:	90 91 0d 01 	lds	r25, 0x010D	; 0x80010d <disp_seg+0x7>
-    2d24:	98 60       	ori	r25, 0x08	; 8
-    2d26:	90 93 0d 01 	sts	0x010D, r25	; 0x80010d <disp_seg+0x7>
-    2d2a:	90 91 09 01 	lds	r25, 0x0109	; 0x800109 <disp_seg+0x3>
-    2d2e:	80 ff       	sbrs	r24, 0
-    2d30:	21 c0       	rjmp	.+66     	; 0x2d74 <main+0x1efc>
-    2d32:	97 7f       	andi	r25, 0xF7	; 247
-    2d34:	90 93 09 01 	sts	0x0109, r25	; 0x800109 <disp_seg+0x3>
-    2d38:	90 91 07 01 	lds	r25, 0x0107	; 0x800107 <disp_seg+0x1>
-    2d3c:	81 ff       	sbrs	r24, 1
-    2d3e:	1c c0       	rjmp	.+56     	; 0x2d78 <main+0x1f00>
-    2d40:	97 7f       	andi	r25, 0xF7	; 247
-    2d42:	90 93 07 01 	sts	0x0107, r25	; 0x800107 <disp_seg+0x1>
-    2d46:	90 91 06 01 	lds	r25, 0x0106	; 0x800106 <disp_seg>
-    2d4a:	82 ff       	sbrs	r24, 2
-    2d4c:	17 c0       	rjmp	.+46     	; 0x2d7c <main+0x1f04>
-    2d4e:	9b 7f       	andi	r25, 0xFB	; 251
-    2d50:	90 93 06 01 	sts	0x0106, r25	; 0x800106 <disp_seg>
-    2d54:	90 91 06 01 	lds	r25, 0x0106	; 0x800106 <disp_seg>
-    2d58:	83 ff       	sbrs	r24, 3
-    2d5a:	12 c0       	rjmp	.+36     	; 0x2d80 <main+0x1f08>
-    2d5c:	97 7f       	andi	r25, 0xF7	; 247
-    2d5e:	90 93 06 01 	sts	0x0106, r25	; 0x800106 <disp_seg>
-    2d62:	84 ff       	sbrs	r24, 4
-    2d64:	0f c0       	rjmp	.+30     	; 0x2d84 <main+0x1f0c>
-    2d66:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    2d6a:	87 7f       	andi	r24, 0xF7	; 247
-    2d6c:	80 93 08 01 	sts	0x0108, r24	; 0x800108 <disp_seg+0x2>
-    2d70:	0c 94 11 08 	jmp	0x1022	; 0x1022 <main+0x1aa>
-    2d74:	98 60       	ori	r25, 0x08	; 8
-    2d76:	de cf       	rjmp	.-68     	; 0x2d34 <main+0x1ebc>
-    2d78:	98 60       	ori	r25, 0x08	; 8
-    2d7a:	e3 cf       	rjmp	.-58     	; 0x2d42 <main+0x1eca>
-    2d7c:	94 60       	ori	r25, 0x04	; 4
-    2d7e:	e8 cf       	rjmp	.-48     	; 0x2d50 <main+0x1ed8>
+    2b78:	29 f1       	breq	.+74     	; 0x2bc4 <main+0x1d48>
+    2b7a:	82 30       	cpi	r24, 0x02	; 2
+    2b7c:	e9 f1       	breq	.+122    	; 0x2bf8 <main+0x1d7c>
+    2b7e:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+    2b82:	8e 7f       	andi	r24, 0xFE	; 254
+    2b84:	34 c0       	rjmp	.+104    	; 0x2bee <main+0x1d72>
+    2b86:	84 30       	cpi	r24, 0x04	; 4
+    2b88:	09 f4       	brne	.+2      	; 0x2b8c <main+0x1d10>
+    2b8a:	48 c0       	rjmp	.+144    	; 0x2c1c <main+0x1da0>
+    2b8c:	85 30       	cpi	r24, 0x05	; 5
+    2b8e:	b9 f7       	brne	.-18     	; 0x2b7e <main+0x1d02>
+    2b90:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <proto_cnt_b>
+    2b94:	8a 32       	cpi	r24, 0x2A	; 42
+    2b96:	68 f4       	brcc	.+26     	; 0x2bb2 <main+0x1d36>
+    2b98:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <proto_cnt_b>
+    2b9c:	88 30       	cpi	r24, 0x08	; 8
+    2b9e:	08 f0       	brcs	.+2      	; 0x2ba2 <main+0x1d26>
+    2ba0:	49 c0       	rjmp	.+146    	; 0x2c34 <main+0x1db8>
+    2ba2:	e0 91 a3 00 	lds	r30, 0x00A3	; 0x8000a3 <proto_cnt_b>
+    2ba6:	f0 e0       	ldi	r31, 0x00	; 0
+    2ba8:	ea 57       	subi	r30, 0x7A	; 122
+    2baa:	ff 4f       	sbci	r31, 0xFF	; 255
+    2bac:	80 81       	ld	r24, Z
+    2bae:	80 93 a6 00 	sts	0x00A6, r24	; 0x8000a6 <proto_rx_byte>
+    2bb2:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+    2bb6:	80 fd       	sbrc	r24, 0
+    2bb8:	3f c0       	rjmp	.+126    	; 0x2c38 <main+0x1dbc>
+    2bba:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+    2bbe:	8b 78       	andi	r24, 0x8B	; 139
+    2bc0:	0c 94 db 0c 	jmp	0x19b6	; 0x19b6 <main+0xb3a>
+    2bc4:	80 91 a3 00 	lds	r24, 0x00A3	; 0x8000a3 <proto_cnt_b>
+    2bc8:	86 30       	cpi	r24, 0x06	; 6
+    2bca:	10 f0       	brcs	.+4      	; 0x2bd0 <main+0x1d54>
+    2bcc:	0c 94 d8 0c 	jmp	0x19b0	; 0x19b0 <main+0xb34>
+    2bd0:	80 91 ad 00 	lds	r24, 0x00AD	; 0x8000ad <countdown_val>
+    2bd4:	80 31       	cpi	r24, 0x10	; 16
+    2bd6:	70 f4       	brcc	.+28     	; 0x2bf4 <main+0x1d78>
+    2bd8:	e0 91 ad 00 	lds	r30, 0x00AD	; 0x8000ad <countdown_val>
+    2bdc:	f0 e0       	ldi	r31, 0x00	; 0
+    2bde:	e2 57       	subi	r30, 0x72	; 114
+    2be0:	ff 4f       	sbci	r31, 0xFF	; 255
+    2be2:	80 81       	ld	r24, Z
+    2be4:	80 93 a6 00 	sts	0x00A6, r24	; 0x8000a6 <proto_rx_byte>
+    2be8:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+    2bec:	80 64       	ori	r24, 0x40	; 64
+    2bee:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+    2bf2:	df cf       	rjmp	.-66     	; 0x2bb2 <main+0x1d36>
+    2bf4:	80 e0       	ldi	r24, 0x00	; 0
+    2bf6:	f6 cf       	rjmp	.-20     	; 0x2be4 <main+0x1d68>
+    2bf8:	8a ea       	ldi	r24, 0xAA	; 170
+    2bfa:	f4 cf       	rjmp	.-24     	; 0x2be4 <main+0x1d68>
+    2bfc:	80 91 8e 00 	lds	r24, 0x008E	; 0x80008e <proto_buf>
+    2c00:	80 93 a6 00 	sts	0x00A6, r24	; 0x8000a6 <proto_rx_byte>
+    2c04:	80 91 a6 00 	lds	r24, 0x00A6	; 0x8000a6 <proto_rx_byte>
+    2c08:	80 95       	com	r24
+    2c0a:	80 93 9f 00 	sts	0x009F, r24	; 0x80009f <proto_last_byte>
+    2c0e:	81 e0       	ldi	r24, 0x01	; 1
+    2c10:	80 93 a0 00 	sts	0x00A0, r24	; 0x8000a0 <spi_byte_cnt>
+    2c14:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+    2c18:	80 65       	ori	r24, 0x50	; 80
+    2c1a:	e9 cf       	rjmp	.-46     	; 0x2bee <main+0x1d72>
+    2c1c:	80 91 fb 00 	lds	r24, 0x00FB	; 0x8000fb <tick_100>
+    2c20:	8f 77       	andi	r24, 0x7F	; 127
+    2c22:	80 93 9e 00 	sts	0x009E, r24	; 0x80009e <proto_tick_snap>
+    2c26:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <proto_tick_snap>
+    2c2a:	88 23       	and	r24, r24
+    2c2c:	b9 f3       	breq	.-18     	; 0x2c1c <main+0x1da0>
+    2c2e:	80 91 9e 00 	lds	r24, 0x009E	; 0x80009e <proto_tick_snap>
+    2c32:	d8 cf       	rjmp	.-80     	; 0x2be4 <main+0x1d68>
+    2c34:	80 e0       	ldi	r24, 0x00	; 0
+    2c36:	bb cf       	rjmp	.-138    	; 0x2bae <main+0x1d32>
+    2c38:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+    2c3c:	80 73       	andi	r24, 0x30	; 48
+    2c3e:	51 f4       	brne	.+20     	; 0x2c54 <main+0x1dd8>
+    2c40:	80 91 b4 00 	lds	r24, 0x00B4	; 0x8000b4 <timer_flags>
+    2c44:	84 60       	ori	r24, 0x04	; 4
+    2c46:	80 93 b4 00 	sts	0x00B4, r24	; 0x8000b4 <timer_flags>
+    2c4a:	80 91 a6 00 	lds	r24, 0x00A6	; 0x8000a6 <proto_rx_byte>
+    2c4e:	80 95       	com	r24
+    2c50:	80 93 9f 00 	sts	0x009F, r24	; 0x80009f <proto_last_byte>
+    2c54:	55 9a       	sbi	0x0a, 5	; 10
+    2c56:	0c 94 dd 0c 	jmp	0x19ba	; 0x19ba <main+0xb3e>
+    2c5a:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    2c5e:	81 60       	ori	r24, 0x01	; 1
+    2c60:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <service_flags>
+    2c64:	b0 92 2c 01 	sts	0x012C, r11	; 0x80012c <test_timer>
+    2c68:	10 92 29 01 	sts	0x0129, r1	; 0x800129 <output_state>
+    2c6c:	81 e0       	ldi	r24, 0x01	; 1
+    2c6e:	80 93 2b 01 	sts	0x012B, r24	; 0x80012b <test_step>
+    2c72:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    2c76:	80 fd       	sbrc	r24, 0
+    2c78:	02 c0       	rjmp	.+4      	; 0x2c7e <main+0x1e02>
+    2c7a:	0c 94 22 08 	jmp	0x1044	; 0x1044 <main+0x1c8>
+    2c7e:	80 91 3c 01 	lds	r24, 0x013C	; 0x80013c <service_flags>
+    2c82:	8f 7b       	andi	r24, 0xBF	; 191
+    2c84:	80 93 3c 01 	sts	0x013C, r24	; 0x80013c <service_flags>
+    2c88:	80 91 2b 01 	lds	r24, 0x012B	; 0x80012b <test_step>
+    2c8c:	82 30       	cpi	r24, 0x02	; 2
+    2c8e:	09 f4       	brne	.+2      	; 0x2c92 <main+0x1e16>
+    2c90:	3f c0       	rjmp	.+126    	; 0x2d10 <main+0x1e94>
+    2c92:	30 f5       	brcc	.+76     	; 0x2ce0 <main+0x1e64>
+    2c94:	81 30       	cpi	r24, 0x01	; 1
+    2c96:	11 f0       	breq	.+4      	; 0x2c9c <main+0x1e20>
+    2c98:	0c 94 18 08 	jmp	0x1030	; 0x1030 <main+0x1b4>
+    2c9c:	30 e0       	ldi	r19, 0x00	; 0
+    2c9e:	20 e0       	ldi	r18, 0x00	; 0
+    2ca0:	80 91 f1 00 	lds	r24, 0x00F1	; 0x8000f1 <status_flags_2>
+    2ca4:	86 95       	lsr	r24
+    2ca6:	81 70       	andi	r24, 0x01	; 1
+    2ca8:	81 95       	neg	r24
+    2caa:	f9 01       	movw	r30, r18
+    2cac:	e4 5e       	subi	r30, 0xE4	; 228
+    2cae:	fe 4f       	sbci	r31, 0xFE	; 254
+    2cb0:	80 83       	st	Z, r24
+    2cb2:	2f 5f       	subi	r18, 0xFF	; 255
+    2cb4:	3f 4f       	sbci	r19, 0xFF	; 255
+    2cb6:	28 30       	cpi	r18, 0x08	; 8
+    2cb8:	31 05       	cpc	r19, r1
+    2cba:	91 f7       	brne	.-28     	; 0x2ca0 <main+0x1e24>
+    2cbc:	80 91 b7 00 	lds	r24, 0x00B7	; 0x8000b7 <test_init_flags>
+    2cc0:	84 ff       	sbrs	r24, 4
+    2cc2:	02 c0       	rjmp	.+4      	; 0x2cc8 <main+0x1e4c>
+    2cc4:	0c 94 16 08 	jmp	0x102c	; 0x102c <main+0x1b0>
+    2cc8:	40 e0       	ldi	r20, 0x00	; 0
+    2cca:	60 e0       	ldi	r22, 0x00	; 0
+    2ccc:	8f ef       	ldi	r24, 0xFF	; 255
+    2cce:	0e 94 de 00 	call	0x1bc	; 0x1bc <buzzer_beep>
+    2cd2:	80 91 b7 00 	lds	r24, 0x00B7	; 0x8000b7 <test_init_flags>
+    2cd6:	80 61       	ori	r24, 0x10	; 16
+    2cd8:	80 93 b7 00 	sts	0x00B7, r24	; 0x8000b7 <test_init_flags>
+    2cdc:	0c 94 16 08 	jmp	0x102c	; 0x102c <main+0x1b0>
+    2ce0:	83 30       	cpi	r24, 0x03	; 3
+    2ce2:	89 f1       	breq	.+98     	; 0x2d46 <main+0x1eca>
+    2ce4:	84 30       	cpi	r24, 0x04	; 4
+    2ce6:	11 f0       	breq	.+4      	; 0x2cec <main+0x1e70>
+    2ce8:	0c 94 18 08 	jmp	0x1030	; 0x1030 <main+0x1b4>
+    2cec:	8f ef       	ldi	r24, 0xFF	; 255
+    2cee:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    2cf2:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    2cf6:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    2cfa:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    2cfe:	80 93 20 01 	sts	0x0120, r24	; 0x800120 <disp_seg+0x4>
+    2d02:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <disp_seg+0x5>
+    2d06:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <disp_seg+0x6>
+    2d0a:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <disp_seg+0x7>
+    2d0e:	17 c0       	rjmp	.+46     	; 0x2d3e <main+0x1ec2>
+    2d10:	8f ef       	ldi	r24, 0xFF	; 255
+    2d12:	80 93 1c 01 	sts	0x011C, r24	; 0x80011c <disp_seg>
+    2d16:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    2d1a:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    2d1e:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    2d22:	80 93 20 01 	sts	0x0120, r24	; 0x800120 <disp_seg+0x4>
+    2d26:	80 93 21 01 	sts	0x0121, r24	; 0x800121 <disp_seg+0x5>
+    2d2a:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <disp_seg+0x6>
+    2d2e:	80 93 23 01 	sts	0x0123, r24	; 0x800123 <disp_seg+0x7>
+    2d32:	87 ef       	ldi	r24, 0xF7	; 247
+    2d34:	80 93 1f 01 	sts	0x011F, r24	; 0x80011f <disp_seg+0x3>
+    2d38:	8b ef       	ldi	r24, 0xFB	; 251
+    2d3a:	80 93 1d 01 	sts	0x011D, r24	; 0x80011d <disp_seg+0x1>
+    2d3e:	0e 94 7a 04 	call	0x8f4	; 0x8f4 <check_door_switches>
+    2d42:	0c 94 16 08 	jmp	0x102c	; 0x102c <main+0x1b0>
+    2d46:	0e 94 7a 04 	call	0x8f4	; 0x8f4 <check_door_switches>
+    2d4a:	80 91 ba 00 	lds	r24, 0x00BA	; 0x8000ba <test_submode>
+    2d4e:	85 30       	cpi	r24, 0x05	; 5
+    2d50:	09 f4       	brne	.+2      	; 0x2d54 <main+0x1ed8>
+    2d52:	4b c0       	rjmp	.+150    	; 0x2dea <main+0x1f6e>
+    2d54:	08 f0       	brcs	.+2      	; 0x2d58 <main+0x1edc>
+    2d56:	41 c0       	rjmp	.+130    	; 0x2dda <main+0x1f5e>
+    2d58:	83 30       	cpi	r24, 0x03	; 3
+    2d5a:	09 f4       	brne	.+2      	; 0x2d5e <main+0x1ee2>
+    2d5c:	4b c0       	rjmp	.+150    	; 0x2df4 <main+0x1f78>
+    2d5e:	80 91 0e 01 	lds	r24, 0x010E	; 0x80010e <adc_temp_val>
+    2d62:	8e 31       	cpi	r24, 0x1E	; 30
+    2d64:	08 f0       	brcs	.+2      	; 0x2d68 <main+0x1eec>
+    2d66:	58 c0       	rjmp	.+176    	; 0x2e18 <main+0x1f9c>
+    2d68:	90 91 1e 01 	lds	r25, 0x011E	; 0x80011e <disp_seg+0x2>
+    2d6c:	98 60       	ori	r25, 0x08	; 8
+    2d6e:	90 93 1e 01 	sts	0x011E, r25	; 0x80011e <disp_seg+0x2>
+    2d72:	90 91 1c 01 	lds	r25, 0x011C	; 0x80011c <disp_seg>
+    2d76:	9c 60       	ori	r25, 0x0C	; 12
+    2d78:	90 93 1c 01 	sts	0x011C, r25	; 0x80011c <disp_seg>
+    2d7c:	90 91 1d 01 	lds	r25, 0x011D	; 0x80011d <disp_seg+0x1>
     2d80:	98 60       	ori	r25, 0x08	; 8
-    2d82:	ed cf       	rjmp	.-38     	; 0x2d5e <main+0x1ee6>
-    2d84:	80 91 08 01 	lds	r24, 0x0108	; 0x800108 <disp_seg+0x2>
-    2d88:	88 60       	ori	r24, 0x08	; 8
-    2d8a:	f0 cf       	rjmp	.-32     	; 0x2d6c <main+0x1ef4>
+    2d82:	90 93 1d 01 	sts	0x011D, r25	; 0x80011d <disp_seg+0x1>
+    2d86:	90 91 1f 01 	lds	r25, 0x011F	; 0x80011f <disp_seg+0x3>
+    2d8a:	98 60       	ori	r25, 0x08	; 8
+    2d8c:	90 93 1f 01 	sts	0x011F, r25	; 0x80011f <disp_seg+0x3>
+    2d90:	90 91 23 01 	lds	r25, 0x0123	; 0x800123 <disp_seg+0x7>
+    2d94:	80 ff       	sbrs	r24, 0
+    2d96:	34 c0       	rjmp	.+104    	; 0x2e00 <main+0x1f84>
+    2d98:	98 60       	ori	r25, 0x08	; 8
+    2d9a:	90 93 23 01 	sts	0x0123, r25	; 0x800123 <disp_seg+0x7>
+    2d9e:	90 91 21 01 	lds	r25, 0x0121	; 0x800121 <disp_seg+0x5>
+    2da2:	81 ff       	sbrs	r24, 1
+    2da4:	2f c0       	rjmp	.+94     	; 0x2e04 <main+0x1f88>
+    2da6:	98 60       	ori	r25, 0x08	; 8
+    2da8:	90 93 21 01 	sts	0x0121, r25	; 0x800121 <disp_seg+0x5>
+    2dac:	90 91 1d 01 	lds	r25, 0x011D	; 0x80011d <disp_seg+0x1>
+    2db0:	82 ff       	sbrs	r24, 2
+    2db2:	2a c0       	rjmp	.+84     	; 0x2e08 <main+0x1f8c>
+    2db4:	94 60       	ori	r25, 0x04	; 4
+    2db6:	90 93 1d 01 	sts	0x011D, r25	; 0x80011d <disp_seg+0x1>
+    2dba:	90 91 20 01 	lds	r25, 0x0120	; 0x800120 <disp_seg+0x4>
+    2dbe:	83 ff       	sbrs	r24, 3
+    2dc0:	25 c0       	rjmp	.+74     	; 0x2e0c <main+0x1f90>
+    2dc2:	98 60       	ori	r25, 0x08	; 8
+    2dc4:	90 93 20 01 	sts	0x0120, r25	; 0x800120 <disp_seg+0x4>
+    2dc8:	84 ff       	sbrs	r24, 4
+    2dca:	22 c0       	rjmp	.+68     	; 0x2e10 <main+0x1f94>
+    2dcc:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <disp_seg+0x6>
+    2dd0:	88 60       	ori	r24, 0x08	; 8
+    2dd2:	80 93 22 01 	sts	0x0122, r24	; 0x800122 <disp_seg+0x6>
+    2dd6:	0c 94 16 08 	jmp	0x102c	; 0x102c <main+0x1b0>
+    2dda:	87 30       	cpi	r24, 0x07	; 7
+    2ddc:	71 f0       	breq	.+28     	; 0x2dfa <main+0x1f7e>
+    2dde:	89 30       	cpi	r24, 0x09	; 9
+    2de0:	09 f0       	breq	.+2      	; 0x2de4 <main+0x1f68>
+    2de2:	bd cf       	rjmp	.-134    	; 0x2d5e <main+0x1ee2>
+    2de4:	80 91 ff 00 	lds	r24, 0x00FF	; 0x8000ff <test_sensor+0x2>
+    2de8:	02 c0       	rjmp	.+4      	; 0x2dee <main+0x1f72>
+    2dea:	80 91 fe 00 	lds	r24, 0x00FE	; 0x8000fe <test_sensor+0x1>
+    2dee:	80 93 0e 01 	sts	0x010E, r24	; 0x80010e <adc_temp_val>
+    2df2:	b5 cf       	rjmp	.-150    	; 0x2d5e <main+0x1ee2>
+    2df4:	80 91 fd 00 	lds	r24, 0x00FD	; 0x8000fd <test_sensor>
+    2df8:	fa cf       	rjmp	.-12     	; 0x2dee <main+0x1f72>
+    2dfa:	80 91 00 01 	lds	r24, 0x0100	; 0x800100 <test_sensor+0x3>
+    2dfe:	f7 cf       	rjmp	.-18     	; 0x2dee <main+0x1f72>
+    2e00:	97 7f       	andi	r25, 0xF7	; 247
+    2e02:	cb cf       	rjmp	.-106    	; 0x2d9a <main+0x1f1e>
+    2e04:	97 7f       	andi	r25, 0xF7	; 247
+    2e06:	d0 cf       	rjmp	.-96     	; 0x2da8 <main+0x1f2c>
+    2e08:	9b 7f       	andi	r25, 0xFB	; 251
+    2e0a:	d5 cf       	rjmp	.-86     	; 0x2db6 <main+0x1f3a>
+    2e0c:	97 7f       	andi	r25, 0xF7	; 247
+    2e0e:	da cf       	rjmp	.-76     	; 0x2dc4 <main+0x1f48>
+    2e10:	80 91 22 01 	lds	r24, 0x0122	; 0x800122 <disp_seg+0x6>
+    2e14:	87 7f       	andi	r24, 0xF7	; 247
+    2e16:	dd cf       	rjmp	.-70     	; 0x2dd2 <main+0x1f56>
+    2e18:	8e 51       	subi	r24, 0x1E	; 30
+    2e1a:	90 91 22 01 	lds	r25, 0x0122	; 0x800122 <disp_seg+0x6>
+    2e1e:	98 60       	ori	r25, 0x08	; 8
+    2e20:	90 93 22 01 	sts	0x0122, r25	; 0x800122 <disp_seg+0x6>
+    2e24:	90 91 20 01 	lds	r25, 0x0120	; 0x800120 <disp_seg+0x4>
+    2e28:	98 60       	ori	r25, 0x08	; 8
+    2e2a:	90 93 20 01 	sts	0x0120, r25	; 0x800120 <disp_seg+0x4>
+    2e2e:	90 91 1d 01 	lds	r25, 0x011D	; 0x80011d <disp_seg+0x1>
+    2e32:	94 60       	ori	r25, 0x04	; 4
+    2e34:	90 93 1d 01 	sts	0x011D, r25	; 0x80011d <disp_seg+0x1>
+    2e38:	90 91 21 01 	lds	r25, 0x0121	; 0x800121 <disp_seg+0x5>
+    2e3c:	98 60       	ori	r25, 0x08	; 8
+    2e3e:	90 93 21 01 	sts	0x0121, r25	; 0x800121 <disp_seg+0x5>
+    2e42:	90 91 23 01 	lds	r25, 0x0123	; 0x800123 <disp_seg+0x7>
+    2e46:	98 60       	ori	r25, 0x08	; 8
+    2e48:	90 93 23 01 	sts	0x0123, r25	; 0x800123 <disp_seg+0x7>
+    2e4c:	90 91 1f 01 	lds	r25, 0x011F	; 0x80011f <disp_seg+0x3>
+    2e50:	80 ff       	sbrs	r24, 0
+    2e52:	21 c0       	rjmp	.+66     	; 0x2e96 <main+0x201a>
+    2e54:	97 7f       	andi	r25, 0xF7	; 247
+    2e56:	90 93 1f 01 	sts	0x011F, r25	; 0x80011f <disp_seg+0x3>
+    2e5a:	90 91 1d 01 	lds	r25, 0x011D	; 0x80011d <disp_seg+0x1>
+    2e5e:	81 ff       	sbrs	r24, 1
+    2e60:	1c c0       	rjmp	.+56     	; 0x2e9a <main+0x201e>
+    2e62:	97 7f       	andi	r25, 0xF7	; 247
+    2e64:	90 93 1d 01 	sts	0x011D, r25	; 0x80011d <disp_seg+0x1>
+    2e68:	90 91 1c 01 	lds	r25, 0x011C	; 0x80011c <disp_seg>
+    2e6c:	82 ff       	sbrs	r24, 2
+    2e6e:	17 c0       	rjmp	.+46     	; 0x2e9e <main+0x2022>
+    2e70:	9b 7f       	andi	r25, 0xFB	; 251
+    2e72:	90 93 1c 01 	sts	0x011C, r25	; 0x80011c <disp_seg>
+    2e76:	90 91 1c 01 	lds	r25, 0x011C	; 0x80011c <disp_seg>
+    2e7a:	83 ff       	sbrs	r24, 3
+    2e7c:	12 c0       	rjmp	.+36     	; 0x2ea2 <main+0x2026>
+    2e7e:	97 7f       	andi	r25, 0xF7	; 247
+    2e80:	90 93 1c 01 	sts	0x011C, r25	; 0x80011c <disp_seg>
+    2e84:	84 ff       	sbrs	r24, 4
+    2e86:	0f c0       	rjmp	.+30     	; 0x2ea6 <main+0x202a>
+    2e88:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    2e8c:	87 7f       	andi	r24, 0xF7	; 247
+    2e8e:	80 93 1e 01 	sts	0x011E, r24	; 0x80011e <disp_seg+0x2>
+    2e92:	0c 94 16 08 	jmp	0x102c	; 0x102c <main+0x1b0>
+    2e96:	98 60       	ori	r25, 0x08	; 8
+    2e98:	de cf       	rjmp	.-68     	; 0x2e56 <main+0x1fda>
+    2e9a:	98 60       	ori	r25, 0x08	; 8
+    2e9c:	e3 cf       	rjmp	.-58     	; 0x2e64 <main+0x1fe8>
+    2e9e:	94 60       	ori	r25, 0x04	; 4
+    2ea0:	e8 cf       	rjmp	.-48     	; 0x2e72 <main+0x1ff6>
+    2ea2:	98 60       	ori	r25, 0x08	; 8
+    2ea4:	ed cf       	rjmp	.-38     	; 0x2e80 <main+0x2004>
+    2ea6:	80 91 1e 01 	lds	r24, 0x011E	; 0x80011e <disp_seg+0x2>
+    2eaa:	88 60       	ori	r24, 0x08	; 8
+    2eac:	f0 cf       	rjmp	.-32     	; 0x2e8e <main+0x2012>
 
-00002d8c <__tablejump2__>:
-    2d8c:	ee 0f       	add	r30, r30
-    2d8e:	ff 1f       	adc	r31, r31
-    2d90:	05 90       	lpm	r0, Z+
-    2d92:	f4 91       	lpm	r31, Z
-    2d94:	e0 2d       	mov	r30, r0
-    2d96:	09 94       	ijmp
+00002eae <__tablejump2__>:
+    2eae:	ee 0f       	add	r30, r30
+    2eb0:	ff 1f       	adc	r31, r31
+    2eb2:	05 90       	lpm	r0, Z+
+    2eb4:	f4 91       	lpm	r31, Z
+    2eb6:	e0 2d       	mov	r30, r0
+    2eb8:	09 94       	ijmp
 
-00002d98 <_exit>:
-    2d98:	f8 94       	cli
+00002eba <_exit>:
+    2eba:	f8 94       	cli
 
-00002d9a <__stop_program>:
-    2d9a:	ff cf       	rjmp	.-2      	; 0x2d9a <__stop_program>
+00002ebc <__stop_program>:
+    2ebc:	ff cf       	rjmp	.-2      	; 0x2ebc <__stop_program>

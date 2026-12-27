@@ -1,0 +1,15 @@
+# P18: влияние EEPROM на поведение R (стимул all, шаг 1000 тиков = 1.04 c, окно 207 c)
+
+===== ПОРТЫ: base vs v83 =====
+  строк с отличием: 0 из 200 (различий по PORTD 0, по PORTB 0)
+
+===== SRAM 0x00C0..0x00CF: base vs v83 =====
+  t=   1.04 c: sensor_status 00->06, defrost_counter 0D->14
+  всего расходящихся проб: 1 из 200
+
+===== ПОРТЫ: base vs s739 =====
+  строк с отличием: 0 из 200 (различий по PORTD 0, по PORTB 0)
+
+===== SRAM 0x00C0..0x00CF: base vs s739 =====
+  t=   1.04 c: ff_temp_set 00->01, ff_temp_val 00->01, frz_temp_set 02->03, frz_temp_val 02->03, defrost_counter 0D->17
+  всего расходящихся проб: 1 из 200

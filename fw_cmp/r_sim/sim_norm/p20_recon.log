@@ -1,0 +1,4 @@
+avr_gdb_init listening on port 1272
+Loaded 11966 bytes at 0
+Loaded 38 bytes at 800060
+Unexpected extra Flash data: 1 bytes at 3ff0.

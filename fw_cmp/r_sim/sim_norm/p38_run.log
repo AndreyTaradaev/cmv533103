@@ -1,0 +1,100 @@
+P19: samples=1200 step=1 (0.00 c), window 1 c, VCD p11_all.vcd
+   recon: 25 проб (0 c) wall 6 c
+   R    : 25 проб (0 c) wall 6 c
+   recon: 50 проб (0 c) wall 10 c
+   R    : 50 проб (0 c) wall 11 c
+   recon: 75 проб (0 c) wall 14 c
+   R    : 75 проб (0 c) wall 15 c
+   recon: 100 проб (0 c) wall 18 c
+   R    : 100 проб (0 c) wall 20 c
+   recon: 125 проб (0 c) wall 22 c
+   R    : 125 проб (0 c) wall 25 c
+   recon: 150 проб (0 c) wall 26 c
+   R    : 150 проб (0 c) wall 29 c
+   recon: 175 проб (0 c) wall 30 c
+   recon: 200 проб (0 c) wall 34 c
+   R    : 175 проб (0 c) wall 34 c
+   recon: 225 проб (0 c) wall 37 c
+   R    : 200 проб (0 c) wall 38 c
+   recon: 250 проб (0 c) wall 41 c
+   R    : 225 проб (0 c) wall 43 c
+   recon: 275 проб (0 c) wall 45 c
+   R    : 250 проб (0 c) wall 47 c
+   recon: 300 проб (0 c) wall 49 c
+   R    : 275 проб (0 c) wall 52 c
+   recon: 325 проб (0 c) wall 53 c
+   R    : 300 проб (0 c) wall 56 c
+   recon: 350 проб (0 c) wall 57 c
+   recon: 375 проб (0 c) wall 61 c
+   R    : 325 проб (0 c) wall 61 c
+   recon: 400 проб (0 c) wall 64 c
+   R    : 350 проб (0 c) wall 65 c
+   recon: 425 проб (0 c) wall 68 c
+   R    : 375 проб (0 c) wall 70 c
+   recon: 450 проб (0 c) wall 72 c
+   R    : 400 проб (0 c) wall 74 c
+   recon: 475 проб (0 c) wall 76 c
+   R    : 425 проб (0 c) wall 78 c
+   recon: 500 проб (1 c) wall 80 c
+   R    : 450 проб (0 c) wall 83 c
+   recon: 525 проб (1 c) wall 84 c
+   R    : 475 проб (0 c) wall 87 c
+   recon: 550 проб (1 c) wall 87 c
+   recon: 575 проб (1 c) wall 91 c
+   R    : 500 проб (1 c) wall 92 c
+   recon: 600 проб (1 c) wall 95 c
+   R    : 525 проб (1 c) wall 96 c
+   recon: 625 проб (1 c) wall 99 c
+   R    : 550 проб (1 c) wall 101 c
+   recon: 650 проб (1 c) wall 103 c
+   R    : 575 проб (1 c) wall 105 c
+   recon: 675 проб (1 c) wall 107 c
+   R    : 600 проб (1 c) wall 110 c
+   recon: 700 проб (1 c) wall 110 c
+   R    : 625 проб (1 c) wall 114 c
+   recon: 725 проб (1 c) wall 114 c
+   recon: 750 проб (1 c) wall 118 c
+   R    : 650 проб (1 c) wall 119 c
+   recon: 775 проб (1 c) wall 122 c
+   R    : 675 проб (1 c) wall 123 c
+   recon: 800 проб (1 c) wall 126 c
+   R    : 700 проб (1 c) wall 127 c
+   recon: 825 проб (1 c) wall 130 c
+   R    : 725 проб (1 c) wall 132 c
+   recon: 850 проб (1 c) wall 133 c
+   R    : 750 проб (1 c) wall 136 c
+   recon: 875 проб (1 c) wall 137 c
+   R    : 775 проб (1 c) wall 140 c
+   recon: 900 проб (1 c) wall 141 c
+   R    : 800 проб (1 c) wall 144 c
+   recon: 925 проб (1 c) wall 145 c
+   R    : 825 проб (1 c) wall 149 c   recon: 950 проб (1 c) wall 149 c
+
+   recon: 975 проб (1 c) wall 153 c
+   R    : 850 проб (1 c) wall 153 c
+   recon: 1000 проб (1 c) wall 156 c
+   R    : 875 проб (1 c) wall 157 c
+   recon: 1025 проб (1 c) wall 160 c
+   R    : 900 проб (1 c) wall 162 c
+   recon: 1050 проб (1 c) wall 164 c
+   R    : 925 проб (1 c) wall 166 c
+   recon: 1075 проб (1 c) wall 168 c
+   R    : 950 проб (1 c) wall 170 c
+   recon: 1100 проб (1 c) wall 172 c
+   R    : 975 проб (1 c) wall 174 c
+   recon: 1125 проб (1 c) wall 176 c
+   R    : 1000 проб (1 c) wall 179 c
+   recon: 1150 проб (1 c) wall 179 c
+   R    : 1025 проб (1 c) wall 183 c
+   recon: 1175 проб (1 c) wall 183 c
+   recon: 1200 проб (1 c) wall 187 c
+   R    : 1050 проб (1 c) wall 187 c
+   recon: проб 1200, модельного времени 1 c, wall 188 c | OK
+   R    : 1075 проб (1 c) wall 192 c
+   R    : 1100 проб (1 c) wall 196 c
+   R    : 1125 проб (1 c) wall 201 c
+   R    : 1150 проб (1 c) wall 205 c
+   R    : 1175 проб (1 c) wall 209 c
+   R    : 1200 проб (1 c) wall 214 c
+   R    : проб 1200, модельного времени 1 c, wall 214 c | OK
+GPIO diffs 0/1200, image diffs 750/1200 -> d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p19_otchet.txt

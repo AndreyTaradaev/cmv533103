@@ -1,0 +1,2 @@
+D:\Users\andrey\AppData\Local\Arduino15\packages\MiniCore\tools\avrocd-tools\1.1.2\bin\simavr.exe: tracing option '-t' requires compilation option CONFIG_SIMAVR_TRACE.
+D:\Users\andrey\AppData\Local\Arduino15\packages\MiniCore\tools\avrocd-tools\1.1.2\bin\simavr.exe: unknown trace kind 'port', not one of 'portpin', 'irq', or 'trace'.

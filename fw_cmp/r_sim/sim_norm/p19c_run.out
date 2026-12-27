@@ -1,0 +1,4 @@
+sim alive True
+start : uptime=0000 tick100=00 sec=00 min=00 row=00 seg=00 mux=00 mode=00
+k=1     wall    0.03 c  hit=True  uptime=0000 tick100=00 sec=00 min=00 row=00 seg=00 mux=00 mode=00
+k=10    wall    0.12 c  hit=True  uptime=0001 tick100=02 sec=01 min=00 row=F7 seg=1F mux=1F mode=08

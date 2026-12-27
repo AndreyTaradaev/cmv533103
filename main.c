@@ -129,8 +129,36 @@
  *  ТАБЛИЦЫ ИЗ ПРОШИВКИ (значения взяты из дампа, см. ТАБЛИЦЫ_из_прошивки.md)
  * ==========================================================================*/
 
-/* Таблица порогов FF (SRAM 0x00E5..0x00E8) */
-static const uint8_t ff_table[4] = { 0x48, 0x41, 0x3D, 0x39 };
+/* Таблица порогов FF (SRAM 0x00E5..0x00E9) — индекс = ff_temp_val (0..4) */
+/* ПРАВКА 26.12: было 4 элемента {48 41 3D 39}; в образе R лента занимает 5 байт —
+   пятый (0x05) реально читается при индексе >= 4 (R 0x1310, ветка lds 0x00FD),
+   без него чтение уходило за границу таблицы. */
+static const uint8_t ff_table[5] = { 0x48, 0x41, 0x3D, 0x39, 0x05 };
+
+/* Ленты уставок морозильной камеры из SRAM-образа R, индекс = frz_temp_set (0..4):
+ *   0x00EA: damper_lo = 86 86 86 86 86
+ *   0x00EF: damper_hi = 88 88 88 88 88
+ *   0x00F4: fan_lo    = 9B 95 90 89 03
+ *   0x00F9: fan_hi    = 99 93 8E 87 05
+ * В R пороги НЕ вычисляются арифметикой, а читаются из этих лент:
+ *   R 0x16C6: ld r16,Z / sts 0x01D2 (ff);  R 0x1310: Z=0x0100+idx-7 / lds 0x00FD (fan_hi)
+ *   индекс > 4 зажимается на последнем элементе (ветка lds 0x00FD = 5-й байт). */
+/* ПРАВКА 26.12: было frz_temp_set - 12 / -7 / -22 / -17. При уставке 2 такая арифметика
+   давала 246/251/236/241 (обёртка uint8 у отрицательных) — вентилятор и заслонка ходили
+   по мусорным порогам. В R эти пороги не считаются вовсе — берутся готовыми из лент. */
+static const uint8_t frz_damper_lo_table[5] = { 0x86, 0x86, 0x86, 0x86, 0x86 };
+static const uint8_t frz_damper_hi_table[5] = { 0x88, 0x88, 0x88, 0x88, 0x88 };
+static const uint8_t frz_fan_lo_table[5]    = { 0x9B, 0x95, 0x90, 0x89, 0x03 };
+static const uint8_t frz_fan_hi_table[5]    = { 0x99, 0x93, 0x8E, 0x87, 0x05 };
+
+/* Выбор элемента 5-элементной ленты с зажимом на последнем */
+/* ПРАВКА 26.12: функция добавлена; раньше индекс маскировался (& 0x03) или шёл
+   в арифметику, и при уставке >= 4 смысл терялся. В R ветка чтения последнего
+   байта ленты (lds 0x00FD) — это именно зажим: всё, что больше 4, даёт 5-й элемент. */
+static uint8_t ladder5(const uint8_t *tbl, uint8_t idx)
+{
+    return tbl[idx > 4 ? 4 : idx];
+}
 
 /* Маски мигания аварии (SRAM 0x013F..0x0146, one-hot) */
 static const uint8_t blink_masks[8] = {
@@ -138,13 +166,35 @@ static const uint8_t blink_masks[8] = {
 };
 
 /* Значения ADMUX для порядка сканирования (SRAM 0x00FE..0x0101, flash 0x3B26).
-   ВНИМАНИЕ: это НЕ 0,1,2,3! В дампе лежит 61 62 63 60, т.е. сканируются каналы
-   ADC1, ADC2, ADC3, ADC0 (байт = 0x60 | REFS=01(AVCC) | ADLAR=1 | номер канала).
-   Следствие: sensor1_raw..sensor4_raw идут В ПОРЯДКЕ ОПРОСА:
-     sensor1_raw -> ADC1 -> PA1 -> вывод 36
-     sensor2_raw -> ADC2 -> PA2 -> вывод 35
-     sensor3_raw -> ADC3 -> PA3 -> вывод 34
-     sensor4_raw -> ADC0 -> PA0 -> вывод 37                                    */
+   ВНИМАНИЕ: это НЕ 0,1,2,3! В дампе лежит 61 62 63 60, т.е. АЦП переключается по
+   каналам ADC1, ADC2, ADC3, ADC0 (байт = 0x60 | REFS=01(AVCC) | ADLAR=1 | MUX).
+   Выборка попадает в накопитель ДО переключения ADMUX (R 0x38CC..0x391C):
+   сначала add в acc[0x01AC] (SRAM 0x01AE+2*m), потом inc 0x01AC (со сбросом и
+   счётом прогонов 0x01AD), и только затем out 0x07 = table[0x01AC].
+   Значит acc[m] набирает канал table[m], т.е. РОТАЦИЮ ADC1,ADC2,ADC3,ADC0:
+   m=0 -> ADC1, m=1 -> ADC2, m=2 -> ADC3, m=3 -> ADC0.
+   Обработчик фильтра кладёт среднее acc[m] ровно в 0x00C5+m
+   (R 0x0B6A..0x0B78 без флага синхронизации и R 0x0B8C..0x0BB0 с фильтром
+   +-1: Z = 0x00C5 + 0x01A2). Значит ячейки SRAM привязаны к каналам так:
+     acc[0] / SRAM 0x00C5 = ADC1 = PA1 = вывод 36 -> оттайка МК   = sensor4_raw
+     acc[1] / SRAM 0x00C6 = ADC2 = PA2 = вывод 35 -> воздух МК    = sensor1_raw
+     acc[2] / SRAM 0x00C7 = ADC3 = PA3 = вывод 34 -> воздух ХК    = sensor3_raw
+     acc[3] / SRAM 0x00C8 = ADC0 = PA0 = вывод 37 -> испарит. ХК  = sensor2_raw
+   ПРОВЕРЕНО ЗАМЕРОМ в simavr 26.12 (p58/p71: адрес анкера R 0x39E8, прямой
+   замер ADMUX->ADCH->накопитель): поданный код канала 0x30/0x60/0x90/0xC0
+   (adc0_0..adc0_3) оседает в слотах 3/0/1/2, т.е. слот m <- канал (1,2,3,0)[m].
+   Прежняя запись «таблица 1,2,3,0 даёт ротацию, которая отменяется выборкой»
+   (и ссылка на p20_adcmap.py) -- ОШИБКА: p20 сравнивал один и тот же слот у R
+   и у реконструкции, что ротацию не различает. Роли ячеек доказаны КОДОМ
+   ПОТРЕБИТЕЛЕЙ в R:
+     0x00C5: 0x1E04/0x1E08 (cpi 0x9F), 0x1CEC/0x1778 (cpi 0x4B) -- оттайка МК;
+     0x00C6: 0x1B66 (cpi 0x30, выход Super Cool), 0x0498 (cpi 0x6F, перегрев)
+             и 0x0430 (аварийный бит 0x01 в 0x00BC);
+     0x00C7: 0x1BAC/0x0926 (cpi 0x85, выход Super Freeze), 0x1266 (порог
+             заслонки 0x01D3), 0x1962 (вентилятор 0x01D6), 0x0468 (бит 0x08);
+     0x00C8: блоки cpi 0x8A (+3.0 C, испаритель ХК) и 0x0450 (бит 0x04).
+   Раньше в process_adc_filters стояла привязка sensorN_raw = sf[N], из-за чего
+   sensor2_raw и sensor3_raw читали чужой канал (воздух ХК <-> испаритель ХК). */
 static const uint8_t adc_channel_table[4] = { 0x61, 0x62, 0x63, 0x60 };
 
 /* ----------------------------------------------------------------------------
@@ -534,6 +584,13 @@ static void disp_output_16(uint8_t lo, uint8_t hi)
     }
 
     PORTC |= (1 << DISP_STRB_PIN);
+
+    /* R@0x3858..0x385A: после сдвига ДАННЫЕ и ТАКТ опускаются в 0.
+     * Без этого на PC1 (данные) остаётся последний сдвинутый бит (в R там
+     * всегда 0, на замерах simavr recon давал PORTC=0x7E против R 0x7C).
+     * Внутрисхемно для панели неважно, но побитовое совпадение шины — да. */
+    PORTC &= ~(1 << DISP_DAT_PIN);
+    PORTC &= ~(1 << DISP_CLK_PIN);
 }
 
 /* ============================================================================
@@ -649,8 +706,14 @@ static void init_hardware(void)
     TIMSK |= (1 << TOIE2);
 
     /* --- ADC --- */
+    /* Порядок как в R @0x109C..0x10A6: ADCSRA=0x86 -> ADMUX=table[0] -> sbi ADCSRA,ADSC.
+     * Старт первого преобразования СРАЗУ обязателен: без него первый вызов ISR видит
+     * ADSC=0, читает ещё НЕ готовый ADCH (0) и кладёт мусорный нуль в накопитель
+     * канала 0 -> среднее первого окна 200 вместо 201. Лимитер фильтра (мёртвая зона
+     * +-1, как в R @0xB7C..0xBDE) закрепляет этот -1 навсегда. Проверено симуляцией. */
+    ADCSRA = 0x86;                  /* ADEN | /64  (без ADSC)             */
     ADMUX  = adc_channel_table[0];  /* 0x61 = ADC1, AVCC, ADLAR=1 (факт. дамп) */
-    ADCSRA = 0x86;      /* ADEN | ADSC | /64                              */
+    ADCSRA |= (1 << ADSC);          /* R@0x10A6: старт первого преобразования */
 
     /* --- Порты --- */
     DDRA  = 0x00;       /* PA — входы                                     */
@@ -980,9 +1043,14 @@ int main(void)
                     update_eco_mode_flag();
                     update_compressor_delay_flag();
 
-                    if (work_minutes > 7) {
-                        control_condenser_fan_or_valve();
-                    }
+                    /* ПРАВКА 26.12 (sim_norm p19): вызов БЕЗУСЛОВНЫЙ.
+                     * В R диспетчер 0x0124 делает `call 0x1BF6` без каких-либо
+                     * проверок перед ним (шлюз «work_minutes > 7» был домыслом).
+                     * Сам PB1 внутри (R 0x1CD4..0x1D02) уже гейтится:
+                     *   компрессор (0x00D1.0) && (0x01DF:0x01E0 == 0 || 0x00C5 < 0x4B).
+                     * Найдено симуляцией: при шлюзе вентилятор МК (PB1) не включался
+                     * за весь 200-секундный прогон, тогда как R включает его на 167.4 c. */
+                    control_condenser_fan_or_valve();
                 }
 
                 /* ------- Сохранение в EEPROM ------- */
@@ -1123,43 +1191,60 @@ int main(void)
 static void power_on_startup_sequence(void)
 {
     if (alarm_flags == 0 && !(defrost_flags & DEFROST_SERVICE)) {
+        /* ПРАВКА 26.12: список секунд перенесён ТОЧНО из R 0x1D76..0x1E66
+         * (это не «равномерный» график, а цепочка вычитаний:
+         *  0 → сброс; 2 → |0x20; 4 → сброс; 5 → дверь1 + |0x02; 7 → сброс;
+         *  8 → |0x08; 10 → сброс; 11 → дверь2; 13 → сброс; 14 → |0x01;
+         *  19 → финал (гейт по датчику 4); ЛЮБАЯ другая секунда — ret,
+         *  образ не меняется). Было 0/2/4/5/6/7/8/9/10/11/12/13/14/15
+         *  с |0x08 на 6-й секунде и «переходом в цикл» уже на 15-й. */
         switch (sec_cnt) {
         case 0:  output_state = 0; break;
-        case 2:  output_state |= OUT_DAMPER; break;
+        case 2:  output_state |= OUT_DAMPER; break;        /* R 0x1DB0: |0x20 */
         case 4:  output_state = 0; break;
-        case 5:
-            if (!(mode_state & MODE_DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
-            else                            output_state &= ~OUT_FAN_EVAP;
-            output_state |= OUT_RELAY_PB4;
+        case 5:                                            /* R 0x1DBA */
+            if (mode_state & MODE_DOOR1_OPEN) output_state &= ~OUT_FAN_EVAP;
+            else                              output_state |=  OUT_FAN_EVAP;
+            output_state |= OUT_RELAY_PB4;                 /* R: |0x02 */
             break;
-        case 6:  output_state |= OUT_RELAY_PD6;  break;
         case 7:  output_state = 0; break;
-        case 8:  output_state |= OUT_RELAY_PD6;  break;
-        case 9:  output_state = 0; break;
-        case 10:
-            if (!(mode_state & MODE_DOOR2_OPEN)) output_state |=  OUT_RELAY_PB1;
-            else                            output_state &= ~OUT_RELAY_PB1;
+        case 8:  output_state |= OUT_RELAY_PD6;  break;     /* R 0x1DD8: |0x08 */
+        case 10: output_state = 0; break;
+        case 11:                                           /* R 0x1DE2 */
+            if (mode_state & MODE_DOOR2_OPEN) output_state &= ~OUT_RELAY_PB1;
+            else                              output_state |=  OUT_RELAY_PB1;
             break;
-        case 11: output_state = 0; break;
-        case 12: output_state |= OUT_RELAY_PB1;  break;
         case 13: output_state = 0; break;
-        case 14: output_state = 0; break;
-        case 15: output_state |= OUT_COMPRESSOR; break;
-        default: return;
-        }
-
-        /* После 15 c — переход к обычному циклу */
-        if (sec_cnt >= 15) {
-            task_flags |= TASK_1S;
+        case 14: output_state |= OUT_COMPRESSOR; break;     /* R 0x1DFA: |0x01 */
+        case 19:                                           /* R 0x1E04..0x1E64 */
+            /* Конец самотеста: гейт по датчику оттайки морозилки (ADC1, вывод 36).
+             * R: cpi 0x9F / brcs → «холодный испаритель» → компрессор НЕ
+             * включается, а 0x01DB (door_close_cnt3) = 6. Выдержки R
+             * 0x01DF/0x01E1 — 16-битные, записаны как 480 с в обеих ветвях. */
+            if (sensor4_raw >= 0x9F) {
+                output_state |=  OUT_COMPRESSOR;
+                timer_16_c = 0x01E0;                       /* R 0x1E16: 480 */
+                timer_16_d = 0x01E0;                       /* R 0x1E22: 480 */
+                sensor_valid_flags |=  0x10;               /* R 0x1E2A: 0x01F1.4 */
+            } else {
+                output_state &= ~OUT_COMPRESSOR;
+                door_close_cnt3 = 0x06;                    /* R 0x1E38: 0x01DB = 6 */
+                timer_16_c = 0x01E0;
+                timer_16_d = 0x01E0;
+                sensor_valid_flags &= ~0x10;               /* R 0x1E52 */
+            }
+            task_flags |= TASK_1S;                         /* R 0x1E5C: 0x00B9.4 */
+            break;
+        default: return;                                   /* R: ret без изменений */
         }
     } else if (!(defrost_flags & DEFROST_SERVICE)) {
-        /* Есть авария — сразу в сервисный/аварийный режим */
-        output_state &= ~OUT_COMPRESSOR;
-        door_close_cnt3 = 0x0F;
-        door_close_cnt1 = 0xDC;
-        door_close_cnt2 = 0x05;
-        sensor_valid_flags &= ~0x10;
-        defrost_flags |= DEFROST_SERVICE;
+        /* R 0x1D3A..0x1D70 — ветка «есть авария» (0x00BC != 0) */
+        output_state &= ~OUT_COMPRESSOR;                   /* R 0x1D3A */
+        door_close_cnt3 = 0x0F;                            /* R 0x1D46: 0x01DB = 0x0F */
+        timer_16_c = 0x05DC;                               /* R 0x1D4A: 1500 */
+        timer_16_d = 0x05DC;                               /* R 0x1D56: 1500 */
+        sensor_valid_flags &= ~0x10;                       /* R 0x1D5E: 0x01F1.4 */
+        defrost_flags |= DEFROST_SERVICE;                  /* R 0x1D6E: 0x00BE.7 */
     }
 }
 
@@ -1170,28 +1255,43 @@ static void power_on_startup_sequence(void)
  * ==========================================================================*/
 static void emergency_compressor_cycle(void)
 {
-    /* 1. Пороги (как в defrost_heating_phase) */
-    ff_thr_lo     = ff_table[ff_temp_val & 0x03];
-    ff_thr_hi     = ff_table[ff_temp_val & 0x03];
-    frz_fan_lo    = frz_temp_set - 12;
-    frz_fan_hi    = frz_temp_set - 7;
-    frz_damper_lo = frz_temp_set - 22;
-    frz_damper_hi = frz_temp_set - 17;
+    /* 1. Пороги — из лент SRAM-образа R (индекс = уставка) */
+    /* ПРАВКА 26.12: было ff_table[ff_temp_val & 0x03] и арифметика frz_temp_set-12/-7/-22/-17
+       (при уставке 2 давала 246/251/236/241 — мусор), а маска & 0x03 не пускала к 5-му элементу. */
+    ff_thr_lo     = ladder5(ff_table, ff_temp_val);
+    ff_thr_hi     = ff_thr_lo;
+    frz_fan_lo    = ladder5(frz_fan_lo_table, frz_temp_set);
+    frz_fan_hi    = ladder5(frz_fan_hi_table, frz_temp_set);
+    frz_damper_lo = ladder5(frz_damper_lo_table, frz_temp_set);
+    frz_damper_hi = ladder5(frz_damper_hi_table, frz_temp_set);
 
-    /* 2. Таймер переключения — принудительный пуск компрессора */
-    if (alarm_blink_phase != 0 && door_close_cnt3 == 0)
-        output_state = (uint8_t)((output_state & 0xD7) | OUT_COMPRESSOR);
+    /* 2. R 0x1C94..0x1CA0: БЕЗУСЛОВНО — сбросить PD6 и заслонку, вкл. компрессор */
+    /* ПРАВКА 26.12: раньше стояло под гейтом (alarm_blink_phase && door_close_cnt3 == 0).
+       У R до 0x1CA2 нет ни одной проверки: обнуление битов 3/5 образа 0x00D1 и установка
+       бита 0 идут каждый проход. Гейт перенесён в блок 3. */
+    output_state = (uint8_t)((output_state & 0xD7) | OUT_COMPRESSOR);
 
-    /* 3. Аварийное отключение по таймеру */
-    if (alarm_blink_toggle != 0 && door_close_cnt1 == 0) {
+    /* 3. R 0x1CA2..0x1CD2: вынужденная пауза компрессора при активной фазе мигания
+       аварии (0x00DF) и истёкшей выдержке min-off (0x01D9 = door_close_cnt1) */
+    /* ПРАВКА 26.12: в условии стоял alarm_blink_toggle (0x0220) вместо alarm_blink_phase
+       (0x00DF, ставится в 26 с по R 0x0990); выдержки писались в 8-битные door_close_cnt3/1
+       с усечением 0x1E0 & 0xFF (= 224 вместо 480). В R это 16-битные 0x01DF/0x01E1
+       (R 0x1CBC: 0x01E0 и 0x003C), т.е. timer_16_c / timer_16_d. */
+    if (alarm_blink_phase != 0 && door_close_cnt1 == 0) {
         output_state &= 0xEA;              /* сброс COMP, PB1, FAN */
-        door_close_cnt3 = 0x1E0 & 0xFF;    /* 480 -> младший байт  */
-        door_close_cnt1 = 0x3C;            /* 60 c                 */
+        timer_16_c = 0x01E0;               /* R 0x01DF: 480 с      */
+        timer_16_d = 0x003C;               /* R 0x01E1:  60 с      */
     }
 
-    /* 4. Клапан PB1 — связан с компрессором */
+    /* 4. R 0x1CD4..0x1D02: PB1 = компрессор && (timer_16_c == 0 || C5 < 0x4B) */
+    /* ПРАВКА 26.12: было !(alarm_blink_toggle != 0 && sensor4_raw > 0x4A) — т.е. по датчику 4
+       и с обратным знаком. В блоках PB1 у R (0x1CE8, 0x1E04) читается 0x00C5 — это датчик
+       ОТТАЙКИ морозилки (ADC1, вывод 36), сравнение «< 0x4B»; 0x00C8/0x00D4/0x00D5 там
+       не встречаются. PB1 = вентилятор морозилки (rF), гейт по датчику оттайки. */
+    /* ПРАВКА 26.12 (доработка): сначала здесь был sensor1_raw — ошибка: R читает 0x00C5,
+       а в реконструкции это sensor4_raw (та же переменная, что в проверке +10 °C / 0x9F). */
     if (output_state & OUT_COMPRESSOR) {
-        if (!(alarm_blink_toggle != 0 && sensor4_raw > 0x4A))
+        if (timer_16_c == 0 || sensor4_raw < 0x4B)
             output_state |=  OUT_RELAY_PB1;
         else
             output_state &= ~OUT_RELAY_PB1;
@@ -1199,13 +1299,13 @@ static void emergency_compressor_cycle(void)
         output_state &= ~OUT_RELAY_PB1;
     }
 
-    /* 5. Вентилятор — по компрессору и таймеру двери */
-    if (output_state & OUT_COMPRESSOR) {
-        if (door_close_cnt1 == 0) output_state |=  OUT_FAN_EVAP;
-        else                      output_state &= ~OUT_FAN_EVAP;
-    } else {
+    /* 5. R 0x1D04..0x1D26: вентилятор испарителя по timer_16_d */
+    /* ПРАВКА 26.12: условие было door_close_cnt1 == 0 (0x01D9, выдержка min-off); R 0x1D04
+       читает 0x01E1 (timer_16_d, выдержка фазы оттайки), а 0x01D9 здесь не читается вовсе. */
+    if ((output_state & OUT_COMPRESSOR) && timer_16_d == 0)
+        output_state |=  OUT_FAN_EVAP;
+    else
         output_state &= ~OUT_FAN_EVAP;
-    }
 }
 
 /* ============================================================================
@@ -1237,9 +1337,9 @@ static void check_super_freeze_timer(void)
 
     timer_16_b = 0;
 
-    if (defrost_tmr3 != 0) {
-        if (sensor2_raw > 0x2F) return;
-        if (defrost_tmr2 != 0) return;
+    if (defrost_tmr3 != 0) {                  /* R 0x1BA4: 0x01EA != 0 */
+        if (sensor3_raw > 0x84) return;       /* R 0x1BAC: 0x00C7 >= 0x85 */
+        if (defrost_tmr5 != 0) return;        /* R 0x1BB4: 0x01EC != 0 */
         if (alarm_flags & 0x09) return;
     }
 
@@ -1277,13 +1377,16 @@ static void defrost_heating_phase(void)
 {
     defrost_flags &= ~0x03;                  /* сброс битов 0,1 */
 
-    /* Пороги FF/FRZ (индекс ff_table — 0..3) */
-    ff_thr_lo     = ff_table[ff_temp_val & 0x03];
-    ff_thr_hi     = ff_table[ff_temp_val & 0x03];
-    frz_fan_lo    = frz_temp_set - 12;
-    frz_fan_hi    = frz_temp_set - 7;
-    frz_damper_lo = frz_temp_set - 22;
-    frz_damper_hi = frz_temp_set - 17;
+    /* Пороги FF/FRZ — из лент SRAM-образа R (индекс = уставка) */
+    /* ПРАВКА 26.12: было ff_table[ff_temp_val & 0x03] и арифметика (при уставке 2 давала
+       246/251/236/241 из-за обёртки uint8); в R пороги читаются готовыми: R 0x16C6 (ff),
+       R 0x1310 (FRZ). */
+    ff_thr_lo     = ladder5(ff_table, ff_temp_val);
+    ff_thr_hi     = ff_thr_lo;
+    frz_fan_lo    = ladder5(frz_fan_lo_table, frz_temp_set);
+    frz_fan_hi    = ladder5(frz_fan_hi_table, frz_temp_set);
+    frz_damper_lo = ladder5(frz_damper_lo_table, frz_temp_set);
+    frz_damper_hi = ladder5(frz_damper_hi_table, frz_temp_set);
 
     if (sensor1_raw > ff_thr_lo) {
         /* "Тепло" — оттайка завершается */
@@ -1356,14 +1459,22 @@ static void defrost_drip_phase(void)
     else                                   sensor_valid_flags &= ~SV_CH1;
 
     /* Вентилятор / заслонка по sensor3 */
-    if (sensor3_raw < frz_fan_hi && timer_16_d == 0) {
+    /* R 0x1348..0x1370: включение при C7 >= frz_fan_lo (тёплый испаритель) */
+    /* ПРАВКА 26.12: было sensor3_raw < frz_fan_hi && timer_16_d == 0 — вентилятор включался
+       на ХОЛОДНОМ испарителе; в R 0x1358 (cp C7, fan_lo / brcs -> 0x1372) ветка идёт только
+       при C7 >= fan_lo, т.е. знак был перевёрнут. */
+    if (sensor3_raw >= frz_fan_lo && timer_16_d == 0) {
         if (sensor_valid_flags & 0x0C) {
             if (!(mode_state & MODE_DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
             else                            output_state &= ~OUT_FAN_EVAP;
             output_state |= OUT_DAMPER;
         }
     }
-    if (sensor3_raw >= frz_fan_lo) {
+    /* R 0x1372..0x1386: выключение при C7 <= frz_fan_hi, затем выдержка 60 с (timer_16_d) */
+    /* ПРАВКА 26.12: было sensor3_raw >= frz_fan_lo (порог включения в ветке выключения);
+       R 0x137A сравнивает cp 0x01D6 (fan_hi), C7 / brcs -> выход, т.е. отключение при
+       C7 <= fan_hi; вместе с правкой выше даёт гистерезис 2 ед. как в R. */
+    if (sensor3_raw <= frz_fan_hi) {
         if (sensor_valid_flags & 0x0C) {
             output_state &= ~(OUT_FAN_EVAP | OUT_DAMPER);
             timer_16_d = 0x3C;              /* 60 */
@@ -1518,50 +1629,64 @@ static void control_compressor(void)
  * ==========================================================================*/
 static void control_evaporator_fan(void)
 {
-    uint8_t thr_lo, thr_hi;
+    /* ПРАВКА 26.12: пороги вентилятора в R берутся из лент SRAM 0x00F4 (fan_lo)
+     * и 0x00F9 (fan_hi) по индексу 0x00C4:
+     *   R 0x12FE: Z = 0x00C4 - 12 + 0x100 = 0x00F4 + idx -> 0x01D5
+     *   R 0x131E: Z = 0x00C4 -  7 + 0x100 = 0x00F9 + idx -> 0x01D6
+     *   Super Cool: R 0x1308/0x1328 берёт 0x00F8 = 0x03 / 0x00FD = 0x05 (5-й элемент).
+     * БЫЛО: frz_temp_val - 12 / - 7 -> при уставке 2 получалось 0xF6/0xFB. */
+    uint8_t idx = (mode_state & MODE_SUPER_COOL) ? 4 : frz_temp_val;
 
-    if (!(mode_state & MODE_SUPER_COOL)) {
-        thr_lo = (uint8_t)(frz_temp_val - 0x0C);   /* -12 */
-        thr_hi = (uint8_t)(frz_temp_val - 7);      /* -7  */
-    } else {
-        thr_lo = 0xF8;
-        thr_hi = 0xFD;
-    }
+    frz_fan_lo = ladder5(frz_fan_lo_table, idx);
+    frz_fan_hi = ladder5(frz_fan_hi_table, idx);
 
     if (!(mode_state & MODE_DEFROST) &&
         (sensor_valid_flags & SV_CH1) &&
-        !(defrost_flags & DEFROST_ECO) &&
-        (output_state & OUT_COMPRESSOR)) {
+        !(defrost_flags & DEFROST_ECO)) {
 
-        if (sensor3_raw >= thr_lo) {
-            if (alarm_flags == 0) defrost_flags |= DEFROST_FAN_INHIBIT;
+        /* R 0x1348..0x1370: компрессор работает, C7 >= fan_lo и выдержка 0x01E1
+         * истекла -> запрос вентилятора (0x00BE.1). ПРАВКА: убрано условие
+         * «alarm_flags == 0» — в R 0x1350..0x1370 его нет. */
+        if ((output_state & OUT_COMPRESSOR) &&
+            sensor3_raw >= frz_fan_lo &&
+            timer_16_d == 0) {
+            defrost_flags |= DEFROST_FAN_INHIBIT;
         }
-    }
 
-    if (output_state & OUT_COMPRESSOR) {
-        if (sensor3_raw > thr_hi) {
+        if ((output_state & OUT_COMPRESSOR) && sensor3_raw > frz_fan_hi) {
+            /* R 0x137A..0x1384: компрессор вкл и C7 > fan_hi -> вентилятор
+             * не трогаем, сразу в хвост 0x13EE */
+        } else {
+            /* R 0x1386..0x13A4: снять запрос, вентилятор ВЫКЛ, 0x01E1 = 60 c.
+             * Сюда же идёт ветка «компрессор выключен» (R 0x1376: sbrs -> 0x1386).
+             * БЫЛО: ветка «компрессор выключен» уходила в блок 0x01F1.4, а
+             * выдержка писалась в comp_timer_16 вместо 0x01E1 (timer_16_d). */
             defrost_flags &= ~DEFROST_FAN_INHIBIT;
             output_state  &= ~OUT_FAN_EVAP;
-            comp_timer_16  = 0x3C;
-            return;
+            timer_16_d     = 0x3C;                 /* R 0x139A: 0x01E1 = 60 */
         }
-    }
-
-    if (!(sensor_valid_flags & 0x10)) {
-        defrost_flags |= DEFROST_FAN_INHIBIT;
-        sensor_valid_flags &= ~0x10;
     } else {
-        if (comp_timer_16 == 0) {
-            defrost_flags |= DEFROST_FAN_INHIBIT;
-            sensor_valid_flags &= ~0x10;
-        } else {
+        /* R 0x13A8..0x13BA: обычный цикл «не активен» */
+        if ((output_state & OUT_COMPRESSOR) && frz_fan_hi >= sensor3_raw) {
             defrost_flags &= ~DEFROST_FAN_INHIBIT;
+            output_state  &= ~OUT_FAN_EVAP;
+            timer_16_d     = 0x3C;
+        } else {
+            /* R 0x13BC..0x13EC: бит готовности 0x01F1.4 + выдержка */
+            if ((sensor_valid_flags & 0x10) && timer_16_d != 0) {
+                defrost_flags &= ~DEFROST_FAN_INHIBIT;
+            } else {
+                defrost_flags |= DEFROST_FAN_INHIBIT;
+                sensor_valid_flags &= ~0x10;
+            }
         }
     }
 
+    /* R 0x13EE..0x140C: собственно вентилятор — включается только когда
+     * выставлен запрос 0x00BE.1, с учётом двери ХК */
     if (defrost_flags & DEFROST_FAN_INHIBIT) {
         if (!(mode_state & MODE_DOOR1_OPEN)) output_state |=  OUT_FAN_EVAP;
-        else                            output_state &= ~OUT_FAN_EVAP;
+        else                                output_state &= ~OUT_FAN_EVAP;
     }
 }
 
@@ -1570,23 +1695,35 @@ static void control_evaporator_fan(void)
  * ==========================================================================*/
 static void control_damper_or_second_zone(void)
 {
-    uint8_t thr_lo, thr_hi;
+    /* ПРАВКА 26.12: пороги заслонки в R не считаются арифметикой, а берутся из
+     * лент SRAM 0x00EA (damper_lo) / 0x00EF (damper_hi) по индексу 0x00C4:
+     *   R 0x1236: Z = 0x00C4 - 0x16 + 0x100 = 0x00EA + idx  -> 0x01D3
+     *   R 0x1248: Z = 0x00C4 - 0x11 + 0x100 = 0x00EF + idx  -> 0x01D4
+     *   Super Cool (0x01BC.0): R 0x1256/0x125E берёт готовые 0x00EE = 0x86 и
+     *   0x00F3 = 0x88 (это 5-й элемент лент, т.е. то же зажатие индекса).
+     * БЫЛО: frz_temp_val - 0x16 / - 0x11 -> при уставке 2 получалось 0xEC/0xF1. */
+    uint8_t idx = (mode_state & MODE_SUPER_COOL) ? 4 : frz_temp_val;
 
-    if (!(mode_state & MODE_SUPER_COOL)) {
-        thr_lo = (uint8_t)(frz_temp_val - 0x16);   /* -22 */
-        thr_hi = (uint8_t)(frz_temp_val - 0x11);   /* -17 */
-    } else {
-        thr_lo = 0xEE;
-        thr_hi = 0xF3;
-    }
+    frz_damper_lo = ladder5(frz_damper_lo_table, idx);
+    frz_damper_hi = ladder5(frz_damper_hi_table, idx);
 
-    if (sensor3_raw < thr_lo) {
+    if (sensor3_raw < frz_damper_lo) {
         state_flags  |= 0x08;
         output_state |= OUT_DAMPER;
     }
-    if (sensor3_raw > thr_hi && (state_flags & 0x08)) {
+    if (sensor3_raw > frz_damper_hi && (state_flags & 0x08)) {
         state_flags  &= ~0x08;
         output_state &= ~OUT_DAMPER;
+    }
+
+    /* R 0x12AA..0x12EC — ПРОПУЩЕНО в реконструкции до 26.12: в режиме ECO
+     * заслонка ведётся компрессором, но только пока флаг 0x00BD.3 (тот же
+     * 0x08) снят — этот флаг и есть «просьба заслонки» от термостата:
+     *   компрессор выкл -> 0x00D1 |=  0x20 (R 0x12B2..0x12CA)
+     *   компрессор вкл -> 0x00D1 &= ~0x20 (R 0x12D0..0x12EC) */
+    if (!(state_flags & 0x08) && (defrost_flags & DEFROST_ECO)) {
+        if (output_state & OUT_COMPRESSOR) output_state &= ~OUT_DAMPER;
+        else                               output_state |=  OUT_DAMPER;
     }
 }
 
@@ -1595,11 +1732,18 @@ static void control_damper_or_second_zone(void)
  * ==========================================================================*/
 static void control_condenser_fan_or_valve(void)
 {
-    /* Управление клапаном PB1 по sensor4 (конденсатор) */
-    if ((output_state & OUT_COMPRESSOR) &&
-        !(mode_state & MODE_ANY_DOOR_OPEN)) {
-        if (sensor4_raw > 0x4A && !(alarm_flags & ALARM_SENSOR4))
-            output_state |= OUT_RELAY_PB1;
+    /* R 0x1CD4..0x1D02: PB1 (вентилятор морозилки, rF) = компрессор && (timer_16_c == 0
+       || датчик оттайки < 0x4B) */
+    /* ПРАВКА 26.12: было «(компрессор && нет открытой двери) -> PB1 по sensor4_raw > 0x4A
+       и без аварии датчика 4». R читает 0x00C5 со сравнением «< 0x4B», условия
+       двери в блоке 0x1CD4 нет; правило одно и то же для обеих функций (иначе две реализации
+       конфликтовали бы по порядку вызова) — приведено к одному виду. */
+    /* ПРАВКА 26.12 (доработка): sensor1_raw -> sensor4_raw: 0x00C5 в реконструкции — это
+       датчик оттайки (ADC1, вывод 36), а не датчик воздуха; и «клапан» — неверное слово: заслонок
+       в этой модели нет, PB1 = вентилятор морозилки (сервис-тест «rF»). */
+    if (output_state & OUT_COMPRESSOR) {
+        if (timer_16_c == 0 || sensor4_raw < 0x4B)
+            output_state |=  OUT_RELAY_PB1;
         else
             output_state &= ~OUT_RELAY_PB1;
     } else {
@@ -1929,6 +2073,14 @@ static void update_timers_1sec(void)
 /* ============================================================================
  *  ФИЛЬТР ADC  [быв. FUN_code_0594]
  *  Накопители adc_acc[4] усредняются, из них формируются sensor_filtered[].
+ *
+ *  ВАЖНО (сверено с R @0xB28..0xC4A, 26.12.2026): за одну секунду в
+ *  adc_acc[ch] копится РОВНО 255 выборок ADCH (счётчик adc_scan_state
+ *  доходит до 0xFF; та же арифметика в R: [0x01AD] == 0xFF). Оригинал берёт
+ *  СТАРШИЙ БАЙТ 16-битного накопителя -- R@0xB4E `ldd r16,Z+1` -- т.е.
+ *  делит сумму на 256 (сумма 255*202 = 51510 -> 201 = 0xC9).
+ *  Было `>> 1` + обрезка до uint8: 51510>>1 = 25755 -> 0x9B (мусор), из-за
+ *  чего sensor_filtered[] разъезжался и всё управление шло по битым данным.
  * ==========================================================================*/
 static void process_adc_filters(void)
 {
@@ -1937,7 +2089,7 @@ static void process_adc_filters(void)
         alarm_mask_copy = 0;
 
         for (uint8_t ch = 0; ch < 4; ch++) {
-            adc_temp_val = (uint8_t)(adc_acc[ch] >> 1);
+            adc_temp_val = (uint8_t)(adc_acc[ch] >> 8);   /* R@0xB4E: старший байт суммы 255 выборок */
             adc_acc[ch] = 0;
 
             if (!(task_flags & TASK_SENSOR_SYNC)) {
@@ -1952,11 +2104,16 @@ static void process_adc_filters(void)
 
         task_flags |= TASK_SENSOR_SYNC;
 
-        /* Применение к 4 датчикам */
-        sensor1_raw = sensor_filtered[0];
-        sensor2_raw = sensor_filtered[1];
+        /* Применение к 4 датчикам. Слот sf[m] набирает канал (1,2,3,0)[m]
+         * (см. комментарий у adc_channel_table):
+         *   sf[0]=0x00C5=ADC1=выв.36=оттайка МК    -> sensor4_raw
+         *   sf[1]=0x00C6=ADC2=выв.35=воздух МК     -> sensor1_raw
+         *   sf[2]=0x00C7=ADC3=выв.34=воздух ХК     -> sensor3_raw
+         *   sf[3]=0x00C8=ADC0=выв.37=испарит. ХК   -> sensor2_raw */
+        sensor4_raw = sensor_filtered[0];
+        sensor1_raw = sensor_filtered[1];
         sensor3_raw = sensor_filtered[2];
-        sensor4_raw = sensor_filtered[3];
+        sensor2_raw = sensor_filtered[3];
     }
 
     /* ВНИМАНИЕ ПО ТАЙМИНГУ (проверено симуляцией 26.12.2026). Флаг ставится
@@ -2599,6 +2756,27 @@ static void uart_service_protocol(void)
 
     UCSRB |= (1 << UDRIE);                  /* разрешить прерывание TX */
 }
+
+/* ============================================================================
+ *  ЖУРНАЛ ПРАВОК — дополнять при каждой правке (в тексте ей отвечает пометка «ПРАВКА <дата>: …»)
+ * ============================================================================
+ *  26.12.2026 — P13, сравнение выходных таймлайнов R <-> recon:
+ *    1. ff_table: 4 -> 5 элементов (+ 0x05)            R 0x00E5..0x00E9, ветка lds 0x00FD
+ *    2. Пороги FRZ: арифметика -> 4 ленты SRAM          R 0x1310 (fan), R 0x16C6 (ff)
+ *    3. ladder5(): зажим индекса на 5-м элементе        R 0x1310
+ *    4. Блок 0x1C94 сделан безусловным                R 0x1C94..0x1CA0
+ *    5. Пауза: alarm_blink_phase (было bl_toggle)      R 0x1CA2..0x1CB0 — 0x00DF
+ *    6. Выдержки: 16-битные timer_16_c/d                R 0x1CBC — 0x01DF/0x01E1 = 480/60
+ *    7. PB1: по датчику 1 (0x00C5), сравнение «< 0x4B»  R 0x1CD4..0x1D02 (0x1CE8, 0x1E04)
+ *    8. Вентилятор испарителя: по timer_16_d            R 0x1D04..0x1D26 — 0x01E1
+ *    9. Гистерезис испарителя развёрнут (вкл при C7 >= lo)  R 0x1348..0x1386
+ *   10. То же правило PB1 во второй функции              R 0x1CD4 (иначе две реализации
+ *       конфликтовали бы по порядку вызова)
+ *   11. Датчик в гейте PB1: sensor1_raw -> sensor4_raw    R 0x1CE8/0x1E04 читают 0x00C5
+ *       (это датчик оттайки МК, ADC1/выв.36, он же в проверке +10 °C / 0x9F)
+ *  Контроль: сборка 0 предупреждений, flash 16369, OSCCAL 0xAC;
+ *  результаты — fw_cmp\r_sim\sim_norm\ОТЧЁТ_P13_R_vs_recon.md
+ * ==========================================================================*/
 
 /* ============================================================================
  *  КОНЕЦ ФАЙЛА

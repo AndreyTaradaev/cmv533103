@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p71_chan.py", line 137, in <module>
+    main()
+  File "D:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p71_chan.py", line 134, in main
+    run(t)
+  File "D:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p71_chan.py", line 69, in run
+    anc = find_anchor(tag, b['elf'])
+  File "D:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p71_chan.py", line 59, in find_anchor
+    out = L.subprocess.run([os.path.join(os.path.dirname(L.GDBEXE), 'avr-nm.exe'),
+  File "d:\Python39_64\lib\subprocess.py", line 505, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "d:\Python39_64\lib\subprocess.py", line 951, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "d:\Python39_64\lib\subprocess.py", line 1420, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+FileNotFoundError: [WinError 2] Не удается найти указанный файл

@@ -1,0 +1,22 @@
+анкер 0x0CFC, точка 1: ['1       hw breakpoint  keep y   0x00000cfc']
+#1   wall   0.20 c (тик-в-тик  0.20 c) | uptime=0000 sec=00 min=00 tick100=00 tick10=00 adc=00 filt=00 00 00 00 row=7F seg=1F mux=1F | PORTD=63 PORTB=FF
+#2   wall   0.52 c (тик-в-тик  0.22 c) | uptime=0001 sec=01 min=00 tick100=00 tick10=00 adc=9B filt=36 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FF
+#3   wall   0.83 c (тик-в-тик  0.21 c) | uptime=0002 sec=02 min=00 tick100=00 tick10=00 adc=9B filt=37 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FE
+#4   wall   1.13 c (тик-в-тик  0.20 c) | uptime=0003 sec=03 min=00 tick100=00 tick10=00 adc=9B filt=38 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FE
+#5   wall   1.45 c (тик-в-тик  0.21 c) | uptime=0004 sec=04 min=00 tick100=00 tick10=00 adc=9B filt=39 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FF
+#6   wall   1.72 c (тик-в-тик  0.17 c) | uptime=0005 sec=05 min=00 tick100=00 tick10=00 adc=9B filt=3A 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=EB
+#7   wall   2.02 c (тик-в-тик  0.20 c) | uptime=0006 sec=06 min=00 tick100=00 tick10=00 adc=9B filt=3B 9B 9B 9B row=7F seg=1F mux=1F | PORTD=23 PORTB=EB
+#8   wall   2.32 c (тик-в-тик  0.20 c) | uptime=0007 sec=07 min=00 tick100=00 tick10=00 adc=9B filt=3C 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FF
+#9   wall   2.64 c (тик-в-тик  0.22 c) | uptime=0008 sec=08 min=00 tick100=00 tick10=00 adc=9B filt=3D 9B 9B 9B row=7F seg=1F mux=1F | PORTD=23 PORTB=FF
+#10  wall   2.93 c (тик-в-тик  0.20 c) | uptime=0009 sec=09 min=00 tick100=00 tick10=00 adc=9B filt=3E 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FF
+#11  wall   3.20 c (тик-в-тик  0.17 c) | uptime=000A sec=0A min=00 tick100=00 tick10=00 adc=9B filt=3F 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FD
+#12  wall   3.50 c (тик-в-тик  0.22 c) | uptime=000B sec=0B min=00 tick100=00 tick10=00 adc=9B filt=40 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FF
+#13  wall   3.80 c (тик-в-тик  0.20 c) | uptime=000C sec=0C min=00 tick100=00 tick10=00 adc=9B filt=41 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FD
+#14  wall   4.10 c (тик-в-тик  0.22 c) | uptime=000D sec=0D min=00 tick100=00 tick10=00 adc=9B filt=42 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FF
+#15  wall   4.42 c (тик-в-тик  0.22 c) | uptime=000E sec=0E min=00 tick100=00 tick10=00 adc=9B filt=43 9B 9B 9B row=7F seg=1F mux=1F | PORTD=63 PORTB=FF
+#16  wall   4.72 c (тик-в-тик  0.20 c) | uptime=000F sec=0F min=00 tick100=00 tick10=00 adc=9B filt=44 9B 9B 9B row=7F seg=1F mux=1F | PORTD=43 PORTB=FA
+#17  wall   5.02 c (тик-в-тик  0.20 c) | uptime=0010 sec=10 min=00 tick100=00 tick10=00 adc=9B filt=45 9B 9B 9B row=7F seg=1F mux=1F | PORTD=43 PORTB=FA
+#18  wall   5.34 c (тик-в-тик  0.22 c) | uptime=0011 sec=11 min=00 tick100=00 tick10=00 adc=9B filt=46 9B 9B 9B row=7F seg=1F mux=1F | PORTD=43 PORTB=FA
+#19  wall   5.64 c (тик-в-тик  0.20 c) | uptime=0012 sec=12 min=00 tick100=00 tick10=00 adc=9B filt=47 9B 9B 9B row=7F seg=1F mux=1F | PORTD=43 PORTB=FA
+#20  wall   5.94 c (тик-в-тик  0.20 c) | uptime=0013 sec=13 min=00 tick100=00 tick10=00 adc=9B filt=48 9B 9B 9B row=7F seg=1F mux=1F | PORTD=43 PORTB=FA
+итого 20 проб за 6.0 c wall

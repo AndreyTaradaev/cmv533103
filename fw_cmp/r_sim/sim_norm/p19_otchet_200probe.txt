@@ -1,0 +1,146 @@
+# P19: ОРИГИНАЛ (R) против РЕКОНСТРУКЦИИ в simavr
+# стимул p11_all.vcd (рампа 4 датчиков +29 -> -30 C, дверь закрыта, EEPROM пуст),
+# выборка каждые 1000 тиков TIMER2_OVF = 1.04 c, проб 200, окно 208 c
+# анкеры: R 0x306C, recon 0x099E; образы: R R_wrap.hex, recon main.elf
+
+===== ФАЗА 0: подряд идущие тики (проверка анкера) =====
+  R:
+    tick   1  DDRD=62 PORTD=63 DDRC=C3 PORTC=3C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION row=00 seg=00
+    tick   2  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=FE seg=0F
+    tick   3  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=7F seg=1F
+    tick   4  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=BF seg=0D
+    tick   5  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=DF seg=1E
+    tick   6  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=EF seg=1F
+    tick   7  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=F7 seg=1F
+    tick   8  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=FB seg=1F
+  recon:
+    tick   1  DDRD=62 PORTD=63 DDRC=C3 PORTC=3C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION row=00 seg=00
+    tick   2  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=BF seg=1E
+    tick   3  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=DF seg=1E
+    tick   4  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=EF seg=1F
+    tick   5  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=F7 seg=1F
+    tick   6  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=FB seg=1F
+    tick   7  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=FD seg=1F
+    tick   8  DDRD=62 PORTD=63 DDRC=C3 PORTC=7C DDRB=3F PORTB=FF | COMPR TEN-MK TEN-HK FAN-MK FAN-HK BUZZ ION DISP-STB row=FE seg=0F
+
+----- A. GPIO (PIND/DDRD/PORTD PINC/DDRC/PORTC PINB/DDRB/PORTB) -----
+  t=   0.00  R[ok  ] 63 62 63 3C C3 3C FF 3F FF   | recon[ok  ] 63 62 63 3C C3 3C FF 3F FF   
+  t=   0.00  R[ok  ] 63 62 63 7C C3 7C FF 3F FF   | recon[ok  ] 63 62 63 7C C3 7C FF 3F FF   
+  t=   2.09  R[ok  ] 63 62 63 7C C3 7C FE 3F FE   | recon[ok  ] 63 62 63 7C C3 7C FE 3F FE   
+  t=   4.17  R[ok  ] 63 62 63 7C C3 7C FF 3F FF   | recon[ok  ] 63 62 63 7C C3 7C FF 3F FF   
+  t=   5.21  R[ok  ] 63 62 63 7C C3 7C EB 3F EB   | recon[ok  ] 63 62 63 7C C3 7C EB 3F EB   
+  t=   7.29  R[ok  ] 63 62 63 7C C3 7C FF 3F FF   | recon[ok  ] 63 62 63 7C C3 7C FF 3F FF   
+  t=   8.33  R[ok  ] 23 62 23 7C C3 7C FF 3F FF   | recon[ok  ] 23 62 23 7C C3 7C FF 3F FF   
+  t=  10.41  R[ok  ] 63 62 63 7C C3 7C FF 3F FF   | recon[ok  ] 63 62 63 7C C3 7C FF 3F FF   
+  t=  11.45  R[ok  ] 63 62 63 7C C3 7C FD 3F FD   | recon[ok  ] 63 62 63 7C C3 7C FD 3F FD   
+  t=  13.53  R[ok  ] 63 62 63 7C C3 7C FF 3F FF   | recon[ok  ] 63 62 63 7C C3 7C FF 3F FF   
+  t=  14.57  R[ok  ] 43 62 43 7C C3 7C FF 3F FF   | recon[ok  ] 43 62 43 7C C3 7C FF 3F FF   
+  t= 104.01  R[DIFF] 43 62 43 7C C3 7C FF 3F FF   | recon[DIFF] 43 62 43 7C C3 7C FE 3F FE   
+  t= 105.05  R[ok  ] 43 62 43 7C C3 7C FE 3F FE   | recon[ok  ] 43 62 43 7C C3 7C FE 3F FE   
+  t= 167.45  R[ok  ] 43 62 43 7C C3 7C FC 3F FC   | recon[ok  ] 43 62 43 7C C3 7C FC 3F FC   
+  проб с расхождением GPIO: 1 из 200 (первое t=104.01 c)
+
+----- B. ОБРАЗ ИНДИКАЦИИ: R disp_seg 0x00D7..0x00DE vs recon disp_seg 0x011C..0x0123 -----
+  t=   0.00  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 1F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=   0.00  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=   0.00  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=   0.01  R[DIFF] 1F 1F 1F 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=   0.01  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=   1.05  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=   2.09  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  12.49  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  14.57  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  15.61  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  18.73  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1E 1F 1F 1F 1F 1F
+  t=  20.81  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  21.85  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  27.05  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  36.41  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  37.45  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F
+  t=  41.61  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  42.65  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  45.77  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  46.81  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  47.85  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  48.89  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  49.93  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  57.21  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  58.25  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  59.29  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  62.41  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  63.45  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  70.73  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  71.77  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  72.81  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  78.01  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  79.05  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  82.17  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  83.21  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F
+  t=  92.57  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  93.61  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t=  96.73  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F
+  t=  98.81  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t=  99.85  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 100.89  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 102.97  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F
+  t= 107.13  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 1F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 108.17  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t= 109.21  R[DIFF] 1F 1F 1F 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 110.25  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 112.33  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t= 113.37  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 114.41  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 116.49  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t= 120.65  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t= 127.93  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 128.97  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 130.01  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t= 131.05  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 1F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 132.09  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 143.53  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t= 146.65  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 147.69  R[DIFF] 1F 1F 1E 1F 1F 1F 1F 1F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t= 148.73  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 149.77  R[DIFF] 1F 1F 1F 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 150.81  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 151.85  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t= 156.01  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  t= 163.29  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F
+  t= 167.45  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F
+  t= 173.69  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 174.73  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 175.77  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 176.81  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F
+  t= 179.93  R[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 180.97  R[ok] 1F 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1F 0D 1E 1F 1F 1F 1F 0F
+  t= 183.05  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1E 1F 1F 1F 1F 0F
+  t= 191.37  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 1F 1F 1F 1F 1F 1F 0F
+  t= 197.61  R[DIFF] 1F 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1F 0F 1E 1F 1F 1F 1F 0F
+  проб с расхождением образа: 55 из 200 (первое t=0.00 c)
+
+----- C. ПАРА ПАНЕЛИ (строка/сегменты) -----
+  R 0x0209 vs recon 0x00C6: расхождений 199 из 200 (первое t=0.00 c)
+  R 0x020A vs recon 0x00C5: расхождений 197 из 200 (первое t=0.00 c)
+
+----- D. СОСТОЯНИЕ (таблица соответствия R <-> recon) -----
+  state_flags      R@00BD recon@013E: расхождений   1 из 200 (первое t=104.01 c) -> R=00 recon=08 | окно R[00 00 08 08] recon[00 08 08 08]
+  sensor_status    R@00C0 recon@013B: расхождений   0 из 200
+  ff_temp_set      R@00C1 recon@013A: расхождений   0 из 200
+  ff_temp_val      R@00C2 recon@0139: расхождений   0 из 200
+  frz_temp_set     R@00C3 recon@0138: расхождений   0 из 200
+  frz_temp_val     R@00C4 recon@0137: расхождений   0 из 200
+  defrost_retry    R@00CB recon@0130: расхождений   0 из 200
+  cfg_val_19       R@00CC recon@012F: расхождений   0 из 200
+  defrost_counter  R@00CD recon@012E: расхождений   0 из 200
+  mode_state       R@00CE recon@00F2: расхождений   8 из 200 (первое t=0.00 c) -> R=00 recon=1A | окно R[00 00 00] recon[1A 1A 1A]
+  alarm_flags      R@00CF recon@013F: расхождений   0 из 200
+
+----- E. ДАТЧИКИ (R коды 0x00C5..0x00C8 vs recon sensor_filtered) -----
+  sensor_c5 R@00C5 recon@0101: расхождений  23 из 200 (первое t=48.89 c, R=BA recon=B9)
+  sensor_c6 R@00C6 recon@0102: расхождений  23 из 200 (первое t=48.89 c, R=BA recon=B9)
+  sensor_c7 R@00C7 recon@0103: расхождений  23 из 200 (первое t=48.89 c, R=BA recon=B9)
+  sensor_c8 R@00C8 recon@0104: расхождений  23 из 200 (первое t=48.89 c, R=BA recon=B9)
+
+===== ВЕРДИКТ =====
+  расхождение GPIO: 1 проб из 200
+  расхождение образа индикации: 197 проб из 200

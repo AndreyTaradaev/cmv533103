@@ -1,0 +1,7 @@
+$timescale 1us $end
+$scope module logic $end
+$var wire 1 % iogD_3 $end
+$upscope $end
+$enddefinitions $end
+#0 0%
+#5000000 0%

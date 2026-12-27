@@ -1,0 +1,10 @@
+`d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\main.elf' has changed; re-reading symbols.
+0x00000000 in __vectors ()
+Breakpoint 1 at 0x9c0
+Note: automatically using hardware breakpoints for read-only addresses.
+
+Breakpoint 1, 0x000009c0 in __vector_4 ()
+=== PIND/state ===
+0x800030:	0x6b
+0x800032:	0x63
+[Inferior 1 (Remote target) detached]

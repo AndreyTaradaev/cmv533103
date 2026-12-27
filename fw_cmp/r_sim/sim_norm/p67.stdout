@@ -1,0 +1,1621 @@
+       60 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DDC:EEPROM-ожидание 2
+(gdb) PC=2ddc SP=800099
+(gdb) SYNC00014
+
+(gdb) => 0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+   0x2de4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11748>:	sbi	0x1c, 0	; 28
+   0x2de6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11750>:	in	r16, 0x1d	; 29
+   0x2de8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11752>:	ret
+   0x2dea <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11754>:	movw	r18, r26
+   0x2dec <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11756>:	ldi	r30, 0xC1	; 193
+   0x2dee <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11758>:	ldi	r31, 0x01	; 1
+   0x2df0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11760>:	ld	r16, Z
+   0x2df2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11762>:	sbrs	r16, 0
+(gdb) SYNC00015
+
+      120 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DCC:EEPROM-ожидание 1
+(gdb) PC=2dcc SP=800099
+(gdb) SYNC00024
+
+(gdb) => 0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>:	sbic	0x1c, 1	; 28
+   0x2dce <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11726>:	rjmp	.-4      	;  0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>
+   0x2dd0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11728>:	out	0x1f, r17	; 31
+   0x2dd2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11730>:	out	0x1e, r16	; 30
+   0x2dd4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11732>:	out	0x1d, r18	; 29
+   0x2dd6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11734>:	sbi	0x1c, 2	; 28
+   0x2dd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11736>:	sbi	0x1c, 1	; 28
+   0x2dda <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11738>:	ret
+   0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+(gdb) SYNC00025
+
+      180 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DCC:EEPROM-ожидание 1
+(gdb) PC=2dcc SP=800099
+(gdb) SYNC00034
+
+(gdb) => 0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>:	sbic	0x1c, 1	; 28
+   0x2dce <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11726>:	rjmp	.-4      	;  0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>
+   0x2dd0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11728>:	out	0x1f, r17	; 31
+   0x2dd2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11730>:	out	0x1e, r16	; 30
+   0x2dd4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11732>:	out	0x1d, r18	; 29
+   0x2dd6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11734>:	sbi	0x1c, 2	; 28
+   0x2dd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11736>:	sbi	0x1c, 1	; 28
+   0x2dda <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11738>:	ret
+   0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+(gdb) SYNC00035
+
+      240 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DCC:EEPROM-ожидание 1
+(gdb) PC=2dcc SP=800099
+(gdb) SYNC00044
+
+(gdb) => 0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>:	sbic	0x1c, 1	; 28
+   0x2dce <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11726>:	rjmp	.-4      	;  0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>
+   0x2dd0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11728>:	out	0x1f, r17	; 31
+   0x2dd2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11730>:	out	0x1e, r16	; 30
+   0x2dd4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11732>:	out	0x1d, r18	; 29
+   0x2dd6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11734>:	sbi	0x1c, 2	; 28
+   0x2dd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11736>:	sbi	0x1c, 1	; 28
+   0x2dda <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11738>:	ret
+   0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+(gdb) SYNC00045
+
+      300 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DCC:EEPROM-ожидание 1
+(gdb) PC=2dcc SP=800099
+(gdb) SYNC00054
+
+(gdb) => 0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>:	sbic	0x1c, 1	; 28
+   0x2dce <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11726>:	rjmp	.-4      	;  0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>
+   0x2dd0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11728>:	out	0x1f, r17	; 31
+   0x2dd2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11730>:	out	0x1e, r16	; 30
+   0x2dd4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11732>:	out	0x1d, r18	; 29
+   0x2dd6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11734>:	sbi	0x1c, 2	; 28
+   0x2dd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11736>:	sbi	0x1c, 1	; 28
+   0x2dda <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11738>:	ret
+   0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+(gdb) SYNC00055
+
+      360 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DCC:EEPROM-ожидание 1
+(gdb) PC=2dcc SP=800099
+(gdb) SYNC00064
+
+(gdb) => 0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>:	sbic	0x1c, 1	; 28
+   0x2dce <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11726>:	rjmp	.-4      	;  0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>
+   0x2dd0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11728>:	out	0x1f, r17	; 31
+   0x2dd2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11730>:	out	0x1e, r16	; 30
+   0x2dd4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11732>:	out	0x1d, r18	; 29
+   0x2dd6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11734>:	sbi	0x1c, 2	; 28
+   0x2dd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11736>:	sbi	0x1c, 1	; 28
+   0x2dda <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11738>:	ret
+   0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+(gdb) SYNC00065
+
+      420 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DCC:EEPROM-ожидание 1
+(gdb) PC=2dcc SP=800099
+(gdb) SYNC00074
+
+(gdb) => 0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>:	sbic	0x1c, 1	; 28
+   0x2dce <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11726>:	rjmp	.-4      	;  0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>
+   0x2dd0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11728>:	out	0x1f, r17	; 31
+   0x2dd2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11730>:	out	0x1e, r16	; 30
+   0x2dd4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11732>:	out	0x1d, r18	; 29
+   0x2dd6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11734>:	sbi	0x1c, 2	; 28
+   0x2dd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11736>:	sbi	0x1c, 1	; 28
+   0x2dda <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11738>:	ret
+   0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+(gdb) SYNC00075
+
+      480 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DCC:EEPROM-ожидание 1
+(gdb) PC=2dcc SP=800099
+(gdb) SYNC00084
+
+(gdb) => 0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>:	sbic	0x1c, 1	; 28
+   0x2dce <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11726>:	rjmp	.-4      	;  0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>
+   0x2dd0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11728>:	out	0x1f, r17	; 31
+   0x2dd2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11730>:	out	0x1e, r16	; 30
+   0x2dd4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11732>:	out	0x1d, r18	; 29
+   0x2dd6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11734>:	sbi	0x1c, 2	; 28
+   0x2dd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11736>:	sbi	0x1c, 1	; 28
+   0x2dda <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11738>:	ret
+   0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+(gdb) SYNC00085
+
+      540 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DCC:EEPROM-ожидание 1
+(gdb) PC=2dcc SP=800099
+(gdb) SYNC00094
+
+(gdb) => 0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>:	sbic	0x1c, 1	; 28
+   0x2dce <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11726>:	rjmp	.-4      	;  0x2dcc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11724>
+   0x2dd0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11728>:	out	0x1f, r17	; 31
+   0x2dd2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11730>:	out	0x1e, r16	; 30
+   0x2dd4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11732>:	out	0x1d, r18	; 29
+   0x2dd6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11734>:	sbi	0x1c, 2	; 28
+   0x2dd8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11736>:	sbi	0x1c, 1	; 28
+   0x2dda <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11738>:	ret
+   0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+(gdb) SYNC00095
+
+      600 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DDC:EEPROM-ожидание 2
+(gdb) PC=2ddc SP=800099
+(gdb) SYNC00104
+
+(gdb) => 0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+   0x2de4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11748>:	sbi	0x1c, 0	; 28
+   0x2de6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11750>:	in	r16, 0x1d	; 29
+   0x2de8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11752>:	ret
+   0x2dea <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11754>:	movw	r18, r26
+   0x2dec <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11756>:	ldi	r30, 0xC1	; 193
+   0x2dee <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11758>:	ldi	r31, 0x01	; 1
+   0x2df0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11760>:	ld	r16, Z
+   0x2df2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11762>:	sbrs	r16, 0
+(gdb) SYNC00105
+
+      660 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DDC:EEPROM-ожидание 2
+(gdb) PC=2ddc SP=800099
+(gdb) SYNC00114
+
+(gdb) => 0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+   0x2de4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11748>:	sbi	0x1c, 0	; 28
+   0x2de6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11750>:	in	r16, 0x1d	; 29
+   0x2de8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11752>:	ret
+   0x2dea <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11754>:	movw	r18, r26
+   0x2dec <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11756>:	ldi	r30, 0xC1	; 193
+   0x2dee <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11758>:	ldi	r31, 0x01	; 1
+   0x2df0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11760>:	ld	r16, Z
+   0x2df2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11762>:	sbrs	r16, 0
+(gdb) SYNC00115
+
+      720 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DDC:EEPROM-ожидание 2
+(gdb) PC=2ddc SP=800099
+(gdb) SYNC00124
+
+(gdb) => 0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+   0x2de4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11748>:	sbi	0x1c, 0	; 28
+   0x2de6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11750>:	in	r16, 0x1d	; 29
+   0x2de8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11752>:	ret
+   0x2dea <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11754>:	movw	r18, r26
+   0x2dec <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11756>:	ldi	r30, 0xC1	; 193
+   0x2dee <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11758>:	ldi	r31, 0x01	; 1
+   0x2df0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11760>:	ld	r16, Z
+   0x2df2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11762>:	sbrs	r16, 0
+(gdb) SYNC00125
+
+      780 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DDC:EEPROM-ожидание 2
+(gdb) PC=2ddc SP=800099
+(gdb) SYNC00134
+
+(gdb) => 0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+   0x2de4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11748>:	sbi	0x1c, 0	; 28
+   0x2de6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11750>:	in	r16, 0x1d	; 29
+   0x2de8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11752>:	ret
+   0x2dea <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11754>:	movw	r18, r26
+   0x2dec <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11756>:	ldi	r30, 0xC1	; 193
+   0x2dee <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11758>:	ldi	r31, 0x01	; 1
+   0x2df0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11760>:	ld	r16, Z
+   0x2df2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11762>:	sbrs	r16, 0
+(gdb) SYNC00135
+
+      840 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DDC:EEPROM-ожидание 2
+(gdb) PC=2ddc SP=800099
+(gdb) SYNC00144
+
+(gdb) => 0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+   0x2de4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11748>:	sbi	0x1c, 0	; 28
+   0x2de6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11750>:	in	r16, 0x1d	; 29
+   0x2de8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11752>:	ret
+   0x2dea <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11754>:	movw	r18, r26
+   0x2dec <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11756>:	ldi	r30, 0xC1	; 193
+   0x2dee <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11758>:	ldi	r31, 0x01	; 1
+   0x2df0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11760>:	ld	r16, Z
+   0x2df2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11762>:	sbrs	r16, 0
+(gdb) SYNC00145
+
+      900 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DDC:EEPROM-ожидание 2
+(gdb) PC=2ddc SP=800099
+(gdb) SYNC00154
+
+(gdb) => 0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+   0x2de4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11748>:	sbi	0x1c, 0	; 28
+   0x2de6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11750>:	in	r16, 0x1d	; 29
+   0x2de8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11752>:	ret
+   0x2dea <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11754>:	movw	r18, r26
+   0x2dec <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11756>:	ldi	r30, 0xC1	; 193
+   0x2dee <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11758>:	ldi	r31, 0x01	; 1
+   0x2df0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11760>:	ld	r16, Z
+   0x2df2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11762>:	sbrs	r16, 0
+(gdb) SYNC00155
+
+      960 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2DDC:EEPROM-ожидание 2
+(gdb) PC=2ddc SP=800099
+(gdb) SYNC00164
+
+(gdb) => 0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>:	sbic	0x1c, 1	; 28
+   0x2dde <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11742>:	rjmp	.-4      	;  0x2ddc <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11740>
+   0x2de0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11744>:	out	0x1f, r17	; 31
+   0x2de2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11746>:	out	0x1e, r16	; 30
+   0x2de4 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11748>:	sbi	0x1c, 0	; 28
+   0x2de6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11750>:	in	r16, 0x1d	; 29
+   0x2de8 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11752>:	ret
+   0x2dea <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11754>:	movw	r18, r26
+   0x2dec <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11756>:	ldi	r30, 0xC1	; 193
+   0x2dee <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11758>:	ldi	r31, 0x01	; 1
+   0x2df0 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11760>:	ld	r16, Z
+   0x2df2 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11762>:	sbrs	r16, 0
+(gdb) SYNC00165
+
+     1020 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00174
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00175
+
+     1080 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00184
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00185
+
+     1140 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00194
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00195
+
+     1200 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00204
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00205
+
+     1260 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00214
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00215
+
+     1320 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00224
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00225
+
+     1380 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00234
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00235
+
+     1440 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00244
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00245
+
+     1500 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00254
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00255
+
+     1560 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00264
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00265
+
+     1620 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00274
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00275
+
+     1680 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00284
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00285
+
+     1740 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00294
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00295
+
+     1800 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00304
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00305
+
+     1860 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00314
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00315
+
+     1920 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00324
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00325
+
+     1980 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00334
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00335
+
+     2040 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00344
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00345
+
+     2100 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00354
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00355
+
+     2160 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00364
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00365
+
+     2220 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00374
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00375
+
+     2280 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00384
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00385
+
+     2340 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00394
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00395
+
+     2400 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00404
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00405
+
+     2460 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00414
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00415
+
+     2520 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00424
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00425
+
+     2580 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00434
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00435
+
+     2640 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00444
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00445
+
+     2700 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00454
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00455
+
+     2760 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00464
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00465
+
+     2820 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00474
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00475
+
+     2880 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00484
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00485
+
+     2940 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00494
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00495
+
+     3000 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00504
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00505
+
+     3060 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00514
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00515
+
+     3120 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00524
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00525
+
+     3180 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00534
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00535
+
+     3240 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00544
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00545
+
+     3300 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00554
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00555
+
+     3360 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00564
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00565
+
+     3420 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00574
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00575
+
+     3480 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00584
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00585
+
+     3540 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00594
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00595
+
+     3600 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00604
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00605
+
+     3660 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00614
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00615
+
+     3720 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00624
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00625
+
+     3780 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00634
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00635
+
+     3840 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00644
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00645
+
+     3900 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00654
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00655
+
+     3960 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00664
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00665
+
+     4020 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00674
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00675
+
+     4080 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00684
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00685
+
+     4140 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00694
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00695
+
+     4200 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00704
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00705
+
+     4260 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00714
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00715
+
+     4320 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00724
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00725
+
+     4380 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00734
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00735
+
+     4440 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00744
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00745
+
+     4500 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00754
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00755
+
+     4560 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00764
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00765
+
+     4620 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00774
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00775
+
+     4680 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00784
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00785
+
+     4740 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00794
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00795
+
+     4800 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00804
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00805
+
+     4860 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00814
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00815
+
+     4920 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00824
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00825
+
+     4980 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00834
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00835
+
+     5040 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00844
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00845
+
+     5100 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00854
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00855
+
+     5160 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00864
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00865
+
+     5220 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 02 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00874
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00875
+
+     5280 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00884
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00885
+
+     5340 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00894
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00895
+
+     5400 | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 | EECR=00 | ТОЧКА 0x2B82:button_mode_update: код 8 (сброс)
+(gdb) PC=2b82 SP=80009b
+(gdb) SYNC00904
+
+(gdb) => 0x2b82 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11138>:	ldi	r16, 0x08	; 8
+   0x2b84 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11140>:	sts	0x01F3, r16	;  0x8001f3
+   0x2b88 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11144>:	ldi	r30, 0xA4	; 164
+   0x2b8a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11146>:	ldi	r31, 0x00	; 0
+   0x2b8c <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11148>:	ld	r16, Z
+   0x2b8e <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11150>:	ldd	r17, Z+1	; 0x01
+   0x2b90 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11152>:	ldd	r18, Z+2	; 0x02
+   0x2b92 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11154>:	ldd	r19, Z+3	; 0x03
+   0x2b94 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11156>:	or	r16, r17
+   0x2b96 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11158>:	or	r16, r18
+   0x2b98 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11160>:	or	r16, r19
+   0x2b9a <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11162>:	brne	.+42     	;  0x2bc6 <_binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start+11206>
+(gdb) SYNC00905
+
+--- ИТОГ P67: wall 84 c -> d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p67.txt

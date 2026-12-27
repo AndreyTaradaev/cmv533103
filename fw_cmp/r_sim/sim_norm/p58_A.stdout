@@ -1,0 +1,16 @@
+P58A старт: НОРМАЛЬНЫЙ ЦИКЛ: двери 30-33, 90-92, 150-153 мин
+сэмплов 213, модельное время 3.00 ч
+  сэмпл    0/213  t=    0.0 c (0.00 ч)  секR= 1  шаг  1 c  wall 2 c  ETA 512 c
+  сэмпл   10/213  t=  600.0 c (0.17 ч)  секR= 1  шаг 60 c  wall 55 c  ETA 1012 c
+  сэмпл   20/213  t= 1200.0 c (0.33 ч)  секR= 1  шаг 60 c  wall 109 c  ETA 998 c
+  сэмпл   30/213  t= 1720.0 c (0.48 ч)  секR=41  шаг 20 c  wall 158 c  ETA 930 c
+  сэмпл   40/213  t= 1920.0 c (0.53 ч)  секR= 1  шаг 20 c  wall 180 c  ETA 756 c
+  сэмпл   50/213  t= 2160.0 c (0.60 ч)  секR= 1  шаг 60 c  wall 204 c  ETA 647 c
+  сэмпл   60/213  t= 2760.0 c (0.77 ч)  секR= 1  шаг 60 c  wall 261 c  ETA 650 c
+  сэмпл   70/213  t= 3360.0 c (0.93 ч)  секR= 1  шаг 60 c  wall 312 c  ETA 624 c
+  сэмпл   80/213  t= 3960.0 c (1.10 ч)  секR= 1  шаг 60 c  wall 368 c  ETA 599 c
+--- ИТОГ P58A: сэмплов 88, wall 1010 c, стоп на сэмпле 88 (t=4440 c): gdb timeout (continue), last:
+(gdb) Continuing.
+warning: Exception condition detected on fd 600
+
+--- файл d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p58_A.txt

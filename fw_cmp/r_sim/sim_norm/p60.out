@@ -1,0 +1,20 @@
+i=  0  t~    0 c  (  0.0 мин)  0x01A7=P  wall 0 c
+i=  1  t~   60 c  (  1.0 мин)  0x01A7=.=  wall 3 c
+i=  2  t~  120 c  (  2.0 мин)  0x01A7=m(  wall 6 c
+i= 10  t~  600 c  ( 10.0 мин)  0x01A7={.  wall 30 c
+i= 20  t~ 1200 c  ( 20.0 мин)  0x01A7=   wall 60 c
+i= 30  t~ 1800 c  ( 30.0 мин)  0x01A7=~  wall 90 c
+i= 40  t~ 2400 c  ( 40.0 мин)  0x01A7=�D  wall 120 c
+i= 50  t~ 3000 c  ( 50.0 мин)  0x01A7=`(  wall 150 c
+i= 60  t~ 3600 c  ( 60.0 мин)  0x01A7=e  wall 180 c
+i= 70  t~ 4200 c  ( 70.0 мин)  0x01A7=  wall 211 c
+=== ТАЙМАУТ continue на итерации 74 (модельное t ~ 4440 c) ===
+simavr жив: False
+simavr log: 'Loaded 1 section(s) of ihex\nLoad HEX flash 00000000, 16384 at 00000000\navr_gdb_init listening on port 1250\n'
+--- info registers pc: НЕ ОТВЕЧАЕТ (gdb timeout (info registers pc), last:
+)
+--- x/6i $pc: НЕ ОТВЕЧАЕТ (gdb timeout (x/6i $pc), last:
+)
+--- info registers sp: НЕ ОТВЕЧАЕТ (gdb timeout (info registers sp), last:
+)
+лог: D:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p60.log

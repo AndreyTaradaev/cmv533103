@@ -1,0 +1,5 @@
+Adding trace trace on address 0x0032, mask 0xff ('PD')
+Adding trace trace on address 0x0038, mask 0xff ('PB')
+Loaded 11750 bytes at 0
+Loaded 38 bytes at 800060
+Unexpected extra Flash data: 1 bytes at 3ff0.

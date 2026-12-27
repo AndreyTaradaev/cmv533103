@@ -1,0 +1,1219 @@
+VCD: двери ЗАКРЫТЫ (PD3/PD4 = 0), горизонт 132 с
+АЦП: adc0_1=0x46 (+0 C), adc0_2=0x7F (+0 C), adc0_3=0xB8 (+0 C), adc0_0=0x8F (+0 C)
+    скан-индекс 0 -> adc0_1
+    скан-индекс 1 -> adc0_2
+    скан-индекс 2 -> adc0_3
+    скан-индекс 3 -> adc0_0
+t=   1.0 acc=16870,30480,44160,34320 /code=241.0,240.0,240.0,240.0 A2=00 A3=FF AD=F0 B9=00
+        C0..C6=00 00 00 02 02 00 00  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+t=   2.0 acc=15820,28702,41400,32175 /code=226.0,226.0,225.0,225.0 A2=00 A3=23 AD=E1 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00B8                    00 -> 10
+        CHG 0x00B9 gate_B9            00 -> 08
+        CHG 0x00BB                    00 -> 02
+        CHG 0x00C5 comp_flags         00 -> 45
+        CHG 0x00C6 ?C6                00 -> 7E
+        CHG 0x00C7                    00 -> B7
+        CHG 0x00C8                    00 -> 8E
+        CHG 0x00D2                    04 -> 03
+        CHG 0x00D5                    02 -> 04
+        CHG 0x00D8                    0D -> 1F
+        CHG 0x00DE                    0F -> 1F
+        CHG 0x01A3 sample_hi          FF -> 23
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                01 -> 03
+        CHG 0x01A6 ?A6                60 -> 5C
+        CHG 0x01A7 ?A7                00 -> 01
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        F0 -> E1
+        CHG 0x01B8                    00 -> 0C
+        CHG 0x01B9                    00 -> 1E
+        CHG 0x01BA                    00 -> 32
+        CHG 0x01BB                    00 -> 23
+        CHG 0x01C3                    00 -> 01
+        CHG 0x01CF btn_hold_tick      EF -> FF
+        CHG 0x01D9                    00 -> 0A
+        CHG 0x01E3                    00 -> 19
+        CHG 0x0206                    00 -> 01
+        CHG 0x0209                    FE -> BF
+        CHG 0x020A                    0F -> 0D
+        CHG 0x021F                    00 -> 01
+t=   3.0 acc=14770,26797,38824,30030 /code=211.0,211.0,211.0,210.0 A2=00 A3=23 AD=D2 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FE PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D1 B4_0 B1_0 PD6_0
+        CHG 0x00D1                    00 -> 20
+        CHG 0x00D8                    1F -> 0D
+        CHG 0x00DE                    1F -> 0F
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                03 -> 05
+        CHG 0x01A6 ?A6                5C -> 58
+        CHG 0x01A7 ?A7                01 -> 02
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        E1 -> D2
+        CHG 0x01C3                    01 -> 02
+        CHG 0x0206                    01 -> 02
+        CHG 0x0209                    BF -> EF
+        CHG 0x020A                    0D -> 1F
+        CHG 0x021F                    01 -> 00
+        CHG IO 0x18 FF -> FE
+t=   4.0 acc=13720,24892,36064,28028 /code=196.0,196.0,196.0,196.0 A2=00 A3=23 AD=C4 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FE PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D1 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                05 -> 07
+        CHG 0x01A6 ?A6                58 -> 54
+        CHG 0x01A7 ?A7                02 -> 03
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        D2 -> C4
+        CHG 0x01C3                    02 -> 03
+        CHG 0x0206                    02 -> 03
+        CHG 0x0209                    EF -> FB
+        CHG 0x021F                    00 -> 01
+t=   5.0 acc=12740,22987,33304,25883 /code=182.0,181.0,181.0,181.0 A2=00 A3=23 AD=B5 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D1                    20 -> 00
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                07 -> 09
+        CHG 0x01A6 ?A6                54 -> 50
+        CHG 0x01A7 ?A7                03 -> 04
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        C4 -> B5
+        CHG 0x01C3                    03 -> 04
+        CHG 0x0206                    03 -> 04
+        CHG 0x0209                    FB -> FE
+        CHG 0x020A                    1F -> 0F
+        CHG 0x021F                    01 -> 00
+        CHG IO 0x18 FE -> FF
+t=   6.0 acc=11690,21209,30544,23738 /code=167.0,167.0,166.0,166.0 A2=00 A3=23 AD=A6 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=EB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_1 B1_0 PD6_0
+        CHG 0x00D1                    00 -> 12
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                09 -> 01
+        CHG 0x01A6 ?A6                50 -> 4D
+        CHG 0x01A7 ?A7                04 -> 05
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        B5 -> A6
+        CHG 0x01C3                    04 -> 05
+        CHG 0x0206                    04 -> 05
+        CHG 0x0209                    FE -> BF
+        CHG 0x020A                    0F -> 0D
+        CHG 0x021F                    00 -> 01
+        CHG IO 0x18 FF -> EB
+t=   7.0 acc=10640,19304,27968,21593 /code=152.0,152.0,152.0,151.0 A2=00 A3=23 AD=97 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=EB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_1 B1_0 PD6_0
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                01 -> 03
+        CHG 0x01A6 ?A6                4D -> 49
+        CHG 0x01A7 ?A7                05 -> 06
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        A6 -> 97
+        CHG 0x01C3                    05 -> 06
+        CHG 0x0206                    05 -> 06
+        CHG 0x0209                    BF -> EF
+        CHG 0x020A                    0D -> 1F
+        CHG 0x021F                    01 -> 00
+t=   8.0 acc= 9590,17399,25208,19591 /code=137.0,137.0,137.0,137.0 A2=00 A3=23 AD=89 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D1                    12 -> 00
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                03 -> 05
+        CHG 0x01A6 ?A6                49 -> 45
+        CHG 0x01A7 ?A7                06 -> 07
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        97 -> 89
+        CHG 0x01C3                    06 -> 07
+        CHG 0x0206                    06 -> 07
+        CHG 0x0209                    EF -> FB
+        CHG 0x021F                    00 -> 01
+        CHG IO 0x18 EB -> FF
+t=   9.0 acc= 8610,15494,22448,17446 /code=123.0,122.0,122.0,122.0 A2=00 A3=23 AD=7A B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=23 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_1 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D1                    00 -> 08
+        CHG 0x00D2                    03 -> 04
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                05 -> 07
+        CHG 0x01A6 ?A6                45 -> 41
+        CHG 0x01A7 ?A7                07 -> 08
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        89 -> 7A
+        CHG 0x01C3                    07 -> 08
+        CHG 0x0206                    07 -> 08
+        CHG 0x0209                    FB -> FE
+        CHG 0x020A                    1F -> 0F
+        CHG 0x021F                    01 -> 00
+        CHG IO 0x12 63 -> 23
+t=  10.0 acc= 7560,13716,19688,15301 /code=108.0,108.0,107.0,107.0 A2=00 A3=23 AD=6B B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=23 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_1 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    04 -> 03
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                07 -> 09
+        CHG 0x01A6 ?A6                41 -> 3D
+        CHG 0x01A7 ?A7                08 -> 09
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        7A -> 6B
+        CHG 0x01C3                    08 -> 09
+        CHG 0x0206                    08 -> 09
+        CHG 0x0209                    FE -> BF
+        CHG 0x020A                    0F -> 0D
+        CHG 0x021F                    00 -> 01
+t=  11.0 acc= 6510,11811,17112,13156 /code= 93.0, 93.0, 93.0, 92.0 A2=00 A3=23 AD=5C B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D1                    08 -> 00
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                09 -> 01
+        CHG 0x01A6 ?A6                3D -> 3A
+        CHG 0x01A7 ?A7                09 -> 0A
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        6B -> 5C
+        CHG 0x01C3                    09 -> 0A
+        CHG 0x0206                    09 -> 0A
+        CHG 0x0209                    BF -> EF
+        CHG 0x020A                    0D -> 1F
+        CHG 0x021F                    01 -> 00
+        CHG IO 0x12 23 -> 63
+t=  12.0 acc= 5460, 9906,14352,11154 /code= 78.0, 78.0, 78.0, 78.0 A2=00 A3=23 AD=4E B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FD PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_1 PD6_0
+        CHG 0x00D1                    00 -> 04
+        CHG 0x00D8                    0D -> 0F
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                01 -> 03
+        CHG 0x01A6 ?A6                3A -> 36
+        CHG 0x01A7 ?A7                0A -> 0B
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        5C -> 4E
+        CHG 0x01C3                    0A -> 0B
+        CHG 0x0206                    0A -> 0B
+        CHG 0x0209                    EF -> FB
+        CHG 0x021F                    00 -> 01
+        CHG IO 0x18 FF -> FD
+t=  13.0 acc= 4480, 8001,11592, 9009 /code= 64.0, 63.0, 63.0, 63.0 A2=00 A3=23 AD=3F B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FD PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_1 PD6_0
+        CHG 0x00D8                    0F -> 0D
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                03 -> 05
+        CHG 0x01A6 ?A6                36 -> 32
+        CHG 0x01A7 ?A7                0B -> 0C
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        4E -> 3F
+        CHG 0x01C3                    0B -> 0C
+        CHG 0x0206                    0B -> 0C
+        CHG 0x0209                    FB -> FE
+        CHG 0x020A                    1F -> 0F
+        CHG 0x021F                    01 -> 00
+t=  14.0 acc= 3430, 6223, 8832, 6864 /code= 49.0, 49.0, 48.0, 48.0 A2=00 A3=23 AD=30 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D1                    04 -> 00
+        CHG 0x00D2                    03 -> 04
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                05 -> 07
+        CHG 0x01A6 ?A6                32 -> 2E
+        CHG 0x01A7 ?A7                0C -> 0D
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        3F -> 30
+        CHG 0x01BD                    02 -> 00
+        CHG 0x01C3                    0C -> 0D
+        CHG 0x0206                    0C -> 0D
+        CHG 0x0209                    FE -> BF
+        CHG 0x020A                    0F -> 0D
+        CHG 0x021F                    00 -> 01
+        CHG IO 0x18 FD -> FF
+t=  15.0 acc= 2380, 4318, 6256, 4719 /code= 34.0, 34.0, 34.0, 33.0 A2=00 A3=23 AD=21 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=43 PORTC=7C PINA=00  | C1 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D1                    00 -> 01
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                07 -> 09
+        CHG 0x01A6 ?A6                2E -> 2A
+        CHG 0x01A7 ?A7                0D -> 0E
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        30 -> 21
+        CHG 0x01C3                    0D -> 0E
+        CHG 0x0206                    0D -> 0E
+        CHG 0x0209                    BF -> EF
+        CHG 0x020A                    0D -> 1F
+        CHG 0x021F                    01 -> 00
+        CHG IO 0x12 63 -> 43
+t=  16.0 acc= 1330, 2413, 3496, 2717 /code= 19.0, 19.0, 19.0, 19.0 A2=00 A3=23 AD=13 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=43 PORTC=7C PINA=00  | C1 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    04 -> 03
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                09 -> 01
+        CHG 0x01A6 ?A6                2A -> 27
+        CHG 0x01A7 ?A7                0E -> 0F
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        21 -> 13
+        CHG 0x01C3                    0E -> 0F
+        CHG 0x01DB                    00 -> 06
+        CHG 0x0206                    0E -> 0F
+        CHG 0x0209                    EF -> FB
+        CHG 0x021F                    00 -> 01
+t=  17.0 acc=  350,  508,  736,  572 /code=  5.0,  4.0,  4.0,  4.0 A2=00 A3=23 AD=04 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=43 PORTC=7C PINA=00  | C1 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    03 -> 04
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                01 -> 03
+        CHG 0x01A6 ?A6                27 -> 23
+        CHG 0x01A7 ?A7                0F -> 10
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        13 -> 04
+        CHG 0x01C3                    0F -> 10
+        CHG 0x0206                    0F -> 10
+        CHG 0x0209                    FB -> FE
+        CHG 0x020A                    1F -> 0F
+        CHG 0x021F                    01 -> 00
+t=  18.0 acc=17150,31115,45080,34892 /code=245.0,245.0,245.0,244.0 A2=00 A3=23 AD=F4 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=43 PORTC=7C PINA=00  | C1 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    04 -> 03
+        CHG 0x00D8                    0D -> 0F
+        CHG 0x01A4 adc_last           46 -> B8
+        CHG 0x01A5 ?A5                03 -> 05
+        CHG 0x01A6 ?A6                23 -> 1F
+        CHG 0x01A7 ?A7                10 -> 11
+        CHG 0x01AC adc_ch_idx         01 -> 03
+        CHG 0x01AD scan_cycles        04 -> F4
+        CHG 0x01C3                    10 -> 11
+        CHG 0x0206                    10 -> 11
+        CHG 0x0209                    FE -> BF
+        CHG 0x020A                    0F -> 0D
+        CHG 0x021F                    00 -> 01
+t=  19.0 acc=16100,29210,42320,32890 /code=230.0,230.0,230.0,230.0 A2=00 A3=23 AD=E6 B9=08
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FF PORTD=43 PORTC=7C PINA=00  | C1 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F0 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                05 -> 07
+        CHG 0x01A6 ?A6                1F -> 1B
+        CHG 0x01A7 ?A7                11 -> 12
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        F4 -> E6
+        CHG 0x01C3                    11 -> 12
+        CHG 0x0206                    11 -> 12
+        CHG 0x0209                    BF -> EF
+        CHG 0x020A                    0D -> 1F
+        CHG 0x021F                    01 -> 00
+t=  20.0 acc=15120,27305,39560,30745 /code=216.0,215.0,215.0,215.0 A2=00 A3=23 AD=D7 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00B9 gate_B9            08 -> 18
+        CHG 0x00BE mode_flags?        00 -> 02
+        CHG 0x00D1                    01 -> 10
+        CHG 0x00D2                    03 -> 02
+        CHG 0x00D8                    0F -> 0D
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                07 -> 09
+        CHG 0x01A6 ?A6                1B -> 17
+        CHG 0x01A7 ?A7                12 -> 13
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        E6 -> D7
+        CHG 0x01C3                    12 -> 13
+        CHG 0x01D1                    00 -> 49
+        CHG 0x01D2                    00 -> 48
+        CHG 0x01D3                    00 -> 86
+        CHG 0x01D4                    00 -> 88
+        CHG 0x01D5                    00 -> 90
+        CHG 0x01D6                    00 -> 8E
+        CHG 0x01D7                    00 -> 90
+        CHG 0x01D8                    00 -> 8E
+        CHG 0x01DF                    00 -> E0
+        CHG 0x01E0                    00 -> 01
+        CHG 0x01E1                    00 -> E0
+        CHG 0x01E2                    00 -> 01
+        CHG 0x0206                    12 -> 13
+        CHG 0x0209                    EF -> FB
+        CHG 0x021F                    00 -> 01
+        CHG IO 0x12 43 -> 63
+        CHG IO 0x18 FF -> FB
+t=  22.0 acc=13020,23622,34040,26455 /code=186.0,186.0,185.0,185.0 A2=00 A3=23 AD=B9 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    02 -> 03
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                09 -> 02
+        CHG 0x01A6 ?A6                17 -> 10
+        CHG 0x01A7 ?A7                13 -> 15
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        D7 -> B9
+        CHG 0x01C3                    13 -> 15
+        CHG 0x01E1                    E0 -> DE
+        CHG 0x0206                    13 -> 15
+        CHG 0x0209                    FB -> 7F
+t=  24.0 acc=10920,19812,28704,22165 /code=156.0,156.0,156.0,155.0 A2=00 A3=23 AD=9B B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                02 -> 05
+        CHG 0x01A6 ?A6                10 -> 08
+        CHG 0x01A7 ?A7                15 -> 17
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        B9 -> 9B
+        CHG 0x01C3                    15 -> 17
+        CHG 0x01E1                    DE -> DC
+        CHG 0x0206                    15 -> 17
+        CHG 0x0209                    7F -> EF
+t=  26.0 acc= 8820,16002,23184,18018 /code=126.0,126.0,126.0,126.0 A2=00 A3=23 AD=7E B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    03 -> 02
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                05 -> 08
+        CHG 0x01A6 ?A6                08 -> 00
+        CHG 0x01A7 ?A7                17 -> 19
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        9B -> 7E
+        CHG 0x01C3                    17 -> 19
+        CHG 0x01E1                    DC -> DA
+        CHG 0x0206                    17 -> 19
+        CHG 0x0209                    EF -> FD
+t=  28.0 acc= 6790,12192,17664,13728 /code= 97.0, 96.0, 96.0, 96.0 A2=00 A3=23 AD=60 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                08 -> 01
+        CHG 0x01A6 ?A6                00 -> 5D
+        CHG 0x01A7 ?A7                19 -> 1A
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        7E -> 60
+        CHG 0x01BD                    00 -> 02
+        CHG 0x01C3                    19 -> 1A
+        CHG 0x01E1                    DA -> D9
+        CHG 0x0206                    19 -> 1A
+        CHG 0x0209                    FD -> BF
+        CHG 0x020A                    1F -> 0D
+        CHG 0x021F                    01 -> 00
+t=  30.0 acc= 4690, 8509,12144, 9438 /code= 67.0, 67.0, 66.0, 66.0 A2=00 A3=23 AD=42 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    02 -> 03
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                01 -> 04
+        CHG 0x01A6 ?A6                5D -> 55
+        CHG 0x01A7 ?A7                1A -> 1C
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        60 -> 42
+        CHG 0x01C3                    1A -> 1C
+        CHG 0x01E1                    D9 -> D7
+        CHG 0x0206                    1A -> 1C
+        CHG 0x0209                    BF -> F7
+        CHG 0x020A                    0D -> 1F
+t=  32.0 acc= 2590, 4699, 6808, 5148 /code= 37.0, 37.0, 37.0, 36.0 A2=00 A3=23 AD=24 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00BF                    00 -> 02
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                04 -> 07
+        CHG 0x01A6 ?A6                55 -> 4D
+        CHG 0x01A7 ?A7                1C -> 1E
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        42 -> 24
+        CHG 0x01C3                    1C -> 1E
+        CHG 0x01E1                    D7 -> D5
+        CHG 0x0206                    1C -> 1E
+        CHG 0x0209                    F7 -> FE
+        CHG 0x020A                    1F -> 0F
+t=  34.0 acc=  490,  889, 1288, 1001 /code=  7.0,  7.0,  7.0,  7.0 A2=00 A3=23 AD=07 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    03 -> 02
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                07 -> 00
+        CHG 0x01A6 ?A6                4D -> 46
+        CHG 0x01A7 ?A7                1E -> 20
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        24 -> 07
+        CHG 0x01C3                    1E -> 20
+        CHG 0x01E1                    D5 -> D3
+        CHG 0x0206                    1E -> 20
+        CHG 0x0209                    FE -> DF
+        CHG 0x020A                    0F -> 1E
+t=  36.0 acc=16310,29591,42688,33176 /code=233.0,233.0,232.0,232.0 A2=00 A3=23 AD=E8 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    0D -> 1F
+        CHG 0x01A4 adc_last           8F -> 7F
+        CHG 0x01A5 ?A5                00 -> 03
+        CHG 0x01A6 ?A6                46 -> 3E
+        CHG 0x01A7 ?A7                20 -> 22
+        CHG 0x01AC adc_ch_idx         00 -> 02
+        CHG 0x01AD scan_cycles        07 -> E8
+        CHG 0x01C3                    20 -> 22
+        CHG 0x01E1                    D3 -> D1
+        CHG 0x0206                    20 -> 22
+        CHG 0x0209                    DF -> FB
+        CHG 0x020A                    1E -> 1F
+t=  38.0 acc=14210,25781,37352,28886 /code=203.0,203.0,203.0,202.0 A2=00 A3=23 AD=CA B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                03 -> 06
+        CHG 0x01A6 ?A6                3E -> 36
+        CHG 0x01A7 ?A7                22 -> 24
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        E8 -> CA
+        CHG 0x01C3                    22 -> 24
+        CHG 0x01E1                    D1 -> CF
+        CHG 0x0206                    22 -> 24
+        CHG 0x0209                    FB -> 7F
+t=  40.0 acc=12110,21971,31832,24739 /code=173.0,173.0,173.0,173.0 A2=00 A3=23 AD=AD B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    1F -> 0D
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                06 -> 09
+        CHG 0x01A6 ?A6                36 -> 2E
+        CHG 0x01A7 ?A7                24 -> 26
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        CA -> AD
+        CHG 0x01BD                    02 -> 00
+        CHG 0x01C3                    24 -> 26
+        CHG 0x01E1                    CF -> CD
+        CHG 0x0206                    24 -> 26
+        CHG 0x0209                    7F -> EF
+t=  42.0 acc=10080,18161,26312,20449 /code=144.0,143.0,143.0,143.0 A2=00 A3=23 AD=8F B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                09 -> 02
+        CHG 0x01A6 ?A6                2E -> 27
+        CHG 0x01A7 ?A7                26 -> 28
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        AD -> 8F
+        CHG 0x01C3                    26 -> 28
+        CHG 0x01E1                    CD -> CB
+        CHG 0x0206                    26 -> 28
+        CHG 0x0209                    EF -> FD
+t=  44.0 acc= 7980,14478,20792,16159 /code=114.0,114.0,113.0,113.0 A2=00 A3=23 AD=71 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                02 -> 05
+        CHG 0x01A6 ?A6                27 -> 1F
+        CHG 0x01A7 ?A7                28 -> 2A
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        8F -> 71
+        CHG 0x01C3                    28 -> 2A
+        CHG 0x01E1                    CB -> C9
+        CHG 0x0206                    28 -> 2A
+        CHG 0x0209                    FD -> BF
+        CHG 0x020A                    1F -> 0D
+t=  46.0 acc= 5880,10668,15456,11869 /code= 84.0, 84.0, 84.0, 83.0 A2=00 A3=23 AD=53 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                05 -> 08
+        CHG 0x01A6 ?A6                1F -> 17
+        CHG 0x01A7 ?A7                2A -> 2C
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        71 -> 53
+        CHG 0x01C3                    2A -> 2C
+        CHG 0x01E1                    C9 -> C7
+        CHG 0x0206                    2A -> 2C
+        CHG 0x0209                    BF -> F7
+        CHG 0x020A                    0D -> 1F
+t=  48.0 acc= 3780, 6858, 9936, 7722 /code= 54.0, 54.0, 54.0, 54.0 A2=00 A3=23 AD=36 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    02 -> 03
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                08 -> 01
+        CHG 0x01A6 ?A6                17 -> 10
+        CHG 0x01A7 ?A7                2C -> 2E
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        53 -> 36
+        CHG 0x01C3                    2C -> 2E
+        CHG 0x01E1                    C7 -> C5
+        CHG 0x0206                    2C -> 2E
+        CHG 0x0209                    F7 -> FE
+        CHG 0x020A                    1F -> 0F
+t=  50.0 acc= 1750, 3048, 4416, 3432 /code= 25.0, 24.0, 24.0, 24.0 A2=00 A3=23 AD=18 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                01 -> 04
+        CHG 0x01A6 ?A6                10 -> 08
+        CHG 0x01A7 ?A7                2E -> 30
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        36 -> 18
+        CHG 0x01C3                    2E -> 30
+        CHG 0x01E1                    C5 -> C3
+        CHG 0x0206                    2E -> 30
+        CHG 0x0209                    FE -> DF
+        CHG 0x020A                    0F -> 1E
+t=  52.0 acc=17500,31750,46000,35607 /code=250.0,250.0,250.0,249.0 A2=00 A3=23 AD=F9 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    03 -> 02
+        CHG 0x01A4 adc_last           46 -> B8
+        CHG 0x01A5 ?A5                04 -> 07
+        CHG 0x01A6 ?A6                08 -> 00
+        CHG 0x01A7 ?A7                30 -> 32
+        CHG 0x01AC adc_ch_idx         01 -> 03
+        CHG 0x01AD scan_cycles        18 -> F9
+        CHG 0x01C3                    30 -> 32
+        CHG 0x01E1                    C3 -> C1
+        CHG 0x0206                    30 -> 32
+        CHG 0x0209                    DF -> FB
+        CHG 0x020A                    1E -> 1F
+t=  54.0 acc=15400,27940,40480,31460 /code=220.0,220.0,220.0,220.0 A2=00 A3=23 AD=DC B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                07 -> 00
+        CHG 0x01A6 ?A6                00 -> 5D
+        CHG 0x01A7 ?A7                32 -> 33
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        F9 -> DC
+        CHG 0x01BD                    00 -> 02
+        CHG 0x01C3                    32 -> 33
+        CHG 0x01E1                    C1 -> C0
+        CHG 0x0206                    32 -> 33
+        CHG 0x0209                    FB -> 7F
+        CHG 0x021F                    00 -> 01
+t=  56.0 acc=13370,24130,34960,27170 /code=191.0,190.0,190.0,190.0 A2=00 A3=23 AD=BE B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                00 -> 03
+        CHG 0x01A6 ?A6                5D -> 55
+        CHG 0x01A7 ?A7                33 -> 35
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        DC -> BE
+        CHG 0x01C3                    33 -> 35
+        CHG 0x01E1                    C0 -> BE
+        CHG 0x0206                    33 -> 35
+        CHG 0x0209                    7F -> EF
+t=  58.0 acc=11270,20447,29440,22880 /code=161.0,161.0,160.0,160.0 A2=00 A3=23 AD=A0 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                03 -> 06
+        CHG 0x01A6 ?A6                55 -> 4D
+        CHG 0x01A7 ?A7                35 -> 37
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        BE -> A0
+        CHG 0x01C3                    35 -> 37
+        CHG 0x01E1                    BE -> BC
+        CHG 0x0206                    35 -> 37
+        CHG 0x0209                    EF -> FD
+t=  60.0 acc= 9170,16637,24104,18590 /code=131.0,131.0,131.0,130.0 A2=00 A3=23 AD=82 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                06 -> 09
+        CHG 0x01A6 ?A6                4D -> 45
+        CHG 0x01A7 ?A7                37 -> 39
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        A0 -> 82
+        CHG 0x01C3                    37 -> 39
+        CHG 0x01E1                    BC -> BA
+        CHG 0x0206                    37 -> 39
+        CHG 0x0209                    FD -> BF
+        CHG 0x020A                    1F -> 0D
+t=  62.0 acc= 7070,12827,18584,14443 /code=101.0,101.0,101.0,101.0 A2=00 A3=23 AD=65 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                09 -> 02
+        CHG 0x01A6 ?A6                45 -> 3E
+        CHG 0x01A7 ?A7                39 -> 3B
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        82 -> 65
+        CHG 0x01C3                    39 -> 3B
+        CHG 0x01E1                    BA -> B8
+        CHG 0x0206                    39 -> 3B
+        CHG 0x0209                    BF -> F7
+        CHG 0x020A                    0D -> 1F
+t=  64.0 acc= 5040, 9017,13064,10153 /code= 72.0, 71.0, 71.0, 71.0 A2=00 A3=23 AD=47 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                02 -> 05
+        CHG 0x01A6 ?A6                3E -> 36
+        CHG 0x01A7 ?A7                3B -> 01
+        CHG 0x01A8 ?A8                00 -> 01
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        65 -> 47
+        CHG 0x01C3                    3B -> 3D
+        CHG 0x01DB                    06 -> 05
+        CHG 0x01DC                    78 -> 77
+        CHG 0x01E1                    B8 -> B6
+        CHG 0x01E6                    00 -> 01
+        CHG 0x01E9                    00 -> 3C
+        CHG 0x01EC                    00 -> 05
+        CHG 0x01F9 ?F9                00 -> 01
+        CHG 0x0201                    3C -> 3B
+        CHG 0x0206                    3B -> 3D
+        CHG 0x0209                    F7 -> FE
+        CHG 0x020A                    1F -> 0F
+t=  66.0 acc= 2940, 5334, 7544, 5863 /code= 42.0, 42.0, 41.0, 41.0 A2=00 A3=23 AD=29 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    0D -> 1F
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                05 -> 08
+        CHG 0x01A6 ?A6                36 -> 2E
+        CHG 0x01A7 ?A7                01 -> 03
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        47 -> 29
+        CHG 0x01BD                    02 -> 00
+        CHG 0x01C3                    3D -> 3F
+        CHG 0x01E1                    B6 -> B4
+        CHG 0x0206                    3D -> 3F
+        CHG 0x0209                    FE -> DF
+        CHG 0x020A                    0F -> 1E
+t=  68.0 acc=  840, 1524, 2208, 1573 /code= 12.0, 12.0, 12.0, 11.0 A2=00 A3=23 AD=0B B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    1F -> 0F
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                08 -> 01
+        CHG 0x01A6 ?A6                2E -> 27
+        CHG 0x01A7 ?A7                03 -> 05
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        29 -> 0B
+        CHG 0x01C3                    3F -> 41
+        CHG 0x01E1                    B4 -> B2
+        CHG 0x0206                    3F -> 41
+        CHG 0x0209                    DF -> FB
+        CHG 0x020A                    1E -> 1F
+t=  70.0 acc=16660,30099,43608,33891 /code=238.0,237.0,237.0,237.0 A2=00 A3=23 AD=ED B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    0F -> 1F
+        CHG 0x01A4 adc_last           B8 -> 46
+        CHG 0x01A5 ?A5                01 -> 04
+        CHG 0x01A6 ?A6                27 -> 1F
+        CHG 0x01A7 ?A7                05 -> 07
+        CHG 0x01AC adc_ch_idx         03 -> 01
+        CHG 0x01AD scan_cycles        0B -> ED
+        CHG 0x01C3                    41 -> 43
+        CHG 0x01E1                    B2 -> B0
+        CHG 0x0206                    41 -> 43
+        CHG 0x0209                    FB -> 7F
+t=  72.0 acc=14560,26416,38088,29601 /code=208.0,208.0,207.0,207.0 A2=00 A3=23 AD=CF B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    1F -> 0F
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                04 -> 07
+        CHG 0x01A6 ?A6                1F -> 17
+        CHG 0x01A7 ?A7                07 -> 09
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        ED -> CF
+        CHG 0x01C3                    43 -> 45
+        CHG 0x01E1                    B0 -> AE
+        CHG 0x0206                    43 -> 45
+        CHG 0x0209                    7F -> EF
+t=  74.0 acc=12460,22606,32752,25311 /code=178.0,178.0,178.0,177.0 A2=00 A3=23 AD=B1 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    0F -> 0D
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                07 -> 00
+        CHG 0x01A6 ?A6                17 -> 10
+        CHG 0x01A7 ?A7                09 -> 0B
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        CF -> B1
+        CHG 0x01C3                    45 -> 47
+        CHG 0x01E1                    AE -> AC
+        CHG 0x0206                    45 -> 47
+        CHG 0x0209                    EF -> FD
+t=  76.0 acc=10360,18796,27232,21164 /code=148.0,148.0,148.0,148.0 A2=00 A3=23 AD=94 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                00 -> 03
+        CHG 0x01A6 ?A6                10 -> 08
+        CHG 0x01A7 ?A7                0B -> 0D
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        B1 -> 94
+        CHG 0x01C3                    47 -> 49
+        CHG 0x01E1                    AC -> AA
+        CHG 0x0206                    47 -> 49
+        CHG 0x0209                    FD -> BF
+        CHG 0x020A                    1F -> 0D
+t=  78.0 acc= 8330,14986,21712,16874 /code=119.0,118.0,118.0,118.0 A2=00 A3=23 AD=76 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                03 -> 06
+        CHG 0x01A6 ?A6                08 -> 00
+        CHG 0x01A7 ?A7                0D -> 0F
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        94 -> 76
+        CHG 0x01C3                    49 -> 4B
+        CHG 0x01E1                    AA -> A8
+        CHG 0x0206                    49 -> 4B
+        CHG 0x0209                    BF -> F7
+        CHG 0x020A                    0D -> 1F
+t=  80.0 acc= 6230,11303,16192,12584 /code= 89.0, 89.0, 88.0, 88.0 A2=00 A3=23 AD=58 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    02 -> 03
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                06 -> 09
+        CHG 0x01A6 ?A6                00 -> 5C
+        CHG 0x01A7 ?A7                0F -> 10
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        76 -> 58
+        CHG 0x01BD                    00 -> 02
+        CHG 0x01C3                    4B -> 4C
+        CHG 0x01E1                    A8 -> A7
+        CHG 0x0206                    4B -> 4C
+        CHG 0x0209                    F7 -> FE
+        CHG 0x020A                    1F -> 0F
+        CHG 0x021F                    01 -> 00
+t=  82.0 acc= 4130, 7493,10856, 8294 /code= 59.0, 59.0, 59.0, 58.0 A2=00 A3=23 AD=3A B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    03 -> 02
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                09 -> 02
+        CHG 0x01A6 ?A6                5C -> 55
+        CHG 0x01A7 ?A7                10 -> 12
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        58 -> 3A
+        CHG 0x01C3                    4C -> 4E
+        CHG 0x01E1                    A7 -> A5
+        CHG 0x0206                    4C -> 4E
+        CHG 0x0209                    FE -> DF
+        CHG 0x020A                    0F -> 1E
+t=  84.0 acc= 2030, 3683, 5336, 4147 /code= 29.0, 29.0, 29.0, 29.0 A2=00 A3=23 AD=1D B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                02 -> 05
+        CHG 0x01A6 ?A6                55 -> 4D
+        CHG 0x01A7 ?A7                12 -> 14
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        3A -> 1D
+        CHG 0x01C3                    4E -> 50
+        CHG 0x01E1                    A5 -> A3
+        CHG 0x0206                    4E -> 50
+        CHG 0x0209                    DF -> FB
+        CHG 0x020A                    1E -> 1F
+t=  86.0 acc=17850,32385,46736,36322 /code=255.0,255.0,254.0,254.0 A2=00 A3=23 AD=FE B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    0D -> 1F
+        CHG 0x01A4 adc_last           8F -> 7F
+        CHG 0x01A5 ?A5                05 -> 08
+        CHG 0x01A6 ?A6                4D -> 45
+        CHG 0x01A7 ?A7                14 -> 16
+        CHG 0x01AC adc_ch_idx         00 -> 02
+        CHG 0x01AD scan_cycles        1D -> FE
+        CHG 0x01C3                    50 -> 52
+        CHG 0x01E1                    A3 -> A1
+        CHG 0x0206                    50 -> 52
+        CHG 0x0209                    FB -> 7F
+t=  88.0 acc=15750,28575,41400,32032 /code=225.0,225.0,225.0,224.0 A2=00 A3=23 AD=E0 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    1F -> 0D
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                08 -> 01
+        CHG 0x01A6 ?A6                45 -> 3E
+        CHG 0x01A7 ?A7                16 -> 18
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        FE -> E0
+        CHG 0x01C3                    52 -> 54
+        CHG 0x01E1                    A1 -> 9F
+        CHG 0x0206                    52 -> 54
+        CHG 0x0209                    7F -> EF
+t=  90.0 acc=13650,24765,35880,27885 /code=195.0,195.0,195.0,195.0 A2=00 A3=23 AD=C3 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                01 -> 04
+        CHG 0x01A6 ?A6                3E -> 36
+        CHG 0x01A7 ?A7                18 -> 1A
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        E0 -> C3
+        CHG 0x01C3                    54 -> 56
+        CHG 0x01E1                    9F -> 9D
+        CHG 0x0206                    54 -> 56
+        CHG 0x0209                    EF -> FD
+t=  92.0 acc=11620,20955,30360,23595 /code=166.0,165.0,165.0,165.0 A2=00 A3=23 AD=A5 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                04 -> 07
+        CHG 0x01A6 ?A6                36 -> 2E
+        CHG 0x01A7 ?A7                1A -> 1C
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        C3 -> A5
+        CHG 0x01BD                    02 -> 00
+        CHG 0x01C3                    56 -> 58
+        CHG 0x01E1                    9D -> 9B
+        CHG 0x0206                    56 -> 58
+        CHG 0x0209                    FD -> BF
+        CHG 0x020A                    1F -> 0D
+t=  94.0 acc= 9520,17272,24840,19305 /code=136.0,136.0,135.0,135.0 A2=00 A3=23 AD=87 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                07 -> 00
+        CHG 0x01A6 ?A6                2E -> 27
+        CHG 0x01A7 ?A7                1C -> 1E
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        A5 -> 87
+        CHG 0x01C3                    58 -> 5A
+        CHG 0x01E1                    9B -> 99
+        CHG 0x0206                    58 -> 5A
+        CHG 0x0209                    BF -> F7
+        CHG 0x020A                    0D -> 1F
+t=  96.0 acc= 7420,13462,19504,15015 /code=106.0,106.0,106.0,105.0 A2=00 A3=23 AD=69 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    02 -> 03
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                00 -> 03
+        CHG 0x01A6 ?A6                27 -> 1F
+        CHG 0x01A7 ?A7                1E -> 20
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        87 -> 69
+        CHG 0x01C3                    5A -> 5C
+        CHG 0x01E1                    99 -> 97
+        CHG 0x0206                    5A -> 5C
+        CHG 0x0209                    F7 -> FE
+        CHG 0x020A                    1F -> 0F
+t=  98.0 acc= 5320, 9652,13984,10868 /code= 76.0, 76.0, 76.0, 76.0 A2=00 A3=23 AD=4C B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                03 -> 06
+        CHG 0x01A6 ?A6                1F -> 17
+        CHG 0x01A7 ?A7                20 -> 22
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        69 -> 4C
+        CHG 0x01C3                    5C -> 5E
+        CHG 0x01E1                    97 -> 95
+        CHG 0x0206                    5C -> 5E
+        CHG 0x0209                    FE -> DF
+        CHG 0x020A                    0F -> 1E
+t= 100.0 acc= 3290, 5842, 8464, 6578 /code= 47.0, 46.0, 46.0, 46.0 A2=00 A3=23 AD=2E B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    03 -> 02
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                06 -> 09
+        CHG 0x01A6 ?A6                17 -> 0F
+        CHG 0x01A7 ?A7                22 -> 24
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        4C -> 2E
+        CHG 0x01C3                    5E -> 60
+        CHG 0x01E1                    95 -> 93
+        CHG 0x0206                    5E -> 60
+        CHG 0x0209                    DF -> FB
+        CHG 0x020A                    1E -> 1F
+t= 102.0 acc= 1190, 2159, 2944, 2288 /code= 17.0, 17.0, 16.0, 16.0 A2=00 A3=23 AD=10 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                09 -> 02
+        CHG 0x01A6 ?A6                0F -> 08
+        CHG 0x01A7 ?A7                24 -> 26
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        2E -> 10
+        CHG 0x01C3                    60 -> 62
+        CHG 0x01E1                    93 -> 91
+        CHG 0x0206                    60 -> 62
+        CHG 0x0209                    FB -> 7F
+t= 104.0 acc=16940,30734,44528,34606 /code=242.0,242.0,242.0,242.0 A2=00 A3=23 AD=F2 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           7F -> 8F
+        CHG 0x01A5 ?A5                02 -> 05
+        CHG 0x01A6 ?A6                08 -> 00
+        CHG 0x01A7 ?A7                26 -> 28
+        CHG 0x01AC adc_ch_idx         02 -> 00
+        CHG 0x01AD scan_cycles        10 -> F2
+        CHG 0x01C3                    62 -> 64
+        CHG 0x01E1                    91 -> 8F
+        CHG 0x0206                    62 -> 64
+        CHG 0x0209                    7F -> EF
+t= 106.0 acc=14910,26924,39008,30316 /code=213.0,212.0,212.0,212.0 A2=00 A3=23 AD=D4 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                05 -> 08
+        CHG 0x01A6 ?A6                00 -> 5C
+        CHG 0x01A7 ?A7                28 -> 29
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        F2 -> D4
+        CHG 0x01BD                    00 -> 02
+        CHG 0x01C3                    64 -> 65
+        CHG 0x01E1                    8F -> 8E
+        CHG 0x0206                    64 -> 65
+        CHG 0x0209                    EF -> FD
+        CHG 0x021F                    00 -> 01
+t= 108.0 acc=12810,23241,33488,26026 /code=183.0,183.0,182.0,182.0 A2=00 A3=23 AD=B6 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    02 -> 03
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                08 -> 01
+        CHG 0x01A6 ?A6                5C -> 55
+        CHG 0x01A7 ?A7                29 -> 2B
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        D4 -> B6
+        CHG 0x01C3                    65 -> 67
+        CHG 0x01E1                    8E -> 8C
+        CHG 0x0206                    65 -> 67
+        CHG 0x0209                    FD -> BF
+        CHG 0x020A                    1F -> 0D
+t= 110.0 acc=10710,19431,28152,21736 /code=153.0,153.0,153.0,152.0 A2=00 A3=23 AD=98 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                01 -> 04
+        CHG 0x01A6 ?A6                55 -> 4D
+        CHG 0x01A7 ?A7                2B -> 2D
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        B6 -> 98
+        CHG 0x01C3                    67 -> 69
+        CHG 0x01E1                    8C -> 8A
+        CHG 0x0206                    67 -> 69
+        CHG 0x0209                    BF -> F7
+        CHG 0x020A                    0D -> 1F
+t= 112.0 acc= 8610,15621,22632,17589 /code=123.0,123.0,123.0,123.0 A2=00 A3=23 AD=7B B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D2                    03 -> 02
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                04 -> 07
+        CHG 0x01A6 ?A6                4D -> 45
+        CHG 0x01A7 ?A7                2D -> 2F
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        98 -> 7B
+        CHG 0x01C3                    69 -> 6B
+        CHG 0x01E1                    8A -> 88
+        CHG 0x0206                    69 -> 6B
+        CHG 0x0209                    F7 -> FE
+        CHG 0x020A                    1F -> 0F
+t= 114.0 acc= 6580,11811,17112,13299 /code= 94.0, 93.0, 93.0, 93.0 A2=00 A3=23 AD=5D B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                07 -> 00
+        CHG 0x01A6 ?A6                45 -> 3E
+        CHG 0x01A7 ?A7                2F -> 31
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        7B -> 5D
+        CHG 0x01C3                    6B -> 6D
+        CHG 0x01E1                    88 -> 86
+        CHG 0x0206                    6B -> 6D
+        CHG 0x0209                    FE -> DF
+        CHG 0x020A                    0F -> 1E
+t= 116.0 acc= 4480, 8128,11592, 9009 /code= 64.0, 64.0, 63.0, 63.0 A2=00 A3=23 AD=3F B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                00 -> 03
+        CHG 0x01A6 ?A6                3E -> 36
+        CHG 0x01A7 ?A7                31 -> 33
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        5D -> 3F
+        CHG 0x01C3                    6D -> 6F
+        CHG 0x01E1                    86 -> 84
+        CHG 0x0206                    6D -> 6F
+        CHG 0x0209                    DF -> FB
+        CHG 0x020A                    1E -> 1F
+t= 118.0 acc= 2380, 4318, 6256, 4719 /code= 34.0, 34.0, 34.0, 33.0 A2=00 A3=23 AD=21 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                03 -> 06
+        CHG 0x01A6 ?A6                36 -> 2E
+        CHG 0x01A7 ?A7                33 -> 35
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        3F -> 21
+        CHG 0x01BD                    02 -> 00
+        CHG 0x01C3                    6F -> 71
+        CHG 0x01E1                    84 -> 82
+        CHG 0x0206                    6F -> 71
+        CHG 0x0209                    FB -> 7F
+t= 120.0 acc=  280,  508,  736,  572 /code=  4.0,  4.0,  4.0,  4.0 A2=00 A3=23 AD=04 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                06 -> 09
+        CHG 0x01A6 ?A6                2E -> 26
+        CHG 0x01A7 ?A7                35 -> 37
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        21 -> 04
+        CHG 0x01C3                    71 -> 73
+        CHG 0x01E1                    82 -> 80
+        CHG 0x0206                    71 -> 73
+        CHG 0x0209                    7F -> EF
+t= 122.0 acc=16100,29210,42136,32747 /code=230.0,230.0,229.0,229.0 A2=00 A3=23 AD=E5 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 7F
+        CHG 0x01A5 ?A5                09 -> 02
+        CHG 0x01A6 ?A6                26 -> 1F
+        CHG 0x01A7 ?A7                37 -> 39
+        CHG 0x01AC adc_ch_idx         00 -> 02
+        CHG 0x01AD scan_cycles        04 -> E5
+        CHG 0x01C3                    73 -> 75
+        CHG 0x01E1                    80 -> 7E
+        CHG 0x0206                    73 -> 75
+        CHG 0x0209                    EF -> FD
+t= 124.0 acc=14000,25400,36800,28457 /code=200.0,200.0,200.0,199.0 A2=00 A3=23 AD=C7 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                02 -> 05
+        CHG 0x01A6 ?A6                1F -> 17
+        CHG 0x01A7 ?A7                39 -> 3B
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        E5 -> C7
+        CHG 0x01C3                    75 -> 77
+        CHG 0x01E1                    7E -> 7C
+        CHG 0x0206                    75 -> 77
+        CHG 0x0209                    FD -> BF
+        CHG 0x020A                    1F -> 0D
+t= 126.0 acc=11900,21590,31280,24310 /code=170.0,170.0,170.0,170.0 A2=00 A3=23 AD=AA B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           B8 -> 8F
+        CHG 0x01A5 ?A5                05 -> 08
+        CHG 0x01A6 ?A6                17 -> 0F
+        CHG 0x01A7 ?A7                3B -> 01
+        CHG 0x01A8 ?A8                01 -> 02
+        CHG 0x01AC adc_ch_idx         03 -> 00
+        CHG 0x01AD scan_cycles        C7 -> AA
+        CHG 0x01C3                    77 -> 79
+        CHG 0x01DB                    05 -> 04
+        CHG 0x01DC                    77 -> 76
+        CHG 0x01E1                    7C -> 7A
+        CHG 0x01E6                    01 -> 02
+        CHG 0x01F9 ?F9                01 -> 02
+        CHG 0x0201                    3B -> 3A
+        CHG 0x0206                    77 -> 79
+        CHG 0x0209                    BF -> F7
+        CHG 0x020A                    0D -> 1F
+t= 128.0 acc= 9870,17780,25760,20020 /code=141.0,140.0,140.0,140.0 A2=00 A3=23 AD=8C B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x01A4 adc_last           8F -> 46
+        CHG 0x01A5 ?A5                08 -> 01
+        CHG 0x01A6 ?A6                0F -> 08
+        CHG 0x01A7 ?A7                01 -> 03
+        CHG 0x01AC adc_ch_idx         00 -> 01
+        CHG 0x01AD scan_cycles        AA -> 8C
+        CHG 0x01C3                    79 -> 7B
+        CHG 0x01E1                    7A -> 78
+        CHG 0x0206                    79 -> 7B
+        CHG 0x0209                    F7 -> FE
+        CHG 0x020A                    1F -> 0F
+t= 130.0 acc= 7770,14097,20240,15730 /code=111.0,111.0,110.0,110.0 A2=00 A3=23 AD=6E B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    0D -> 1F
+        CHG 0x01A4 adc_last           46 -> 7F
+        CHG 0x01A5 ?A5                01 -> 04
+        CHG 0x01A6 ?A6                08 -> 00
+        CHG 0x01A7 ?A7                03 -> 05
+        CHG 0x01AC adc_ch_idx         01 -> 02
+        CHG 0x01AD scan_cycles        8C -> 6E
+        CHG 0x01C3                    7B -> 7D
+        CHG 0x01E1                    78 -> 76
+        CHG 0x0206                    7B -> 7D
+        CHG 0x0209                    FE -> DF
+        CHG 0x020A                    0F -> 1E
+t= 132.0 acc= 5670,10287,14904,11440 /code= 81.0, 81.0, 81.0, 80.0 A2=00 A3=23 AD=50 B9=18
+        C0..C6=00 00 00 02 02 45 7E  CB..CF=00 00 0D 00 00  1BC=00  1F6=FF 1F7=FF
+        PORTB=FB PORTD=63 PORTC=7C PINA=00  | C0 F1 D0 B4_1 B1_0 PD6_0 pb:C0 F1 D0 B4_0 B1_0 PD6_0
+        CHG 0x00D8                    1F -> 0D
+        CHG 0x01A4 adc_last           7F -> B8
+        CHG 0x01A5 ?A5                04 -> 07
+        CHG 0x01A6 ?A6                00 -> 5C
+        CHG 0x01A7 ?A7                05 -> 06
+        CHG 0x01AC adc_ch_idx         02 -> 03
+        CHG 0x01AD scan_cycles        6E -> 50
+        CHG 0x01BD                    00 -> 02
+        CHG 0x01C3                    7D -> 7E
+        CHG 0x01E1                    76 -> 75
+        CHG 0x0206                    7D -> 7E
+        CHG 0x0209                    DF -> FB
+        CHG 0x020A                    1E -> 1F
+        CHG 0x021F                    01 -> 00
+
+=== изменившиеся за прогон байты SRAM (кандидаты в рабочее состояние) ===
+0x00B8                    min=00 max=10 distinct=2
+0x00B9 gate_B9            min=00 max=18 distinct=3
+0x00BB                    min=00 max=02 distinct=2
+0x00BE mode_flags?        min=00 max=02 distinct=2
+0x00BF                    min=00 max=02 distinct=2
+0x00C5 comp_flags         min=00 max=45 distinct=2
+0x00C6 ?C6                min=00 max=7E distinct=2
+0x00C7                    min=00 max=B7 distinct=2
+0x00C8                    min=00 max=8E distinct=2
+0x00D1                    min=00 max=20 distinct=7
+0x00D2                    min=02 max=04 distinct=3
+0x00D5                    min=02 max=04 distinct=2
+0x00D8                    min=0D max=1F distinct=3
+0x00DE                    min=0F max=1F distinct=2
+0x01A3 sample_hi          min=23 max=FF distinct=2
+0x01A4 adc_last           min=46 max=B8 distinct=4
+0x01A5 ?A5                min=00 max=09 distinct=10
+0x01A6 ?A6                min=00 max=60 distinct=29
+0x01A7 ?A7                min=00 max=3B distinct=49
+0x01A8 ?A8                min=00 max=02 distinct=3
+0x01AC adc_ch_idx         min=00 max=03 distinct=4
+0x01AD scan_cycles        min=04 max=FE distinct=73
+0x01AE                    min=06 max=FE distinct=65
+0x01AF                    min=01 max=45 distinct=60
+0x01B0                    min=05 max=FD distinct=72
+0x01B1                    min=01 max=7E distinct=69
+0x01B2                    min=00 max=F8 distinct=32
+0x01B3                    min=02 max=B6 distinct=67
+0x01B4                    min=10 max=F6 distinct=73
+0x01B5                    min=02 max=8D distinct=67
+0x01B8                    min=00 max=0C distinct=2
+0x01B9                    min=00 max=1E distinct=2
+0x01BA                    min=00 max=32 distinct=2
+0x01BB                    min=00 max=23 distinct=2
+0x01BD                    min=00 max=02 distinct=2
+0x01C3                    min=00 max=7E distinct=76
+0x01CF btn_hold_tick      min=EF max=FF distinct=2
+0x01D1                    min=00 max=49 distinct=2
+0x01D2                    min=00 max=48 distinct=2
+0x01D3                    min=00 max=86 distinct=2
+0x01D4                    min=00 max=88 distinct=2
+0x01D5                    min=00 max=90 distinct=2
+0x01D6                    min=00 max=8E distinct=2
+0x01D7                    min=00 max=90 distinct=2
+0x01D8                    min=00 max=8E distinct=2
+0x01D9                    min=00 max=0A distinct=2
+0x01DB                    min=00 max=06 distinct=4
+0x01DC                    min=76 max=78 distinct=3
+0x01DF                    min=00 max=E0 distinct=2
+0x01E0                    min=00 max=01 distinct=2
+0x01E1                    min=00 max=E0 distinct=58
+0x01E2                    min=00 max=01 distinct=2
+0x01E3                    min=00 max=19 distinct=2
+0x01E6                    min=00 max=02 distinct=3
+0x01E9                    min=00 max=3C distinct=2
+0x01EC                    min=00 max=05 distinct=2
+0x01F9 ?F9                min=00 max=02 distinct=3
+0x0201                    min=3A max=3C distinct=3
+0x0206                    min=00 max=7E distinct=76
+0x0209                    min=7F max=FE distinct=8
+0x020A                    min=0D max=1F distinct=4
+0x021F                    min=00 max=01 distinct=2
+всего изменившихся: 62 из 448

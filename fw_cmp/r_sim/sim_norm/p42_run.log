@@ -1,0 +1,102 @@
+P19: samples=1200 step=1 (0.00 c), старт тик 99985 (104.0 c), окно 1 c, VCD p11_all.vcd
+   recon: быстрый прогон до тика 99985 (104.0 c) wall 120 c
+   R    : быстрый прогон до тика 99985 (104.0 c) wall 122 c
+   recon: 25 проб (104 c) wall 123 c
+   R    : 25 проб (104 c) wall 126 c
+   recon: 50 проб (104 c) wall 127 c
+   R    : 50 проб (104 c) wall 131 c
+   recon: 75 проб (104 c) wall 131 c
+   R    : 75 проб (104 c) wall 135 c
+   recon: 100 проб (104 c) wall 135 c
+   recon: 125 проб (104 c) wall 139 c
+   R    : 100 проб (104 c) wall 139 c
+   recon: 150 проб (104 c) wall 143 c
+   R    : 125 проб (104 c) wall 144 c
+   recon: 175 проб (104 c) wall 147 c
+   R    : 150 проб (104 c) wall 148 c
+   recon: 200 проб (104 c) wall 151 c
+   R    : 175 проб (104 c) wall 152 c
+   recon: 225 проб (104 c) wall 155 c
+   R    : 200 проб (104 c) wall 157 c
+   recon: 250 проб (104 c) wall 158 c
+   R    : 225 проб (104 c) wall 161 c
+   recon: 275 проб (104 c) wall 162 c
+   R    : 250 проб (104 c) wall 165 c
+   recon: 300 проб (104 c) wall 166 c
+   R    : 275 проб (104 c) wall 170 c
+   recon: 325 проб (104 c) wall 170 c
+   recon: 350 проб (104 c) wall 174 c
+   R    : 300 проб (104 c) wall 174 c
+   recon: 375 проб (104 c) wall 178 c
+   R    : 325 проб (104 c) wall 178 c
+   recon: 400 проб (104 c) wall 182 c
+   R    : 350 проб (104 c) wall 182 c
+   recon: 425 проб (104 c) wall 185 c
+   R    : 375 проб (104 c) wall 187 c
+   recon: 450 проб (104 c) wall 189 c
+   R    : 400 проб (104 c) wall 191 c
+   recon: 475 проб (104 c) wall 193 c
+   R    : 425 проб (104 c) wall 195 c
+   recon: 500 проб (105 c) wall 197 c
+   R    : 450 проб (104 c) wall 199 c
+   recon: 525 проб (105 c) wall 201 c
+   R    : 475 проб (104 c) wall 203 c
+   recon: 550 проб (105 c) wall 205 c
+   R    : 500 проб (105 c) wall 208 c
+   recon: 575 проб (105 c) wall 209 c
+   R    : 525 проб (105 c) wall 212 c
+   recon: 600 проб (105 c) wall 212 c
+   recon: 625 проб (105 c) wall 216 c
+   R    : 550 проб (105 c) wall 217 c
+   recon: 650 проб (105 c) wall 220 c
+   R    : 575 проб (105 c) wall 221 c
+   recon: 675 проб (105 c) wall 224 c
+   R    : 600 проб (105 c) wall 225 c
+   recon: 700 проб (105 c) wall 228 c
+   R    : 625 проб (105 c) wall 230 c
+   recon: 725 проб (105 c) wall 231 c
+   R    : 650 проб (105 c) wall 234 c
+   recon: 750 проб (105 c) wall 235 c
+   R    : 675 проб (105 c) wall 238 c
+   recon: 775 проб (105 c) wall 239 c
+   R    : 700 проб (105 c) wall 243 c
+   recon: 800 проб (105 c) wall 243 c
+   recon: 825 проб (105 c) wall 247 c
+   R    : 725 проб (105 c) wall 247 c
+   recon: 850 проб (105 c) wall 251 c
+   R    : 750 проб (105 c) wall 251 c
+   recon: 875 проб (105 c) wall 255 c
+   R    : 775 проб (105 c) wall 256 c
+   recon: 900 проб (105 c) wall 258 c
+   R    : 800 проб (105 c) wall 260 c
+   recon: 925 проб (105 c) wall 262 c
+   R    : 825 проб (105 c) wall 264 c
+   recon: 950 проб (105 c) wall 266 c
+   R    : 850 проб (105 c) wall 268 c
+   recon: 975 проб (105 c) wall 270 c
+   R    : 875 проб (105 c) wall 273 c
+   recon: 1000 проб (105 c) wall 274 c
+   R    : 900 проб (105 c) wall 277 c
+   recon: 1025 проб (105 c) wall 278 c
+   R    : 925 проб (105 c) wall 281 c
+   recon: 1050 проб (105 c) wall 281 c
+   recon: 1075 проб (105 c) wall 285 c
+   R    : 950 проб (105 c) wall 286 c
+   recon: 1100 проб (105 c) wall 289 c
+   R    : 975 проб (105 c) wall 290 c
+   recon: 1125 проб (105 c) wall 293 c
+   R    : 1000 проб (105 c) wall 294 c
+   recon: 1150 проб (105 c) wall 297 c
+   R    : 1025 проб (105 c) wall 299 c
+   recon: 1175 проб (105 c) wall 301 c
+   R    : 1050 проб (105 c) wall 303 c
+   recon: 1200 проб (105 c) wall 304 c
+   recon: проб 1200, модельного времени 105 c, wall 305 c | OK
+   R    : 1075 проб (105 c) wall 307 c
+   R    : 1100 проб (105 c) wall 312 c
+   R    : 1125 проб (105 c) wall 316 c
+   R    : 1150 проб (105 c) wall 320 c
+   R    : 1175 проб (105 c) wall 325 c
+   R    : 1200 проб (105 c) wall 329 c
+   R    : проб 1200, модельного времени 105 c, wall 329 c | OK
+GPIO diffs 137/1200, image diffs 750/1200 -> d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p19_otchet.txt

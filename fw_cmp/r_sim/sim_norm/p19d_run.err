@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p19d_speed.py", line 110, in <module>
+    test1()
+  File "D:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p19d_speed.py", line 47, in test1
+    print('  до continue: %s' % adc_time(g))
+  File "D:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p19d_speed.py", line 39, in adc_time
+    t[0x00D9], t[0x00DA], t[0x00FA], t[0x00F9], t[0x00FB]))
+KeyError: 217

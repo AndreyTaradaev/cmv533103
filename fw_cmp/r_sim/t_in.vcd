@@ -1,0 +1,13 @@
+$timescale 1us $end
+$scope module logic $end
+$var wire 1 % iogD_3 $end
+$var real 32 a adc0_0 $end
+$upscope $end
+$enddefinitions $end
+#0 1%
+#100000 0%
+#200000 1%
+r0.0 a
+#500000 r2.5 a
+#2000000 r3.0 a
+#20000000 1%

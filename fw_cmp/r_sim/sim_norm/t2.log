@@ -1,0 +1,5 @@
+Adding portpin trace on address 0x0030, mask 0xe0 ('PIND')
+Adding portpin trace on address 0x0038, mask 0x3f ('PORTB')
+Adding portpin trace on address 0x0035, mask 0xff ('PORTC')
+Loaded 1 section(s) of ihex
+Load HEX flash 00000000, 16384 at 00000000

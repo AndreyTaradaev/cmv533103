@@ -1,0 +1,16 @@
+P58C старт: ФОРС. ОТТАЙКА: SRAM 0x01DB<-8 на старте (кандидат счётчика)
+сэмплов 195, модельное время 3.00 ч
+  сэмпл    0/195  t=    0.0 c (0.00 ч)  секR= 1  шаг  1 c  wall 2 c  ETA 475 c
+  сэмпл   10/195  t=  600.0 c (0.17 ч)  секR= 1  шаг 60 c  wall 55 c  ETA 913 c
+  сэмпл   20/195  t= 1200.0 c (0.33 ч)  секR= 1  шаг 60 c  wall 109 c  ETA 899 c
+  сэмпл   30/195  t= 1720.0 c (0.48 ч)  секR=41  шаг 20 c  wall 158 c  ETA 834 c
+  сэмпл   40/195  t= 1920.0 c (0.53 ч)  секR= 1  шаг 20 c  wall 179 c  ETA 674 c
+  сэмпл   50/195  t= 2160.0 c (0.60 ч)  секR= 1  шаг 60 c  wall 203 c  ETA 573 c
+  сэмпл   60/195  t= 2760.0 c (0.77 ч)  секR= 1  шаг 60 c  wall 260 c  ETA 571 c
+  сэмпл   70/195  t= 3360.0 c (0.93 ч)  секR= 1  шаг 60 c  wall 311 c  ETA 544 c
+  сэмпл   80/195  t= 3960.0 c (1.10 ч)  секR= 1  шаг 60 c  wall 367 c  ETA 516 c
+--- ИТОГ P58C: сэмплов 88, wall 1009 c, стоп на сэмпле 88 (t=4440 c): gdb timeout (continue), last:
+(gdb) Continuing.
+warning: Exception condition detected on fd 588
+
+--- файл d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\fw_cmp\r_sim\sim_norm\p58_C.txt

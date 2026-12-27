@@ -1,0 +1,40 @@
+$timescale 1us $end
+$scope module logic $end
+$var real 32 a adc0 $end
+$var real 32 b adc1 $end
+$var real 32 c ADC1 $end
+$var real 32 d adc_1 $end
+$var real 32 e 16<adc1 $end
+$var real 32 f adc0_1 $end
+$var real 32 g ain1 $end
+$var real 32 h iogA_1 $end
+$var real 32 i avcc $end
+$var real 32 j AVCC $end
+$var real 32 k aref $end
+$var real 32 l AREF $end
+$var real 32 m vcc $end
+$var real 32 n temp $end
+$var real 32 o adc8 $end
+$var real 32 p 16<adc0 $end
+$var real 32 q adc1_0 $end
+$upscope $end
+$enddefinitions $end
+#0 #1 r1000.0 a
+#2 r1000.0 b
+#3 r1000.0 c
+#4 r1000.0 d
+#5 r1000.0 e
+#6 r1000.0 f
+#7 r1000.0 g
+#8 r1000.0 h
+#9 r1000.0 i
+#10 r1000.0 j
+#11 r1000.0 k
+#12 r1000.0 l
+#13 r1000.0 m
+#14 r1000.0 n
+#15 r1000.0 o
+#16 r1000.0 p
+#17 r1000.0 q
+#20000 r2000.0 a
+#100000 r2000.0 a

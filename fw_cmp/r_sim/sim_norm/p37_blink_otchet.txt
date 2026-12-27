@@ -1,0 +1,342 @@
+﻿P37: проб R 400, recon 400, шаг выборки 10 тиков = 10.4 мс
+
+================ R ================
+  смена образа disp_seg (8 байт) и пары панели:
+    tick     2 t= 2.080 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=FE seg=0F
+    tick     7 t= 7.280 c  1F 1F 1F 1F 1F 1F 1F 0F   (изм: 0D->1F, 1E->1F)  панель row=F7 seg=1F
+    tick     8 t= 8.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E)  панель row=FB seg=1F
+    tick    28 t=29.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=BF seg=0D
+    tick    38 t=39.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=EF seg=1F
+    tick   108 t=112.320 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=BF seg=0D
+    tick   118 t=122.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=EF seg=1F
+    tick   128 t=133.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick   138 t=143.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick   218 t=226.720 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=FE seg=0F
+    tick   228 t=237.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=BF seg=0D
+    tick   238 t=247.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick   248 t=257.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick   288 t=299.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick   298 t=309.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick   328 t=341.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick   338 t=351.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick   368 t=382.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick   378 t=393.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick   408 t=424.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick   418 t=434.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick   448 t=465.920 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick   458 t=476.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FE seg=0F
+    tick   488 t=507.520 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick   498 t=517.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FE seg=0F
+    tick   528 t=549.120 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=FB seg=1F
+    tick   538 t=559.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=FE seg=0F
+    tick   578 t=601.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick   588 t=611.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick   618 t=642.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick   628 t=653.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick   658 t=684.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick   668 t=694.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick   698 t=725.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick   708 t=736.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick   738 t=767.520 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick   748 t=777.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick   778 t=809.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick   788 t=819.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick   818 t=850.720 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=FE seg=0F
+    tick   828 t=861.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=BF seg=0D
+    tick   858 t=892.320 c  1F 1F 1F 1F 1F 1F 1F 0F   (изм: 0D->1F, 1E->1F)  панель row=FE seg=0F
+    tick   868 t=902.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E)  панель row=BF seg=0D
+    tick  1008 t=1048.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  1018 t=1058.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick  1188 t=1235.520 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=BF seg=0D
+    tick  1198 t=1245.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=EF seg=1F
+    tick  1228 t=1277.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=BF seg=0D
+    tick  1238 t=1287.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=EF seg=1F
+    tick  1268 t=1318.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  1278 t=1329.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  1308 t=1360.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  1318 t=1370.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  1398 t=1453.920 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=EF seg=1F
+    tick  1408 t=1464.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=FB seg=1F
+    tick  1438 t=1495.520 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=EF seg=1F
+    tick  1448 t=1505.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FB seg=1F
+    tick  1478 t=1537.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  1488 t=1547.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  1518 t=1578.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  1528 t=1589.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  1688 t=1755.520 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=FB seg=1F
+    tick  1698 t=1765.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=FE seg=0F
+    tick  1728 t=1797.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick  1738 t=1807.520 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0F->1F)  панель row=FE seg=0F
+    tick  1748 t=1817.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=BF seg=0D
+    tick  1768 t=1838.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  1778 t=1849.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0F->1F)  панель row=FE seg=0F
+    tick  1788 t=1859.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick  1808 t=1880.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  1828 t=1901.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  1858 t=1932.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  1868 t=1942.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  2028 t=2109.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=BF seg=0D
+    tick  2038 t=2119.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=EF seg=1F
+    tick  2108 t=2192.320 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=BF seg=0D
+    tick  2118 t=2202.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=EF seg=1F
+    tick  2128 t=2213.120 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=FB seg=1F
+    tick  2138 t=2223.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=FE seg=0F
+    tick  2148 t=2233.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  2158 t=2244.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  2168 t=2254.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  2178 t=2265.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick  2338 t=2431.520 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick  2348 t=2441.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick  2358 t=2452.320 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=EF seg=1F
+    tick  2368 t=2462.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FB seg=1F
+    tick  2378 t=2473.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  2388 t=2483.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  2398 t=2493.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  2408 t=2504.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  2468 t=2566.720 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=BF seg=0D
+    tick  2478 t=2577.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=EF seg=1F
+    tick  2488 t=2587.520 c  1F 1F 1F 1F 1F 1F 1F 1F   (изм: 0D->1F, 1E->1F, 0F->1F)  панель row=FB seg=1F
+    tick  2498 t=2597.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E, 1F->0F)  панель row=FE seg=0F
+    tick  2508 t=2608.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  2518 t=2618.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  2528 t=2629.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  2538 t=2639.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick  2698 t=2805.920 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick  2708 t=2816.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick  2718 t=2826.720 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=EF seg=1F
+    tick  2728 t=2837.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FB seg=1F
+    tick  2738 t=2847.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  2748 t=2857.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  2758 t=2868.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  2768 t=2878.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  2828 t=2941.120 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=BF seg=0D
+    tick  2838 t=2951.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=EF seg=1F
+    tick  2848 t=2961.920 c  1F 1F 1F 1F 1F 1F 1F 1F   (изм: 0D->1F, 1E->1F, 0F->1F)  панель row=FB seg=1F
+    tick  2858 t=2972.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E, 1F->0F)  панель row=FE seg=0F
+    tick  2868 t=2982.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  2878 t=2993.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  2888 t=3003.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  2898 t=3013.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick  3018 t=3138.720 c  1F 1F 1F 1F 1F 1F 1F 0F   (изм: 0D->1F, 1E->1F)  панель row=FE seg=0F
+    tick  3028 t=3149.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E)  панель row=BF seg=0D
+    tick  3058 t=3180.320 c  1F 1F 1F 1F 1F 1F 1F 0F   (изм: 0D->1F, 1E->1F)  панель row=FE seg=0F
+    tick  3068 t=3190.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E)  панель row=BF seg=0D
+    tick  3078 t=3201.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3088 t=3211.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3118 t=3242.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3128 t=3253.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3158 t=3284.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3168 t=3294.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3198 t=3325.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3208 t=3336.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3238 t=3367.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3248 t=3377.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3278 t=3409.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3288 t=3419.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3318 t=3450.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3328 t=3461.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3358 t=3492.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3368 t=3502.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3398 t=3533.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3408 t=3544.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3438 t=3575.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3448 t=3585.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3478 t=3617.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3488 t=3627.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3518 t=3658.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3528 t=3669.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3558 t=3700.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3568 t=3710.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3598 t=3741.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3608 t=3752.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3638 t=3783.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3648 t=3793.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3678 t=3825.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3688 t=3835.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3718 t=3866.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3728 t=3877.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3758 t=3908.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3768 t=3918.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3798 t=3949.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3808 t=3960.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3838 t=3991.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3848 t=4001.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3878 t=4033.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3888 t=4043.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3918 t=4074.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3928 t=4085.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+
+  уникальных образов: 6
+    1F 0D 1E 1F 1F 1F 1F 0F  проб 316
+    1F 0F 1E 1F 1F 1F 1F 0F  проб 51
+    1F 1F 1E 1F 1F 1F 1F 0F  проб 16
+    1F 1F 1E 1F 1F 1F 1F 1F  проб 11
+    1F 1F 1F 1F 1F 1F 1F 0F  проб 4
+    1F 1F 1F 1F 1F 1F 1F 1F  проб 2
+
+  переключения бит disp_seg[1] (период в тиках):
+    бит 1 (маска 02): переключений 161, интервалы: 1 5 1 20 10 70 10 10 10 80 10 10 10 40 10 30 10 30 10 30 10 30 10 30
+    бит 4 (маска 10): переключений 63, интервалы: 1 5 1 20 10 70 10 100 10 220 10 30 10 30 10 200 10 30 10 30 10 30 10 320
+
+================ recon ================
+  смена образа disp_seg (8 байт) и пары панели:
+    tick     3 t= 3.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=DF seg=1E
+    tick     4 t= 4.160 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick     7 t= 7.280 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FD seg=1F
+    tick     8 t= 8.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick    28 t=29.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick    38 t=39.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick    48 t=49.920 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick    58 t=60.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick    98 t=101.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick   108 t=112.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick   128 t=133.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick   138 t=143.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick   178 t=185.120 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=BF seg=0D
+    tick   188 t=195.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=EF seg=1F
+    tick   228 t=237.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick   238 t=247.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  1028 t=1069.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=EF seg=1F
+    tick  1038 t=1079.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FB seg=1F
+    tick  1098 t=1141.920 c  1F 1F 1F 1F 1F 1F 1F 0F   (изм: 0D->1F, 1E->1F)  панель row=BF seg=0D
+    tick  1108 t=1152.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E)  панель row=EF seg=1F
+    tick  1138 t=1183.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  1148 t=1193.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  1168 t=1214.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  1178 t=1225.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  1238 t=1287.520 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick  1248 t=1297.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FE seg=0F
+    tick  1268 t=1318.720 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=EF seg=1F
+    tick  1278 t=1329.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FB seg=1F
+    tick  1378 t=1433.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  1388 t=1443.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  1408 t=1464.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  1418 t=1474.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  1478 t=1537.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick  1488 t=1547.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FE seg=0F
+    tick  1508 t=1568.320 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=EF seg=1F
+    tick  1518 t=1578.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=FB seg=1F
+    tick  1618 t=1682.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  1628 t=1693.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  1648 t=1713.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  1658 t=1724.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  1718 t=1786.720 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick  1728 t=1797.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FE seg=0F
+    tick  1748 t=1817.920 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=EF seg=1F
+    tick  1758 t=1828.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=FB seg=1F
+    tick  1788 t=1859.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  1798 t=1869.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  1858 t=1932.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  1868 t=1942.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  1888 t=1963.520 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick  1898 t=1973.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick  1958 t=2036.320 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick  1968 t=2046.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FE seg=0F
+    tick  1988 t=2067.520 c  1F 1F 1F 1F 1F 1F 1F 0F   (изм: 0D->1F, 1E->1F)  панель row=EF seg=1F
+    tick  1998 t=2077.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E)  панель row=FB seg=1F
+    tick  2048 t=2129.920 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick  2058 t=2140.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick  2138 t=2223.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  2148 t=2233.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  2158 t=2244.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  2168 t=2254.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick  2178 t=2265.120 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=BF seg=0D
+    tick  2188 t=2275.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=EF seg=1F
+    tick  2308 t=2400.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  2318 t=2410.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  2328 t=2421.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  2338 t=2431.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  2348 t=2441.920 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=EF seg=1F
+    tick  2358 t=2452.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FB seg=1F
+    tick  2368 t=2462.720 c  1F 1F 1F 1F 1F 1F 1F 0F   (изм: 0D->1F, 1E->1F)  панель row=FE seg=0F
+    tick  2378 t=2473.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E)  панель row=BF seg=0D
+    tick  2458 t=2556.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  2468 t=2566.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  2478 t=2577.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick  2488 t=2587.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FE seg=0F
+    tick  2498 t=2597.920 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=BF seg=0D
+    tick  2508 t=2608.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=EF seg=1F
+    tick  2628 t=2733.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  2638 t=2743.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  2648 t=2753.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  2658 t=2764.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  2668 t=2774.720 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=EF seg=1F
+    tick  2678 t=2785.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=FB seg=1F
+    tick  2758 t=2868.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  2768 t=2878.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick  2778 t=2889.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=BF seg=0D
+    tick  2788 t=2899.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=EF seg=1F
+    tick  2798 t=2909.920 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick  2808 t=2920.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FE seg=0F
+    tick  2928 t=3045.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  2938 t=3055.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  2948 t=3065.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  2958 t=3076.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  2968 t=3086.720 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick  2978 t=3097.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick  2988 t=3107.520 c  1F 1F 1F 1F 1F 1F 1F 0F   (изм: 0D->1F, 1E->1F)  панель row=EF seg=1F
+    tick  2998 t=3117.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E)  панель row=FB seg=1F
+    tick  3078 t=3201.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  3088 t=3211.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick  3108 t=3232.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3118 t=3242.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3138 t=3263.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  3148 t=3273.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  3198 t=3325.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  3208 t=3336.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick  3258 t=3388.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  3268 t=3398.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  3318 t=3450.720 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FB seg=1F
+    tick  3328 t=3461.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FE seg=0F
+    tick  3378 t=3513.120 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=BF seg=0D
+    tick  3388 t=3523.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=EF seg=1F
+    tick  3548 t=3689.920 c  1F 1F 1F 1F 1F 1F 1F 0F   (изм: 0D->1F, 1E->1F)  панель row=EF seg=1F
+    tick  3558 t=3700.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->1E)  панель row=FB seg=1F
+    tick  3608 t=3752.320 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick  3618 t=3762.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick  3668 t=3814.720 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=EF seg=1F
+    tick  3678 t=3825.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FB seg=1F
+    tick  3728 t=3877.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FE seg=0F
+    tick  3738 t=3887.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=BF seg=0D
+    tick  3758 t=3908.320 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=FB seg=1F
+    tick  3768 t=3918.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=FE seg=0F
+    tick  3788 t=3939.520 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3798 t=3949.920 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+    tick  3818 t=3970.720 c  1F 1F 1E 1F 1F 1F 1F 1F   (изм: 0D->1F, 0F->1F)  панель row=BF seg=0D
+    tick  3828 t=3981.120 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D, 1F->0F)  панель row=EF seg=1F
+    tick  3848 t=4001.920 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=FE seg=0F
+    tick  3858 t=4012.320 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=BF seg=0D
+    tick  3878 t=4033.120 c  1F 1F 1E 1F 1F 1F 1F 0F   (изм: 0D->1F)  панель row=FB seg=1F
+    tick  3888 t=4043.520 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 1F->0D)  панель row=FE seg=0F
+    tick  3908 t=4064.320 c  1F 0F 1E 1F 1F 1F 1F 0F   (изм: 0D->0F)  панель row=EF seg=1F
+    tick  3918 t=4074.720 c  1F 0D 1E 1F 1F 1F 1F 0F   (изм: 0F->0D)  панель row=FB seg=1F
+
+  уникальных образов: 5
+    1F 0D 1E 1F 1F 1F 1F 0F  проб 335
+    1F 0F 1E 1F 1F 1F 1F 0F  проб 33
+    1F 1F 1E 1F 1F 1F 1F 0F  проб 20
+    1F 1F 1E 1F 1F 1F 1F 1F  проб 7
+    1F 1F 1F 1F 1F 1F 1F 0F  проб 5
+
+  переключения бит disp_seg[1] (период в тиках):
+    бит 1 (маска 02): переключений 130, интервалы: 2 1 3 1 20 10 10 10 40 10 20 10 40 10 40 10 790 10 60 10 30 10 20 10
+    бит 4 (маска 10): переключений 64, интервалы: 47 10 70 10 40 10 840 10 60 10 130 10 20 10 200 10 20 10 200 10 20 10 130 10
+
+================ ПАНЕЛЬ: пары (строка, сегменты) ================
+  R: уникальных пар 8; recon: 9; общих 7
+  пары R (строка->сегм), по встречаемости:
+    row=FE seg=0F   проб  99   есть у recon
+    row=BF seg=0D   проб  99   есть у recon
+    row=EF seg=1F   проб  99   есть у recon
+    row=FB seg=1F   проб  99   есть у recon
+    row=00 seg=00   проб   1   есть у recon
+    row=7F seg=1F   проб   1   << ТОЛЬКО У R
+    row=DF seg=1E   проб   1   есть у recon
+    row=F7 seg=1F   проб   1   есть у recon
+  пары recon, отсутствующие у R:
+    row=BF seg=1E   проб 1
+    row=FD seg=1F   проб 1
+
+  фаза цикла строк (что видно на каждом такте, шаг 10 тиков):
+    R    : 00 FE 7F BF DF EF F7 FB FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB
+    recon: 00 BF DF EF F7 FB FD FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB FE BF EF FB FE

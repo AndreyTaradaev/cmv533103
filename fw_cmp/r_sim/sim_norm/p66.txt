@@ -1,0 +1,134 @@
+# P66: поиск причины зависания R (статические датчики, двери закрыты)
+# точки останова: 0x07C8 (1 c), 0x2DCC EEPROM-ожидание 1, 0x2DDC EEPROM-ожидание 2, 0x3ABA ЛОВУШКА while(1)
+# батч 600 c модели, горизонт 6000 c
+# откл_с | EECR(0x3C) | PC | событие
+    600 | 00 | | СРАБОТАЛА точка: 0x2DDC EEPROM-ожидание 2
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00007
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 2, 0x00002dcc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00009
+
+   1200 | 00 | | СРАБОТАЛА точка: 0x2DCC EEPROM-ожидание 1
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 2, 0x00002dcc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00011
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 2, 0x00002dcc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00013
+
+   1800 | 00 | | СРАБОТАЛА точка: 0x2DCC EEPROM-ожидание 1
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 2, 0x00002dcc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00015
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 2, 0x00002dcc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00017
+
+   2400 | 00 | | СРАБОТАЛА точка: 0x2DCC EEPROM-ожидание 1
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 2, 0x00002dcc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00019
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 2, 0x00002dcc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00021
+
+   3000 | 00 | | СРАБОТАЛА точка: 0x2DCC EEPROM-ожидание 1
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 2, 0x00002dcc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00023
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00025
+
+   3600 | 00 | | СРАБОТАЛА точка: 0x2DDC EEPROM-ожидание 2
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00027
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00029
+
+   4200 | 00 | | СРАБОТАЛА точка: 0x2DDC EEPROM-ожидание 2
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00031
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00033
+
+   4800 | 00 | | СРАБОТАЛА точка: 0x2DDC EEPROM-ожидание 2
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00035
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00037
+
+   5400 | 00 | | СРАБОТАЛА точка: 0x2DDC EEPROM-ожидание 2
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00039
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00041
+
+   6000 | 00 | | СРАБОТАЛА точка: 0x2DDC EEPROM-ожидание 2
+--- вывод gdb ---
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00043
+
+  продолжение после точки:
+(gdb) Continuing.
+
+Breakpoint 3, 0x00002ddc in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+(gdb) SYNC00045
+

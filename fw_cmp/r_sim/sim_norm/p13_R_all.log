@@ -1,0 +1,4 @@
+Adding trace trace on address 0x0032, mask 0xff ('PD')
+Adding trace trace on address 0x0038, mask 0xff ('PB')
+Loaded 1 section(s) of ihex
+Load HEX flash 00000000, 16384 at 00000000

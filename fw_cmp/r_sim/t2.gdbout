@@ -1,0 +1,7 @@
+`d:\Users\andrey\Documents\Arduino\avrdudeprog33\12\main.elf' has changed; re-reading symbols.
+0x00000000 in __vectors ()
+pc             0x0                 0x0 <__vectors>
+0x800030:	0x00
+0x800030:	0x00
+0x800031:	0x62
+[Inferior 1 (Remote target) detached]

@@ -1,0 +1,18 @@
+﻿0x00000000 in _binary_d__Users_andrey_Documents_Arduino_avrdudeprog33_12_Arcelik_ALASKA_V0_R6_bin_start ()
+avr-gdb.exe : 'powershell' is not recognized as an internal or external command,
+строка:25 знак:610
++ ... e-Command { & $gdb -q -batch -x 'fw_cmp\r_sim\async_speed.gdb' *> 'fw ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ('powershell' is...ternal command,:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+operable program or batch file.
+powershell -NoProfile -Command "Start-Sleep -Seconds 20" exited with status 1
+fw_cmp\r_sim\async_speed.gdb:10: Error in sourced command file:
+Cannot execute this command while the target is running.
+Use the "interrupt" command to stop the target
+and then try again.
+Cannot execute this command while the target is running.
+Use the "interrupt" command to stop the target
+and then try again.
+0x8001a5:	

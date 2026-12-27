@@ -1,0 +1,3 @@
+Loaded 1 section(s) of ihex
+Load HEX flash 00000000, 16384 at 00000000
+avr_gdb_init listening on port 1271
