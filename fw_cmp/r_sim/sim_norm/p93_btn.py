@@ -156,6 +156,65 @@ def cmp_counters(a, b, lines):
     return bad
 
 
+# ПАРЫ (метка, адрес в R, адрес в recon) -- семантика из R (p97/p101):
+# ключи 0x00A4 (шаг 0xBF -> idx0) и 0x00A0 (шаг 0x7F -> idx7) ведут
+# «счётчик режима» R 0x0217 / R 0x0213 == recon btn_mode_cnt_a4 / _a0
+# (0x0144 / 0x0148); набор A 0x00A0..0x00B4 -- обычные счётчики ключей ==
+# recon btn_hold_cnt[0..5] (0x014C..0x0160).
+CNT_PAIRS = [
+    ('R 0x0213 (ключ 0x00A0, режим)', 0x0213, 0x0148),
+    ('R 0x0217 (ключ 0x00A4, режим)', 0x0217, 0x0144),
+    ('R 0x00A0 (ключ idx7)',          0x00A0, 0x014C),
+    ('R 0x00A4 (ключ idx0)',          0x00A4, 0x0150),
+    ('R 0x00A8 (ключ idx2)',          0x00A8, 0x0154),
+    ('R 0x00AC (ключ idx1)',          0x00AC, 0x0158),
+    ('R 0x00B0 (ключ idx2)',          0x00B0, 0x015C),
+    ('R 0x00B4 (ключ idx1)',          0x00B4, 0x0160),
+]
+
+
+def cnt_at(row, tag, addr):
+    return u32(P.block(row, tag, addr, 4))
+
+
+def cmp_counters_v2(a, b, lines):
+    n = min(len(a), len(b))
+    lines.append('----- E2. СЧЁТЧИКИ КНОПОК (u32, по парам R <-> recon) -----')
+    total_bad = 0
+    for (lbl, ra, ca) in CNT_PAIRS:
+        bad = 0
+        shown = 0
+        for i in range(n):
+            r = cnt_at(a[i], 'R', ra)
+            c = cnt_at(b[i], 'recon', ca)
+            if r != c:
+                bad += 1
+                total_bad += 1
+                if shown < 10:
+                    lines.append('  %-30s t=%7.2f R=%d C=%d'
+                                 % (lbl, a[i][0] * L.TICK_S, r, c))
+                    shown += 1
+        lines.append('  %-30s расхождений %d из %d' % (lbl, bad, n))
+    lines.append('  эпизоды (изменение любого счётчика R):')
+    prev = None
+    ep = 0
+    for i in range(n):
+        rv = [cnt_at(a[i], 'R', ra) for (_, ra, _) in CNT_PAIRS]
+        cv = [cnt_at(b[i], 'recon', ca) for (_, _, ca) in CNT_PAIRS]
+        if rv != prev:
+            if any(rv) or any(cv):
+                ep += 1
+                if ep <= 40:
+                    lines.append('    t=%7.2f R [%s]'
+                                 % (a[i][0] * L.TICK_S,
+                                    ' '.join(str(x) for x in rv)))
+                    lines.append('           C [%s]'
+                                 % ' '.join(str(x) for x in cv))
+            prev = rv
+    lines.append('    эпизодов: %d' % ep)
+    return total_bad
+
+
 def cmp_inputbuf(a, b, lines):
     lines.append('----- E3. буфер R 0x00A0..0x00B7 (24 байта) и его обнуление при '
                  '0x00CE!=0 -----')
@@ -178,7 +237,8 @@ def cmp_inputbuf(a, b, lines):
                if bytes(P.block(a[i], 'R', 0x00A0, 24))
                == bytes(P.block(b[i], 'recon', 0x00A0, 24)))
     lines.append('    побайтово совпадает R[:24] == recon[:24]: %d из %d'
-                 ' (адреса не сопоставлены: у recon тут блок протокола/UART)'
+                 ' (адреса НЕ сопоставлены: у recon 0x00A0.. это блок'
+                 ' протокола/UART; реальные счётчики -- см. E2, они в 0x0144+)'
                  % (same, n))
     return n - same
 
@@ -263,7 +323,7 @@ def main():
     lines.append('')
     P.cmp_vars(a, b, lines)
     lines.append('')
-    d5 = cmp_counters(a, b, lines)
+    d5 = cmp_counters_v2(a, b, lines)
     lines.append('')
     d6 = cmp_inputbuf(a, b, lines)
     lines.append('')

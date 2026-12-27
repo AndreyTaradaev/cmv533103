@@ -1,7 +1,7 @@
 # P93: КНОПОЧНЫЙ тракт -- ОРИГИНАЛ (R) против РЕКОНСТРУКЦИИ (simavr)
 # стимул: 4 датчика статикой (код 0x60), дверь ЗАКРЫТА, кнопка PA4 ВЫСОКИМ уровнем в окнах [(5, 8), (15, 18), (25, 30), (40, 43), (60, 64), (80, 82)] c
-# выборка каждые 250 тиков TIMER2_OVF = 0.260 c, проб 423, окно 110 c
-# анкеры: R 0x306C | recon 0x0F22
+# выборка каждые 250 тиков TIMER2_OVF = 0.260 c, проб 115, окно 30 c
+# анкеры: R 0x306C | recon 0x1240
 
 ===== ФАЗА 0: первые 8 тиков =====
   R     tick   1 DDRD=62 PORTD=63 PORTC=3C PORTB=FF PINA=00 PORTA=00
@@ -14,27 +14,20 @@
   recon tick   4 DDRD=62 PORTD=63 PORTC=7C PORTB=FF PINA=00 PORTA=00
 
 ----- E1. линия кнопки PA4 (PINA, индекс 9 в дампе I/O) -----
-  расхождений уровня PA4: 4 из 423
+  расхождений уровня PA4: 2 из 115
     t=   0.00 PINA: R 00 (bit4=0) | recon 00 (bit4=0)
     t=   4.95 PINA: R 10 (bit4=1) | recon 10 (bit4=1)
     t=   8.07 PINA: R 00 (bit4=0) | recon 00 (bit4=0)
     t=  15.09 PINA: R 10 (bit4=1) | recon 10 (bit4=1)
     t=  18.21 PINA: R 00 (bit4=0) | recon 00 (bit4=0)
     t=  25.23 PINA: R 10 (bit4=1) | recon 10 (bit4=1)
-    t=  30.17 PINA: R 00 (bit4=0) | recon 00 (bit4=0)
-    t=  40.05 PINA: R 10 (bit4=1) | recon 10 (bit4=1)
-    t=  43.17 PINA: R 00 (bit4=0) | recon 00 (bit4=0)
-    t=  60.33 PINA: R 10 (bit4=1) | recon 10 (bit4=1)
-    t=  64.23 PINA: R 00 (bit4=0) | recon 00 (bit4=0)
-    t=  80.35 PINA: R 10 (bit4=1) | recon 10 (bit4=1)
-    t=  82.17 PINA: R 00 (bit4=0) | recon 00 (bit4=0)
   окон нажатия в стимуле: [(5, 8), (15, 18), (25, 30), (40, 43), (60, 64), (80, 82)]
 
 ----- A. GPIO (PIND/DDRD/PORTD PINC/DDRC/PORTC PINB/DDRB/PORTB) -----
   t=   0.00  R[ok  ] 63 62 63 3C C3 3C FF 3F FF   | recon[ok  ] 63 62 63 3C C3 3C FF 3F FF   
   t=   0.00  R[ok  ] 63 62 63 7C C3 7C FF 3F FF   | recon[ok  ] 63 62 63 7C C3 7C FF 3F FF   
   t=   8.07  R[ok  ] 63 62 63 7C C3 7C F7 3F F7   | recon[ok  ] 63 62 63 7C C3 7C F7 3F F7   
-  проб с расхождением GPIO: 0 из 423
+  проб с расхождением GPIO: 0 из 115
 
 
 ----- B. ОБРАЗ ИНДИКАЦИИ: КОПИЯ для ISR панели == то, что выводится -----
@@ -47,406 +40,35 @@
   t=   5.21  R[ok] FF ED 1E 1F 1F 1F FF EF | recon[ok] FF ED 1E 1F 1F 1F FF EF
   t=   6.25  R[ok] 1D 0D 1E 1F 1F 1F 1F 0F | recon[ok] 1D 0D 1E 1F 1F 1F 1F 0F
   t=   7.29  R[ok] FF ED 1E 1F 1F 1F FF EF | recon[ok] FF ED 1E 1F 1F 1F FF EF
-  t=   8.07  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] FB EB 1C 1D 1F 1F FF EF
-  t=   8.33  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 1C 1D 17 17 1F 0F
-  t=   8.59  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 1C 1D 17 17 1F 0F
-  t=   8.85  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 1C 1D 17 17 1F 0F
-  t=   9.11  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 1C 1D 17 17 1F 0F
-  t=   9.37  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 14 15 17 17 F7 E7
-  t=   9.63  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 14 15 17 17 F7 E7
-  t=   9.89  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 14 15 17 17 F7 E7
-  t=  10.15  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 14 15 17 17 F7 E7
-  t=  10.41  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 19 0B 1C 1D 1F 1F 1F 0F
-  t=  10.67  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 19 0B 1C 1D 1F 1F 1F 0F
-  t=  10.93  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 19 0B 1C 1D 1F 1F 1F 0F
-  t=  11.19  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 19 0B 1C 1D 1F 1F 1F 0F
-  t=  11.45  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 1C 1D 17 17 FF EF
-  t=  11.71  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 1C 1D 17 17 FF EF
-  t=  11.97  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 1C 1D 17 17 FF EF
-  t=  12.23  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 1C 1D 17 17 FF EF
-  t=  12.49  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 14 15 17 17 17 07
-  t=  12.75  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 14 15 17 17 17 07
-  t=  13.01  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 14 15 17 17 17 07
-  t=  13.27  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 14 15 17 17 17 07
-  t=  13.53  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] FB EB 1C 1D 1F 1F FF EF
-  t=  13.79  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] FB EB 1C 1D 1F 1F FF EF
-  t=  14.05  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] FB EB 1C 1D 1F 1F FF EF
-  t=  14.31  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] FB EB 1C 1D 1F 1F FF EF
-  t=  14.57  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 1C 1D 17 17 1F 0F
-  t=  14.83  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 1C 1D 17 17 1F 0F
-  t=  15.09  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 1C 1D 17 17 1F 0F
-  t=  15.35  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 11 03 1C 1D 17 17 1F 0F
-  t=  15.61  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 14 15 17 17 F7 E7
-  t=  15.87  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 14 15 17 17 F7 E7
-  t=  16.13  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 14 15 17 17 F7 E7
-  t=  16.39  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 14 15 17 17 F7 E7
-  t=  16.65  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 19 0B 1C 1D 1F 1F 1F 0F
-  t=  16.91  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 19 0B 1C 1D 1F 1F 1F 0F
-  t=  17.17  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 19 0B 1C 1D 1F 1F 1F 0F
-  t=  17.43  R[DIFF] 0D 1F 1E 1F 1F 1F 0F 1F | recon[DIFF] 19 0B 1C 1D 1F 1F 1F 0F
-  t=  17.69  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] F3 E3 1C 1D 17 17 FF EF
-  t=  17.95  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  18.21  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  18.47  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  18.73  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  18.99  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  19.25  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  19.51  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  19.77  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  20.03  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  20.29  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  20.55  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  20.81  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  21.07  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  21.33  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  21.59  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  21.85  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  22.11  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  22.37  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  22.63  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  22.89  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  23.15  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  23.41  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  23.67  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  23.93  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  24.19  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  24.45  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  24.71  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  24.97  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  25.23  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  25.49  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  25.75  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  26.01  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  26.27  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  26.53  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  26.79  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  27.05  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  27.31  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  27.57  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  27.83  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  28.09  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  28.35  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  28.61  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  28.87  R[DIFF] FF FF 1E 0F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  29.13  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  29.39  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  29.65  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  29.91  R[DIFF] 1D 1F 1E 0F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  30.17  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  30.43  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  30.69  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  30.95  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  31.21  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  31.47  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  31.73  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  31.99  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  32.25  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  32.51  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  32.77  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  33.03  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  33.29  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  33.55  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  33.81  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  34.07  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  34.33  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  34.59  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  34.85  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  35.11  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  35.37  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  35.63  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  35.89  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  36.15  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  36.41  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  36.67  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  36.93  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  37.19  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  37.45  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  37.71  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  37.97  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  38.23  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  38.49  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  38.75  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  39.01  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  39.27  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  39.53  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  39.79  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  40.05  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  40.31  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  40.57  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  40.83  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  41.09  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  41.35  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  41.61  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  41.87  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  42.13  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  42.39  R[DIFF] 1D 1F 0E 1F 0F 1F 1F 1F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  42.65  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  42.91  R[DIFF] FF FF 0E 1F 0F 1F FF FF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  43.17  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  43.43  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  43.69  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  43.95  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  44.21  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  44.47  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  44.73  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  44.99  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  45.25  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  45.51  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  45.77  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  46.03  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  46.29  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  46.55  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  46.81  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  47.07  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  47.33  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  47.59  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  47.85  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  48.11  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  48.37  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  48.63  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  48.89  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  49.15  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  49.41  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  49.67  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  49.93  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  50.19  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  50.45  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  50.71  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  50.97  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  51.23  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  51.49  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  51.75  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  52.01  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  52.27  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  52.53  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  52.79  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  53.05  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  53.31  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  53.57  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  53.83  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  54.09  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  54.35  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  54.61  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  54.87  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  55.13  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  55.39  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  55.65  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  55.91  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  56.17  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  56.43  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  56.69  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  56.95  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  57.21  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  57.47  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  57.73  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  57.99  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  58.25  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  58.51  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  58.77  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  59.03  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 1F 0F
-  t=  59.29  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  59.55  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  59.81  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  60.07  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 F7 E7
-  t=  60.33  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  60.59  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  60.85  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  61.11  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 1F 1F 1F 0F
-  t=  61.37  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  61.63  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  61.89  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  62.15  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 17 17 FF EF
-  t=  62.41  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  62.67  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  62.93  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  63.19  R[DIFF] 1D 0D 1E 1F 1F 1F 1F 0F | recon[DIFF] 1D 1B 1C 0D 17 17 17 07
-  t=  63.45  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  63.71  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  63.97  R[DIFF] FF ED 1E 1F 1F 1F FF EF | recon[DIFF] FF FB 1C 0D 1F 1F FF EF
-  t=  64.23  R[DIFF] FB EF 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 1F 1F FF EF
-  t=  64.49  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  64.75  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  65.01  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  65.27  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  65.53  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  65.79  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  66.05  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  66.31  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  66.57  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  66.83  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  67.09  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  67.35  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  67.61  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  67.87  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  68.13  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  68.39  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  68.65  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  68.91  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  69.17  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  69.43  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  69.69  R[DIFF] FB EF 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 1F 1F FF EF
-  t=  69.95  R[DIFF] FB EF 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 1F 1F FF EF
-  t=  70.21  R[DIFF] FB EF 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 1F 1F FF EF
-  t=  70.47  R[DIFF] FB EF 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 1F 1F FF EF
-  t=  70.73  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  70.99  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  71.25  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  71.51  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  71.77  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  72.03  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  72.29  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  72.55  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  72.81  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  73.07  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  73.33  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  73.59  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  73.85  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  74.11  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  74.37  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  74.63  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  74.89  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  75.15  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  75.41  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  75.67  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  75.93  R[DIFF] FB EF 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 1F 1F FF EF
-  t=  76.19  R[DIFF] FB EF 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 1F 1F FF EF
-  t=  76.45  R[DIFF] FB EF 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 1F 1F FF EF
-  t=  76.71  R[DIFF] FB EF 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 1F 1F FF EF
-  t=  76.97  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  77.23  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  77.49  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  77.75  R[DIFF] 11 07 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 1F 0F
-  t=  78.01  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  78.27  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  78.53  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  78.79  R[DIFF] F3 E7 16 17 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 F7 E7
-  t=  79.05  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  79.31  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  79.57  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  79.83  R[DIFF] 19 0F 1E 1F 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 1F 1F 1F 0F
-  t=  80.09  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  80.35  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  80.61  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  80.87  R[DIFF] F3 E7 1E 1F 1F 1F EF FF | recon[DIFF] FF FB 0C 1D 17 17 FF EF
-  t=  81.13  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  81.39  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  81.65  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  81.91  R[DIFF] 11 07 16 17 1F 1F 0F 1F | recon[DIFF] 1D 1B 0C 1D 17 17 17 07
-  t=  82.17  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  82.43  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  82.69  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  82.95  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  83.21  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  83.47  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  83.73  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  83.99  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  84.25  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  84.51  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  84.77  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  85.03  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  85.29  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  85.55  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  85.81  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  86.07  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  86.33  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  86.59  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  86.85  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  87.11  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  87.37  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  87.63  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  87.89  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  88.15  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  88.41  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  88.67  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  88.93  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  89.19  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  89.45  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  89.71  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  89.97  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  90.23  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  90.49  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  90.75  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  91.01  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  91.27  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  91.53  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  91.79  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  92.05  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  92.31  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  92.57  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  92.83  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  93.09  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  93.35  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  93.61  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  93.87  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  94.13  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  94.39  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t=  94.65  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  94.91  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  95.17  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  95.43  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t=  95.69  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  95.95  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  96.21  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  96.47  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t=  96.73  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  96.99  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  97.25  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  97.51  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t=  97.77  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  98.03  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  98.29  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  98.55  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t=  98.81  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  99.07  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  99.33  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  99.59  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t=  99.85  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t= 100.11  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t= 100.37  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t= 100.63  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t= 100.89  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t= 101.15  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t= 101.41  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t= 101.67  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t= 101.93  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t= 102.19  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t= 102.45  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t= 102.71  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 1F 0F
-  t= 102.97  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t= 103.23  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t= 103.49  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t= 103.75  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 F7 E7
-  t= 104.01  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t= 104.27  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t= 104.53  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t= 104.79  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 1F 1F 1F 0F
-  t= 105.05  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t= 105.31  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t= 105.57  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t= 105.83  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 17 17 FF EF
-  t= 106.09  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t= 106.35  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t= 106.61  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t= 106.87  R[DIFF] 1D 0F 1E 1F 1F 0F 1F 1F | recon[DIFF] 1D 0B 1C 1D 17 17 17 07
-  t= 107.13  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t= 107.39  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t= 107.65  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  t= 107.91  R[DIFF] FF EF 1E 1F 1F 0F FF FF | recon[DIFF] FF EB 1C 1D 1F 1F FF EF
-  проб с расхождением КОПИИ (то, что реально выводится): 385 из 423 (первое t=8.07 c)
-  рабочий массив disp_seg (R 0x00D7../recon 0x011C..) ИНФОРМАЦИОННО: расхождений 396/423, уникальных R 49 / recon 65, общих 10
+  t=   8.07  R[ok] EF FF 1E 1F 1F 1F EF FF | recon[ok] EF FF 1E 1F 1F 1F EF FF
+  t=   8.33  R[ok] 0D 1F 1E 1F 1F 1F 0F 1F | recon[ok] 0D 1F 1E 1F 1F 1F 0F 1F
+  t=   9.37  R[ok] EF FF 1E 1F 1F 1F EF FF | recon[ok] EF FF 1E 1F 1F 1F EF FF
+  t=  10.41  R[ok] 0D 1F 1E 1F 1F 1F 0F 1F | recon[ok] 0D 1F 1E 1F 1F 1F 0F 1F
+  t=  11.45  R[ok] EF FF 1E 1F 1F 1F EF FF | recon[ok] EF FF 1E 1F 1F 1F EF FF
+  t=  12.49  R[ok] 0D 1F 1E 1F 1F 1F 0F 1F | recon[ok] 0D 1F 1E 1F 1F 1F 0F 1F
+  t=  13.53  R[ok] EF FF 1E 1F 1F 1F EF FF | recon[ok] EF FF 1E 1F 1F 1F EF FF
+  t=  14.57  R[ok] 0D 1F 1E 1F 1F 1F 0F 1F | recon[ok] 0D 1F 1E 1F 1F 1F 0F 1F
+  t=  15.61  R[ok] EF FF 1E 1F 1F 1F EF FF | recon[ok] EF FF 1E 1F 1F 1F EF FF
+  t=  16.65  R[ok] 0D 1F 1E 1F 1F 1F 0F 1F | recon[ok] 0D 1F 1E 1F 1F 1F 0F 1F
+  t=  17.69  R[ok] EF FF 1E 1F 1F 1F EF FF | recon[ok] EF FF 1E 1F 1F 1F EF FF
+  t=  17.95  R[DIFF] EF FF 1E 1F 1F 1F EF FF | recon[DIFF] FF FF 1E 0F 1F 0F FF FF
+  t=  18.21  R[ok] FF FF 1E 0F 1F 0F FF FF | recon[ok] FF FF 1E 0F 1F 0F FF FF
+  t=  18.73  R[ok] 1D 1F 1E 0F 1F 0F 1F 1F | recon[ok] 1D 1F 1E 0F 1F 0F 1F 1F
+  t=  19.77  R[ok] FF FF 1E 0F 1F 0F FF FF | recon[ok] FF FF 1E 0F 1F 0F FF FF
+  t=  20.81  R[ok] 1D 1F 1E 0F 1F 0F 1F 1F | recon[ok] 1D 1F 1E 0F 1F 0F 1F 1F
+  t=  21.85  R[ok] FF FF 1E 0F 1F 0F FF FF | recon[ok] FF FF 1E 0F 1F 0F FF FF
+  t=  22.89  R[ok] 1D 1F 1E 0F 1F 0F 1F 1F | recon[ok] 1D 1F 1E 0F 1F 0F 1F 1F
+  t=  23.93  R[ok] FF FF 1E 0F 1F 0F FF FF | recon[ok] FF FF 1E 0F 1F 0F FF FF
+  t=  24.97  R[ok] 1D 1F 1E 0F 1F 0F 1F 1F | recon[ok] 1D 1F 1E 0F 1F 0F 1F 1F
+  t=  26.01  R[ok] FF FF 1E 0F 1F 0F FF FF | recon[ok] FF FF 1E 0F 1F 0F FF FF
+  t=  27.05  R[ok] 1D 1F 1E 0F 1F 0F 1F 1F | recon[ok] 1D 1F 1E 0F 1F 0F 1F 1F
+  проб с расхождением КОПИИ (то, что реально выводится): 1 из 115 (первое t=17.95 c)
+  рабочий массив disp_seg (R 0x00D7../recon 0x011C..) ИНФОРМАЦИОННО: расхождений 34/115, уникальных R 21 / recon 18, общих 15
     ^ гонка: обновление = 8+ записей подряд, дамп попадает в середину.
   РЕПЕРТУАР по байтам (только те байты, где значения различаются):
-    d[0]: R 0D 11 19 1D 1F EF F3 FB FF | recon 11 19 1D 1F F3 FB FF
-    d[1]: R 07 0D 0F 1F E7 ED EF FF | recon 03 0B 0D 1B E3 EB ED FB
-    d[2]: R 0E 16 1E | recon 0C 14 1C 1E
-    d[3]: R 0F 17 1F | recon 0D 15 1D 1F
-    d[4]: R 0F 1F | recon 17 1F
-    d[5]: R 0F 1F | recon 17 1F
-    d[6]: R 0F 1F EF FF | recon 17 1F F7 FF
-    d[7]: R 0F 1F EF FF | recon 07 0F E7 EF
-    байты с чужим значением у recon: d[1] d[2] d[3] d[4] d[5] d[6] d[7]
-  ЦЕЛЫЕ образы: уникальных R 17, recon 27, общих 3; образов recon вне репертуара R: 24
-  => расхождение КОПИИ "385": чужих значений у recon 7 байт, чужих образов 24.
+    ни один байт не принимает у recon значения, которого не бывает у R
+  ЦЕЛЫЕ образы: уникальных R 7, recon 7, общих 7; образов recon вне репертуара R: 0
+  => расхождение КОПИИ "1": чужих значений у recon 0 байт, чужих образов 0.
      (расхождение рабочего массива -- только такт выборки переходных состояний, см. примечание выше)
 
 
@@ -458,143 +80,181 @@
   какая строка с какими сегментами встречается, и ищем постоянный сдвиг фаз.
   строка | R сегменты (R 0x0209) | recon сегменты (recon 0x00C6)
     7F   | 1F                    | -                     
-    BF   | 07 0D 0F 1F E7 ED EF FF | 03 0B 0D 1B 1E E3 EB ED FB <-- ЛИШНИЙ у recon
+    BF   | 0D 1F ED FF           | 0D 1E 1F ED FF        <-- ЛИШНИЙ у recon
     DF   | 1E                    | 1E                    
-    EF   | 0F 17 1F              | 0D 15 1D 1F           <-- ЛИШНИЙ у recon
+    EF   | 0F 1F                 | 0F 1F                 
     F7   | 1F                    | 1F                    
-    FB   | 0F 1F                 | 17 1F                 <-- ЛИШНИЙ у recon
+    FB   | 0F 1F                 | 0F 1F                 
     FD   | -                     | 1F                    <-- ЛИШНИЙ у recon
-    FE   | 0F 1F EF FF           | 07 0F E7 EF           <-- ЛИШНИЙ у recon
+    FE   | 0F 1F EF FF           | 0F 1F EF FF           
     00   | 00                    | 00                    
-  строк всего: R 8, recon 8; строк с сегментом, которого у R не было: 5
+  строк всего: R 8, recon 8; строк с сегментом, которого у R не было: 2
   из них по существу НЕТ ни одной: строка BF у recon с сегментом 1E -- самый первый такт после
   сброса (пара "строка/сегменты" ещё не синхронизирована); строка FD у R просто не задета грубой
   сеткой (на тактовой сетке p81 пара FD->1F есть у ОБОИХ, см. ниже).
-  лучшее совпадение СТРОК    при сдвиге -1: 415 из 422
-  лучшее совпадение СЕГМЕНТОВ при сдвиге -12: 67 из 411
+  лучшее совпадение СТРОК    при сдвиге -1: 107 из 114
+  лучшее совпадение СЕГМЕНТОВ при сдвиге -1: 109 из 114
   НА ГРУБОЙ СЕТКЕ эти числа малоинформативны: при шаге >> 9 тиков в выборку почти всегда
   попадает ОДНА И ТА ЖЕ строка (в этом прогоне FB), поэтому сдвиг не восстанавливается.
   Тактовое (шаг 1) подтверждение -- скрипт p81_panel_tick.py, 48 подряд идущих:
   строки совпадают 1:1 при сдвиге −2, сегменты при −3 (та же разница фаз); состав "строка->сегменты" --
   00->00, 7F->1F, BF->0D, DF->1E, EF->1F, F7->1F, FB->1F, FD->1F, FE->0F у ОБОИХ.
-  ВЫВОД по разделу C: расхождений по существу нет (совпадает состав "строка->сегменты", чужих сегментов -- 5, и то только
+  ВЫВОД по разделу C: расхождений по существу нет (совпадает состав "строка->сегменты", чужих сегментов -- 2, и то только
   на самом первом такте после сброса, пока строка и сегменты ещё не синхронизированы).
 
 
 ----- D. СОСТОЯНИЕ (таблица соответствия R <-> recon) -----
-  state_flags      R@00BD recon@013E: расхождений 385 из 423 (первое t=8.07 c) -> R=00 recon=03 | окно R[00 00 00 00] recon[00 03 03 03]
-  sensor_status    R@00C0 recon@013B: расхождений   0 из 423
-  ff_temp_set      R@00C1 recon@013A: расхождений 385 из 423 (первое t=8.07 c) -> R=01 recon=04 | окно R[00 01 01 01] recon[00 04 04 04]
-  ff_temp_val      R@00C2 recon@0139: расхождений 304 из 423 (первое t=8.07 c) -> R=01 recon=00 | окно R[00 01 01 01] recon[00 00 00 00]
-  frz_temp_set     R@00C3 recon@0138: расхождений 285 из 423 (первое t=8.07 c) -> R=03 recon=02 | окно R[02 03 03 03] recon[02 02 02 02]
-  frz_temp_val     R@00C4 recon@0137: расхождений 285 из 423 (первое t=8.07 c) -> R=03 recon=04 | окно R[02 03 03 03] recon[02 04 04 04]
-  defrost_retry    R@00CB recon@0130: расхождений   0 из 423
-  cfg_val_19       R@00CC recon@012F: расхождений 385 из 423 (первое t=8.07 c) -> R=00 recon=01 | окно R[00 00 00 00] recon[00 01 01 01]
-  defrost_counter  R@00CD recon@012E: расхождений   0 из 423
-  mode_state       R@01BC recon@00F2: расхождений 385 из 423 (первое t=8.07 c) -> R=00 recon=21 | окно R[00 00 00 00] recon[00 21 21 21]
-  status_flags_2   R@01BD recon@00F1: расхождений 212 из 423 (первое t=3.13 c) -> R=00 recon=04 | окно R[02 00 00 02] recon[02 04 04 06]
-  start_delay_15   R@01C2 recon@00B3: расхождений   0 из 423
-  btn_hold_tick    R@01CF recon@012A: расхождений  20 из 423 (первое t=8.07 c) -> R=1C recon=29 | окно R[FF 1C 5A 99] recon[FF 29 67 A6]
-  mode_code        R@01F3 recon@00C8: расхождений   0 из 423
-  mode_code_prev   R@01F2 recon@00C7: расхождений   0 из 423
-  btn_edge_flags   R@01F4 recon@00CA: расхождений 347 из 423 (первое t=17.95 c) -> R=00 recon=E0 | окно R[00 00 00 00] recon[00 E0 E0 E0]
-  door1_debounce   R@01F6 recon@00F4: расхождений   0 из 423
-  door2_debounce   R@01F7 recon@00F3: расхождений   0 из 423
-  door_open_timer  R@01FB recon@00F0: расхождений   0 из 423
-  alarm_flags      R@00BC recon@013F: расхождений   0 из 423
-  test_timer       R@00CF recon@012C: расхождений   0 из 423
-  mode_flags       R@00BB recon@0140: расхождений   0 из 423
-  task_flags       R@00B9 recon@0142: расхождений   0 из 423
+  state_flags      R@00BD recon@013E: расхождений   0 из 115
+  sensor_status    R@00C0 recon@013B: расхождений   0 из 115
+  ff_temp_set      R@00C1 recon@013A: расхождений   1 из 115 (первое t=17.95 c) -> R=01 recon=02 | окно R[01 01 02 02] recon[01 02 02 02]
+  ff_temp_val      R@00C2 recon@0139: расхождений   1 из 115 (первое t=17.95 c) -> R=01 recon=02 | окно R[01 01 02 02] recon[01 02 02 02]
+  frz_temp_set     R@00C3 recon@0138: расхождений   1 из 115 (первое t=17.95 c) -> R=03 recon=00 | окно R[03 03 00 00] recon[03 00 00 00]
+  frz_temp_val     R@00C4 recon@0137: расхождений   1 из 115 (первое t=17.95 c) -> R=03 recon=00 | окно R[03 03 00 00] recon[03 00 00 00]
+  defrost_retry    R@00CB recon@0130: расхождений   0 из 115
+  cfg_val_19       R@00CC recon@012F: расхождений   0 из 115
+  defrost_counter  R@00CD recon@012E: расхождений   0 из 115
+  mode_state       R@01BC recon@00F2: расхождений   0 из 115
+  status_flags_2   R@01BD recon@00F1: расхождений  56 из 115 (первое t=3.13 c) -> R=00 recon=04 | окно R[02 00 00 02] recon[02 04 04 06]
+  start_delay_15   R@01C2 recon@00B3: расхождений   0 из 115
+  btn_hold_tick    R@01CF recon@012A: расхождений   8 из 115 (первое t=8.07 c) -> R=1C recon=FF | окно R[FF 1C 5A 99] recon[FF FF FF FF]
+  mode_code        R@01F3 recon@00C8: расхождений   0 из 115
+  mode_code_prev   R@01F2 recon@00C7: расхождений   0 из 115
+  btn_edge_flags   R@01F4 recon@00CA: расхождений   0 из 115
+  door1_debounce   R@01F6 recon@00F4: расхождений   0 из 115
+  door2_debounce   R@01F7 recon@00F3: расхождений   0 из 115
+  door_open_timer  R@01FB recon@00F0: расхождений   0 из 115
+  alarm_flags      R@00BC recon@013F: расхождений   0 из 115
+  test_timer       R@00CF recon@012C: расхождений   0 из 115
+  mode_flags       R@00BB recon@0140: расхождений   0 из 115
+  task_flags       R@00B9 recon@0142: расхождений   0 из 115
 
 ----- E. ДАТЧИКИ (R коды 0x00C5..0x00C8 vs recon sensor_filtered) -----
-  sensor_c5 R@00C5 recon@0101: расхождений   0 из 423
-  sensor_c6 R@00C6 recon@0102: расхождений   0 из 423
-  sensor_c7 R@00C7 recon@0103: расхождений   0 из 423
-  sensor_c8 R@00C8 recon@0104: расхождений   0 из 423
+  sensor_c5 R@00C5 recon@0101: расхождений   0 из 115
+  sensor_c6 R@00C6 recon@0102: расхождений   0 из 115
+  sensor_c7 R@00C7 recon@0103: расхождений   0 из 115
+  sensor_c8 R@00C8 recon@0104: расхождений   0 из 115
 
------ E2. СЧЁТЧИКИ КНОПОК (u32): R 0x0213+i*4 против recon hold0..5/aux/aux2 -----
-  t=   0.00  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   0.00  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   0.00  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   0.01  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   0.01  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   0.01  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   0.01  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   0.27  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   0.53  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   0.79  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   1.05  R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   1.31  R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   1.57  R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   1.83  R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   2.09  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   2.35  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   2.61  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   2.87  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   3.13  R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   3.39  R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   3.65  R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   3.91  R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   4.17  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   4.43  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   4.69  R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   4.95  R [0 0 0 65536 0 0 0 0]              C [8 8 8 9 0 0 0 0]                  <-- РАСХОЖДЕНИЕ
-  t=   5.21  R [0 0 0 65537 0 0 0 0]              C [39 39 39 40 0 0 0 0]              <-- РАСХОЖДЕНИЕ
-  t=   5.47  R [0 0 0 65537 0 0 0 0]              C [70 70 70 71 0 0 0 0]              <-- РАСХОЖДЕНИЕ
-  t=   5.73  R [0 0 0 65537 0 0 0 0]              C [102 102 101 102 0 0 0 0]          <-- РАСХОЖДЕНИЕ
-  t=   5.99  R [0 0 0 65537 0 0 0 0]              C [133 133 133 134 0 0 0 0]          <-- РАСХОЖДЕНИЕ
-  проб с расхождением счётчиков (в порядке hold0..5/aux/aux2): 422 из 423
-    сдвиг строк на 0: расхождений 726
-    сдвиг строк на 1: расхождений 671
-    сдвиг строк на 2: расхождений 671
-    сдвиг строк на 3: расхождений 671
-    сдвиг строк на 4: расхождений 671
-    сдвиг строк на 5: расхождений 726
-    сдвиг строк на 6: расхождений 726
-    сдвиг строк на 7: расхождений 726
-    лучшее: сдвиг 1, расхождений 671
-  эпизоды (ненулевые счётчики, изменения):
-    t=   0.00 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=   1.05 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=   2.09 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=   3.13 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=   4.17 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=   5.21 R [0 0 0 65537 0 0 0 0]              C [39 39 39 40 0 0 0 0]             
-    t=   6.25 R [0 0 0 65536 0 0 0 0]              C [164 164 164 165 0 0 0 0]         
-    t=   7.29 R [0 0 0 65537 0 0 0 0]              C [289 289 289 290 0 0 0 0]         
-    t=   8.33 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=   9.37 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  10.41 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  11.45 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  12.49 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  13.53 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  14.57 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  15.61 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 85 85 84 84]             
-    t=  16.65 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 210 210 209 209]         
-    t=  17.69 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 335 335 334 334]         
-    t=  18.73 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  19.77 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  20.81 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  21.85 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  22.89 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  23.93 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  24.97 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 5 5 5 5]                 
-    t=  26.01 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 130 130 130 130]         
-    t=  27.05 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 255 255 255 255]         
-    t=  28.09 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 380 380 380 380]         
-    t=  29.13 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 505 505 505 505]         
-    t=  30.17 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  31.21 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  32.25 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  33.29 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  34.33 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  35.37 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  36.41 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  37.45 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  38.49 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  39.53 R [0 0 0 65536 0 0 0 0]              C [0 0 0 0 0 0 0 0]                 
-    t=  40.57 R [0 0 0 65537 0 0 0 0]              C [0 0 0 0 73 73 73 73]             
-    эпизодов показано: 104
+----- E2. СЧЁТЧИКИ КНОПОК (u32, по парам R <-> recon) -----
+  R 0x0213 (ключ 0x00A0, режим)  расхождений 0 из 115
+  R 0x0217 (ключ 0x00A4, режим)  расхождений 0 из 115
+  R 0x00A0 (ключ idx7)           t=   4.95 R=2 C=8
+  R 0x00A0 (ключ idx7)           t=   5.21 R=33 C=39
+  R 0x00A0 (ключ idx7)           t=   5.47 R=64 C=71
+  R 0x00A0 (ключ idx7)           t=   5.73 R=96 C=102
+  R 0x00A0 (ключ idx7)           t=   5.99 R=127 C=133
+  R 0x00A0 (ключ idx7)           t=   6.25 R=158 C=164
+  R 0x00A0 (ключ idx7)           t=   6.51 R=189 C=196
+  R 0x00A0 (ключ idx7)           t=   6.77 R=221 C=227
+  R 0x00A0 (ключ idx7)           t=   7.03 R=252 C=258
+  R 0x00A0 (ключ idx7)           t=   7.29 R=283 C=289
+  R 0x00A0 (ключ idx7)           расхождений 36 из 115
+  R 0x00A4 (ключ idx0)           t=   4.95 R=2 C=8
+  R 0x00A4 (ключ idx0)           t=   5.21 R=33 C=39
+  R 0x00A4 (ключ idx0)           t=   5.47 R=64 C=70
+  R 0x00A4 (ключ idx0)           t=   5.73 R=95 C=102
+  R 0x00A4 (ключ idx0)           t=   5.99 R=127 C=133
+  R 0x00A4 (ключ idx0)           t=   6.25 R=158 C=164
+  R 0x00A4 (ключ idx0)           t=   6.51 R=189 C=195
+  R 0x00A4 (ключ idx0)           t=   6.77 R=220 C=227
+  R 0x00A4 (ключ idx0)           t=   7.03 R=252 C=258
+  R 0x00A4 (ключ idx0)           t=   7.29 R=283 C=289
+  R 0x00A4 (ключ idx0)           расхождений 36 из 115
+  R 0x00A8 (ключ idx2)           t=   4.95 R=1 C=8
+  R 0x00A8 (ключ idx2)           t=   5.21 R=33 C=39
+  R 0x00A8 (ключ idx2)           t=   5.47 R=64 C=70
+  R 0x00A8 (ключ idx2)           t=   5.73 R=95 C=101
+  R 0x00A8 (ключ idx2)           t=   5.99 R=126 C=133
+  R 0x00A8 (ключ idx2)           t=   6.25 R=158 C=164
+  R 0x00A8 (ключ idx2)           t=   6.51 R=189 C=195
+  R 0x00A8 (ключ idx2)           t=   6.77 R=220 C=226
+  R 0x00A8 (ключ idx2)           t=   7.03 R=251 C=258
+  R 0x00A8 (ключ idx2)           t=   7.29 R=283 C=289
+  R 0x00A8 (ключ idx2)           расхождений 36 из 115
+  R 0x00AC (ключ idx1)           t=   4.95 R=2 C=8
+  R 0x00AC (ключ idx1)           t=   5.21 R=33 C=39
+  R 0x00AC (ключ idx1)           t=   5.47 R=64 C=70
+  R 0x00AC (ключ idx1)           t=   5.73 R=95 C=102
+  R 0x00AC (ключ idx1)           t=   5.99 R=127 C=133
+  R 0x00AC (ключ idx1)           t=   6.25 R=158 C=164
+  R 0x00AC (ключ idx1)           t=   6.51 R=189 C=195
+  R 0x00AC (ключ idx1)           t=   6.77 R=220 C=227
+  R 0x00AC (ключ idx1)           t=   7.03 R=252 C=258
+  R 0x00AC (ключ idx1)           t=   7.29 R=283 C=289
+  R 0x00AC (ключ idx1)           расхождений 36 из 115
+  R 0x00B0 (ключ idx2)           расхождений 0 из 115
+  R 0x00B4 (ключ idx1)           расхождений 0 из 115
+  эпизоды (изменение любого счётчика R):
+    t=   4.95 R [0 0 2 2 1 2 0 0]
+           C [0 0 8 8 8 8 0 0]
+    t=   5.21 R [0 0 33 33 33 33 0 0]
+           C [0 0 39 39 39 39 0 0]
+    t=   5.47 R [0 0 64 64 64 64 0 0]
+           C [0 0 71 70 70 70 0 0]
+    t=   5.73 R [0 0 96 95 95 95 0 0]
+           C [0 0 102 102 101 102 0 0]
+    t=   5.99 R [0 0 127 127 126 127 0 0]
+           C [0 0 133 133 133 133 0 0]
+    t=   6.25 R [0 0 158 158 158 158 0 0]
+           C [0 0 164 164 164 164 0 0]
+    t=   6.51 R [0 0 189 189 189 189 0 0]
+           C [0 0 196 195 195 195 0 0]
+    t=   6.77 R [0 0 221 220 220 220 0 0]
+           C [0 0 227 227 226 227 0 0]
+    t=   7.03 R [0 0 252 252 251 252 0 0]
+           C [0 0 258 258 258 258 0 0]
+    t=   7.29 R [0 0 283 283 283 283 0 0]
+           C [0 0 289 289 289 289 0 0]
+    t=   7.55 R [0 0 314 314 314 314 0 0]
+           C [0 0 321 320 320 320 0 0]
+    t=   7.81 R [0 0 346 345 345 345 0 0]
+           C [0 0 352 352 351 352 0 0]
+    t=  15.09 R [0 0 16 15 15 15 0 0]
+           C [0 0 22 23 22 23 0 0]
+    t=  15.35 R [0 0 47 47 46 47 0 0]
+           C [0 0 53 54 54 54 0 0]
+    t=  15.61 R [0 0 78 78 78 78 0 0]
+           C [0 0 84 85 85 85 0 0]
+    t=  15.87 R [0 0 109 109 109 109 0 0]
+           C [0 0 116 116 116 116 0 0]
+    t=  16.13 R [0 0 141 140 140 140 0 0]
+           C [0 0 147 148 147 148 0 0]
+    t=  16.39 R [0 0 172 172 171 172 0 0]
+           C [0 0 178 179 179 179 0 0]
+    t=  16.65 R [0 0 203 203 203 203 0 0]
+           C [0 0 209 210 210 210 0 0]
+    t=  16.91 R [0 0 234 234 234 234 0 0]
+           C [0 0 241 241 241 241 0 0]
+    t=  17.17 R [0 0 266 265 265 265 0 0]
+           C [0 0 272 273 272 273 0 0]
+    t=  17.43 R [0 0 297 297 296 297 0 0]
+           C [0 0 303 304 304 304 0 0]
+    t=  17.69 R [0 0 328 328 328 328 0 0]
+           C [0 0 334 335 335 335 0 0]
+    t=  17.95 R [0 0 359 359 359 359 0 0]
+           C [0 0 0 0 0 0 0 0]
+    t=  25.23 R [0 0 29 29 29 29 0 0]
+           C [0 0 37 36 36 36 0 0]
+    t=  25.49 R [0 0 61 60 60 60 0 0]
+           C [0 0 68 68 67 68 0 0]
+    t=  25.75 R [0 0 92 92 91 92 0 0]
+           C [0 0 99 99 99 99 0 0]
+    t=  26.01 R [0 0 123 123 123 123 0 0]
+           C [0 0 130 130 130 130 0 0]
+    t=  26.27 R [0 0 154 154 154 154 0 0]
+           C [0 0 162 161 161 161 0 0]
+    t=  26.53 R [0 0 186 185 185 185 0 0]
+           C [0 0 193 193 192 193 0 0]
+    t=  26.79 R [0 0 217 217 216 217 0 0]
+           C [0 0 224 224 224 224 0 0]
+    t=  27.05 R [0 0 248 248 248 248 0 0]
+           C [0 0 255 255 255 255 0 0]
+    t=  27.31 R [0 0 279 279 279 279 0 0]
+           C [0 0 287 286 286 286 0 0]
+    t=  27.57 R [0 0 311 310 310 310 0 0]
+           C [0 0 318 318 317 318 0 0]
+    t=  27.83 R [0 0 342 342 341 342 0 0]
+           C [0 0 349 349 349 349 0 0]
+    эпизодов: 35
 
 ----- E3. буфер R 0x00A0..0x00B7 (24 байта) и его обнуление при 0x00CE!=0 -----
     t=   4.95 R[:24]=02 00 00 00 02 00 00 00 01 00 00 00 02 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00
@@ -609,26 +269,26 @@
     t=   7.29 R[:24]=1B 01 00 00 1B 01 00 00 1B 01 00 00 1B 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 00 00 00 00 00 00
     t=   7.55 R[:24]=3A 01 00 00 3A 01 00 00 3A 01 00 00 3A 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 00 00 00 00 00 00
     t=   7.81 R[:24]=5A 01 00 00 59 01 00 00 59 01 00 00 59 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 00 00 00 00 00 00
-    t=  15.09 R[:24]=10 00 00 00 0F 00 00 00 0F 00 00 00 0F 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 00 00 00 00 00 00 00
-    t=  15.35 R[:24]=2F 00 00 00 2F 00 00 00 2E 00 00 00 2F 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 00 00 00 00 00 00 00
-    t=  15.61 R[:24]=4E 00 00 00 4E 00 00 00 4E 00 00 00 4E 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 01 00 00 00 00 00 00
-    t=  15.87 R[:24]=6D 00 00 00 6D 00 00 00 6D 00 00 00 6D 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 01 00 00 00 00 00 00
-    t=  16.13 R[:24]=8D 00 00 00 8C 00 00 00 8C 00 00 00 8C 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 01 00 00 00 00 00 00
-    t=  16.39 R[:24]=AC 00 00 00 AC 00 00 00 AB 00 00 00 AC 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 01 00 00 00 00 00 00
-    t=  16.65 R[:24]=CB 00 00 00 CB 00 00 00 CB 00 00 00 CB 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 00 00 00 00 00 00 00
-    t=  16.91 R[:24]=EA 00 00 00 EA 00 00 00 EA 00 00 00 EA 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 00 00 00 00 00 00 00
-    t=  17.17 R[:24]=0A 01 00 00 09 01 00 00 09 01 00 00 09 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 00 00 00 00 00 00 00
-    t=  17.43 R[:24]=29 01 00 00 29 01 00 00 28 01 00 00 29 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 00 00 00 00 00 00 00
-    t=  17.69 R[:24]=48 01 00 00 48 01 00 00 48 01 00 00 48 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 21 01 00 00 00 00 00 00
-    t=  17.95 R[:24]=67 01 00 00 67 01 00 00 67 01 00 00 67 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 0C 00 00 00 A1 01 00 00 00 00 00 00
-    t=  25.23 R[:24]=1D 00 00 00 1D 00 00 00 1D 00 00 00 1D 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 A1 00 00 00 00 00 00 00
+    t=  15.09 R[:24]=10 00 00 00 0F 00 00 00 0F 00 00 00 0F 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 00 00 00 00 00 00 00
+    t=  15.35 R[:24]=2F 00 00 00 2F 00 00 00 2E 00 00 00 2F 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 00 00 00 00 00 00 00
+    t=  15.61 R[:24]=4E 00 00 00 4E 00 00 00 4E 00 00 00 4E 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 01 00 00 00 00 00 00
+    t=  15.87 R[:24]=6D 00 00 00 6D 00 00 00 6D 00 00 00 6D 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 01 00 00 00 00 00 00
+    t=  16.13 R[:24]=8D 00 00 00 8C 00 00 00 8C 00 00 00 8C 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 01 00 00 00 00 00 00
+    t=  16.39 R[:24]=AC 00 00 00 AC 00 00 00 AB 00 00 00 AC 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 01 00 00 00 00 00 00
+    t=  16.65 R[:24]=CB 00 00 00 CB 00 00 00 CB 00 00 00 CB 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 00 00 00 00 00 00 00
+    t=  16.91 R[:24]=EA 00 00 00 EA 00 00 00 EA 00 00 00 EA 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 00 00 00 00 00 00 00
+    t=  17.17 R[:24]=0A 01 00 00 09 01 00 00 09 01 00 00 09 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 00 00 00 00 00 00 00
+    t=  17.43 R[:24]=29 01 00 00 29 01 00 00 28 01 00 00 29 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 00 00 00 00 00 00 00
+    t=  17.69 R[:24]=48 01 00 00 48 01 00 00 48 01 00 00 48 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 01 00 00 00 00 00 00
+    t=  17.95 R[:24]=67 01 00 00 67 01 00 00 67 01 00 00 67 01 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 0C 00 00 00 01 01 00 00 00 00 00 00
+    t=  25.23 R[:24]=1D 00 00 00 1D 00 00 00 1D 00 00 00 1D 00 00 00 00 00 00 00 00 00 00 00 | C[:24]=00 00 00 00 00 00 00 00 00 00 0F 00 00 00 00 00 01 00 00 00 00 00 00 00
     кадров с ненулевым буфером R: 25 (показаны первые)
-    побайтово совпадает R[:24] == recon[:24]: 1 из 423 (адреса не сопоставлены: у recon тут блок протокола/UART)
+    побайтово совпадает R[:24] == recon[:24]: 1 из 115 (адреса НЕ сопоставлены: у recon 0x00A0.. это блок протокола/UART; реальные счётчики -- см. E2, они в 0x0144+)
 
 ===== ВЕРДИКТ (кнопочный тракт) =====
-  уровень PA4: расхождений 4 из 423
-  GPIO: расхождений 0 из 423
-  образ индикации (копия): 385 из 423
-  панель (чужие пары строка/сегменты): 5
-  счётчики кнопок: расхождений 422 из 423
-  блок 0x00A0..0x00B7: несовпадений 422 из 423
+  уровень PA4: расхождений 2 из 115
+  GPIO: расхождений 0 из 115
+  образ индикации (копия): 1 из 115
+  панель (чужие пары строка/сегменты): 2
+  счётчики кнопок: расхождений 144 из 115
+  блок 0x00A0..0x00B7: несовпадений 114 из 115

@@ -4,3 +4,6 @@ __pycache__/
 *.pyc
 _commit_msg.txt
 fw_cmp/_r_*.txt
+out_gcc14/
+out_gcc15/
+out_gcc*/

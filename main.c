@@ -281,9 +281,9 @@ static const uint8_t rom_init_image[257] PROGMEM = {
  * ==========================================================================*/
 
 /* --- Кнопки --- */
-static volatile uint32_t btn_hold_cnt[6];
-static volatile uint32_t btn_aux_cnt;
-static volatile uint32_t btn_aux2_cnt;
+static volatile uint32_t btn_hold_cnt[6];   /* обычные счётчики ключей: R 0x00A0..0x00B4 */
+static volatile uint32_t btn_mode_cnt_a0;   /* счётчик режима ключа 0x00A0 — R 0x0213 */
+static volatile uint32_t btn_mode_cnt_a4;   /* счётчик режима ключа 0x00A4 — R 0x0217 */
 
 /* --- Главные флаги --- */
 static volatile uint8_t event_flags;
@@ -632,54 +632,157 @@ static void buzzer_update_state(void)
 }
 
 /* ============================================================================
- *  ОПРОС КНОПОК (из ISR). idx: 0..5 — btn_hold_cnt[], 6/7 — aux-счётчики.
- *  Порог удержания 0x10 (≈16 мс): короткий «пик» + выставление флагов.
+ *  ОПРОС КНОПОК (из ISR).
+ *
+ *  ПРАВКА 27.12.2026: было — `1<<idx` для всех шагов и счётчики по индексу
+ *  развёртки (btn_hold_cnt[0..5], aux 6/7); почему — в R ветвь шага развёртки
+ *  привязана к КЛЮЧУ матрицы, а не к индексу 1:1 (ветви R 0x3106 (шаг 0x7F),
+ *  R 0x32B6 (0xBF), R 0x3470 (0xDF), R 0x362A (0xEF); шаги R 0xF7/0xFB/0xFD/
+ *  0xFE — R 0x37DC/0x37E8/0x37F4/0x30FA — логики ключей не содержат), и у
+ *  каждого ключа два счётчика: обычный (набор R 0x00A0..0x00B4) и «счётчик
+ *  режима» (набор R 0x0213/0x0217), который R увеличивает только при
+ *  (0x00BD.1 | 0x00C0.3) — R 0x311A/0x32CA/0x3484/0x363E.
+ *
+ *  idx — шаг развёртки, соответствует значению R 0x0209; ключи и счётчики:
+ *    idx 0 (R 0xBF): обычный счётчик 0x00A4, счётчик режима R 0x0217
+ *    idx 1 (R 0xDF): обычный счётчик 0x00AC, счётчик режима он же 0x00B4
+ *    idx 2 (R 0xEF): обычный счётчик 0x00A8, счётчик режима он же 0x00B0
+ *    idx 3..6 (R 0xF7/0xFB/0xFD/0xFE): ключей нет
+ *    idx 7 (R 0x7F): обычный счётчик 0x00A0, счётчик режима R 0x0213
+ *  Пары по перекрёстной проверке «счётчик соседа == 0»: (0x00A0, 0x00A4) и
+ *  (0x00A8, 0x00AC).
  * ==========================================================================*/
-static void button_scan_poll(uint8_t idx)
+
+/* Блоки 1..4 ветви ключа со «счётчиком режима» (R 0x310A..0x3134,
+ * 0x32B6..0x32E4 — ключи 0x00A0/0x00A4; R 0x3470..0x34F4, 0x362A..0x36AE —
+ * ключи 0x00B4/0x00B0). b — указатель на счётчик режима. */
+static void btn_branch_press(volatile uint32_t *b)
 {
-    bool pressed = (BTN_PORT & (1 << BTN_PIN)) != 0;
+    if (BTN_PORT & (1 << BTN_PIN)) {                       /* нажато */
+        if ((state_flags & 0x02) || (sensor_status & SENSOR_VALID)) {
+            if (*b != 0xFFFFFFFFUL) (*b)++;                /* блок 1 */
+            /* блок 2: запрос писка (R 0x34A0..0x34F0 — 0x00B4, R 0x365E..0x36AE) */
+            if ((state_flags & 0x02) && (cmd_flags & CMD_DOOR_ALARM) && *b >= 0x10) {
+                btn_latch_flags |= 0x40;                   /* R 0x34D0: 0x01F5 |= 0x40 */
+                cmd_flags       &= (uint8_t)~CMD_DOOR_ALARM;  /* снятие 0x00BA.6 */
+                *b = 0;
+                buzzer_beep(0x0F, 0x00, 0x00);             /* R 0x34EE: call 0x1FF0 */
+            }
+            /* блок 3: сброс уставки 0x01C2 (R 0x34F6..0x3522, R 0x36B8..0x36EA) */
+            else if ((sensor_status & SENSOR_VALID) && *b >= 0x10) {
+                start_delay_15 = 0;                        /* R 0x351A/0x36D4 */
+                buzzer_beep(0x0F, 0x00, 0x00);
+            }
+        }
+    } else {
+        *b = 0;                                            /* блок 4: отпущено */
+    }
+}
 
-    volatile uint32_t *cnt;
-    if (idx < 6)      cnt = &btn_hold_cnt[idx];
-    else if (idx == 6) cnt = &btn_aux_cnt;
-    else               cnt = &btn_aux2_cnt;
+/* Блок 5 + обработчик события ключа с обычным счётчиком.
+ * k — индекс в btn_hold_cnt[]: 0 -> 0x00A0, 1 -> 0x00A4, 2 -> 0x00A8,
+ * 3 -> 0x00AC. R: 0x31FE..0x32AA (k=0), 0x33AE..0x3464 (k=1),
+ * 0x3722..0x37D0 (k=2), 0x3568..0x361E (k=3). */
+static void btn_key_event(uint8_t k)
+{
+    volatile uint32_t *cnt = &btn_hold_cnt[k];
+    bool ok;
 
-    /* ПРАВКА 27.12.2026: было — инкремент ВСЕХ счётчиков при
-     * ((state_flags & 0x02) || (sensor_status & SENSOR_VALID));
-     * почему — в R счётчики SRAM 0x00A0/0x00A4/0x00A8/0x00AC (idx 0..3)
-     * считают при ОБРАТНОМ условии: нажато && (R 0x00BD & 0x02)==0 &&
-     * (R 0x00C0 & 0x08)==0 (R 0x337C..0x3390, R 0x36F0..0x3704), а
-     * 0x00B0/0x00B4 (idx 4/5) — как было: при флагах != 0
-     * (R 0x3470..0x3484, R 0x362A..0x363E). Проверено прогоном со стимулом
-     * кнопок: в R при нулевых флагах растут именно 0x00A0..0x00AC, а
-     * 0x00B0/0x00B4 стоят -> в реконструкции все стояли на нуле, порог
-     * 0x10 не достигался, «пика» буззера PB3 не было (R 0x33EE/0x342C). */
-    {
-        bool flg = (state_flags & 0x02) || (sensor_status & SENSOR_VALID);
-        bool inc = (idx < 4) ? !flg : flg;
-        if (pressed && inc) {
-            if (*cnt != 0xFFFFFFFFUL) (*cnt)++;
+    /* снятие «своего» бита защёлки — первая операция обработчика в R */
+    switch (k) {
+    case 0:  btn_edge_flags  &= (uint8_t)~0x80; break;     /* R 0x3204: 0x01F4 &= 0x7F */
+    case 1:  btn_latch_flags &= (uint8_t)~0x02; break;     /* R 0x33B4: 0x01F5 &= 0xFD */
+    case 2:  btn_latch_flags &= (uint8_t)~0x01; break;     /* R 0x3728: 0x01F5 &= 0xFE */
+    default: btn_edge_flags  &= (uint8_t)~0x40; break;     /* R 0x356E: 0x01F4 &= 0xBF */
+    }
+
+    /* общий гейт выпуска события: R 0x3208/0x3210/0x3224/0x322E и аналоги */
+    ok = !(periodic_flags & 0x04) && !(sensor_status & SENSOR_VALID) &&
+         (*cnt >= 0x10) && !(state_flags & 0x02);
+    if (ok && (k == 0 || k == 1) && (sensor_status & 0x01))
+        ok = false;                                        /* R 0x3236/0x33E0 */
+    if (ok && k == 3 && (periodic_flags & 0x20))
+        ok = false;                                        /* R 0x35A0 */
+    if (ok) {                                   /* «счётчик соседа по паре == 0» */
+        uint8_t nb = (uint8_t)((k & 1) ? (k - 1) : (k + 1));
+        if (btn_hold_cnt[nb] != 0) ok = false;             /* R 0x323E/0x33EE/0x375A/0x35A8 */
+    }
+
+    if (ok) {
+        buzzer_beep(0x0F, 0x00, 0x00);                     /* R 0x3258/0x3408/0x3774/0x35C2 */
+        switch (k) {
+        case 0:                                            /* R 0x326C-0x3274 */
+            if (!(cmd_flags & CMD_DOOR_ALARM)) btn_edge_flags |= 0x84;
+            break;
+        case 1:                                            /* R 0x3420-0x342C */
+            if (!(cmd_flags & CMD_DOOR_ALARM)) {
+                btn_edge_flags  |= 0x10;
+                btn_latch_flags |= 0x02;
+            }
+            break;
+        case 2:                                            /* R 0x378E-0x3798 */
+            if (!(cmd_flags & CMD_DOOR_ALARM)) {
+                btn_edge_flags  |= 0x08;
+                btn_latch_flags |= 0x01;
+            }
+            break;
+        default:                                           /* R 0x35D6-0x35DE */
+            if (!(cmd_flags & CMD_DOOR_ALARM)) btn_edge_flags |= 0x42;
+            break;
+        }
+        if (cmd_flags & CMD_DOOR_ALARM) {                   /* рукопожатие 0x00BA.6 */
+            btn_latch_flags |= 0x40;  /* R 0x3276/0x3430/0x37A0/0x35E0 */
+            cmd_flags       &= (uint8_t)~CMD_DOOR_ALARM;
         }
     }
 
-    /* ПРАВКА 27.12.2026: было — событие по порогу `*cnt == 0x10` выдавалось прямо
-     * во время удержания (в ветке "нажато"); почему — в R порог 0x10 проверяется
-     * ТОЛЬКО в ветке ОТПУСКАНИЯ: R 0x3224 `cpi r16,0x10` + brcs -> R 0x3292
-     * (сброс счётчика 0x00A0), то же для 0x00B4 (R 0x34C0), 0x00AC (R 0x358E),
-     * 0x00A8 (R 0x35BA), 0x00B0 (R 0x367A/0x36C0); нажатие только инкрементирует
-     * (R 0x0E60/0x0E6C/0x0E7E). Из-за досрочного срабатывания в recon запускался
-     * потребитель «край 0» (R 0x2522: инверсия 0x00BD.1) -> гейт инкремента
-     * инвертировался, и рост счётчиков 0..3 переключался на 4..5, а писк PB3
-     * (R 0x3258/R 0x342C) звучал на нажатии, а не на отпускании — расхождение,
-     * найденное прогоном p93/p100. */
-    if (!pressed) {
-        if (*cnt >= 0x10) {              /* R 0x3224: порог только при отпускании */
-            start_delay_15 = 0;
-            buzzer_beep(0x0F, 0x00, 0x00);   /* 150 мс                    */
-            btn_edge_flags  |= (uint8_t)(1u << idx);
-            btn_latch_flags |= (uint8_t)(1u << idx);
-        }
-        *cnt = 0;
+    /* сброс счётчика ключа и побочных флагов шага — на всех путях обработчика */
+    *cnt = 0;                                    /* R 0x3292/0x344C/0x3602/0x37B8 */
+    switch (k) {
+    case 0:  sensor_status  &= (uint8_t)~0x01; break;      /* R 0x32A0: 0x00C0.0 */
+    case 1:  periodic_flags &= (uint8_t)~0x80; break;      /* R 0x345A: 0x0221.7 */
+    case 2:  periodic_flags &= (uint8_t)~0x10; break;      /* R 0x37C6: 0x0221.4 */
+    default:                                               /* R 0x360A/0x3614 */
+        service_flags  &= (uint8_t)~0x10;                  /* 0x00BF.4 */
+        periodic_flags &= (uint8_t)~0x20;                  /* 0x0221.5 */
+        break;
+    }
+}
+
+static void button_scan_poll(uint8_t idx)
+{
+    bool pressed = (BTN_PORT & (1 << BTN_PIN)) != 0;
+    /* блок 5 срабатывает только при нажатии без гейтов режима */
+    bool plain   = pressed && !(state_flags & 0x02) && !(sensor_status & SENSOR_VALID);
+
+    switch (idx) {
+    case 0:                                    /* R 0x32B6: ключ 0x00A4 */
+        btn_branch_press(&btn_mode_cnt_a4);    /* блоки 1..4, счётчик R 0x0217 */
+        if (plain) { if (btn_hold_cnt[1] != 0xFFFFFFFFUL) btn_hold_cnt[1]++; }
+        else       btn_key_event(1);           /* R 0x337C: блок 5 / обработчик */
+        break;
+
+    case 1:                                    /* R 0x3470: ключи 0x00B4 и 0x00AC */
+        btn_branch_press(&btn_hold_cnt[5]);    /* блоки 1..4, счётчик R 0x00B4 */
+        if (plain) { if (btn_hold_cnt[3] != 0xFFFFFFFFUL) btn_hold_cnt[3]++; }
+        else       btn_key_event(3);           /* R 0x3536: блок 5 / обработчик */
+        break;
+
+    case 2:                                    /* R 0x362A: ключи 0x00B0 и 0x00A8 */
+        btn_branch_press(&btn_hold_cnt[4]);    /* блоки 1..4, счётчик R 0x00B0 */
+        if (plain) { if (btn_hold_cnt[2] != 0xFFFFFFFFUL) btn_hold_cnt[2]++; }
+        else       btn_key_event(2);           /* R 0x36F0: блок 5 / обработчик */
+        break;
+
+    case 7:                                    /* R 0x3106: ключ 0x00A0 */
+        btn_branch_press(&btn_mode_cnt_a0);    /* блоки 1..4, счётчик R 0x0213 */
+        if (plain) { if (btn_hold_cnt[0] != 0xFFFFFFFFUL) btn_hold_cnt[0]++; }
+        else       btn_key_event(0);           /* R 0x31CC: блок 5 / обработчик */
+        break;
+
+    default:                                   /* R 0x37DC/0x37E8/0x37F4/0x30FA:
+                                                * ключей нет, только переход шага */
+        break;
     }
 }
 
@@ -1030,8 +1133,8 @@ int main(void)
         /* --- Сброс счётчиков кнопок --- */
         if (reset_state_flag) {
             for (uint8_t i = 0; i < 6; i++) btn_hold_cnt[i] = 0;
-            btn_aux_cnt = 0;
-            btn_aux2_cnt = 0;
+            btn_mode_cnt_a0 = 0;
+            btn_mode_cnt_a4 = 0;
             reset_state_flag--;
         }
 
@@ -2505,7 +2608,11 @@ static void update_display_leds(void)
     if (sensor_status & 0x04) disp_seg[0] = 0x1E;                /* R 0x273C: 0x00C0.2 */
     if (state_flags & 0x01)   disp_seg[2] = 0x1C;                /* R 0x274C: 0x00BD.0 */
 
-    /* Уставка FRZ: R 0x275C — switch (0x00C3); «default» охватывает 0 и >= 3 */
+    /* ПРАВКА 27.12: было ветвление в default по disp_seg[0]==0; считали, что
+    0x2770 проверяет 0x00D7. На 0x276E стоит ld r16,Z — флаги он не меняет,
+    поэтому breq 0x27CC = ветвь frz_temp_set==3 (результат dec на 0x2768),
+    а путь 0x2772 — default для 0x00C3 вне 1..3.
+    Уставка FRZ: R 0x275C — switch (0x00C3) */
     switch (frz_temp_set) {
         case 1:                                                  /* R 0x2792 */
             disp_seg[0] |= 0x10; disp_seg[2] &= ~0x10;
@@ -2513,14 +2620,12 @@ static void update_display_leds(void)
         case 2:                                                  /* R 0x27A6 */
             disp_seg[0] |= 0x10; disp_seg[2] |=  0x10;
             disp_seg[3] |= 0x10; disp_seg[1] =  0x0F; break;
-        default:                                                 /* R 0x276A */
-            if (disp_seg[0] == 0) {                              /* R 0x2770 -> 0x27CC */
-                disp_seg[0] &= ~0x10; disp_seg[2] |= 0x10;
-                disp_seg[3] |=  0x10;
-            } else {
-                disp_seg[0] |=  0x10; disp_seg[2] |= 0x10;
-                disp_seg[3] &= ~0x10; disp_seg[1] =  0x1D;       /* R 0x278A */
-            }
+        case 3:                                                  /* R 0x27CC */
+            disp_seg[0] &= ~0x10; disp_seg[2] |= 0x10;
+            disp_seg[3] |=  0x10; break;
+        default:                                                 /* R 0x2772 */
+            disp_seg[0] |=  0x10; disp_seg[2] |= 0x10;
+            disp_seg[3] &= ~0x10; disp_seg[1] =  0x1D;           /* R 0x278A */
             break;
     }
 
@@ -2648,7 +2753,7 @@ final_copy:
  *  ВНЕСЕНО 26.12.2026 (перенос из ВАРИАНТЫ\1; там разобрано 25.12.2026).
  *  В R этот код идёт сразу за снимком 0x00D7…0x00DE → 0x020B…0x0212 и
  *  присвоением mode_code = 8 (R 0x2B82). Код уточняется по 32-битным счётчикам
- *  удержания кнопок (btn_hold_cnt[0..5], btn_aux_cnt, btn_aux2_cnt).
+ *  удержания кнопок (btn_hold_cnt[0..5], btn_mode_cnt_a0, btn_mode_cnt_a4).
  *  Порог «длинного» удержания — 0xFB (251 такт опроса), для режима 5 —
  *  0x012D (301 такт). Блоки 9/3/1 не завершают выбор: далее всегда проверяются
  *  условия 1 (по btn_hold_cnt[4..5]) и 5 (по btn_hold_cnt[0..1]). Фактический
@@ -2694,7 +2799,7 @@ l_2c94:
 l_2cfe:
     /* --- R 0x2CFE: кандидат 1 по aux-счётчикам (удержаны кнопки 4 и 5) --- */
     if (btn_hold_cnt[4] >= 0xFB && btn_hold_cnt[5] >= 0xFB &&
-        btn_aux_cnt == 0 && btn_aux2_cnt == 0 &&
+        btn_mode_cnt_a0 == 0 && btn_mode_cnt_a4 == 0 &&
         !(service_flags & 0x01) && !(periodic_flags & 0x04))
         mode_code = 1;                                    /* R 0x2D62-0x2D64 */
 
@@ -2919,6 +3024,55 @@ static void uart_service_protocol(void)
  *       R 0x35DC `0x01F4 |= 0x42`; для класса 0x00B0/0x00B4 — только защёлка
  *       R 0x34D0/R 0x35EE `0x01F5 |= 0x40` + снятие 0x00BA.6) — не перенесено,
  *       нужна полная таблица «индекс recon -> пин/маска R».
+ *  27.12.2026 — П1, таблица масок кнопок (закрывает ОТКРЫТОЕ п.13):
+ *   14. button_scan_poll: вместо `1<<idx` для всех ветвей — таблица масок R
+ *       с гейтами и перекрёстными проверками «сосед по паре == 0»:
+ *       idx0 (0x00A0) -> R 0x31FE..0x32AA, `0x01F4 |= 0x84` (защёлка 0x80 +
+ *         край 0x04), гейты 0x0221.2 / 0x00C0.3 / порог / 0x00BD.1 /
+ *         0x00C0.0 / 0x00A4 == 0 / 0x01F4.7 / 0x00BA.6, рукопожатие
+ *       idx1 (0x00A4) -> R 0x33AE..0x344C, `0x01F4 |= 0x10` +
+ *         `0x01F5 |= 0x02`, гейты 0x0221.2 / 0x00C0.3 / порог / 0x00BD.1 /
+ *         0x00C0.0 / 0x00A0 == 0 / 0x01F5.1 / 0x00BA.6
+ *       idx2 (0x00A8) -> R 0x3722..0x37B8, `0x01F4 |= 0x08` +
+ *         `0x01F5 |= 0x01`, гейты 0x0221.2 / 0x00C0.3 / порог / 0x00BD.1 /
+ *         0x00AC == 0 / 0x01F5.0 / 0x00BA.6
+ *       idx3 (0x00AC) -> R 0x3568..0x35FC, `0x01F4 |= 0x42` (край 0x02 +
+ *         защёлка 0x40), снятие 0x01F4.6 в начале, гейты 0x0221.2 /
+ *         0x00C0.3 / порог / 0x00BD.1 / 0x0221.5 / 0x00A8 == 0 / 0x01F4.6 /
+ *         0x00BA.6
+ *       idx4/5 (0x00B4/0x00B0, класс B): на НАЖАТИИ при 0x00BD.1 и 0x00BA.6
+ *         и счётчике >= 0x10 — `0x01F5 |= 0x40`, снятие 0x00BA.6, сброс
+ *         счётчика, писк (R 0x34A0..0x34F0, R 0x365A..0x36AC)
+ *       idx6/7 (aux) — масок не пишут, только сброс счётчика
+ *       Сброс счётчика — на всех путях (R 0x3292/0x344C/0x35FC/0x37B8),
+ *       поэтому в паре (0x00A0,0x00A4) срабатывает тот, кто опрашивается
+ *       позже (idx1), в паре (0x00A8,0x00AC) — тоже позже (idx3); ранние
+ *       ветви пропускаются по «сосед != 0». Писк PB3 — только при
+ *       прохождении всех гейтов (R 0x3258/0x342C стоит за проверкой соседа).
+ *  27.12.2026 — переразбор ветвей R по следу p97/p101, закрытие п.14:
+ *   15. button_scan_poll переписан на структуру R: ветви привязаны к КЛЮЧАМ
+ *       матрицы, а не к индексам развёртки. Введены помощники:
+ *       btn_branch_press — блоки 1..4 (счётчик режима при 0x00BD.1 | 0x00C0.3,
+ *         запрос писка `0x01F5 |= 0x40` R 0x34D0/0x368A, сброс
+ *         start_delay_15 R 0x351A/0x36D4) и btn_key_event — блок 5 +
+ *         обработчик (порог 0x10, писк, рукопожатие 0x00BA.6, снятие «своего»
+ *         бита защёлки в начале, маски 0x84 / 0x10+0x02 / 0x08+0x01 / 0x42,
+ *         сброс счётчика и побочных флагов 0x00C0.0 / 0x0221.7 / 0x0221.4 /
+ *         0x00BF.4+0x0221.5).
+ *       Маппинг шагов: idx0 -> 0x00A4 (счётчик режима R 0x0217), idx1 ->
+ *         0x00B4 + 0x00AC, idx2 -> 0x00B0 + 0x00A8, idx7 -> 0x00A0 (счётчик
+ *         режима R 0x0213), idx3..6 — ключей нет. Было по индексам
+ *         (0x00A0..0x00B4 = idx0..5) — не совпадало с R (p97_slotcnt.txt).
+ *       btn_aux_cnt/btn_aux2_cnt переименованы в btn_mode_cnt_a0/a4: это
+ *         счётчики R 0x0213/0x0217, их же читает button_mode_update
+ *         (R 0x2D2A/R 0x2D3E).
+ *  27.12.2026 — P104/P105, расхождение образа индикации (байты 0 и 3) в окне кнопки:
+ *   16. update_display_leds: ветвь уставки FRZ — добавлен отдельный case 3
+ *       (R 0x27CC: disp_seg[0] &= ~0x10, disp_seg[2] |= 0x10,
+ *       disp_seg[3] |= 0x10), default приведён к пути R 0x2772
+ *       (disp_seg[0] |= 0x10, disp_seg[2] |= 0x10, disp_seg[3] &= ~0x10,
+ *       disp_seg[1] = 0x1D). Раньше «0x00C3 == 3» попадал в default, из-за
+ *       чего бит 0x10 переезжал с 3-й цифры на 0-ю.
  * ==========================================================================*/
 
 /* ============================================================================

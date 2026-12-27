@@ -1,0 +1,85 @@
+# P104: наборное сравнение образа индикации (стимул: PA4 высок 5..8 c)
+# R: строка 0x0209; копия для ISR 0x020B..0x0212; источник 0x00D7..0x00DE
+# recon: строка btn_sm_state 0x00C6; копия [0x00C4,0x00C3,0x00BD..0x00C2]; источник disp_seg 0x011C
+# окно: тики 7620..7839 (t=7.925..8.153 c)
+
+----- СТРОКИ (последовательность 0x0209 / btn_sm_state) -----
+  R : DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB 
+  C : F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 7F BF DF EF F7 FB FD FE 
+
+----- КОПИЯ для ISR: уникальных 8-байтных значений R=3, recon=1 -----
+  только у R (3):
+    FF ED 1E 1F 1F 1F FF EF   x20
+    FF EF 1E 1F 1F 1F EF FF   x4
+    EF FF 1E 1F 1F 1F EF FF   x196
+  только у recon (1):
+    FF FF 1E 0F 1F 1F EF FF   x220
+  общих значений: 0
+
+----- ИСТОЧНИК: уникальных 8-байтных значений R=16, recon=12 -----
+  только у R (13):
+    FF ED 1E 1F 1F 1F FF EF   x16
+    1F 0F 1E 1F 1F 1F 1F 0F   x1
+    FF 0F 1E 1F 1F 1F 1F 0F   x1
+    FF EF 1E 1F 1F 1F FF EF   x1
+    FF EF 1E 1F 1F 1F EF FF   x4
+    EF FF 1E 1F 1F 1F EF FF   x160
+    EF FF 1E 1F 1F 1F 0F 1F   x1
+    0F 1F 1E 1F 1F 1F 0F 1F   x7
+    1F 1F 1E 1F 1F 1F EF FF   x2
+    EF 1F 1E 1F 1F 1F 0F 1F   x3
+    EF FF 1E 1F 1F 1F 0F FF   x3
+    1F 1F 1F 1F 1F 1F 1F 1F   x1
+    1F FF 1E 1F 1F 1F EF FF   x2
+  только у recon (9):
+    FF FF 1E 0F 1F 1F EF FF   x175
+    FF FD 1E 0F 1F 1F EF FF   x12
+    FF FD 1E 0F 1F 1F 0F FF   x3
+    1F 1F 1F 0F 1F 1F EF FF   x2
+    FF FD 1E 0F 1F 1F 0F 1F   x4
+    1F 1F 1F 1F 1F 1F 1F FF   x1
+    1F 1D 1E 0F 1F 1F 0F 1F   x3
+    FF 1D 1E 0F 1F 1F 0F 1F   x3
+    1F 1F 1E 0F 1F 1F EF FF   x2
+  общих значений: 3
+    1F 1F 1E 1F 1F 1F 1F 1F   R x6 / C x4
+    1F 1F 1E 1F 1F 1F 0F 1F   R x6 / C x10
+    1F 1F 1F 1F 1F 1F EF FF   R x6 / C x1
+
+----- ПОИСК ФАЗОВОГО СДВИГА по тикам (копия для ISR) -----
+  смещение -6: совпало 0 из 214
+  смещение -5: совпало 0 из 215
+  смещение -4: совпало 0 из 216
+  смещение -3: совпало 0 из 217
+  смещение -2: совпало 0 из 218
+  смещение -1: совпало 0 из 219
+  смещение +0: совпало 0 из 220
+  смещение +1: совпало 0 из 219
+  смещение +2: совпало 0 из 218
+  смещение +3: совпало 0 из 217
+  смещение +4: совпало 0 из 216
+  смещение +5: совпало 0 из 215
+  смещение +6: совпало 0 из 214
+
+----- РАСХОЖДЕНИЯ КОПИИ при выравнивании по строке (первые 20) -----
+  тик  7621 t= 7.9258 стр DF: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7622 t= 7.9269 стр EF: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7623 t= 7.9279 стр F7: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7624 t= 7.9290 стр FB: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7625 t= 7.9300 стр FD: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7626 t= 7.9310 стр FE: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7627 t= 7.9321 стр 7F: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7628 t= 7.9331 стр BF: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7629 t= 7.9342 стр DF: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7630 t= 7.9352 стр EF: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7631 t= 7.9362 стр F7: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7632 t= 7.9373 стр FB: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7633 t= 7.9383 стр FD: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7634 t= 7.9394 стр FE: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7635 t= 7.9404 стр 7F: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7636 t= 7.9414 стр BF: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7637 t= 7.9425 стр DF: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7638 t= 7.9435 стр EF: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7639 t= 7.9446 стр F7: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  тик  7640 t= 7.9456 стр FB: R FF ED 1E 1F 1F 1F FF EF | C FF FF 1E 0F 1F 1F EF FF
+  всего расхождений копии при выравнивании по строке: 220 из 220

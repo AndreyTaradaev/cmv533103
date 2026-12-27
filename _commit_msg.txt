@@ -1,3 +1,17 @@
-Этап: .gitignore — служебные файлы прогонов (_commit_msg.txt, w_cmp/_r_*.txt)
+Этап: P106 (образ индикации FRZ) + кнопки — таблица масок и второй набор счётчиков R 0x0213/0x0217
+
+main.c:
+- P106: ветвь уставки FRZ переписана как switch (frz_temp_set) с отдельным case 3 и
+  default = путь R 0x2772. В R между dec r16 (0x2768) и breq (0x2770) стоит ld r16,Z —
+  LD флаги не меняет, поэтому переход идёт по результату dec, т.е. по frz_temp_set == 3,
+  а не по 0x00D7. Результат p93: образ индикации 39/115 -> 1/115.
+- Кнопки: button_scan_poll привязан к КЛЮЧУ матрицы, а не к индексу развёртки 1:1
+  (ветви R 0x3106, 0x32B6, 0x3470, 0x362A); добавлены btn_mode_cnt_a0 / btn_mode_cnt_a4 —
+  второй набор счётчиков R 0x0213/0x0217, инкремент при (R 0x00BD.1 | R 0x00C0.3).
+- В «ЖУРНАЛ ПРАВОК» добавлены соответствующие пункты.
+
+Прогоны и отчёты: p102_cnt_tick, p103_panel_post, p104_panel_pair, p105_frz_probe,
+ОТЧЁТ_P106_образ_FRZ.md, p93_otchet.txt, p93_btn.py, p19_R_vs_recon.py, p19_*, p100_flags,
+fw_cmp/show.ps1, syms_now.txt.
 
 Co-authored-by: Chatbox <chatbox@chatboxai.com>

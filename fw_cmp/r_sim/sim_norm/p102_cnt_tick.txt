@@ -1,0 +1,304 @@
+# P102: счётчики кнопок потактово (R против recon), стимул p11_btn.vcd
+# TICK_S = 0.001040 c; быстрый пропуск до тика 4840 (t=5.034 c), затем каждый тик
+# кнопка PA4 = ВЫСОКИЙ уровень с 5.000 c (модель)
+
+  тик  4841 t= 5.0346 PINA4=1 R00BD=00 | R    0    0   12   12   12   12    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   18   18   18   18    0    0
+  тик  4842 t= 5.0357 PINA4=1 R00BD=00 | R    0    0   12   12   12   12    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   19   18   18   18    0    0  << C.sm 7F->BF
+  тик  4843 t= 5.0367 PINA4=1 R00BD=00 | R    0    0   12   12   12   12    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   19   19   18   18    0    0  << C.sm BF->DF
+  тик  4844 t= 5.0378 PINA4=1 R00BD=00 | R    0    0   13   12   12   12    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   19   19   18   19    0    0  << C.sm DF->EF; R00A0/h0 12->13
+  тик  4845 t= 5.0388 PINA4=1 R00BD=00 | R    0    0   13   13   12   12    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   19   19   19   19    0    0  << C.sm EF->F7; R00A4/h1 12->13
+  тик  4846 t= 5.0398 PINA4=1 R00BD=00 | R    0    0   13   13   12   13    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   19   19   19   19    0    0  << C.sm F7->FB; R00AC/h3 12->13
+  тик  4847 t= 5.0409 PINA4=1 R00BD=00 | R    0    0   13   13   13   13    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   19   19   19   19    0    0  << C.sm FB->FD; R00A8/h2 12->13
+  тик  4848 t= 5.0419 PINA4=1 R00BD=00 | R    0    0   13   13   13   13    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   19   19   19   19    0    0  << C.sm FD->FE
+  тик  4849 t= 5.0430 PINA4=1 R00BD=00 | R    0    0   13   13   13   13    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   19   19   19   19    0    0  << C.sm FE->7F
+  тик  4850 t= 5.0440 PINA4=1 R00BD=00 | R    0    0   13   13   13   13    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   20   19   19   19    0    0  << C.sm 7F->BF
+  тик  4851 t= 5.0450 PINA4=1 R00BD=00 | R    0    0   13   13   13   13    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   20   20   19   19    0    0  << C.sm BF->DF
+  тик  4852 t= 5.0461 PINA4=1 R00BD=00 | R    0    0   14   13   13   13    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   20   20   19   20    0    0  << C.sm DF->EF; R00A0/h0 13->14
+  тик  4853 t= 5.0471 PINA4=1 R00BD=00 | R    0    0   14   14   13   13    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   20   20   20   20    0    0  << C.sm EF->F7; R00A4/h1 13->14
+  тик  4854 t= 5.0482 PINA4=1 R00BD=00 | R    0    0   14   14   13   14    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   20   20   20   20    0    0  << C.sm F7->FB; R00AC/h3 13->14
+  тик  4855 t= 5.0492 PINA4=1 R00BD=00 | R    0    0   14   14   14   14    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   20   20   20   20    0    0  << C.sm FB->FD; R00A8/h2 13->14
+  тик  4856 t= 5.0502 PINA4=1 R00BD=00 | R    0    0   14   14   14   14    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   20   20   20   20    0    0  << C.sm FD->FE
+  тик  4857 t= 5.0513 PINA4=1 R00BD=00 | R    0    0   14   14   14   14    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   20   20   20   20    0    0  << C.sm FE->7F
+  тик  4858 t= 5.0523 PINA4=1 R00BD=00 | R    0    0   14   14   14   14    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   21   20   20   20    0    0  << C.sm 7F->BF
+  тик  4859 t= 5.0534 PINA4=1 R00BD=00 | R    0    0   14   14   14   14    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   21   21   20   20    0    0  << C.sm BF->DF
+  тик  4860 t= 5.0544 PINA4=1 R00BD=00 | R    0    0   15   14   14   14    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   21   21   20   21    0    0  << C.sm DF->EF; R00A0/h0 14->15
+  тик  4861 t= 5.0554 PINA4=1 R00BD=00 | R    0    0   15   15   14   14    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   21   21   21   21    0    0  << C.sm EF->F7; R00A4/h1 14->15
+  тик  4862 t= 5.0565 PINA4=1 R00BD=00 | R    0    0   15   15   14   15    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   21   21   21   21    0    0  << C.sm F7->FB; R00AC/h3 14->15
+  тик  4863 t= 5.0575 PINA4=1 R00BD=00 | R    0    0   15   15   15   15    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   21   21   21   21    0    0  << C.sm FB->FD; R00A8/h2 14->15
+  тик  4864 t= 5.0586 PINA4=1 R00BD=00 | R    0    0   15   15   15   15    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   21   21   21   21    0    0  << C.sm FD->FE
+  тик  4865 t= 5.0596 PINA4=1 R00BD=00 | R    0    0   15   15   15   15    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   21   21   21   21    0    0  << C.sm FE->7F
+  тик  4866 t= 5.0606 PINA4=1 R00BD=00 | R    0    0   15   15   15   15    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   22   21   21   21    0    0  << C.sm 7F->BF
+  тик  4867 t= 5.0617 PINA4=1 R00BD=00 | R    0    0   15   15   15   15    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   22   22   21   21    0    0  << C.sm BF->DF
+  тик  4868 t= 5.0627 PINA4=1 R00BD=00 | R    0    0   16   15   15   15    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   22   22   21   22    0    0  << C.sm DF->EF; R00A0/h0 15->16
+  тик  4869 t= 5.0638 PINA4=1 R00BD=00 | R    0    0   16   16   15   15    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   22   22   22   22    0    0  << C.sm EF->F7; R00A4/h1 15->16
+  тик  4870 t= 5.0648 PINA4=1 R00BD=00 | R    0    0   16   16   15   16    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   22   22   22   22    0    0  << C.sm F7->FB; R00AC/h3 15->16
+  тик  4871 t= 5.0658 PINA4=1 R00BD=00 | R    0    0   16   16   16   16    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   22   22   22   22    0    0  << C.sm FB->FD; R00A8/h2 15->16
+  тик  4872 t= 5.0669 PINA4=1 R00BD=00 | R    0    0   16   16   16   16    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   22   22   22   22    0    0  << C.sm FD->FE
+  тик  4873 t= 5.0679 PINA4=1 R00BD=00 | R    0    0   16   16   16   16    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   22   22   22   22    0    0  << C.sm FE->7F
+  тик  4874 t= 5.0690 PINA4=1 R00BD=00 | R    0    0   16   16   16   16    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   23   22   22   22    0    0  << C.sm 7F->BF
+  тик  4875 t= 5.0700 PINA4=1 R00BD=00 | R    0    0   16   16   16   16    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   23   23   22   22    0    0  << C.sm BF->DF
+  тик  4876 t= 5.0710 PINA4=1 R00BD=00 | R    0    0   17   16   16   16    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   23   23   22   23    0    0  << C.sm DF->EF; R00A0/h0 16->17
+  тик  4877 t= 5.0721 PINA4=1 R00BD=00 | R    0    0   17   17   16   16    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   23   23   23   23    0    0  << C.sm EF->F7; R00A4/h1 16->17
+  тик  4878 t= 5.0731 PINA4=1 R00BD=00 | R    0    0   17   17   16   17    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   23   23   23   23    0    0  << C.sm F7->FB; R00AC/h3 16->17
+  тик  4879 t= 5.0742 PINA4=1 R00BD=00 | R    0    0   17   17   17   17    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   23   23   23   23    0    0  << C.sm FB->FD; R00A8/h2 16->17
+  тик  4880 t= 5.0752 PINA4=1 R00BD=00 | R    0    0   17   17   17   17    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   23   23   23   23    0    0  << C.sm FD->FE
+  тик  4881 t= 5.0762 PINA4=1 R00BD=00 | R    0    0   17   17   17   17    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   23   23   23   23    0    0  << C.sm FE->7F
+  тик  4882 t= 5.0773 PINA4=1 R00BD=00 | R    0    0   17   17   17   17    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   24   23   23   23    0    0  << C.sm 7F->BF
+  тик  4883 t= 5.0783 PINA4=1 R00BD=00 | R    0    0   17   17   17   17    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   24   24   23   23    0    0  << C.sm BF->DF
+  тик  4884 t= 5.0794 PINA4=1 R00BD=00 | R    0    0   18   17   17   17    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   24   24   23   24    0    0  << C.sm DF->EF; R00A0/h0 17->18
+  тик  4885 t= 5.0804 PINA4=1 R00BD=00 | R    0    0   18   18   17   17    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   24   24   24   24    0    0  << C.sm EF->F7; R00A4/h1 17->18
+  тик  4886 t= 5.0814 PINA4=1 R00BD=00 | R    0    0   18   18   17   18    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   24   24   24   24    0    0  << C.sm F7->FB; R00AC/h3 17->18
+  тик  4887 t= 5.0825 PINA4=1 R00BD=00 | R    0    0   18   18   18   18    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   24   24   24   24    0    0  << C.sm FB->FD; R00A8/h2 17->18
+  тик  4888 t= 5.0835 PINA4=1 R00BD=00 | R    0    0   18   18   18   18    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   24   24   24   24    0    0  << C.sm FD->FE
+  тик  4889 t= 5.0846 PINA4=1 R00BD=00 | R    0    0   18   18   18   18    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   24   24   24   24    0    0  << C.sm FE->7F
+  тик  4890 t= 5.0856 PINA4=1 R00BD=00 | R    0    0   18   18   18   18    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   25   24   24   24    0    0  << C.sm 7F->BF
+  тик  4891 t= 5.0866 PINA4=1 R00BD=00 | R    0    0   18   18   18   18    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   25   25   24   24    0    0  << C.sm BF->DF
+  тик  4892 t= 5.0877 PINA4=1 R00BD=00 | R    0    0   19   18   18   18    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   25   25   24   25    0    0  << C.sm DF->EF; R00A0/h0 18->19
+  тик  4893 t= 5.0887 PINA4=1 R00BD=00 | R    0    0   19   19   18   18    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   25   25   25   25    0    0  << C.sm EF->F7; R00A4/h1 18->19
+  тик  4894 t= 5.0898 PINA4=1 R00BD=00 | R    0    0   19   19   18   19    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   25   25   25   25    0    0  << C.sm F7->FB; R00AC/h3 18->19
+  тик  4895 t= 5.0908 PINA4=1 R00BD=00 | R    0    0   19   19   19   19    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   25   25   25   25    0    0  << C.sm FB->FD; R00A8/h2 18->19
+  тик  4896 t= 5.0918 PINA4=1 R00BD=00 | R    0    0   19   19   19   19    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   25   25   25   25    0    0  << C.sm FD->FE
+  тик  4897 t= 5.0929 PINA4=1 R00BD=00 | R    0    0   19   19   19   19    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   25   25   25   25    0    0  << C.sm FE->7F
+  тик  4898 t= 5.0939 PINA4=1 R00BD=00 | R    0    0   19   19   19   19    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   26   25   25   25    0    0  << C.sm 7F->BF
+  тик  4899 t= 5.0950 PINA4=1 R00BD=00 | R    0    0   19   19   19   19    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   26   26   25   25    0    0  << C.sm BF->DF
+  тик  4900 t= 5.0960 PINA4=1 R00BD=00 | R    0    0   20   19   19   19    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   26   26   25   26    0    0  << C.sm DF->EF; R00A0/h0 19->20
+  тик  4901 t= 5.0970 PINA4=1 R00BD=00 | R    0    0   20   20   19   19    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   26   26   26   26    0    0  << C.sm EF->F7; R00A4/h1 19->20
+  тик  4902 t= 5.0981 PINA4=1 R00BD=00 | R    0    0   20   20   19   20    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   26   26   26   26    0    0  << C.sm F7->FB; R00AC/h3 19->20
+  тик  4903 t= 5.0991 PINA4=1 R00BD=00 | R    0    0   20   20   20   20    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   26   26   26   26    0    0  << C.sm FB->FD; R00A8/h2 19->20
+  тик  4904 t= 5.1002 PINA4=1 R00BD=00 | R    0    0   20   20   20   20    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   26   26   26   26    0    0  << C.sm FD->FE
+  тик  4905 t= 5.1012 PINA4=1 R00BD=00 | R    0    0   20   20   20   20    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   26   26   26   26    0    0  << C.sm FE->7F
+  тик  4906 t= 5.1022 PINA4=1 R00BD=00 | R    0    0   20   20   20   20    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   27   26   26   26    0    0  << C.sm 7F->BF
+  тик  4907 t= 5.1033 PINA4=1 R00BD=00 | R    0    0   20   20   20   20    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   27   27   26   26    0    0  << C.sm BF->DF
+  тик  4908 t= 5.1043 PINA4=1 R00BD=00 | R    0    0   21   20   20   20    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   27   27   26   27    0    0  << C.sm DF->EF; R00A0/h0 20->21
+  тик  4909 t= 5.1054 PINA4=1 R00BD=00 | R    0    0   21   21   20   20    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   27   27   27   27    0    0  << C.sm EF->F7; R00A4/h1 20->21
+  тик  4910 t= 5.1064 PINA4=1 R00BD=00 | R    0    0   21   21   20   21    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   27   27   27   27    0    0  << C.sm F7->FB; R00AC/h3 20->21
+  тик  4911 t= 5.1074 PINA4=1 R00BD=00 | R    0    0   21   21   21   21    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   27   27   27   27    0    0  << C.sm FB->FD; R00A8/h2 20->21
+  тик  4912 t= 5.1085 PINA4=1 R00BD=00 | R    0    0   21   21   21   21    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   27   27   27   27    0    0  << C.sm FD->FE
+  тик  4913 t= 5.1095 PINA4=1 R00BD=00 | R    0    0   21   21   21   21    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   27   27   27   27    0    0  << C.sm FE->7F
+  тик  4914 t= 5.1106 PINA4=1 R00BD=00 | R    0    0   21   21   21   21    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   28   27   27   27    0    0  << C.sm 7F->BF
+  тик  4915 t= 5.1116 PINA4=1 R00BD=00 | R    0    0   21   21   21   21    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   28   28   27   27    0    0  << C.sm BF->DF
+  тик  4916 t= 5.1126 PINA4=1 R00BD=00 | R    0    0   22   21   21   21    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   28   28   27   28    0    0  << C.sm DF->EF; R00A0/h0 21->22
+  тик  4917 t= 5.1137 PINA4=1 R00BD=00 | R    0    0   22   22   21   21    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   28   28   28   28    0    0  << C.sm EF->F7; R00A4/h1 21->22
+  тик  4918 t= 5.1147 PINA4=1 R00BD=00 | R    0    0   22   22   21   22    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   28   28   28   28    0    0  << C.sm F7->FB; R00AC/h3 21->22
+  тик  4919 t= 5.1158 PINA4=1 R00BD=00 | R    0    0   22   22   22   22    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   28   28   28   28    0    0  << C.sm FB->FD; R00A8/h2 21->22
+  тик  4920 t= 5.1168 PINA4=1 R00BD=00 | R    0    0   22   22   22   22    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   28   28   28   28    0    0  << C.sm FD->FE
+  тик  4921 t= 5.1178 PINA4=1 R00BD=00 | R    0    0   22   22   22   22    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   28   28   28   28    0    0  << C.sm FE->7F
+  тик  4922 t= 5.1189 PINA4=1 R00BD=00 | R    0    0   22   22   22   22    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   29   28   28   28    0    0  << C.sm 7F->BF
+  тик  4923 t= 5.1199 PINA4=1 R00BD=00 | R    0    0   22   22   22   22    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   29   29   28   28    0    0  << C.sm BF->DF
+  тик  4924 t= 5.1210 PINA4=1 R00BD=00 | R    0    0   23   22   22   22    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   29   29   28   29    0    0  << C.sm DF->EF; R00A0/h0 22->23
+  тик  4925 t= 5.1220 PINA4=1 R00BD=00 | R    0    0   23   23   22   22    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   29   29   29   29    0    0  << C.sm EF->F7; R00A4/h1 22->23
+  тик  4926 t= 5.1230 PINA4=1 R00BD=00 | R    0    0   23   23   22   23    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   29   29   29   29    0    0  << C.sm F7->FB; R00AC/h3 22->23
+  тик  4927 t= 5.1241 PINA4=1 R00BD=00 | R    0    0   23   23   23   23    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   29   29   29   29    0    0  << C.sm FB->FD; R00A8/h2 22->23
+  тик  4928 t= 5.1251 PINA4=1 R00BD=00 | R    0    0   23   23   23   23    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   29   29   29   29    0    0  << C.sm FD->FE
+  тик  4929 t= 5.1262 PINA4=1 R00BD=00 | R    0    0   23   23   23   23    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   29   29   29   29    0    0  << C.sm FE->7F
+  тик  4930 t= 5.1272 PINA4=1 R00BD=00 | R    0    0   23   23   23   23    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   30   29   29   29    0    0  << C.sm 7F->BF
+  тик  4931 t= 5.1282 PINA4=1 R00BD=00 | R    0    0   23   23   23   23    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   30   30   29   29    0    0  << C.sm BF->DF
+  тик  4932 t= 5.1293 PINA4=1 R00BD=00 | R    0    0   24   23   23   23    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   30   30   29   30    0    0  << C.sm DF->EF; R00A0/h0 23->24
+  тик  4933 t= 5.1303 PINA4=1 R00BD=00 | R    0    0   24   24   23   23    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   30   30   30   30    0    0  << C.sm EF->F7; R00A4/h1 23->24
+  тик  4934 t= 5.1314 PINA4=1 R00BD=00 | R    0    0   24   24   23   24    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   30   30   30   30    0    0  << C.sm F7->FB; R00AC/h3 23->24
+  тик  4935 t= 5.1324 PINA4=1 R00BD=00 | R    0    0   24   24   24   24    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   30   30   30   30    0    0  << C.sm FB->FD; R00A8/h2 23->24
+  тик  4936 t= 5.1334 PINA4=1 R00BD=00 | R    0    0   24   24   24   24    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   30   30   30   30    0    0  << C.sm FD->FE
+  тик  4937 t= 5.1345 PINA4=1 R00BD=00 | R    0    0   24   24   24   24    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   30   30   30   30    0    0  << C.sm FE->7F
+  тик  4938 t= 5.1355 PINA4=1 R00BD=00 | R    0    0   24   24   24   24    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   31   30   30   30    0    0  << C.sm 7F->BF
+  тик  4939 t= 5.1366 PINA4=1 R00BD=00 | R    0    0   24   24   24   24    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   31   31   30   30    0    0  << C.sm BF->DF
+  тик  4940 t= 5.1376 PINA4=1 R00BD=00 | R    0    0   25   24   24   24    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   31   31   30   31    0    0  << C.sm DF->EF; R00A0/h0 24->25
+  тик  4941 t= 5.1386 PINA4=1 R00BD=00 | R    0    0   25   25   24   24    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   31   31   31   31    0    0  << C.sm EF->F7; R00A4/h1 24->25
+  тик  4942 t= 5.1397 PINA4=1 R00BD=00 | R    0    0   25   25   24   25    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   31   31   31   31    0    0  << C.sm F7->FB; R00AC/h3 24->25
+  тик  4943 t= 5.1407 PINA4=1 R00BD=00 | R    0    0   25   25   25   25    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   31   31   31   31    0    0  << C.sm FB->FD; R00A8/h2 24->25
+  тик  4944 t= 5.1418 PINA4=1 R00BD=00 | R    0    0   25   25   25   25    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   31   31   31   31    0    0  << C.sm FD->FE
+  тик  4945 t= 5.1428 PINA4=1 R00BD=00 | R    0    0   25   25   25   25    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   31   31   31   31    0    0  << C.sm FE->7F
+  тик  4946 t= 5.1438 PINA4=1 R00BD=00 | R    0    0   25   25   25   25    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   32   31   31   31    0    0  << C.sm 7F->BF
+  тик  4947 t= 5.1449 PINA4=1 R00BD=00 | R    0    0   25   25   25   25    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   32   32   31   31    0    0  << C.sm BF->DF
+  тик  4948 t= 5.1459 PINA4=1 R00BD=00 | R    0    0   26   25   25   25    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   32   32   31   32    0    0  << C.sm DF->EF; R00A0/h0 25->26
+  тик  4949 t= 5.1470 PINA4=1 R00BD=00 | R    0    0   26   26   25   25    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   32   32   32   32    0    0  << C.sm EF->F7; R00A4/h1 25->26
+  тик  4950 t= 5.1480 PINA4=1 R00BD=00 | R    0    0   26   26   25   26    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   32   32   32   32    0    0  << C.sm F7->FB; R00AC/h3 25->26
+  тик  4951 t= 5.1490 PINA4=1 R00BD=00 | R    0    0   26   26   26   26    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   32   32   32   32    0    0  << C.sm FB->FD; R00A8/h2 25->26
+  тик  4952 t= 5.1501 PINA4=1 R00BD=00 | R    0    0   26   26   26   26    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   32   32   32   32    0    0  << C.sm FD->FE
+  тик  4953 t= 5.1511 PINA4=1 R00BD=00 | R    0    0   26   26   26   26    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   32   32   32   32    0    0  << C.sm FE->7F
+  тик  4954 t= 5.1522 PINA4=1 R00BD=00 | R    0    0   26   26   26   26    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   33   32   32   32    0    0  << C.sm 7F->BF
+  тик  4955 t= 5.1532 PINA4=1 R00BD=00 | R    0    0   26   26   26   26    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   33   33   32   32    0    0  << C.sm BF->DF
+  тик  4956 t= 5.1542 PINA4=1 R00BD=00 | R    0    0   27   26   26   26    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   33   33   32   33    0    0  << C.sm DF->EF; R00A0/h0 26->27
+  тик  4957 t= 5.1553 PINA4=1 R00BD=00 | R    0    0   27   27   26   26    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   33   33   33   33    0    0  << C.sm EF->F7; R00A4/h1 26->27
+  тик  4958 t= 5.1563 PINA4=1 R00BD=00 | R    0    0   27   27   26   27    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   33   33   33   33    0    0  << C.sm F7->FB; R00AC/h3 26->27
+  тик  4959 t= 5.1574 PINA4=1 R00BD=00 | R    0    0   27   27   27   27    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   33   33   33   33    0    0  << C.sm FB->FD; R00A8/h2 26->27
+  тик  4960 t= 5.1584 PINA4=1 R00BD=00 | R    0    0   27   27   27   27    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   33   33   33   33    0    0  << C.sm FD->FE
+  тик  4961 t= 5.1594 PINA4=1 R00BD=00 | R    0    0   27   27   27   27    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   33   33   33   33    0    0  << C.sm FE->7F
+  тик  4962 t= 5.1605 PINA4=1 R00BD=00 | R    0    0   27   27   27   27    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   34   33   33   33    0    0  << C.sm 7F->BF
+  тик  4963 t= 5.1615 PINA4=1 R00BD=00 | R    0    0   27   27   27   27    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   34   34   33   33    0    0  << C.sm BF->DF
+  тик  4964 t= 5.1626 PINA4=1 R00BD=00 | R    0    0   28   27   27   27    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   34   34   33   34    0    0  << C.sm DF->EF; R00A0/h0 27->28
+  тик  4965 t= 5.1636 PINA4=1 R00BD=00 | R    0    0   28   28   27   27    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   34   34   34   34    0    0  << C.sm EF->F7; R00A4/h1 27->28
+  тик  4966 t= 5.1646 PINA4=1 R00BD=00 | R    0    0   28   28   27   28    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   34   34   34   34    0    0  << C.sm F7->FB; R00AC/h3 27->28
+  тик  4967 t= 5.1657 PINA4=1 R00BD=00 | R    0    0   28   28   28   28    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   34   34   34   34    0    0  << C.sm FB->FD; R00A8/h2 27->28
+  тик  4968 t= 5.1667 PINA4=1 R00BD=00 | R    0    0   28   28   28   28    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   34   34   34   34    0    0  << C.sm FD->FE
+  тик  4969 t= 5.1678 PINA4=1 R00BD=00 | R    0    0   28   28   28   28    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   34   34   34   34    0    0  << C.sm FE->7F
+  тик  4970 t= 5.1688 PINA4=1 R00BD=00 | R    0    0   28   28   28   28    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   35   34   34   34    0    0  << C.sm 7F->BF
+  тик  4971 t= 5.1698 PINA4=1 R00BD=00 | R    0    0   28   28   28   28    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   35   35   34   34    0    0  << C.sm BF->DF
+  тик  4972 t= 5.1709 PINA4=1 R00BD=00 | R    0    0   29   28   28   28    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   35   35   34   35    0    0  << C.sm DF->EF; R00A0/h0 28->29
+  тик  4973 t= 5.1719 PINA4=1 R00BD=00 | R    0    0   29   29   28   28    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   35   35   35   35    0    0  << C.sm EF->F7; R00A4/h1 28->29
+  тик  4974 t= 5.1730 PINA4=1 R00BD=00 | R    0    0   29   29   28   29    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   35   35   35   35    0    0  << C.sm F7->FB; R00AC/h3 28->29
+  тик  4975 t= 5.1740 PINA4=1 R00BD=00 | R    0    0   29   29   29   29    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   35   35   35   35    0    0  << C.sm FB->FD; R00A8/h2 28->29
+  тик  4976 t= 5.1750 PINA4=1 R00BD=00 | R    0    0   29   29   29   29    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   35   35   35   35    0    0  << C.sm FD->FE
+  тик  4977 t= 5.1761 PINA4=1 R00BD=00 | R    0    0   29   29   29   29    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   35   35   35   35    0    0  << C.sm FE->7F
+  тик  4978 t= 5.1771 PINA4=1 R00BD=00 | R    0    0   29   29   29   29    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   36   35   35   35    0    0  << C.sm 7F->BF
+  тик  4979 t= 5.1782 PINA4=1 R00BD=00 | R    0    0   29   29   29   29    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   36   36   35   35    0    0  << C.sm BF->DF
+  тик  4980 t= 5.1792 PINA4=1 R00BD=00 | R    0    0   30   29   29   29    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   36   36   35   36    0    0  << C.sm DF->EF; R00A0/h0 29->30
+  тик  4981 t= 5.1802 PINA4=1 R00BD=00 | R    0    0   30   30   29   29    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   36   36   36   36    0    0  << C.sm EF->F7; R00A4/h1 29->30
+  тик  4982 t= 5.1813 PINA4=1 R00BD=00 | R    0    0   30   30   29   30    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   36   36   36   36    0    0  << C.sm F7->FB; R00AC/h3 29->30
+  тик  4983 t= 5.1823 PINA4=1 R00BD=00 | R    0    0   30   30   30   30    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   36   36   36   36    0    0  << C.sm FB->FD; R00A8/h2 29->30
+  тик  4984 t= 5.1834 PINA4=1 R00BD=00 | R    0    0   30   30   30   30    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   36   36   36   36    0    0  << C.sm FD->FE
+  тик  4985 t= 5.1844 PINA4=1 R00BD=00 | R    0    0   30   30   30   30    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   36   36   36   36    0    0  << C.sm FE->7F
+  тик  4986 t= 5.1854 PINA4=1 R00BD=00 | R    0    0   30   30   30   30    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   37   36   36   36    0    0  << C.sm 7F->BF
+  тик  4987 t= 5.1865 PINA4=1 R00BD=00 | R    0    0   30   30   30   30    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   37   37   36   36    0    0  << C.sm BF->DF
+  тик  4988 t= 5.1875 PINA4=1 R00BD=00 | R    0    0   31   30   30   30    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   37   37   36   37    0    0  << C.sm DF->EF; R00A0/h0 30->31
+  тик  4989 t= 5.1886 PINA4=1 R00BD=00 | R    0    0   31   31   30   30    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   37   37   37   37    0    0  << C.sm EF->F7; R00A4/h1 30->31
+  тик  4990 t= 5.1896 PINA4=1 R00BD=00 | R    0    0   31   31   30   31    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   37   37   37   37    0    0  << C.sm F7->FB; R00AC/h3 30->31
+  тик  4991 t= 5.1906 PINA4=1 R00BD=00 | R    0    0   31   31   31   31    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   37   37   37   37    0    0  << C.sm FB->FD; R00A8/h2 30->31
+  тик  4992 t= 5.1917 PINA4=1 R00BD=00 | R    0    0   31   31   31   31    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   37   37   37   37    0    0  << C.sm FD->FE
+  тик  4993 t= 5.1927 PINA4=1 R00BD=00 | R    0    0   31   31   31   31    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   37   37   37   37    0    0  << C.sm FE->7F
+  тик  4994 t= 5.1938 PINA4=1 R00BD=00 | R    0    0   31   31   31   31    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   38   37   37   37    0    0  << C.sm 7F->BF
+  тик  4995 t= 5.1948 PINA4=1 R00BD=00 | R    0    0   31   31   31   31    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   38   38   37   37    0    0  << C.sm BF->DF
+  тик  4996 t= 5.1958 PINA4=1 R00BD=00 | R    0    0   32   31   31   31    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   38   38   37   38    0    0  << C.sm DF->EF; R00A0/h0 31->32
+  тик  4997 t= 5.1969 PINA4=1 R00BD=00 | R    0    0   32   32   31   31    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   38   38   38   38    0    0  << C.sm EF->F7; R00A4/h1 31->32
+  тик  4998 t= 5.1979 PINA4=1 R00BD=00 | R    0    0   32   32   31   32    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   38   38   38   38    0    0  << C.sm F7->FB; R00AC/h3 31->32
+  тик  4999 t= 5.1990 PINA4=1 R00BD=00 | R    0    0   32   32   32   32    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   38   38   38   38    0    0  << C.sm FB->FD; R00A8/h2 31->32
+  тик  5000 t= 5.2000 PINA4=1 R00BD=00 | R    0    0   32   32   32   32    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   38   38   38   38    0    0  << C.sm FD->FE
+  тик  5001 t= 5.2010 PINA4=1 R00BD=00 | R    0    0   32   32   32   32    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   38   38   38   38    0    0  << C.sm FE->7F
+  тик  5002 t= 5.2021 PINA4=1 R00BD=00 | R    0    0   32   32   32   32    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   39   38   38   38    0    0  << C.sm 7F->BF
+  тик  5003 t= 5.2031 PINA4=1 R00BD=00 | R    0    0   32   32   32   32    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   39   39   38   38    0    0  << C.sm BF->DF
+  тик  5004 t= 5.2042 PINA4=1 R00BD=00 | R    0    0   33   32   32   32    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   39   39   38   39    0    0  << C.sm DF->EF; R00A0/h0 32->33
+  тик  5005 t= 5.2052 PINA4=1 R00BD=00 | R    0    0   33   33   32   32    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   39   39   39   39    0    0  << C.sm EF->F7; R00A4/h1 32->33
+  тик  5006 t= 5.2062 PINA4=1 R00BD=00 | R    0    0   33   33   32   33    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   39   39   39   39    0    0  << C.sm F7->FB; R00AC/h3 32->33
+  тик  5007 t= 5.2073 PINA4=1 R00BD=00 | R    0    0   33   33   33   33    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   39   39   39   39    0    0  << C.sm FB->FD; R00A8/h2 32->33
+  тик  5008 t= 5.2083 PINA4=1 R00BD=00 | R    0    0   33   33   33   33    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   39   39   39   39    0    0  << C.sm FD->FE
+  тик  5009 t= 5.2094 PINA4=1 R00BD=00 | R    0    0   33   33   33   33    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   39   39   39   39    0    0  << C.sm FE->7F
+  тик  5010 t= 5.2104 PINA4=1 R00BD=00 | R    0    0   33   33   33   33    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   40   39   39   39    0    0  << C.sm 7F->BF
+  тик  5011 t= 5.2114 PINA4=1 R00BD=00 | R    0    0   33   33   33   33    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   40   40   39   39    0    0  << C.sm BF->DF
+  тик  5012 t= 5.2125 PINA4=1 R00BD=00 | R    0    0   34   33   33   33    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   40   40   39   40    0    0  << C.sm DF->EF; R00A0/h0 33->34
+  тик  5013 t= 5.2135 PINA4=1 R00BD=00 | R    0    0   34   34   33   33    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   40   40   40   40    0    0  << C.sm EF->F7; R00A4/h1 33->34
+  тик  5014 t= 5.2146 PINA4=1 R00BD=00 | R    0    0   34   34   33   34    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   40   40   40   40    0    0  << C.sm F7->FB; R00AC/h3 33->34
+  тик  5015 t= 5.2156 PINA4=1 R00BD=00 | R    0    0   34   34   34   34    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   40   40   40   40    0    0  << C.sm FB->FD; R00A8/h2 33->34
+  тик  5016 t= 5.2166 PINA4=1 R00BD=00 | R    0    0   34   34   34   34    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   40   40   40   40    0    0  << C.sm FD->FE
+  тик  5017 t= 5.2177 PINA4=1 R00BD=00 | R    0    0   34   34   34   34    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   40   40   40   40    0    0  << C.sm FE->7F
+  тик  5018 t= 5.2187 PINA4=1 R00BD=00 | R    0    0   34   34   34   34    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   41   40   40   40    0    0  << C.sm 7F->BF
+  тик  5019 t= 5.2198 PINA4=1 R00BD=00 | R    0    0   34   34   34   34    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   41   41   40   40    0    0  << C.sm BF->DF
+  тик  5020 t= 5.2208 PINA4=1 R00BD=00 | R    0    0   35   34   34   34    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   41   41   40   41    0    0  << C.sm DF->EF; R00A0/h0 34->35
+  тик  5021 t= 5.2218 PINA4=1 R00BD=00 | R    0    0   35   35   34   34    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   41   41   41   41    0    0  << C.sm EF->F7; R00A4/h1 34->35
+  тик  5022 t= 5.2229 PINA4=1 R00BD=00 | R    0    0   35   35   34   35    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   41   41   41   41    0    0  << C.sm F7->FB; R00AC/h3 34->35
+  тик  5023 t= 5.2239 PINA4=1 R00BD=00 | R    0    0   35   35   35   35    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   41   41   41   41    0    0  << C.sm FB->FD; R00A8/h2 34->35
+  тик  5024 t= 5.2250 PINA4=1 R00BD=00 | R    0    0   35   35   35   35    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   41   41   41   41    0    0  << C.sm FD->FE
+  тик  5025 t= 5.2260 PINA4=1 R00BD=00 | R    0    0   35   35   35   35    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   41   41   41   41    0    0  << C.sm FE->7F
+  тик  5026 t= 5.2270 PINA4=1 R00BD=00 | R    0    0   35   35   35   35    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   42   41   41   41    0    0  << C.sm 7F->BF
+  тик  5027 t= 5.2281 PINA4=1 R00BD=00 | R    0    0   35   35   35   35    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   42   42   41   41    0    0  << C.sm BF->DF
+  тик  5028 t= 5.2291 PINA4=1 R00BD=00 | R    0    0   36   35   35   35    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   42   42   41   42    0    0  << C.sm DF->EF; R00A0/h0 35->36
+  тик  5029 t= 5.2302 PINA4=1 R00BD=00 | R    0    0   36   36   35   35    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   42   42   42   42    0    0  << C.sm EF->F7; R00A4/h1 35->36
+  тик  5030 t= 5.2312 PINA4=1 R00BD=00 | R    0    0   36   36   35   36    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   42   42   42   42    0    0  << C.sm F7->FB; R00AC/h3 35->36
+  тик  5031 t= 5.2322 PINA4=1 R00BD=00 | R    0    0   36   36   36   36    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   42   42   42   42    0    0  << C.sm FB->FD; R00A8/h2 35->36
+  тик  5032 t= 5.2333 PINA4=1 R00BD=00 | R    0    0   36   36   36   36    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   42   42   42   42    0    0  << C.sm FD->FE
+  тик  5033 t= 5.2343 PINA4=1 R00BD=00 | R    0    0   36   36   36   36    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   42   42   42   42    0    0  << C.sm FE->7F
+  тик  5034 t= 5.2354 PINA4=1 R00BD=00 | R    0    0   36   36   36   36    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   43   42   42   42    0    0  << C.sm 7F->BF
+  тик  5035 t= 5.2364 PINA4=1 R00BD=00 | R    0    0   36   36   36   36    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   43   43   42   42    0    0  << C.sm BF->DF
+  тик  5036 t= 5.2374 PINA4=1 R00BD=00 | R    0    0   37   36   36   36    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   43   43   42   43    0    0  << C.sm DF->EF; R00A0/h0 36->37
+  тик  5037 t= 5.2385 PINA4=1 R00BD=00 | R    0    0   37   37   36   36    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   43   43   43   43    0    0  << C.sm EF->F7; R00A4/h1 36->37
+  тик  5038 t= 5.2395 PINA4=1 R00BD=00 | R    0    0   37   37   36   37    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   43   43   43   43    0    0  << C.sm F7->FB; R00AC/h3 36->37
+  тик  5039 t= 5.2406 PINA4=1 R00BD=00 | R    0    0   37   37   37   37    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   43   43   43   43    0    0  << C.sm FB->FD; R00A8/h2 36->37
+  тик  5040 t= 5.2416 PINA4=1 R00BD=00 | R    0    0   37   37   37   37    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   43   43   43   43    0    0  << C.sm FD->FE
+  тик  5041 t= 5.2426 PINA4=1 R00BD=00 | R    0    0   37   37   37   37    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   43   43   43   43    0    0  << C.sm FE->7F
+  тик  5042 t= 5.2437 PINA4=1 R00BD=00 | R    0    0   37   37   37   37    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   44   43   43   43    0    0  << C.sm 7F->BF
+  тик  5043 t= 5.2447 PINA4=1 R00BD=00 | R    0    0   37   37   37   37    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   44   44   43   43    0    0  << C.sm BF->DF
+  тик  5044 t= 5.2458 PINA4=1 R00BD=00 | R    0    0   38   37   37   37    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   44   44   43   44    0    0  << C.sm DF->EF; R00A0/h0 37->38
+  тик  5045 t= 5.2468 PINA4=1 R00BD=00 | R    0    0   38   38   37   37    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   44   44   44   44    0    0  << C.sm EF->F7; R00A4/h1 37->38
+  тик  5046 t= 5.2478 PINA4=1 R00BD=00 | R    0    0   38   38   37   38    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   44   44   44   44    0    0  << C.sm F7->FB; R00AC/h3 37->38
+  тик  5047 t= 5.2489 PINA4=1 R00BD=00 | R    0    0   38   38   38   38    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   44   44   44   44    0    0  << C.sm FB->FD; R00A8/h2 37->38
+  тик  5048 t= 5.2499 PINA4=1 R00BD=00 | R    0    0   38   38   38   38    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   44   44   44   44    0    0  << C.sm FD->FE
+  тик  5049 t= 5.2510 PINA4=1 R00BD=00 | R    0    0   38   38   38   38    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   44   44   44   44    0    0  << C.sm FE->7F
+  тик  5050 t= 5.2520 PINA4=1 R00BD=00 | R    0    0   38   38   38   38    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   45   44   44   44    0    0  << C.sm 7F->BF
+  тик  5051 t= 5.2530 PINA4=1 R00BD=00 | R    0    0   38   38   38   38    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   45   45   44   44    0    0  << C.sm BF->DF
+  тик  5052 t= 5.2541 PINA4=1 R00BD=00 | R    0    0   39   38   38   38    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   45   45   44   45    0    0  << C.sm DF->EF; R00A0/h0 38->39
+  тик  5053 t= 5.2551 PINA4=1 R00BD=00 | R    0    0   39   39   38   38    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   45   45   45   45    0    0  << C.sm EF->F7; R00A4/h1 38->39
+  тик  5054 t= 5.2562 PINA4=1 R00BD=00 | R    0    0   39   39   38   39    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   45   45   45   45    0    0  << C.sm F7->FB; R00AC/h3 38->39
+  тик  5055 t= 5.2572 PINA4=1 R00BD=00 | R    0    0   39   39   39   39    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   45   45   45   45    0    0  << C.sm FB->FD; R00A8/h2 38->39
+  тик  5056 t= 5.2582 PINA4=1 R00BD=00 | R    0    0   39   39   39   39    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   45   45   45   45    0    0  << C.sm FD->FE
+  тик  5057 t= 5.2593 PINA4=1 R00BD=00 | R    0    0   39   39   39   39    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   45   45   45   45    0    0  << C.sm FE->7F
+  тик  5058 t= 5.2603 PINA4=1 R00BD=00 | R    0    0   39   39   39   39    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   46   45   45   45    0    0  << C.sm 7F->BF
+  тик  5059 t= 5.2614 PINA4=1 R00BD=00 | R    0    0   39   39   39   39    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   46   46   45   45    0    0  << C.sm BF->DF
+  тик  5060 t= 5.2624 PINA4=1 R00BD=00 | R    0    0   40   39   39   39    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   46   46   45   46    0    0  << C.sm DF->EF; R00A0/h0 39->40
+  тик  5061 t= 5.2634 PINA4=1 R00BD=00 | R    0    0   40   40   39   39    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   46   46   46   46    0    0  << C.sm EF->F7; R00A4/h1 39->40
+  тик  5062 t= 5.2645 PINA4=1 R00BD=00 | R    0    0   40   40   39   40    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   46   46   46   46    0    0  << C.sm F7->FB; R00AC/h3 39->40
+  тик  5063 t= 5.2655 PINA4=1 R00BD=00 | R    0    0   40   40   40   40    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   46   46   46   46    0    0  << C.sm FB->FD; R00A8/h2 39->40
+  тик  5064 t= 5.2666 PINA4=1 R00BD=00 | R    0    0   40   40   40   40    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   46   46   46   46    0    0  << C.sm FD->FE
+  тик  5065 t= 5.2676 PINA4=1 R00BD=00 | R    0    0   40   40   40   40    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   46   46   46   46    0    0  << C.sm FE->7F
+  тик  5066 t= 5.2686 PINA4=1 R00BD=00 | R    0    0   40   40   40   40    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   47   46   46   46    0    0  << C.sm 7F->BF
+  тик  5067 t= 5.2697 PINA4=1 R00BD=00 | R    0    0   40   40   40   40    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   47   47   46   46    0    0  << C.sm BF->DF
+  тик  5068 t= 5.2707 PINA4=1 R00BD=00 | R    0    0   41   40   40   40    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   47   47   46   47    0    0  << C.sm DF->EF; R00A0/h0 40->41
+  тик  5069 t= 5.2718 PINA4=1 R00BD=00 | R    0    0   41   41   40   40    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   47   47   47   47    0    0  << C.sm EF->F7; R00A4/h1 40->41
+  тик  5070 t= 5.2728 PINA4=1 R00BD=00 | R    0    0   41   41   40   41    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   47   47   47   47    0    0  << C.sm F7->FB; R00AC/h3 40->41
+  тик  5071 t= 5.2738 PINA4=1 R00BD=00 | R    0    0   41   41   41   41    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   47   47   47   47    0    0  << C.sm FB->FD; R00A8/h2 40->41
+  тик  5072 t= 5.2749 PINA4=1 R00BD=00 | R    0    0   41   41   41   41    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   47   47   47   47    0    0  << C.sm FD->FE
+  тик  5073 t= 5.2759 PINA4=1 R00BD=00 | R    0    0   41   41   41   41    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   47   47   47   47    0    0  << C.sm FE->7F
+  тик  5074 t= 5.2770 PINA4=1 R00BD=00 | R    0    0   41   41   41   41    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   48   47   47   47    0    0  << C.sm 7F->BF
+  тик  5075 t= 5.2780 PINA4=1 R00BD=00 | R    0    0   41   41   41   41    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   48   48   47   47    0    0  << C.sm BF->DF
+  тик  5076 t= 5.2790 PINA4=1 R00BD=00 | R    0    0   42   41   41   41    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   48   48   47   48    0    0  << C.sm DF->EF; R00A0/h0 41->42
+  тик  5077 t= 5.2801 PINA4=1 R00BD=00 | R    0    0   42   42   41   41    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   48   48   48   48    0    0  << C.sm EF->F7; R00A4/h1 41->42
+  тик  5078 t= 5.2811 PINA4=1 R00BD=00 | R    0    0   42   42   41   42    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   48   48   48   48    0    0  << C.sm F7->FB; R00AC/h3 41->42
+  тик  5079 t= 5.2822 PINA4=1 R00BD=00 | R    0    0   42   42   42   42    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   48   48   48   48    0    0  << C.sm FB->FD; R00A8/h2 41->42
+  тик  5080 t= 5.2832 PINA4=1 R00BD=00 | R    0    0   42   42   42   42    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   48   48   48   48    0    0  << C.sm FD->FE
+  тик  5081 t= 5.2842 PINA4=1 R00BD=00 | R    0    0   42   42   42   42    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   48   48   48   48    0    0  << C.sm FE->7F
+  тик  5082 t= 5.2853 PINA4=1 R00BD=00 | R    0    0   42   42   42   42    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   49   48   48   48    0    0  << C.sm 7F->BF
+  тик  5083 t= 5.2863 PINA4=1 R00BD=00 | R    0    0   42   42   42   42    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   49   49   48   48    0    0  << C.sm BF->DF
+  тик  5084 t= 5.2874 PINA4=1 R00BD=00 | R    0    0   43   42   42   42    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   49   49   48   49    0    0  << C.sm DF->EF; R00A0/h0 42->43
+  тик  5085 t= 5.2884 PINA4=1 R00BD=00 | R    0    0   43   43   42   42    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   49   49   49   49    0    0  << C.sm EF->F7; R00A4/h1 42->43
+  тик  5086 t= 5.2894 PINA4=1 R00BD=00 | R    0    0   43   43   42   43    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   49   49   49   49    0    0  << C.sm F7->FB; R00AC/h3 42->43
+  тик  5087 t= 5.2905 PINA4=1 R00BD=00 | R    0    0   43   43   43   43    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   49   49   49   49    0    0  << C.sm FB->FD; R00A8/h2 42->43
+  тик  5088 t= 5.2915 PINA4=1 R00BD=00 | R    0    0   43   43   43   43    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   49   49   49   49    0    0  << C.sm FD->FE
+  тик  5089 t= 5.2926 PINA4=1 R00BD=00 | R    0    0   43   43   43   43    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   49   49   49   49    0    0  << C.sm FE->7F
+  тик  5090 t= 5.2936 PINA4=1 R00BD=00 | R    0    0   43   43   43   43    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   50   49   49   49    0    0  << C.sm 7F->BF
+  тик  5091 t= 5.2946 PINA4=1 R00BD=00 | R    0    0   43   43   43   43    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   50   50   49   49    0    0  << C.sm BF->DF
+  тик  5092 t= 5.2957 PINA4=1 R00BD=00 | R    0    0   44   43   43   43    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   50   50   49   50    0    0  << C.sm DF->EF; R00A0/h0 43->44
+  тик  5093 t= 5.2967 PINA4=1 R00BD=00 | R    0    0   44   44   43   43    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   50   50   50   50    0    0  << C.sm EF->F7; R00A4/h1 43->44
+  тик  5094 t= 5.2978 PINA4=1 R00BD=00 | R    0    0   44   44   43   44    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   50   50   50   50    0    0  << C.sm F7->FB; R00AC/h3 43->44
+  тик  5095 t= 5.2988 PINA4=1 R00BD=00 | R    0    0   44   44   44   44    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   50   50   50   50    0    0  << C.sm FB->FD; R00A8/h2 43->44
+  тик  5096 t= 5.2998 PINA4=1 R00BD=00 | R    0    0   44   44   44   44    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   50   50   50   50    0    0  << C.sm FD->FE
+  тик  5097 t= 5.3009 PINA4=1 R00BD=00 | R    0    0   44   44   44   44    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   50   50   50   50    0    0  << C.sm FE->7F
+  тик  5098 t= 5.3019 PINA4=1 R00BD=00 | R    0    0   44   44   44   44    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   51   50   50   50    0    0  << C.sm 7F->BF
+  тик  5099 t= 5.3030 PINA4=1 R00BD=00 | R    0    0   44   44   44   44    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   51   51   50   50    0    0  << C.sm BF->DF
+  тик  5100 t= 5.3040 PINA4=1 R00BD=00 | R    0    0   45   44   44   44    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   51   51   50   51    0    0  << C.sm DF->EF; R00A0/h0 44->45
+  тик  5101 t= 5.3050 PINA4=1 R00BD=00 | R    0    0   45   45   44   44    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   51   51   51   51    0    0  << C.sm EF->F7; R00A4/h1 44->45
+  тик  5102 t= 5.3061 PINA4=1 R00BD=00 | R    0    0   45   45   44   45    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   51   51   51   51    0    0  << C.sm F7->FB; R00AC/h3 44->45
+  тик  5103 t= 5.3071 PINA4=1 R00BD=00 | R    0    0   45   45   45   45    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   51   51   51   51    0    0  << C.sm FB->FD; R00A8/h2 44->45
+  тик  5104 t= 5.3082 PINA4=1 R00BD=00 | R    0    0   45   45   45   45    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   51   51   51   51    0    0  << C.sm FD->FE
+  тик  5105 t= 5.3092 PINA4=1 R00BD=00 | R    0    0   45   45   45   45    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   51   51   51   51    0    0  << C.sm FE->7F
+  тик  5106 t= 5.3102 PINA4=1 R00BD=00 | R    0    0   45   45   45   45    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   52   51   51   51    0    0  << C.sm 7F->BF
+  тик  5107 t= 5.3113 PINA4=1 R00BD=00 | R    0    0   45   45   45   45    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   52   52   51   51    0    0  << C.sm BF->DF
+  тик  5108 t= 5.3123 PINA4=1 R00BD=00 | R    0    0   46   45   45   45    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   52   52   51   52    0    0  << C.sm DF->EF; R00A0/h0 45->46
+  тик  5109 t= 5.3134 PINA4=1 R00BD=00 | R    0    0   46   46   45   45    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   52   52   52   52    0    0  << C.sm EF->F7; R00A4/h1 45->46
+  тик  5110 t= 5.3144 PINA4=1 R00BD=00 | R    0    0   46   46   45   46    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   52   52   52   52    0    0  << C.sm F7->FB; R00AC/h3 45->46
+  тик  5111 t= 5.3154 PINA4=1 R00BD=00 | R    0    0   46   46   46   46    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   52   52   52   52    0    0  << C.sm FB->FD; R00A8/h2 45->46
+  тик  5112 t= 5.3165 PINA4=1 R00BD=00 | R    0    0   46   46   46   46    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   52   52   52   52    0    0  << C.sm FD->FE
+  тик  5113 t= 5.3175 PINA4=1 R00BD=00 | R    0    0   46   46   46   46    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   52   52   52   52    0    0  << C.sm FE->7F
+  тик  5114 t= 5.3186 PINA4=1 R00BD=00 | R    0    0   46   46   46   46    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   53   52   52   52    0    0  << C.sm 7F->BF
+  тик  5115 t= 5.3196 PINA4=1 R00BD=00 | R    0    0   46   46   46   46    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   53   53   52   52    0    0  << C.sm BF->DF
+  тик  5116 t= 5.3206 PINA4=1 R00BD=00 | R    0    0   47   46   46   46    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   53   53   52   53    0    0  << C.sm DF->EF; R00A0/h0 46->47
+  тик  5117 t= 5.3217 PINA4=1 R00BD=00 | R    0    0   47   47   46   46    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   53   53   53   53    0    0  << C.sm EF->F7; R00A4/h1 46->47
+  тик  5118 t= 5.3227 PINA4=1 R00BD=00 | R    0    0   47   47   46   47    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   53   53   53   53    0    0  << C.sm F7->FB; R00AC/h3 46->47
+  тик  5119 t= 5.3238 PINA4=1 R00BD=00 | R    0    0   47   47   47   47    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   53   53   53   53    0    0  << C.sm FB->FD; R00A8/h2 46->47
+  тик  5120 t= 5.3248 PINA4=1 R00BD=00 | R    0    0   47   47   47   47    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   53   53   53   53    0    0  << C.sm FD->FE
+  тик  5121 t= 5.3258 PINA4=1 R00BD=00 | R    0    0   47   47   47   47    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   53   53   53   53    0    0  << C.sm FE->7F
+  тик  5122 t= 5.3269 PINA4=1 R00BD=00 | R    0    0   47   47   47   47    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   54   53   53   53    0    0  << C.sm 7F->BF
+  тик  5123 t= 5.3279 PINA4=1 R00BD=00 | R    0    0   47   47   47   47    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   54   54   53   53    0    0  << C.sm BF->DF
+  тик  5124 t= 5.3290 PINA4=1 R00BD=00 | R    0    0   48   47   47   47    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   54   54   53   54    0    0  << C.sm DF->EF; R00A0/h0 47->48
+  тик  5125 t= 5.3300 PINA4=1 R00BD=00 | R    0    0   48   48   47   47    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   54   54   54   54    0    0  << C.sm EF->F7; R00A4/h1 47->48
+  тик  5126 t= 5.3310 PINA4=1 R00BD=00 | R    0    0   48   48   47   48    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   54   54   54   54    0    0  << C.sm F7->FB; R00AC/h3 47->48
+  тик  5127 t= 5.3321 PINA4=1 R00BD=00 | R    0    0   48   48   48   48    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   54   54   54   54    0    0  << C.sm FB->FD; R00A8/h2 47->48
+  тик  5128 t= 5.3331 PINA4=1 R00BD=00 | R    0    0   48   48   48   48    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   54   54   54   54    0    0  << C.sm FD->FE
+  тик  5129 t= 5.3342 PINA4=1 R00BD=00 | R    0    0   48   48   48   48    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   54   54   54   54    0    0  << C.sm FE->7F
+  тик  5130 t= 5.3352 PINA4=1 R00BD=00 | R    0    0   48   48   48   48    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   55   54   54   54    0    0  << C.sm 7F->BF
+  тик  5131 t= 5.3362 PINA4=1 R00BD=00 | R    0    0   48   48   48   48    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   55   55   54   54    0    0  << C.sm BF->DF
+  тик  5132 t= 5.3373 PINA4=1 R00BD=00 | R    0    0   49   48   48   48    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   55   55   54   55    0    0  << C.sm DF->EF; R00A0/h0 48->49
+  тик  5133 t= 5.3383 PINA4=1 R00BD=00 | R    0    0   49   49   48   48    0    0 | C btn=1E sm=F7 mc=08 cnt    0    0   55   55   55   55    0    0  << C.sm EF->F7; R00A4/h1 48->49
+  тик  5134 t= 5.3394 PINA4=1 R00BD=00 | R    0    0   49   49   48   49    0    0 | C btn=1E sm=FB mc=08 cnt    0    0   55   55   55   55    0    0  << C.sm F7->FB; R00AC/h3 48->49
+  тик  5135 t= 5.3404 PINA4=1 R00BD=00 | R    0    0   49   49   49   49    0    0 | C btn=1E sm=FD mc=08 cnt    0    0   55   55   55   55    0    0  << C.sm FB->FD; R00A8/h2 48->49
+  тик  5136 t= 5.3414 PINA4=1 R00BD=00 | R    0    0   49   49   49   49    0    0 | C btn=1E sm=FE mc=08 cnt    0    0   55   55   55   55    0    0  << C.sm FD->FE
+  тик  5137 t= 5.3425 PINA4=1 R00BD=00 | R    0    0   49   49   49   49    0    0 | C btn=1E sm=7F mc=08 cnt    0    0   55   55   55   55    0    0  << C.sm FE->7F
+  тик  5138 t= 5.3435 PINA4=1 R00BD=00 | R    0    0   49   49   49   49    0    0 | C btn=1E sm=BF mc=08 cnt    0    0   56   55   55   55    0    0  << C.sm 7F->BF
+  тик  5139 t= 5.3446 PINA4=1 R00BD=00 | R    0    0   49   49   49   49    0    0 | C btn=1E sm=DF mc=08 cnt    0    0   56   56   55   55    0    0  << C.sm BF->DF
+  тик  5140 t= 5.3456 PINA4=1 R00BD=00 | R    0    0   50   49   49   49    0    0 | C btn=1E sm=EF mc=08 cnt    0    0   56   56   55   56    0    0  << C.sm DF->EF; R00A0/h0 49->50
